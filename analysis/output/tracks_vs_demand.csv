@@ -1,26 +1,25 @@
 track,members,under_or_unemployed,pct_not_aligned,demand,demand_signal,gate
 Banking / financial services,62,49,79.0,Low-Medium,Not an EE priority; frontline bank roles available,CSC/CIRO licensing for advisor roles
 Unclear / student,58,46,79.0,n/a,,Needs a 1:1 conversation to set a target
-Project / program management,41,37,90.0,Medium,Generic PM crowded; strong when paired with construction/health/mining; territorial governments hire PMs,PMP; domain matters more than title
+Project / program management,41,37,90.0,Medium,Generic PM crowded; strong when paired with construction/health; territorial governments hire PMs,PMP; domain matters more than title
 Operations / admin / management,34,22,65.0,Low,Admin/data entry declining (AI); senior managers w/ Canadian exp is a new 2026 EE category,Broad; needs a sharper target
 Marketing / comms / PR,31,25,81.0,Low,Generalist marketing ~105 applicants/posting (most competitive field); junior content compressing with GenAI,Pivot to product/performance marketing
+Engineering / construction,28,19,68.0,High,"EE STEM + Trades categories; AB construction priority; northern infrastructure (Arctic Infrastructure Fund, Mackenzie Valley Hwy)","P.Eng / provincial licensing; EIT, technologist, site roles are bridges"
 Customer service / success,27,21,78.0,Low-Medium,High volume but tier-1 shrinking (chatbots),Bridge role only; customer success in tech pays better
 Software / cloud / DevOps,25,18,72.0,Medium,EE STEM; AB Accelerated Tech Pathway; dev vacancies rising. Junior web dev saturated,Mid/senior + cloud is fine; junior roles crowded
 Data / BI analytics,24,19,79.0,Low-Medium,Data Analyst ~158 applicants/posting (most competitive single role),"Pair with a domain (finance, health, supply chain) or move to data engineering"
-Engineering / construction,23,17,74.0,High,"EE STEM + Trades categories; AB construction priority; northern infrastructure (Arctic Infrastructure Fund, Mackenzie Valley Hwy)","P.Eng / provincial licensing; EIT, technologist, site roles are bridges"
 Education / research,23,19,83.0,Medium (High in North),"EE Education category; Nunavut ~21% teaching posts vacant, Yukon 39 vacancies; NWT allowance up to $30k",Provincial/territorial teaching certification
 Product / UX,23,19,83.0,Medium,Partly in AB Tech Pathway,Concentrated in Toronto/Vancouver/Calgary tech
 Accounting / audit,22,16,73.0,Low-Medium,~85 applicants/posting; routine bookkeeping exposed to AI,CPA Canada recognition needed to stand out
-AML / compliance / fraud / risk,20,17,85.0,Medium,Steady demand at banks/fintechs (Toronto-heavy),CAMS certification is the common filter
 Legal,20,15,75.0,Low,Not a priority; long requalification,NCA exams; pivot to AML/compliance/privacy/legal ops is common
 IT support / telecom,20,18,90.0,Medium,User support technicians among rising vacancies (StatCan); telecom/powerline techs needed up North,Good entry point; CompTIA certs
-Pharmacist,17,12,71.0,High,EE Healthcare category; AB/ON/MB/SK health PNP streams; territories short,PEBC licensing required; pharmacy technician/assistant is a bridge
+AML / compliance / fraud / risk,20,17,85.0,Medium,Steady demand at banks/fintechs (Toronto-heavy),CAMS certification is the common filter
 Allied health / lab / vet,17,14,82.0,High,"EE Healthcare category (med lab techs, physio, social workers); northern lab tech vacancies",CSMLS / profession-specific licensing
+Pharmacist,17,12,71.0,High,EE Healthcare category; AB/ON/MB/SK health PNP streams; territories short,PEBC licensing required; pharmacy technician/assistant is a bridge
 Sales / business development,16,10,62.0,Medium,Retail/wholesale managers among rising vacancies,Easiest corporate re-entry for many
-Supply chain / logistics / procurement,12,10,83.0,"Low (south) / Medium (mining, North)",~86 applicants/posting generally; mine logistics and northern procurement are short; transport is a new 2026 EE category,"Target mine sites, territorial governments"
+Supply chain / logistics / procurement,12,10,83.0,"Low (south) / Medium (remote sites, North)",~86 applicants/posting generally; remote-site logistics and northern procurement are short; transport is a new 2026 EE category,"Target remote sites, territorial governments"
 HR / people,12,12,100.0,Low,~70 applicants/posting; volume recruiting exposed to AI,CPHR certification
 Physician,11,8,73.0,Very high,EE Healthcare + new 2026 Physicians category; AB Dedicated Health Care Pathway; #1 northern shortage,MCC exams + residency/practice-ready assessment
 Cybersecurity / GRC / IT audit,10,8,80.0,High,EE STEM; AB Tech Pathway (security analysts),CISSP/CISA/Security+ widely asked
-HSE / safety,8,6,75.0,Medium (balanced),"COPS 2024-33: Balance nationally (NOC 22232/22647); Job Bank Good only in NL, SK, NW Ontario. Short at mine sites, FIFO camps, northern + megaproject construction","CRST -> CRSP (BCRSP); target site-based, not corporate office HSE"
-Mining / oil & gas / geoscience,5,2,40.0,High (trades) / Moderate (geo),"MiHR 2026: 246k mining hires by 2035, shortages from 2027; BC 35k hires. Geoscientists moderate; mining engineers (21401) in surplus",Field/site roles hire; desk engineering does not
+HSE / safety,8,6,75.0,Medium (balanced),"COPS 2024-33: Balance nationally (NOC 22232/22647); Job Bank Good only in NL, SK, NW Ontario. Short at remote/FIFO sites, northern + megaproject construction","CRST -> CRSP (BCRSP); target site-based, not corporate office HSE"
 Nurse,4,2,50.0,Very high,EE Healthcare; every province; Nunavut/Yukon/NWT community health nurse vacancies,NNAS + provincial college; RPN/PSW interim
