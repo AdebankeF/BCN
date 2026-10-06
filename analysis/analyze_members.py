@@ -31,8 +31,7 @@ TRACK_RULES = [
     ("Banking / financial services", r"bank|financ|insurance|investment|wealth|pension|credit|payment|underwriter|relationship man"),
     ("Legal", r"law|legal|counsel"),
     ("Project / program management", r"project|program|scrum|pmo"),
-    ("Mining / oil & gas / geoscience", r"geolog|geosci|petroleum|oil|mining|chemist"),
-    ("Engineering / construction", r"engineer|construction|quantity surveyor|architect|building|surveyor"),
+    ("Engineering / construction", r"engineer|construction|quantity surveyor|architect|building|surveyor|geolog|geosci|petroleum|chemist|oil"),
     ("Supply chain / logistics / procurement", r"supply chain|logistic|procurement|warehouse|fleet|weighbridge"),
     ("Marketing / comms / PR", r"market|brand|communication|public relations|\bpr\b|content|media|art director|graphic|social media"),
     ("Sales / business development", r"sales|business development|account (manager|management)|key account"),
@@ -48,8 +47,7 @@ DEMAND = {
     "Physician": ("Very high", "EE Healthcare + new 2026 Physicians category; AB Dedicated Health Care Pathway; #1 northern shortage", "MCC exams + residency/practice-ready assessment"),
     "Nurse": ("Very high", "EE Healthcare; every province; Nunavut/Yukon/NWT community health nurse vacancies", "NNAS + provincial college; RPN/PSW interim"),
     "Allied health / lab / vet": ("High", "EE Healthcare category (med lab techs, physio, social workers); northern lab tech vacancies", "CSMLS / profession-specific licensing"),
-    "HSE / safety": ("Medium (balanced)", "COPS 2024-33: Balance nationally (NOC 22232/22647); Job Bank Good only in NL, SK, NW Ontario. Short at mine sites, FIFO camps, northern + megaproject construction", "CRST -> CRSP (BCRSP); target site-based, not corporate office HSE"),
-    "Mining / oil & gas / geoscience": ("High (trades) / Moderate (geo)", "MiHR 2026: 246k mining hires by 2035, shortages from 2027; BC 35k hires. Geoscientists moderate; mining engineers (21401) in surplus", "Field/site roles hire; desk engineering does not"),
+    "HSE / safety": ("Medium (balanced)", "COPS 2024-33: Balance nationally (NOC 22232/22647); Job Bank Good only in NL, SK, NW Ontario. Short at remote/FIFO sites, northern + megaproject construction", "CRST -> CRSP (BCRSP); target site-based, not corporate office HSE"),
     "Engineering / construction": ("High", "EE STEM + Trades categories; AB construction priority; northern infrastructure (Arctic Infrastructure Fund, Mackenzie Valley Hwy)", "P.Eng / provincial licensing; EIT, technologist, site roles are bridges"),
     "Software / cloud / DevOps": ("Medium", "EE STEM; AB Accelerated Tech Pathway; dev vacancies rising. Junior web dev saturated", "Mid/senior + cloud is fine; junior roles crowded"),
     "Data / BI analytics": ("Low-Medium", "Data Analyst ~158 applicants/posting (most competitive single role)", "Pair with a domain (finance, health, supply chain) or move to data engineering"),
@@ -60,8 +58,8 @@ DEMAND = {
     "AML / compliance / fraud / risk": ("Medium", "Steady demand at banks/fintechs (Toronto-heavy)", "CAMS certification is the common filter"),
     "Banking / financial services": ("Low-Medium", "Not an EE priority; frontline bank roles available", "CSC/CIRO licensing for advisor roles"),
     "Legal": ("Low", "Not a priority; long requalification", "NCA exams; pivot to AML/compliance/privacy/legal ops is common"),
-    "Project / program management": ("Medium", "Generic PM crowded; strong when paired with construction/health/mining; territorial governments hire PMs", "PMP; domain matters more than title"),
-    "Supply chain / logistics / procurement": ("Low (south) / Medium (mining, North)", "~86 applicants/posting generally; mine logistics and northern procurement are short; transport is a new 2026 EE category", "Target mine sites, territorial governments"),
+    "Project / program management": ("Medium", "Generic PM crowded; strong when paired with construction/health; territorial governments hire PMs", "PMP; domain matters more than title"),
+    "Supply chain / logistics / procurement": ("Low (south) / Medium (remote sites, North)", "~86 applicants/posting generally; remote-site logistics and northern procurement are short; transport is a new 2026 EE category", "Target remote sites, territorial governments"),
     "Marketing / comms / PR": ("Low", "Generalist marketing ~105 applicants/posting (most competitive field); junior content compressing with GenAI", "Pivot to product/performance marketing"),
     "Sales / business development": ("Medium", "Retail/wholesale managers among rising vacancies", "Easiest corporate re-entry for many"),
     "HR / people": ("Low", "~70 applicants/posting; volume recruiting exposed to AI", "CPHR certification"),
@@ -71,11 +69,10 @@ DEMAND = {
     "Unclear / student": ("n/a", "", "Needs a 1:1 conversation to set a target"),
 }
 
-# Tracks with a realistic path into northern / mining / site-based work.
+# Tracks with a realistic path into northern / remote site-based work.
 NORTH_FIT = {
     "Nurse": "Strong", "Physician": "Strong", "Allied health / lab / vet": "Strong", "Pharmacist": "Strong",
-    "Education / research": "Strong", "HSE / safety": "Strong", "Mining / oil & gas / geoscience": "Strong",
-    "Engineering / construction": "Strong",
+    "Education / research": "Strong", "HSE / safety": "Strong", "Engineering / construction": "Strong",
     "Supply chain / logistics / procurement": "Possible", "Project / program management": "Possible",
     "IT support / telecom": "Possible", "Operations / admin / management": "Possible",
 }
@@ -121,7 +118,7 @@ def main():
     df["track"] = [classify(p, i) for p, i in zip(df.previous_work, df.industry)]
     df["province1"] = df.province.map(primary_province)
     df["status"] = df.apply(status, axis=1)
-    df["north_mining_fit"] = df.track.map(NORTH_FIT).fillna("")
+    df["north_fit"] = df.track.map(NORTH_FIT).fillna("")
     OUT.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT / "members_classified.csv", index=False)
 
@@ -155,15 +152,15 @@ def main():
     x.to_csv(OUT / "track_by_province.csv")
     print(x.to_markdown(), "\n")
 
-    print("## Northern / mining / site-based fit\n")
-    fit = df[df.north_mining_fit != ""]
-    f = pd.crosstab(fit.track, fit.north_mining_fit)
+    print("## Northern / site-based fit\n")
+    fit = df[df.north_fit != ""]
+    f = pd.crosstab(fit.track, fit.north_fit)
     f["total"] = f.sum(axis=1)
     print(f.sort_values(["Strong", "total"], ascending=False).to_markdown(), "\n")
-    strong = fit[fit.north_mining_fit == "Strong"]
+    strong = fit[fit.north_fit == "Strong"]
     print(f"{len(strong)} members have a Strong fit; "
           f"{int(strong.status.isin(['Underemployed', 'Unemployed']).sum())} of them are under- or unemployed.\n")
-    fit.to_csv(OUT / "north_mining_candidates.csv", index=False)
+    fit.to_csv(OUT / "north_candidates.csv", index=False)
 
     print("## Biggest barrier\n")
     print(df.barrier.value_counts().to_frame("members").to_markdown(), "\n")
