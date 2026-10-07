@@ -28,6 +28,7 @@ Core thesis — the Readiness Gap.
 - Referrals: member finds posting, asks in-group; Banks amplifies to announcement channel. No vouching, no guarantees, no conditions.
 - BCN Talent fee (2026-10-07): flat fee paid by the employer on hire, not 15–20% contingency. Candidates never pay. Amount TBD — ask Banks.
 - Guarantee wording (LOCKED 2026-10-07): BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees."
+- BCN Talent candidates may be called "pre-screened" (decided 2026-10-07): an in-house HR person screens them. Not for community referrals.
 - Employer framing: community peer review = middle ground between "no vetting" and "formally pre-screened".
 - Employer referral fee: small flat fee per referral-to-interview; public: "Contact us for pricing".
 - ApplyFlow: job application service, React dashboard; explored Gemma 4 Good Hackathon.
@@ -109,4 +110,4 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
 - CMS: WordPress vs old "Strapi paste pack".
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
-- Business plan vs locked facts: mission wording; vacancy scraping; "pre-vetted"; Alberta employment-agency licensing check.
+- Business plan vs locked facts: mission wording; vacancy scraping; Alberta employment-agency licensing check.
