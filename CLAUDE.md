@@ -7,6 +7,21 @@
 - **Business contact** (public, used in email signatures): 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca · 600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246.
 - **BEBC Black Business Certification:** #B8001 (Black Entrepreneurs and Businesses of Canada Society).
 
+## Full history from Claude chat
+- **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
+- Brand files are in `brand/` (logos, palette). Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
+- Rules from the master that apply everywhere:
+  - No stat goes public until Banks confirms it, and never invent figures.
+  - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
+  - Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails.
+  - Keep the admin phone off the website. Email signatures are fine.
+  - Fellowship essays (ERA, MATS, BASE, Amii): brainstorming and research only, no essay drafting.
+  - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
+- **Open conflicts between the master and this file (Banks to confirm):**
+  - Master §16 lists "90-day guarantee vs no-guarantee" and "15–20% contingency vs flat fee" as open. This file records Option A (fee on hire, 90-day replacement guarantee) for **BCN Talent**. Assumption until Banks says otherwise: this file applies to BCN Talent placements, and the master's no-vouching, no-guarantee rules apply to community referrals.
+  - The master's intake-survey figures (506 members) come from an earlier export than `data/member_survey.tsv` (565 rows).
+  - The other §16 items (nav, booking tool, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
+
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
 - `analysis/analyze_members.py` maps members to career tracks plus 2026 demand signals. Its output is in `analysis/output/`, and the findings are in `README.md`.
