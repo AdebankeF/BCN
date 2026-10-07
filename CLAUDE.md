@@ -1,0 +1,32 @@
+# BCN: project context for Claude
+
+## Who and what
+- **Black Catalyst Network (BCN)** is a community of about **5,000 Black professionals** in Canada, mostly Nigerian immigrants.
+- **BCN Talent** is the recruitment business that grows out of it. It places community members into hard-to-fill roles.
+- **Founder:** Adebanke "Banks" Falade. **Banks makes the final call on every decision.** Raise a concern once if needed, then follow her decision.
+- **Business contact** (public, used in email signatures): 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca · 142-25 Belvedere Pk SE, Calgary, AB T2A 0M3.
+- **BEBC Black Business Certification:** #B8001 (Black Entrepreneurs and Businesses of Canada Society).
+
+## Data
+- `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
+- `analysis/analyze_members.py` maps members to career tracks plus 2026 demand signals. Its output is in `analysis/output/`, and the findings are in `README.md`.
+
+## Decisions so far
+- **Model:** Option A, direct placement. Employers pay a fee on hire, **candidates never pay**, with a **90-day replacement guarantee**.
+- **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
+- **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
+- **Trade name:** "BCN Talent", Alberta trade name registration via a registry agent.
+- **Out of scope:** mining as a field. Engineering and construction roles are out because engineers need licensing, **except** project managers.
+- **Architecture:** target **architecture project managers and coordinators, architectural designers and technologists**. Don't pitch "architect" (requires AAA registration). See `resources/architects_nigeria_to_canada.md`.
+- **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
+- **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton.
+
+## Outreach
+- Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
+- **Email:** the business address is info@ on Zoho. Drafts are created in **Gmail** (connector), and Banks sends them using "Send mail as" info@. **Only create drafts. Never send.**
+- **CASL (anti-spam) rules:**
+  - only publicly listed business emails, with the source link logged
+  - signature with mailing address and opt-out on every email
+  - honour unsubscribes
+  - at most 20–30 emails a day
+- **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Gmail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
