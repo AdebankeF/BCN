@@ -5,7 +5,6 @@ Rules for every email:
 - Keep the signature block below, which includes a mailing address and opt-out, exactly as it is. Canada's anti-spam law (CASL) requires it.
 - Honour every unsubscribe immediately and log it in the leads sheet.
 - Send at most 20–30 emails a day from Zoho.
-- Start sending once the Alberta employment agency licence is issued.
 
 Replace everything in [brackets].
 
@@ -32,7 +31,7 @@ I saw [Company] is hiring a [bookkeeper / accounting technician] in [Town]. I kn
 
 I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town].
 
-You pay nothing unless you hire, and if a hire leaves within [90] days, we replace them.
+You pay nothing unless you hire, and if a hire leaves within 90 days, we replace them.
 
 Would it help if I sent you 2–3 anonymized profiles for your role?
 
@@ -50,7 +49,7 @@ I came across your posting for an [office administrator / office manager]. Findi
 
 BCN Talent places experienced administrators and operations professionals, people who have run offices, managed suppliers and handled payroll, and who want to build a life in places like [Town].
 
-No fee unless you hire, and a [90]-day replacement guarantee.
+No fee unless you hire, and a 90-day replacement guarantee.
 
 Can I send you 2–3 anonymized profiles to look at?
 
@@ -68,7 +67,7 @@ I noticed [Company] is looking for a [project coordinator / site engineer / esti
 
 BCN Talent works with experienced engineering and construction professionals (project coordinators, site engineers, quantity surveyors and safety officers) who are ready to relocate within Alberta.
 
-You only pay if you hire, and we replace anyone who leaves in the first [90] days.
+You only pay if you hire, and we replace anyone who leaves in the first 90 days.
 
 Would 2–3 anonymized profiles be useful?
 

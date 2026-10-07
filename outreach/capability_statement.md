@@ -6,7 +6,6 @@ Certified Black-owned business (BEBC Black Business Certification, #B8001)
 Adebanke "Banks" Falade, Founder
 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca
 142-25 Belvedere Pk SE, Calgary, AB T2A 0M3
-Alberta employment agency licence: #[pending]
 
 ---
 
@@ -33,7 +32,7 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 ## Why BCN Talent
 - **Pre-screened**: we check experience, references and interest in relocating before you see a profile.
 - **Relocation-ready**: candidates who *choose* your community stay longer.
-- **No fee unless you hire**, and a **[90]-day replacement guarantee**.
+- **No fee unless you hire**, and a **90-day replacement guarantee**.
 - **Certified Black-owned supplier (BEBC)**: counts towards supplier-diversity and equity commitments for corporate and public-sector buyers.
 
 ## Areas served
