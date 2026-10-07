@@ -56,3 +56,4 @@
 
 ## Git workflow
 - **Always merge your own pull requests into `main` without asking Banks first** (Banks, 2026-10-07). Open the PR, then merge it straight away so the next session has the changes.
+- **Lead sources (2026-10-07):** job boards (Job Bank, AAA careers board) plus local Chamber of Commerce member directories for speculative outreach. Chamber directories on the GrowthZone platform: business.fortmcmurraychamber.ca/list, business.reddeerchamber.com/list, business.lloydminsterchamber.com/list. Members are real businesses; still check the website and use only an email published there.
