@@ -19,7 +19,8 @@
   - Fellowship essays (ERA, MATS, BASE, Amii): brainstorming and research only, no essay drafting.
   - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
 - **Open conflicts between the master and this file (Banks to confirm):**
-  - Master §16 lists "90-day guarantee vs no-guarantee" and "15–20% contingency vs flat fee" as open. This file records Option A (fee on hire, 90-day replacement guarantee) for **BCN Talent**. Assumption until Banks says otherwise: this file applies to BCN Talent placements, and the master's no-vouching, no-guarantee rules apply to community referrals.
+  - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
+  - Still open from master §16: "15–20% contingency vs flat fee" for BCN Talent.
   - The other §16 items (nav, booking tool, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
 
 ## Data
