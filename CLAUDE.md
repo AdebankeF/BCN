@@ -16,9 +16,9 @@
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
 - **Trade name:** "BCN Talent", Alberta trade name registration via a registry agent.
-- **Out of scope:** mining as a field. Engineering and construction roles are out because engineers need licensing, **except** project managers.
+- **Scope (updated 2026-10-07, Banks):** do **not** limit lead-finding to the target roles below. Collect **all companies and all roles** hiring in Alberta; a member may be able to fill any of them. Earlier exclusions (mining, engineering, construction) no longer filter leads. For regulated roles (P.Eng, architect, nurse, etc.) log the lead but note in `notes` that the candidate must already hold the licence.
 - **Architecture:** target **architecture project managers and coordinators, architectural designers and technologists**. Don't pitch "architect" (requires AAA registration). See `resources/architects_nigeria_to_canada.md`.
-- **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
+- **Alberta priority roles** (strongest member match, still the lead pitch): bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
 - **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton.
 
 ## Outreach
@@ -29,4 +29,4 @@
   - signature with mailing address and opt-out on every email
   - honour unsubscribes
   - at most 20–30 emails a day
-- **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
+- **Planned:** a daily routine that finds Alberta employers hiring for **any role**, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
