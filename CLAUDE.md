@@ -21,7 +21,8 @@
 - **Open conflicts between the master and this file (Banks to confirm):**
   - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
   - **BCN Talent fee (Banks, 2026-10-07):** a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay. Amount not set yet; ask Banks, never invent one.
-  - The other §16 items (nav, booking tool, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
+  - **Booking tool (Banks, 2026-10-07):** Google Calendar Appointment Schedules. Not Calendly.
+  - The other §16 items (nav, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
 
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
