@@ -104,3 +104,23 @@ Add this line after the introduction:
 > BCN Talent is a certified Black-owned business (BEBC), so working with us can also count toward your supplier-diversity and equity hiring commitments.
 
 Leave it out for small businesses, who care about filling the role.
+
+---
+
+## Template 4: Speculative, bookkeeping / accounting firms (no posting)
+
+Use for chamber-of-commerce members that aren't advertising a role.
+
+**Subject:** Bookkeeper candidates for [Company]
+
+Hi there,
+
+I'm reaching out to accounting and bookkeeping firms in [Town]. I know experienced bookkeepers can be hard to find [in northern Alberta / outside the big cities], especially heading into year-end and tax season.
+
+I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
+
+You pay nothing unless you hire, and if a hire leaves within 90 days, we replace them.
+
+If you're hiring now or later this season, would 2–3 anonymized profiles help?
+
+[Signature]
