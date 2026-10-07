@@ -14,7 +14,7 @@ DIRS = {
 }
 BAD_LOCAL = re.compile(r"^(accessibility|privacy|no-?reply|donotreply|do-not-reply|webmaster|abuse|legal|media|press|unsubscribe|dpo|"
                        r"compliance|security|investor|ir|feedback|guestrelations|reservations)@", re.I)
-CHAIN = re.compile(r"(?:^|\.)(wyndham|marriott|hilton|choicehotels|bestwestern|ihg|sandman|radisson|accor|hyatt|motel6|travelodge|"
+CHAIN = re.compile(r"(?:^|\.)(westernfg|westernfinancialgroup|wyndham|marriott|hilton|choicehotels|bestwestern|ihg|sandman|radisson|accor|hyatt|motel6|travelodge|"
                    r"starbucks|subway|aw\.ca|boston-?pizza|earls|moxies|denny|dairyqueen|pizzahut|dominos|kfc|wendys|"
                    r"sobeys|loblaw|nofrills|superstore|saveonfoods|londondrugs|shoppersdrugmart|rexall|"
                    r"canadapost|purolator|fedex|ups|dhl|uhaul|enterprise|budget|avis|hertz|"
