@@ -23,7 +23,7 @@
 
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
-- **Email:** the business address is info@ on Zoho. Drafts are created in **Gmail** (connector), and Banks sends them using "Send mail as" info@. **Only create drafts. Never send.**
+- **Email:** the business address is info@blackcatalystnetwork.ca on **Zoho**. Create drafts in **Zoho Mail** through the custom "Zoho Mail" connector (Zoho MCP). Banks reviews and sends them. Gmail (personal Gmail (private)) is connected too, but use it only for tests to Banks herself. **Only create drafts for employers. Never send.**
 - **CASL (anti-spam) rules:**
   - only publicly listed business emails, with the source link logged
   - signature with mailing address and opt-out on every email
