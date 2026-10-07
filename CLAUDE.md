@@ -40,7 +40,7 @@
 - **Out of scope:** mining as a field. Engineering and construction roles are out because engineers need licensing, **except** project managers.
 - **Architecture:** target **architecture project managers and coordinators, architectural designers and technologists**. Don't pitch "architect" (requires AAA registration). See `resources/architects_nigeria_to_canada.md`.
 - **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
-- **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton.
+- **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton. **Added by Banks 2026-10-07:** towns near Calgary: Airdrie, Strathmore, Cochrane, Chestermere, Okotoks, High River.
 
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
@@ -57,4 +57,4 @@
 
 ## Git workflow
 - **Always merge your own pull requests into `main` without asking Banks first** (Banks, 2026-10-07). Open the PR, then merge it straight away so the next session has the changes.
-- **Lead sources (2026-10-07):** job boards (Job Bank, AAA careers board) plus local Chamber of Commerce member directories for speculative outreach. Chamber directories on the GrowthZone platform: business.fortmcmurraychamber.ca/list, business.reddeerchamber.com/list, business.lloydminsterchamber.com/list. Members are real businesses; still check the website and use only an email published there.
+- **Lead sources (2026-10-07):** job boards (Job Bank, AAA careers board) plus local Chamber of Commerce member directories for speculative outreach. Chamber directories on the GrowthZone platform: business.fortmcmurraychamber.ca/list, business.reddeerchamber.com/list, business.lloydminsterchamber.com/list, business.airdriechamber.ab.ca/list (search URLs like /list/Search/bookkeeping-828160). Cochrane: business.cochranechamber.ca/list. Okotoks: okotokschamber.ca/VendorDirectory?Filter=Members. Strathmore has no online member directory. Members are real businesses; still check the website and use only an email published there.
