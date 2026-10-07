@@ -23,7 +23,8 @@
   - **BCN Talent fee (Banks, 2026-10-07):** a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay. Amount not set yet; ask Banks, never invent one.
   - **Booking tool (Banks, 2026-10-07):** Google Calendar Appointment Schedules. Not Calendly.
   - **Community size (Banks, 2026-10-07):** say "3,000+" everywhere. Not 5,000+.
-  - The other §16 items (nav, Buy Social Canada) are still open.
+  - **Buy Social Canada (Banks, 2026-10-07):** removed. Never claim it. The only certification is BEBC #B8001.
+  - Still open from §16: website nav.
 
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
