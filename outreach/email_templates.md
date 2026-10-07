@@ -63,9 +63,9 @@ Can I send you 2–3 anonymized profiles to look at?
 
 Hi [First name],
 
-I noticed [Company] is looking for a [project manager / project coordinator / architectural designer] in [Town].
+I noticed [Company] is looking for an [architecture project manager / project coordinator / architectural designer] in [Town].
 
-BCN Talent works with experienced project managers from engineering and construction backgrounds, and with architecture professionals (designers, technologists and intern architects), who are ready to relocate within Alberta.
+BCN Talent works with experienced architecture professionals, including project managers, project coordinators, designers and technologists, many of whom ran their own practices before coming to Canada, and who are ready to relocate within Alberta.
 
 You only pay if you hire, and we replace anyone who leaves in the first 90 days.
 
