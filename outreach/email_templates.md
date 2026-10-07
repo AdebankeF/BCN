@@ -52,6 +52,28 @@ P.S. If someone else handles hiring, or you know a business owner struggling to 
 
 ---
 
+## Template C: Speculative, any business (no posting)
+
+Default for chamber-directory leads outside accounting (construction, trucking, property management, manufacturing, oil and gas services, insurance, law, clinics, IT, dealerships, nonprofits and so on).
+
+**Subject:** experienced staff for [Company]
+
+Hi there,
+
+Finding experienced, reliable staff in [Town] isn't easy, especially for the roles that keep the business running.
+
+Name your hardest role to fill and I'll send 2–3 anonymized, pre-screened profiles within 48 hours. Our candidates come from Black Catalyst Network, a community of 3,000+ Black professionals across Canada, and include office administrators, bookkeepers and accounting staff, banking and finance professionals, project managers and coordinators, IT support, HR, customer service, and supply chain and logistics professionals.
+
+No fee unless you hire, and a 90-day replacement guarantee.
+
+What's the hardest role on your list right now?
+
+P.S. If someone else handles hiring, or you know a business owner struggling to fill a role, I'd be grateful for a name.
+
+[Signature]
+
+---
+
 ## Template B: Live job posting
 
 **Subject:** your [role] opening
