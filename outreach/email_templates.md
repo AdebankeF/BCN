@@ -21,106 +21,85 @@ Replace everything in [brackets].
 
 ---
 
-## Template 1: Bookkeeping / finance
+## Style rules (Banks, 2026-10-07)
 
-**Subject:** Bookkeeper candidates for [Company] in [Town]
-
-Hi [First name],
-
-I saw [Company] is hiring a [bookkeeper / accounting technician] in [Town]. I know experienced bookkeepers are hard to find in the [Peace Region / northern Alberta] right now.
-
-I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
-
-You pay nothing unless you hire, and if a hire leaves within 90 days, we replace them.
-
-Would it help if I sent you 2–3 anonymized profiles for your role?
-
-[Signature]
+Write it as the person receiving it: their problem first, one line about us, one small ask.
+- Subject: 7 words or fewer, sentence case or lowercase. Never "partnership", "solution", "quick question", "touching base".
+- Name the full range of fields we have, not just the one role, and ask for a referral in a P.S.
+- Use only confirmed facts: "a community of 3,000+ Black professionals", "2–3 anonymized profiles within 48 hours", "no fee unless you hire", "90-day replacement guarantee", in-house HR pre-screening.
+- **Never claim:** a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
+- Fields we can name: bookkeeping and accounting, office administration and operations, banking and finance, project management, IT support, HR, supply chain and logistics; for architecture firms, designers, technologists and project managers (and "internationally trained architects" where Banks has approved it).
 
 ---
 
-## Template 2: Office administration / operations
+## Template A: Speculative (no posting)
 
-**Subject:** Office administrator candidates in [Town]
-
-Hi [First name],
-
-I came across your posting for an [office administrator / office manager]. Finding someone reliable who'll stay can be tough outside the big cities.
-
-BCN Talent places experienced administrators and operations professionals, people who have run offices, managed suppliers and handled payroll, and who want to build a life in places like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
-
-No fee unless you hire, and a 90-day replacement guarantee.
-
-Can I send you 2–3 anonymized profiles to look at?
-
-[Signature]
-
----
-
-## Template 3: Project management / architecture
-
-**Subject:** [Project manager / architectural] candidates for [Company]
-
-Hi [First name],
-
-I noticed [Company] is looking for an [architecture project manager / project coordinator / architectural designer] in [Town].
-
-BCN Talent works with experienced architecture professionals, including project managers, project coordinators, designers and technologists, many of whom ran their own practices before coming to Canada, and who are ready to relocate within Alberta. Every candidate is screened by our in-house HR specialist before you see them.
-
-You only pay if you hire, and we replace anyone who leaves in the first 90 days.
-
-Would 2–3 anonymized profiles be useful?
-
-[Signature]
-
----
-
-## Follow-up 1 (4–5 days later, same thread)
-
-**Subject:** Re: [original subject]
-
-Hi [First name],
-
-Just following up in case this got buried. Is your [role] still open? I can send a couple of profiles within 48 hours, no obligation.
-
-[Signature]
-
-## Follow-up 2 (4–5 days after follow-up 1, last one)
-
-**Subject:** Re: [original subject]
-
-Hi [First name],
-
-I won't keep filling your inbox, so this is my last note. If hiring for [role] or similar roles comes up later, I'm happy to help. Several of our candidates are specifically looking at [Town / the region].
-
-[Signature]
-
----
-
-## Version for larger employers (corporates, municipalities, colleges)
-
-Add this line after the introduction:
-
-> BCN Talent is a certified Black-owned business (BEBC), so working with us can also count toward your supplier-diversity and equity hiring commitments.
-
-Leave it out for small businesses, who care about filling the role.
-
----
-
-## Template 4: Speculative, bookkeeping / accounting firms (no posting)
-
-Use for chamber-of-commerce members that aren't advertising a role.
-
-**Subject:** Bookkeeper candidates for [Company]
+**Subject:** [bookkeepers / admin staff] for [Company] this season
 
 Hi there,
 
-I'm reaching out to accounting and bookkeeping firms in [Town]. I know experienced bookkeepers can be hard to find [in northern Alberta / outside the big cities], especially heading into year-end and tax season.
+Year-end is coming, and good [bookkeepers / admin staff] are hard to find in [Town].
 
-I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
+Name your hardest role to fill, [bookkeeping / admin] or anything else, and I'll send 2–3 anonymized, pre-screened profiles within 48 hours. Our candidates come from Black Catalyst Network, a community of 3,000+ Black professionals across Canada. Beyond [bookkeeping and accounting], they include office administrators, banking and finance staff, project managers, IT support, HR and logistics professionals.
 
-You pay nothing unless you hire, and if a hire leaves within 90 days, we replace them.
+No fee unless you hire, and a 90-day replacement guarantee.
 
-If you're hiring now or later this season, would 2–3 anonymized profiles help?
+What's the hardest role on your list right now?
+
+P.S. If someone else handles hiring, or you know a business owner struggling to fill a role, I'd be grateful for a name.
 
 [Signature]
+
+---
+
+## Template B: Live job posting
+
+**Subject:** your [role] opening
+
+Hi there,
+
+[Your [role] posting has been up since [date]. / I saw your posting for [role] in [Town].] If the right person hasn't applied yet, it may be the pool, not the posting.
+
+BCN Talent draws on Black Catalyst Network, a community of 3,000+ Black professionals. Many are already in Alberta or ready to relocate within the province, and our in-house HR specialist pre-screens every candidate. [Architecture firms only: Our architecture candidates include designers, technologists and project managers, many of whom ran their own practices before coming to Canada.]
+
+Want 2–3 anonymized profiles for the [role] within 48 hours? No fee unless you hire, and a 90-day replacement guarantee.
+
+P.S. If you're hiring for anything else (admin, finance, project management, IT, HR, logistics), the same offer stands.
+
+[Signature]
+
+Use "has been up since [date]" only when the posting is 2+ weeks old.
+
+---
+
+## Follow-up 1 (day 3, same thread)
+
+**Subject:** Re: [original subject]
+
+Hi there,
+
+Just making sure this reached the right person. The offer is simple: name your hardest role to fill, and I'll send 2–3 anonymized profiles within 48 hours, no obligation.
+
+[Signature]
+
+## Follow-up 2 (day 14, last one)
+
+**Subject:** closing the loop
+
+Hi there,
+
+I'll stop here. If hiring picks up, my offer stands: name one hard-to-fill role, get 2–3 profiles within 48 hours, and pay only if you hire.
+
+All the best with [Company].
+
+[Signature]
+
+---
+
+## Line for larger employers (corporates, municipalities, colleges)
+
+Optional, after the "about us" line:
+
+> BCN Talent is a certified Black-owned business (BEBC), so working with us can also count toward your supplier-diversity and equity hiring commitments.
+
+Leave it out for small businesses.
