@@ -51,3 +51,6 @@
   - honour unsubscribes
   - at most 20–30 emails a day
 - **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
+
+## Git workflow
+- **Always merge your own pull requests into `main` without asking Banks first** (Banks, 2026-10-07). Open the PR, then merge it straight away so the next session has the changes.
