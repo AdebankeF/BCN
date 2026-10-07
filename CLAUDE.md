@@ -29,4 +29,4 @@
   - signature with mailing address and opt-out on every email
   - honour unsubscribes
   - at most 20–30 emails a day
-- **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Gmail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
+- **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
