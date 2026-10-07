@@ -40,7 +40,7 @@ Core thesis — the Readiness Gap.
 
 ## 5. Verified metrics (confirm before public use; no fabrication)
 - 49+ documented placements (Beebs = win #10, via Rita Onyejiuwa, July 2024).
-- Community: 5,000+ public (overlap-adjusted).
+- Community: 3,000+ public (decided by Banks 2026-10-07; replaces 5,000+).
 - Intake survey (launched Feb 2026), latest export (Banks confirmed 2026-10-07, `data/member_survey.tsv`): 565 members; 343 underemployed; 474 want referrals (top need); top barrier "getting interviews" 153; 71 healthcare. Superseded 506-member export figures: 311 underemployed, 427 referrals, 137 ATS biggest barrier, 63 healthcare. The ATS figure has no match in the current export, so don't use it until it's re-checked.
 - X: 466 avg live participants, 5,509 followers, 50+ Spaces (spacesdashboard.com/u/banksofcalgary).
 - Testimonials: 48 respondents — 33 publishable (11 named, 22 anon), 11 on hold, 3 declined, 1 negative; ~45/48 willing to refer. Never exceed consent; never publish emails.
@@ -107,7 +107,6 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 
 ## 16. OPEN CONFLICTS — Banks to confirm
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
-- Community size: 5,000+ vs 3,000+.
 - CMS: WordPress vs old "Strapi paste pack".
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
 - Buy Social Canada: active vs removed.
