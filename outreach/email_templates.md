@@ -29,7 +29,7 @@ Hi [First name],
 
 I saw [Company] is hiring a [bookkeeper / accounting technician] in [Town]. I know experienced bookkeepers are hard to find in the [Peace Region / northern Alberta] right now.
 
-I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town].
+I run BCN Talent. We connect Alberta employers with pre-screened finance professionals, many with 5–10 years in bookkeeping, banking or accounting, who are actively looking to relocate to communities like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
 
 You pay nothing unless you hire, and if a hire leaves within 90 days, we replace them.
 
@@ -47,7 +47,7 @@ Hi [First name],
 
 I came across your posting for an [office administrator / office manager]. Finding someone reliable who'll stay can be tough outside the big cities.
 
-BCN Talent places experienced administrators and operations professionals, people who have run offices, managed suppliers and handled payroll, and who want to build a life in places like [Town].
+BCN Talent places experienced administrators and operations professionals, people who have run offices, managed suppliers and handled payroll, and who want to build a life in places like [Town]. Every candidate is screened by our in-house HR specialist before you see them.
 
 No fee unless you hire, and a 90-day replacement guarantee.
 
@@ -65,7 +65,7 @@ Hi [First name],
 
 I noticed [Company] is looking for an [architecture project manager / project coordinator / architectural designer] in [Town].
 
-BCN Talent works with experienced architecture professionals, including project managers, project coordinators, designers and technologists, many of whom ran their own practices before coming to Canada, and who are ready to relocate within Alberta.
+BCN Talent works with experienced architecture professionals, including project managers, project coordinators, designers and technologists, many of whom ran their own practices before coming to Canada, and who are ready to relocate within Alberta. Every candidate is screened by our in-house HR specialist before you see them.
 
 You only pay if you hire, and we replace anyone who leaves in the first 90 days.
 

@@ -1,18 +1,39 @@
 # BCN: project context for Claude
 
 ## Who and what
-- **Black Catalyst Network (BCN)** is a community of about **5,000 Black professionals** in Canada, mostly Nigerian immigrants.
+- **Black Catalyst Network (BCN)** is a community of **3,000+ Black professionals** in Canada, mostly Nigerian immigrants.
 - **BCN Talent** is the recruitment business that grows out of it. It places community members into hard-to-fill roles.
 - **Founder:** Adebanke "Banks" Falade. **Banks makes the final call on every decision.** Raise a concern once if needed, then follow her decision.
 - **Business contact** (public, used in email signatures): 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca · 142-25 Belvedere Pk SE, Calgary, AB T2A 0M3.
 - **BEBC Black Business Certification:** #B8001 (Black Entrepreneurs and Businesses of Canada Society).
+
+## Full history from Claude chat
+- **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
+- Brand files are in `brand/` (logos, palette). Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
+- **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506.
+- Rules from the master that apply everywhere:
+  - No stat goes public until Banks confirms it, and never invent figures.
+  - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
+  - Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails.
+  - Keep the admin phone off the website. Email signatures are fine.
+  - Fellowship essays (ERA, MATS, BASE, Amii): brainstorming and research only, no essay drafting.
+  - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
+- **Open conflicts between the master and this file (Banks to confirm):**
+  - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
+  - **BCN Talent fee (Banks, 2026-10-07):** a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay. Amount not set yet; ask Banks, never invent one.
+  - **Booking tool (Banks, 2026-10-07):** Google Calendar Appointment Schedules. Not Calendly.
+  - **Community size (Banks, 2026-10-07):** say "3,000+" everywhere. Not 5,000+.
+  - **Buy Social Canada (Banks, 2026-10-07):** removed. Never claim it. The only certification is BEBC #B8001.
+  - **"Pre-screened" (Banks, 2026-10-07):** OK for BCN Talent candidates, because an in-house HR person screens them. Never use it for community referrals, which stay "no vouching, no guarantees."
+  - **Website CMS (Banks, 2026-10-07):** WordPress fully replaces the old "Strapi paste pack."
+  - Still open from §16: website nav.
 
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
 - `analysis/analyze_members.py` maps members to career tracks plus 2026 demand signals. Its output is in `analysis/output/`, and the findings are in `README.md`.
 
 ## Decisions so far
-- **Model:** Option A, direct placement. Employers pay a fee on hire, **candidates never pay**, with a **90-day replacement guarantee**.
+- **Model:** Option A, direct placement. Employers pay a **flat fee** on hire, **candidates never pay**, with a **90-day replacement guarantee**.
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
 - **Trade name:** "BCN Talent", Alberta trade name registration via a registry agent.

@@ -10,7 +10,7 @@ Adebanke "Banks" Falade, Founder
 ---
 
 ## Who we are
-BCN Talent connects Canadian employers with experienced, pre-screened professionals from the Black Catalyst Network, a community of 5,000+ skilled professionals across Canada. Most have 3–10+ years of professional experience and are ready to relocate for the right role.
+BCN Talent connects Canadian employers with experienced, pre-screened professionals from the Black Catalyst Network, a community of 3,000+ skilled professionals across Canada. Most have 3–10+ years of professional experience and are ready to relocate for the right role.
 
 ## The problem we solve
 Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who will move and stay. We give you a short list of vetted candidates who want to work in your community.
@@ -30,7 +30,7 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 | Health support | Health administration, lab and pharmacy support |
 
 ## Why BCN Talent
-- **Pre-screened**: we check experience, references and interest in relocating before you see a profile.
+- **Pre-screened**: Every candidate is screened by our in-house HR specialist before you see them. We check experience, references and interest in relocating before you see a profile.
 - **Relocation-ready**: candidates who *choose* your community stay longer.
 - **No fee unless you hire**, and a **90-day replacement guarantee**.
 - **Certified Black-owned supplier (BEBC)**: counts towards supplier-diversity and equity commitments for corporate and public-sector buyers.

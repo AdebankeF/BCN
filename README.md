@@ -15,7 +15,7 @@ Run it with `python3 analysis/analyze_members.py` (needs `pandas` and `tabulate`
 
 ## What the data says (n = 565)
 
-> **Sample note:** these 565 responses come from the intake survey of **newer members**. The full BCN community is about **5,000 professionals**. Newer arrivals are more likely to be underemployed, so treat the employment-status figures as describing recent joiners, not the whole network. Field mix and province split are a useful but rough guide.
+> **Sample note:** these 565 responses come from the intake survey of **newer members**. The full BCN community is **3,000+ professionals**. Newer arrivals are more likely to be underemployed, so treat the employment-status figures as describing recent joiners, not the whole network. Field mix and province split are a useful but rough guide.
 
 **Where members are:** Ontario 53%, Alberta 28%, then BC, Manitoba and Saskatchewan. 22 members are not yet in Canada. Any search only needs to go deep on **Ontario (mainly the GTA) and Alberta (Calgary and Edmonton)**.
 
