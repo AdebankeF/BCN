@@ -54,7 +54,7 @@ Core thesis — the Readiness Gap.
 - Privacy (LOCKED): no individual messages, employer names, salaries published. Say "sector community groups" (no "WhatsApp" on gov pages). CASL: group membership ≠ SMS consent.
 
 ## 7. Website & stack
-- WordPress + Elementor Pro, Verita theme, Namecheap. Built by Banks (not Joseph/Next.js). Designer friend via Envato.
+- WordPress + Elementor Pro, Verita theme, Namecheap. WordPress fully replaces the old "Strapi paste pack" (Banks, 2026-10-07); ignore Strapi material. Built by Banks (not Joseph/Next.js). Designer friend via Envato.
 - Booking (decided 2026-10-07): Google Calendar Appointment Schedules, not Calendly.
 - Kit (free plan, one automation), Stripe, Zoho email, Zoom free, Canva, PIL/Python, Gemini (paid), WooCommerce (KEEP), Google Business Profile (verified, Canada, ~88%, ~540-char description), Brevo (Apr 2026). NOT Zapier.
 - Admin phone +1 403 889-4257 — keep OFF website.
@@ -108,6 +108,5 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 
 ## 16. OPEN CONFLICTS — Banks to confirm
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
-- CMS: WordPress vs old "Strapi paste pack".
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
 - Business plan vs locked facts: mission wording; vacancy scraping; Alberta employment-agency licensing check.

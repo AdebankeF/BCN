@@ -25,6 +25,7 @@
   - **Community size (Banks, 2026-10-07):** say "3,000+" everywhere. Not 5,000+.
   - **Buy Social Canada (Banks, 2026-10-07):** removed. Never claim it. The only certification is BEBC #B8001.
   - **"Pre-screened" (Banks, 2026-10-07):** OK for BCN Talent candidates, because an in-house HR person screens them. Never use it for community referrals, which stay "no vouching, no guarantees."
+  - **Website CMS (Banks, 2026-10-07):** WordPress fully replaces the old "Strapi paste pack."
   - Still open from §16: website nav.
 
 ## Data
