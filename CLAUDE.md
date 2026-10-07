@@ -20,7 +20,7 @@
   - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
 - **Open conflicts between the master and this file (Banks to confirm):**
   - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
-  - Still open from master §16: "15–20% contingency vs flat fee" for BCN Talent.
+  - **BCN Talent fee (Banks, 2026-10-07):** a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay. Amount not set yet; ask Banks, never invent one.
   - The other §16 items (nav, booking tool, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
 
 ## Data
@@ -28,7 +28,7 @@
 - `analysis/analyze_members.py` maps members to career tracks plus 2026 demand signals. Its output is in `analysis/output/`, and the findings are in `README.md`.
 
 ## Decisions so far
-- **Model:** Option A, direct placement. Employers pay a fee on hire, **candidates never pay**, with a **90-day replacement guarantee**.
+- **Model:** Option A, direct placement. Employers pay a **flat fee** on hire, **candidates never pay**, with a **90-day replacement guarantee**.
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
 - **Trade name:** "BCN Talent", Alberta trade name registration via a registry agent.
