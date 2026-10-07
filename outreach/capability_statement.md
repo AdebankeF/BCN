@@ -24,7 +24,7 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 | Field | Typical roles |
 |---|---|
 | Finance & accounting | Bookkeepers, accounting technicians, financial analysts, credit and banking officers |
-| Engineering & construction | Project coordinators, site engineers, estimators, quantity surveyors, HSE |
+| Project management & architecture | Engineering and construction project managers and coordinators, architectural designers and technologists, intern architects |
 | Administration & operations | Office administrators, office managers, operations coordinators, procurement |
 | Technology | IT support, data analysts, business analysts, product and UX |
 | Health support | Health administration, lab and pharmacy support |

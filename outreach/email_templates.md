@@ -57,15 +57,15 @@ Can I send you 2–3 anonymized profiles to look at?
 
 ---
 
-## Template 3: Engineering / construction
+## Template 3: Project management / architecture
 
-**Subject:** Project coordinator candidates for [Company]
+**Subject:** [Project manager / architectural] candidates for [Company]
 
 Hi [First name],
 
-I noticed [Company] is looking for a [project coordinator / site engineer / estimator] in [Town].
+I noticed [Company] is looking for a [project manager / project coordinator / architectural designer] in [Town].
 
-BCN Talent works with experienced engineering and construction professionals (project coordinators, site engineers, quantity surveyors and safety officers) who are ready to relocate within Alberta.
+BCN Talent works with experienced project managers from engineering and construction backgrounds, and with architecture professionals (designers, technologists and intern architects), who are ready to relocate within Alberta.
 
 You only pay if you hire, and we replace anyone who leaves in the first 90 days.
 
