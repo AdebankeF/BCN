@@ -30,7 +30,7 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 | Health support | Health administration, lab and pharmacy support |
 
 ## Why BCN Talent
-- **Pre-screened**: we check experience, references and interest in relocating before you see a profile.
+- **Pre-screened**: Every candidate is screened by our in-house HR specialist before you see them. We check experience, references and interest in relocating before you see a profile.
 - **Relocation-ready**: candidates who *choose* your community stay longer.
 - **No fee unless you hire**, and a **90-day replacement guarantee**.
 - **Certified Black-owned supplier (BEBC)**: counts towards supplier-diversity and equity commitments for corporate and public-sector buyers.
