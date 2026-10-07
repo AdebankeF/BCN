@@ -10,6 +10,7 @@
 ## Full history from Claude chat
 - **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
 - Brand files are in `brand/` (logos, palette). Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
+- **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506.
 - Rules from the master that apply everywhere:
   - No stat goes public until Banks confirms it, and never invent figures.
   - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
@@ -19,7 +20,6 @@
   - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
 - **Open conflicts between the master and this file (Banks to confirm):**
   - Master §16 lists "90-day guarantee vs no-guarantee" and "15–20% contingency vs flat fee" as open. This file records Option A (fee on hire, 90-day replacement guarantee) for **BCN Talent**. Assumption until Banks says otherwise: this file applies to BCN Talent placements, and the master's no-vouching, no-guarantee rules apply to community referrals.
-  - The master's intake-survey figures (506 members) come from an earlier export than `data/member_survey.tsv` (565 rows).
   - The other §16 items (nav, booking tool, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
 
 ## Data
