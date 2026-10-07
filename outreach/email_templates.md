@@ -15,7 +15,7 @@ Replace everything in [brackets].
 
 > Adebanke "Banks" Falade
 > Founder, BCN Talent (a division of Black Catalyst Network)
-> Certified Black-owned business (BEBC)
+> Certified Black-owned business (BEBC #B8001)
 > 403-889-4257 · blackcatalystnetwork.ca
 > 142-25 Belvedere Pk SE, Calgary, AB T2A 0M3
 > If you'd prefer not to hear from me, reply "unsubscribe" and I won't contact you again.

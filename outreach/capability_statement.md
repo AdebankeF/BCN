@@ -1,7 +1,7 @@
 # BCN Talent: Capability Statement
 
 **BCN Talent**, a division of Black Catalyst Network
-Certified Black-owned business (BEBC Black Business Certification, #[certificate no.])
+Certified Black-owned business (BEBC Black Business Certification, #B8001)
 
 Adebanke "Banks" Falade, Founder
 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca
