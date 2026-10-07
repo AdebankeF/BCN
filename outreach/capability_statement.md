@@ -1,0 +1,40 @@
+# BCN Talent: Capability Statement
+
+**BCN Talent**, a division of Black Catalyst Network
+Certified Black-owned business (BEBC Black Business Certification, #[certificate no.])
+
+Adebanke "Banks" Falade, Founder
+403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca
+142-25 Belvedere Pk SE, Calgary, AB T2A 0M3
+Alberta employment agency licence: #[pending]
+
+---
+
+## Who we are
+BCN Talent connects Canadian employers with experienced, pre-screened professionals from the Black Catalyst Network, a community of 500+ skilled professionals across Canada. Most have 3–10+ years of professional experience and are ready to relocate for the right role.
+
+## The problem we solve
+Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who will move and stay. We give you a short list of vetted candidates who want to work in your community.
+
+## Services
+- **Permanent placement**: we source, screen and present 2–3 qualified candidates. You pay only if you hire.
+- **Shortlists for hard-to-fill roles**: fast, anonymized profiles for roles that have been open for a long time.
+- **Relocation support**: we help candidates plan their move to smaller and northern communities, which improves retention.
+
+## Talent we supply (Alberta-based professionals)
+| Field | Typical roles |
+|---|---|
+| Finance & accounting | Bookkeepers, accounting technicians, financial analysts, credit and banking officers |
+| Engineering & construction | Project coordinators, site engineers, estimators, quantity surveyors, HSE |
+| Administration & operations | Office administrators, office managers, operations coordinators, procurement |
+| Technology | IT support, data analysts, business analysts, product and UX |
+| Health support | Health administration, lab and pharmacy support |
+
+## Why BCN Talent
+- **Pre-screened**: we check experience, references and interest in relocating before you see a profile.
+- **Relocation-ready**: candidates who *choose* your community stay longer.
+- **No fee unless you hire**, and a **[90]-day replacement guarantee**.
+- **Certified Black-owned supplier (BEBC)**: counts towards supplier-diversity and equity commitments for corporate and public-sector buyers.
+
+## Areas served
+Alberta first: Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, plus Calgary and Edmonton.
