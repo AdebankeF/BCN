@@ -1,7 +1,7 @@
 # BCN: project context for Claude
 
 ## Who and what
-- **Black Catalyst Network (BCN)** is a community of about **5,000 Black professionals** in Canada, mostly Nigerian immigrants.
+- **Black Catalyst Network (BCN)** is a community of **3,000+ Black professionals** in Canada, mostly Nigerian immigrants.
 - **BCN Talent** is the recruitment business that grows out of it. It places community members into hard-to-fill roles.
 - **Founder:** Adebanke "Banks" Falade. **Banks makes the final call on every decision.** Raise a concern once if needed, then follow her decision.
 - **Business contact** (public, used in email signatures): 403-889-4257 · info@blackcatalystnetwork.ca · https://blackcatalystnetwork.ca · 600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246.
@@ -22,7 +22,8 @@
   - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
   - **BCN Talent fee (Banks, 2026-10-07):** a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay. Amount not set yet; ask Banks, never invent one.
   - **Booking tool (Banks, 2026-10-07):** Google Calendar Appointment Schedules. Not Calendly.
-  - The other §16 items (nav, community size 5,000+ vs 3,000+, Buy Social Canada) are still open.
+  - **Community size (Banks, 2026-10-07):** say "3,000+" everywhere. Not 5,000+.
+  - The other §16 items (nav, Buy Social Canada) are still open.
 
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
