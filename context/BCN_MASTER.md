@@ -35,7 +35,7 @@ Core thesis — the Readiness Gap.
 
 ## 4. Certifications
 - Held: Black Business Enterprise — BEBC Society Cohort 8, Certificate B8001.
-- Buy Social Canada: REMOVED (51% reinvestment rule incompatible with for-profit). [PDF said active — see §16]
+- Buy Social Canada: REMOVED (51% reinvestment rule incompatible with for-profit). Confirmed removed by Banks 2026-10-07; the PDF saying active is out of date.
 - WBE Canada: future, revenue-contingent; Pathfinder interim.
 
 ## 5. Verified metrics (confirm before public use; no fabrication)
@@ -109,5 +109,4 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
 - CMS: WordPress vs old "Strapi paste pack".
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
-- Buy Social Canada: active vs removed.
 - Business plan vs locked facts: mission wording; vacancy scraping; "pre-vetted"; Alberta employment-agency licensing check.
