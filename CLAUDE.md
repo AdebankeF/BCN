@@ -50,6 +50,8 @@
   - signature with mailing address and opt-out on every email
   - honour unsubscribes
   - at most 20–30 emails a day
+- **Send day: Tuesdays** (Banks, 2026-10-07). Gather leads and create Zoho drafts during the week; Banks sends the batch on Tuesday. Keep each Tuesday batch within the 20–30 cap.
+- **Verify every lead has a real company website before drafting** (Banks, 2026-10-07: some vacancies are fake). Log the check in the lead's notes; mark leads with no real website "SUSPECT - do not contact".
 - **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
 
 ## Git workflow
