@@ -51,6 +51,7 @@ Core thesis — the Readiness Gap.
 - Topics: #1 Community & Support, #2 Job Search Strategy, Resume/CV 1,098, Relocation 1,051, Interview Prep 874, Side Hustles 796, Certifications 604, Offers & Salary 591, HR & People Ops 501, Remote Work 429, Work Permits 425.
 - Findings: community first; solution-oriented (low racism/rejection talk; "Canadian experience" barely registers); Finance/AML + Tech = 2,414 msgs.
 - Sectors will expand — build to scale; never name future sectors without real communities.
+- Oct 2026 refresh (5 groups to 2026-10-11, ~383k msgs incl. X Spaces chat): see `context/community_groups_insights_2026-10.md`. Sector groups down 70–90% since the Feb–Mar 2025 peak; ~600 referral asks vs ~100 offers; AML strongest; app ideas listed there (not decided).
 - Privacy (LOCKED): no individual messages, employer names, salaries published. Say "sector community groups" (no "WhatsApp" on gov pages). CASL: group membership ≠ SMS consent.
 
 ## 7. Website & stack
@@ -109,4 +110,5 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 ## 16. OPEN CONFLICTS — Banks to confirm
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
+- WhatsApp-first (§1) vs Banks 2026-10-11 wish to move members to one platform eventually. Parked; plan in `context/community_groups_insights_2026-10.md`.
 - Business plan vs locked facts: mission wording; vacancy scraping; Alberta employment-agency licensing check.
