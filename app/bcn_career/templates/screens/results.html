@@ -99,6 +99,19 @@
       </div>
       {% endif %}
 
+      {% if not user.talent_profile.opted_in %}
+      <div class="bg-bcn-card border border-bcn-border rounded-xl p-5">
+        <div class="flex items-center gap-2 mb-2">
+          <h3 class="text-sm font-semibold text-white">Join the BCN Talent Pool</h3>
+          <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Optional</span>
+        </div>
+        <p class="text-xs text-zinc-500 mb-3">Let BCN match you with employers hiring for roles that fit your skills. Never shared without your permission for each role.</p>
+        <a href="{% url 'talent_opt_in' %}" class="inline-flex items-center gap-1.5 text-xs text-bcn-gold hover:text-bcn-gold-light transition-colors">
+          Join the Talent Pool →
+        </a>
+      </div>
+      {% endif %}
+
       <div class="bg-bcn-gold/10 border border-bcn-gold/20 rounded-xl p-5">
         <p class="text-zinc-300 text-sm mb-3">Want a personalized plan to close these gaps?</p>
         <a href="{% url 'cta' %}" class="group inline-flex items-center gap-2 bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm">

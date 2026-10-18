@@ -59,6 +59,23 @@
         </button>
       </div>
     </form>
+
+    <div class="mt-10 pt-8 border-t border-bcn-border">
+      <h2 class="text-lg font-bold text-white mb-1">BCN Talent Pool</h2>
+      <p class="text-zinc-400 text-sm mb-4">
+        {% if user.talent_profile.opted_in %}You're in the Talent Pool. Employers never see your profile unless you say yes to a specific role.
+        {% else %}You're not in the Talent Pool. Join to be matched with employers hiring for roles that fit your skills.{% endif %}
+      </p>
+      <div class="flex items-center gap-4">
+        <form method="post" action="{% url 'talent_toggle' %}">
+          {% csrf_token %}
+          <button type="submit" class="bg-bcn-card border border-bcn-border hover:border-bcn-gold/40 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-colors">
+            {% if user.talent_profile.opted_in %}Leave the Talent Pool{% else %}Join the Talent Pool{% endif %}
+          </button>
+        </form>
+        {% if user.talent_profile.opted_in %}<a href="{% url 'talent_opt_in' %}" class="text-sm text-bcn-gold hover:text-bcn-gold-light">Update my details</a>{% endif %}
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}
