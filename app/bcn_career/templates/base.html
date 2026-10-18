@@ -72,6 +72,13 @@
   </header>
 
   <main class="pt-14">
+    {% if messages %}
+    <div class="max-w-lg mx-auto px-6 pt-6">
+      {% for message in messages %}
+      <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-3 text-bcn-green-light text-sm">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
     {% block progress %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
