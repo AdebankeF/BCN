@@ -1,0 +1,31 @@
+# BCN career app (`bcn_career`)
+
+Django app: skills matching → results → Employment Accelerator CTA, plus the opt-in **BCN Talent Pool** (`talent/`).
+
+## Where this copy came from
+Rebuilt on 2026-10-18 from the OpenCode session export (every file write/edit replayed in order). The live copy is on Banks's Mac at `~/Documents/Default Project/bcn_career/` (also `~/Desktop/bcn_career_full/`). Differences from that copy:
+- `.env`, `db.sqlite3` and `media/` are not here (secrets and member data).
+- `manage.py`, `wsgi.py`, `asgi.py`, `core/apps.py` and `core/migrations/0001_initial.py` were regenerated. **Keep the Mac's own `core/migrations/`.** Don't copy this repo's core migrations over them.
+- The logo is `brand/BCN_logo_wide.png`.
+- Every rebuilt file matches the byte size of the Mac copy in the 2026-10-09 review zip. The one file missing is `templates/screens/share.html` (the public share page at `/results/<token>/`). A sub-agent wrote it, and the export doesn't include sub-agent edits. Copy it from the Mac, or that page will error.
+
+## Adding the Talent Pool to the Mac copy
+1. Copy the `talent/` folder into the project.
+2. Copy over these changed files, or apply their diffs: `bcn_career/settings.py` (adds `'talent'` to INSTALLED_APPS, plus SITE_URL and email settings), `bcn_career/urls.py` (`talent/`), `templates/base.html` (messages), `templates/screens/results.html` (Talent Pool card), `templates/screens/profile.html` (join/leave toggle).
+3. `python3 manage.py migrate` (talent's migration depends only on auth, not on core's migrations).
+4. `python3 manage.py test talent`
+
+## Run locally
+```
+pip3 install -r requirements.txt
+cp .env.example .env
+python3 manage.py migrate && python3 manage.py seed_jobs
+python3 manage.py runserver
+```
+
+## Talent Pool operations
+- **Emails** print to the terminal until `.env` sets `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` plus the Zoho login (`EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`) and `SITE_URL` (the live address, used in email links).
+- **Introductions:** Admin → Introductions → Add. Saving emails the member a yes/no link that expires after 7 days. Only opted-in members can be picked. The email names the role and city, not the company. Share a profile only when the introduction shows **Approved**.
+- **90-day check-in:** run `python3 manage.py talent_reconfirm` once a day (cron, or the host's scheduler). Each member gets at most one email per 90-day cycle. Members who don't answer stay out of matching (`is_stale`) until they confirm.
+- **Export:** Admin → Talent profiles → select rows → "Export selected (opted-in only) to CSV".
+- **Outreach agent:** `talent.matching.candidates_for(role)` returns at least 2 matching members, or an empty list. Draft an employer email only when it returns 2 or more. Quote the count, never names.

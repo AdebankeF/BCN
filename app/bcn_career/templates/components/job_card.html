@@ -1,0 +1,40 @@
+{# Reusable live job card component — from Canada Job Bank #}
+<a href="{{ job.url }}" target="_blank" rel="noopener noreferrer"
+   class="block rounded-xl border border-bcn-border/50 bg-bcn-card/50 p-4 hover:bg-bcn-card-hover hover:border-bcn-gold/30 transition-all duration-200 group">
+  <div class="flex items-start justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <h4 class="text-white font-medium text-sm group-hover:text-bcn-gold transition-colors truncate">
+        {{ job.title|title }}
+      </h4>
+      <p class="text-xs text-zinc-400 mt-1 truncate">{{ job.company }}</p>
+    </div>
+    {% if job.salary %}
+    <div class="text-right shrink-0">
+      <span class="text-xs font-medium text-bcn-green-light">{{ job.salary }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="flex items-center gap-3 mt-3 text-[11px] text-zinc-500">
+    {% if job.location %}
+    <span class="flex items-center gap-1">
+      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      {{ job.location }}
+    </span>
+    {% endif %}
+    {% if job.work_type %}
+    <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400">{{ job.work_type }}</span>
+    {% endif %}
+    {% if job.date_posted %}
+    <span>{{ job.date_posted }}</span>
+    {% endif %}
+    {% if job.direct_apply %}
+    <span class="px-1.5 py-0.5 rounded bg-bcn-green/20 text-bcn-green-light">Direct Apply</span>
+    {% endif %}
+  </div>
+
+  <div class="mt-2 flex items-center gap-1 text-[10px] text-zinc-600">
+    <span>via {{ job.source|default:"Job Bank" }}</span>
+    <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+  </div>
+</a>
