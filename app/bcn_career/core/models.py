@@ -191,3 +191,25 @@ class Transaction(models.Model):
     currency = models.CharField(max_length=3, default='cad')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     created_at = models.DateTimeField(auto_now_add=True)
+
+
+class VerifiedEmployer(models.Model):
+    """Employers BCN has checked. Job Bank postings are shown only from these
+    (Banks, 2026-10-10: about half of Job Bank postings are fake)."""
+    STATUS_CHOICES = [
+        ('verified', 'Verified by BCN'),
+        ('suspect', 'SUSPECT - do not show'),
+    ]
+
+    name = models.CharField(max_length=200, unique=True, help_text="Employer name as it appears on Job Bank")
+    website = models.URLField(help_text="The company's own website")
+    directory_url = models.URLField(blank=True, help_text="Where the company or role also appears (Chamber, AAA, industry association)")
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='verified')
+    notes = models.TextField(blank=True, help_text="Log the check: website, directory, red flags looked for (posting repeated for years, Gmail/Yahoo-only contact, no web presence beyond job postings)")
+    verified_at = models.DateField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return f"{self.name} ({self.get_status_display()})"

@@ -13,7 +13,7 @@ from .models import (
     ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
 )
 from .matching import get_results_for_user
-from .jobbank import search_jobs as jb_search
+from .jobbank import search_jobs as jb_search, verified_only
 from .resume_parser import extract_skills
 
 
@@ -302,7 +302,7 @@ def results_view(request):
                 results_jb = jb_search(candidate, location=user_city, max_results=4)
             except Exception:
                 continue
-            for j in results_jb:
+            for j in verified_only(results_jb):
                 key = j.get('job_number') or j.get('title')
                 if key and key not in seen_jobs:
                     seen_jobs.add(key)
@@ -489,6 +489,7 @@ def api_search_jobs(request):
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=502)
 
+    jobs = verified_only(jobs)
     return JsonResponse({'jobs': jobs, 'count': len(jobs)})
 
 

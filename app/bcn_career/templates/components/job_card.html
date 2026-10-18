@@ -1,4 +1,4 @@
-{# Reusable live job card component — from Canada Job Bank #}
+{# Live job card — Canada Job Bank posting from a BCN-verified employer #}
 <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer"
    class="block rounded-xl border border-bcn-border/50 bg-bcn-card/50 p-4 hover:bg-bcn-card-hover hover:border-bcn-gold/30 transition-all duration-200 group">
   <div class="flex items-start justify-between gap-3">
@@ -27,6 +27,9 @@
     {% endif %}
     {% if job.date_posted %}
     <span>{{ job.date_posted }}</span>
+    {% endif %}
+    {% if job.verified_by_bcn %}
+    <span class="px-1.5 py-0.5 rounded bg-bcn-gold/10 text-bcn-gold">Verified by BCN</span>
     {% endif %}
     {% if job.direct_apply %}
     <span class="px-1.5 py-0.5 rounded bg-bcn-green/20 text-bcn-green-light">Direct Apply</span>
