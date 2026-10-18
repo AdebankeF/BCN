@@ -1,0 +1,613 @@
+import json
+import uuid
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from django.conf import settings
+
+from .models import (
+    Profile, JobTitle, SkillProfile, GapReport,
+    ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
+)
+from .matching import get_results_for_user
+from .jobbank import search_jobs as jb_search
+from .resume_parser import extract_skills
+
+
+SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
+SECTOR_MAP = dict(SECTOR_CHOICES)
+
+
+def landing(request):
+    """Screen 0: Value Preview — shows sample results before account."""
+    return render(request, 'screens/landing.html')
+
+
+def register_view(request):
+    """Screen 1: Create Account."""
+    if request.method == 'POST':
+        name = request.POST.get('name', '').strip()
+        email = request.POST.get('email', '').strip()
+        city = request.POST.get('city', '').strip()
+        country = request.POST.get('country', '').strip()
+        password = request.POST.get('password', '')
+        consent = request.POST.get('consent')
+
+        errors = {}
+        if not name:
+            errors['name'] = 'Name is required'
+        if not email or '@' not in email:
+            errors['email'] = 'Valid email is required'
+        if not city:
+            errors['city'] = 'City is required'
+        if not country:
+            errors['country'] = 'Country is required'
+        if len(password) < 8:
+            errors['password'] = 'Password must be at least 8 characters'
+        if not consent:
+            errors['consent'] = 'You must agree to the Privacy Policy and Terms'
+
+        if errors:
+            return render(request, 'screens/register.html', {'errors': errors, 'form': request.POST})
+
+        user = User.objects.create_user(
+            username=email,
+            email=email,
+            password=password,
+            first_name=name.split()[0] if name else '',
+            last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else '',
+        )
+        Profile.objects.create(user=user, city=city, country=country)
+        login(request, user)
+        return redirect('journey')
+
+    return render(request, 'screens/register.html')
+
+
+def login_view(request):
+    if request.method == 'POST':
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        user = authenticate(request, username=email, password=password)
+        if user:
+            login(request, user)
+            return redirect('resume')
+        return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
+    return render(request, 'screens/login.html')
+
+
+def logout_view(request):
+    logout(request)
+    return redirect('landing')
+
+
+@login_required
+def journey_view(request):
+    """Screen 2: Journey Stage."""
+    if request.method == 'POST':
+        stage = request.POST.get('journey_stage')
+        if stage in ['pre_arrival', 'just_arrived', 'been_here']:
+            profile = request.user.profile
+            profile.journey_stage = stage
+            profile.save()
+            return redirect('sector')
+    return render(request, 'screens/journey.html')
+
+
+@login_required
+def sector_view(request):
+    """Screen 3: Target Sector."""
+    sectors = [
+        {
+            'id': k,
+            'name': v,
+            'status': SECTOR_STATUS.get(k, 'coming_soon'),
+        }
+        for k, v in SECTOR_CHOICES
+    ]
+
+    if request.method == 'POST':
+        selected = request.POST.getlist('sectors')
+        valid = [s for s in selected if s in dict(SECTOR_CHOICES) and SECTOR_STATUS.get(s) != 'coming_soon']
+        if valid:
+            profile = request.user.profile
+            profile.target_sectors = valid
+            profile.save()
+            return redirect('resume')
+        return render(request, 'screens/sector.html', {'sectors': sectors, 'error': 'Select at least one available sector'})
+
+    return render(request, 'screens/sector.html', {'sectors': sectors})
+
+
+@login_required
+def resume_view(request):
+    """Screen 4: Resume Upload or Manual Entry."""
+    if request.method == 'POST':
+        mode = request.POST.get('mode')
+
+        if mode == 'upload':
+            file = request.FILES.get('resume')
+            if not file:
+                return render(request, 'screens/resume.html', {'error': 'Please select a file'})
+            if file.size > 5 * 1024 * 1024:
+                return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
+            allowed = ['application/pdf', 'application/msword',
+                       'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+            if file.content_type not in allowed:
+                return render(request, 'screens/resume.html', {'error': 'Please upload a PDF or Word document'})
+
+            skills, parsed_ok, warning = extract_skills(file)
+            sp = SkillProfile.objects.create(
+                user=request.user,
+                source='resume_upload',
+                resume_file=file,
+                extracted_skills=skills,
+            )
+            request.session['skill_profile_id'] = str(sp.id)
+            if warning:
+                # Skip straight to manual review with the honest warning
+                return render(request, 'screens/skills.html', {
+                    'skills': sp.extracted_skills,
+                    'resume_warning': warning,
+                    'source_label': 'Resume upload (beta)',
+                })
+            return redirect('skills')
+
+        elif mode == 'manual':
+            skills_raw = request.POST.get('top_skills', '')
+            skills = [s.strip() for s in skills_raw.split(',') if s.strip()]
+            years = request.POST.get('years_experience', '')
+            sp = SkillProfile.objects.create(
+                user=request.user,
+                source='manual_entry',
+                extracted_skills=skills,
+                years_experience=int(years) if years.isdigit() else None,
+                highest_credential=request.POST.get('highest_credential', ''),
+                current_title=request.POST.get('current_title', ''),
+                target_title=request.POST.get('target_title', ''),
+            )
+            if not skills:
+                request.session['skill_profile_id'] = str(sp.id)
+                return render(request, 'screens/skills.html', {
+                    'skills': sp.extracted_skills,
+                    'resume_warning': 'Please add at least one skill so we can run a match.',
+                })
+            request.session['skill_profile_id'] = str(sp.id)
+            return redirect('skills')
+
+    return render(request, 'screens/resume.html')
+
+
+@login_required
+def skills_view(request):
+    """Screen 5: Skills Profile — shows extracted skills for review."""
+    sp_id = request.session.get('skill_profile_id')
+    if not sp_id:
+        return redirect('resume')
+
+    sp = get_object_or_404(SkillProfile, id=sp_id, user=request.user)
+
+    if request.method == 'POST':
+        # Get skills the user kept (unchecked ones are removed)
+        kept = request.POST.getlist('skills')
+        if not kept:
+            return render(request, 'screens/skills.html', {
+                'skills': sp.extracted_skills,
+                'resume_warning': 'Select at least one skill so we can run a match.',
+            })
+        sp.extracted_skills = kept
+        sp.save()
+
+        # Run matching — use target title + credential to bias results
+        profile = request.user.profile
+        results = get_results_for_user(
+            kept,
+            profile.target_sectors,
+            target_title=sp.target_title,
+            highest_credential=sp.highest_credential,
+        )
+
+        # Save gap report
+        report_data = []
+        for r in results:
+            report_data.append({
+                'job_id': r['job'].id,
+                'job_title': r['job'].title,
+                'sector': r['job'].sector,
+                'tier': r['job'].tier,
+                'score': r['score'],
+                'band': r['band'],
+                'core_matched': r['core_matched'],
+                'core_missing': r['core_missing'],
+                'supporting_matched': r['supporting_matched'],
+                'supporting_missing': r['supporting_missing'],
+                'cert_missing': r['cert_missing'],
+                'cert_capped': r['cert_capped'],
+                'terminology_note': r['terminology_note'],
+                'special_warning': r['special_warning'],
+                'recommended_actions': r['job'].recommended_actions,
+                'missing_certifications': r['job'].missing_certifications,
+                'target_bump': bool(r.get('target_bump')),
+                'credential_bump': bool(r.get('credential_bump')),
+            })
+
+        gr = GapReport.objects.create(
+            user=request.user,
+            skill_profile=sp,
+            results=report_data,
+        )
+        request.session['gap_report_id'] = str(gr.id)
+        return redirect('results')
+
+    return render(request, 'screens/skills.html', {
+        'skills': sp.extracted_skills,
+        'source_label': 'Resume upload (beta)' if sp.source == 'resume_upload' else 'Your skills',
+        'resume_warning': request.session.pop('resume_warning', None),
+    })
+
+
+@login_required
+def results_view(request):
+    """Screen 6: Results with match scores and gaps."""
+    gr_id = request.session.get('gap_report_id')
+    if not gr_id:
+        return redirect('resume')
+
+    gr = get_object_or_404(GapReport, id=gr_id, user=request.user)
+    results = gr.results
+
+    strong = [r for r in results if r['band'] == 'strong']
+    close = [r for r in results if r['band'] == 'close']
+    near_miss = [r for r in results if r['band'] == 'not_shown']
+
+    # Generate share link
+    share_token = None
+    existing = ShareToken.objects.filter(user=request.user, gap_report=gr, is_active=True).first()
+    if existing:
+        share_token = existing.token
+    else:
+        token = uuid.uuid4().hex[:12]
+        ShareToken.objects.create(
+            user=request.user,
+            gap_report=gr,
+            token=f"bcn-{token}",
+        )
+        share_token = f"bcn-{token}"
+
+    # Fetch live jobs from Canada Job Bank based on matched titles
+    live_jobs = []
+    search_terms = []
+    for r in (strong + close)[:3]:
+        title = r.get('job_title', '')
+        if title:
+            search_terms.append(title)
+
+    # Use the user's city for location filter
+    user_city = ""
+    try:
+        user_city = request.user.profile.city
+    except Exception:
+        pass
+
+    # Search Job Bank for each matched title (results are cached, so this is fast on reload)
+    from .jobbank import fallback_terms
+    seen_jobs = set()
+    for term in search_terms[:3]:
+        candidates = [term] + fallback_terms(term)
+        for candidate in candidates:
+            try:
+                results_jb = jb_search(candidate, location=user_city, max_results=4)
+            except Exception:
+                continue
+            for j in results_jb:
+                key = j.get('job_number') or j.get('title')
+                if key and key not in seen_jobs:
+                    seen_jobs.add(key)
+                    live_jobs.append(j)
+            if len(live_jobs) >= 8:
+                break
+        if len(live_jobs) >= 8:
+            break
+
+    # Directory of members in the user's sectors
+    directory_members = (
+        Profile.objects
+        .filter(show_in_directory=True)
+        .exclude(user=request.user)
+        .select_related('user')
+        .order_by('?')[:3]
+    )
+
+    return render(request, 'screens/results.html', {
+        'strong': strong,
+        'close': close,
+        'near_miss': near_miss,
+        'total_skills': len(gr.skill_profile.extracted_skills),
+        'share_token': share_token,
+        'live_jobs': live_jobs[:8],
+        'user_city': user_city,
+        'directory_members': directory_members,
+    })
+
+
+@login_required
+def cta_view(request):
+    """Screen 7: CTA — Employment Accelerator pitch + Stripe checkout."""
+    gr_id = request.session.get('gap_report_id')
+    strong_count = 0
+    close_count = 0
+    if gr_id:
+        try:
+            gr = GapReport.objects.get(id=gr_id, user=request.user)
+            strong_count = sum(1 for r in gr.results if r['band'] == 'strong')
+            close_count = sum(1 for r in gr.results if r['band'] == 'close')
+        except GapReport.DoesNotExist:
+            pass
+
+    return render(request, 'screens/cta.html', {
+        'strong_count': strong_count,
+        'close_count': close_count,
+        'booking_url': settings.BOOKING_URL,
+        'stripe_key': settings.STRIPE_PUBLISHABLE_KEY,
+    })
+
+
+@login_required
+def profile_view(request):
+    """Edit directory profile: opt in, headline, bio, LinkedIn, referrals."""
+    profile = request.user.profile
+    if request.method == 'POST':
+        profile.show_in_directory = request.POST.get('show_in_directory') == 'on'
+        profile.professional_headline = request.POST.get('professional_headline', '').strip()
+        profile.bio = request.POST.get('bio', '').strip()
+        profile.linkedin_url = request.POST.get('linkedin_url', '').strip()
+        profile.open_to_referrals = request.POST.get('open_to_referrals') == 'on'
+        profile.save()
+        return render(request, 'screens/profile.html', {
+            'profile': profile,
+            'saved': True,
+        })
+    return render(request, 'screens/profile.html', {'profile': profile})
+
+
+@login_required
+def network_view(request):
+    """Community directory — opt-in members, filterable by sector."""
+    selected_sector = request.GET.get('sector', '')
+    qs = Profile.objects.filter(show_in_directory=True).exclude(user=request.user).select_related('user')
+    if selected_sector and selected_sector in dict(SECTOR_CHOICES):
+        qs = qs.filter(target_sectors__contains=[selected_sector])
+
+    members = []
+    for p in qs.order_by('-created_at'):
+        sectors = [SECTOR_MAP.get(s, s) for s in p.target_sectors] if p.target_sectors else []
+        top_sector = sectors[0] if sectors else '—'
+        members.append({
+            'user': p.user,
+            'profile': p,
+            'first_name': p.user.first_name or p.user.username.split('@')[0],
+            'headline': p.professional_headline or top_sector,
+            'sectors': sectors[:2],
+            'city': p.city,
+            'journey_stage': p.get_journey_stage_display() if p.journey_stage else '',
+            'open_to_referrals': p.open_to_referrals,
+        })
+
+    # Which of these has the viewer already connected/requested with?
+    my_username = request.user.username
+    connected = set()
+    for c in MemberConnection.objects.filter(requester=request.user).select_related('target'):
+        connected.add(c.target.username)
+
+    return render(request, 'screens/network.html', {
+        'members': members,
+        'selected_sector': selected_sector,
+        'sectors': [{'id': k, 'name': v} for k, v in SECTOR_CHOICES],
+        'connected': connected,
+        'my_username': my_username,
+    })
+
+
+@login_required
+def member_view(request, user_id):
+    """Individual member profile."""
+    user = get_object_or_404(User, id=user_id)
+    profile = get_object_or_404(Profile, user=user, show_in_directory=True)
+
+    sectors = [SECTOR_MAP.get(s, s) for s in profile.target_sectors] if profile.target_sectors else ['—']
+    connected = MemberConnection.objects.filter(requester=request.user, target=user).exists()
+
+    return render(request, 'screens/member.html', {
+        'member_user': user,
+        'profile': profile,
+        'first_name': user.first_name or user.username.split('@')[0],
+        'headline': profile.professional_headline or sectors[0],
+        'sectors': sectors,
+        'city': profile.city or 'Canada',
+        'journey_stage': profile.get_journey_stage_display() if profile.journey_stage else '',
+        'open_to_referrals': profile.open_to_referrals,
+        'connected': connected,
+    })
+
+
+@login_required
+def connect_view(request, user_id):
+    """Send a connection request to another member."""
+    if request.method != 'POST':
+        return redirect('network')
+    target = get_object_or_404(User, id=user_id)
+    get_object_or_404(Profile, user=target, show_in_directory=True)
+    if target == request.user:
+        return redirect('network')
+
+    message = request.POST.get('message', '').strip()[:500]
+    MemberConnection.objects.update_or_create(
+        requester=request.user,
+        target=target,
+        defaults={'status': 'requested', 'message': message},
+    )
+    next_url = request.POST.get('next') or f'/network/{target.id}/'
+    return redirect(next_url)
+
+
+def share_view(request, token):
+    """Public share page — no login required."""
+    st = get_object_or_404(ShareToken, token=token, is_active=True)
+    st.view_count += 1
+    st.save(update_fields=['view_count'])
+
+    gr = st.gap_report
+    results = gr.results
+    strong = [r for r in results if r['band'] == 'strong'][:3]
+    close = [r for r in results if r['band'] == 'close'][:3]
+
+    first_name = st.user.first_name or st.user.username.split('@')[0]
+
+    return render(request, 'screens/share.html', {
+        'first_name': first_name,
+        'strong': strong,
+        'close': close,
+        'token': token,
+    })
+
+
+@csrf_exempt
+def api_search_jobs(request):
+    """JSON API: GET /api/jobs/?q=nurse&loc=Calgary&max=10"""
+    keyword = request.GET.get('q', '').strip()
+    location = request.GET.get('loc', '').strip()
+    max_results = min(int(request.GET.get('max', 10)), 20)
+
+    if not keyword:
+        return JsonResponse({'error': 'Provide a search term via ?q='}, status=400)
+
+    try:
+        jobs = jb_search(keyword, location=location, max_results=max_results)
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=502)
+
+    return JsonResponse({'jobs': jobs, 'count': len(jobs)})
+
+
+# ─── Knowledge base seed command ───
+def seed_knowledge_base():
+    """Seed the database with job titles from the product brief."""
+    JOBS = [
+        # Finance
+        {'id': 'aml_analyst', 'sector': 'finance', 'title': 'AML Analyst', 'tier': 3,
+         'core_skills': ['Transaction monitoring', 'KYC/KYB', 'Risk assessment', 'FINTRAC knowledge', 'Case management'],
+         'supporting_skills': ['Excel', 'Report writing', 'Stakeholder communication'],
+         'missing_certifications': ['CAMS'],
+         'terminology_gap': '"Compliance Officer" or "MLRO" abroad = entry-level "AML Analyst" in Canada',
+         'recommended_actions': ['CAMS certification', 'Free FINTRAC online course', 'Interview prep'],
+         'max_score_without_cert': 70,
+         'newcomer_typically_has': ['Transaction monitoring', 'KYC', 'Risk assessment'],
+         'newcomer_typically_missing': ['FINTRAC knowledge', 'CAMS certification', 'Canadian AML legislation', 'Verafin software']},
+
+        {'id': 'financial_analyst', 'sector': 'finance', 'title': 'Financial / Accounting Analyst', 'tier': 2,
+         'core_skills': ['Financial reporting', 'IFRS standards', 'Excel (advanced)', 'Variance analysis', 'CPA enrollment'],
+         'supporting_skills': ['Power BI', 'SAP or JD Edwards', 'Stakeholder communication'],
+         'missing_certifications': ['CPA designation'],
+         'terminology_gap': '"Accountant" in Nigeria = "Financial Analyst" or "Accounting Associate" in Canada. ICAN → CPA pathway: ICAN members exempt from all CPA PEP modules under MOU',
+         'recommended_actions': ['CPA enrollment (ICAN MOU if applicable)', 'Power BI (free Microsoft cert)', 'IFRS basics'],
+         'max_score_without_cert': 70},
+
+        {'id': 'business_analyst', 'sector': 'finance', 'title': 'Business Analyst', 'tier': 3,
+         'core_skills': ['Requirements gathering', 'Process documentation', 'Agile/Scrum', 'Jira', 'Stakeholder management'],
+         'supporting_skills': ['SQL basics', 'Excel', 'Report writing'],
+         'missing_certifications': ['Agile/Scrum certification'],
+         'terminology_gap': '"Systems Analyst" abroad = "Business Analyst" in Canada',
+         'recommended_actions': ['Scrum certification', 'Free Jira training (Atlassian)', 'SQL on Kaggle'],
+         'max_score_without_cert': 70},
+
+        # Technology
+        {'id': 'data_analyst', 'sector': 'technology', 'title': 'Data Analyst', 'tier': 3,
+         'core_skills': ['SQL (advanced)', 'Power BI or Tableau', 'Domain expertise in target industry', 'Portfolio of projects'],
+         'supporting_skills': ['Python', 'Excel', 'Data storytelling'],
+         'missing_certifications': [],
+         'recommended_actions': ['Google Data Analytics Certificate', 'Power BI (free)', 'SQL on Kaggle', 'Domain-specific portfolio project'],
+         'max_score_without_cert': 100,
+         'special_warning': 'This role has a low barrier to entry on paper but is one of the hardest to land without domain expertise. We recommend targeting analyst roles within your existing industry first.'},
+
+        {'id': 'software_developer', 'sector': 'technology', 'title': 'Software Developer', 'tier': 1,
+         'core_skills': ['Python or Java', 'Cloud platform (AWS/Azure/GCP)', 'Git/version control', 'Agile'],
+         'supporting_skills': ['REST APIs', 'Code review', 'Open source contributions'],
+         'missing_certifications': ['AWS or Azure certification'],
+         'recommended_actions': ['AWS or Azure free cert', 'GitHub portfolio', 'Open source contributions'],
+         'max_score_without_cert': 70},
+
+        {'id': 'it_support', 'sector': 'technology', 'title': 'IT Support / Desktop Analyst', 'tier': 1,
+         'core_skills': ['Windows OS', 'Microsoft 365', 'Ticketing systems (ServiceNow or Zendesk)', 'ITIL'],
+         'supporting_skills': ['Active Directory', 'Customer service', 'Troubleshooting'],
+         'missing_certifications': ['CompTIA A+', 'ITIL Foundation'],
+         'recommended_actions': ['CompTIA A+', 'ITIL Foundation', 'Microsoft 365 Fundamentals (free)'],
+         'max_score_without_cert': 70},
+
+        # UX/UI
+        {'id': 'ux_designer', 'sector': 'ux_ui', 'title': 'UX Designer / Product Designer', 'tier': 3,
+         'core_skills': ['Figma', 'Portfolio of 3-5 case studies', 'User research', 'Acceptance criteria writing'],
+         'supporting_skills': ['Design thinking', 'Wireframing', 'Stakeholder presentation'],
+         'missing_certifications': [],
+         'terminology_gap': '"Graphics Designer" ≠ "UX Designer" in Canada — UX requires research + process documentation',
+         'recommended_actions': ['Build Figma portfolio', 'Write case studies', 'Active LinkedIn', 'Portfolio review through BCN community'],
+         'max_score_without_cert': 100},
+
+        # Customer Success
+        {'id': 'customer_success_manager', 'sector': 'customer_success', 'title': 'Customer Success Manager', 'tier': 3,
+         'core_skills': ['CRM software (Salesforce or HubSpot)', 'Relationship management', 'Churn metrics', 'Health score tracking', 'SaaS knowledge'],
+         'supporting_skills': ['Account management', 'Retention strategy', 'Client communication'],
+         'missing_certifications': ['Salesforce Trailhead certification'],
+         'terminology_gap': '"Client Relationship Manager" or "Account Officer" abroad = "Customer Success Manager" in Canada',
+         'recommended_actions': ['Salesforce free Trailhead cert', 'HubSpot CRM course (free)', 'Target referrals over cold applications'],
+         'max_score_without_cert': 70},
+
+        # Engineering
+        {'id': 'mechanical_civil_engineer', 'sector': 'engineering', 'title': 'Mechanical / Civil Engineer', 'tier': 2,
+         'core_skills': ['P.Eng designation (Engineers Canada)', 'Canadian building codes', 'Provincial regulatory standards'],
+         'supporting_skills': ['AutoCAD', 'Project management', 'Technical writing'],
+         'missing_certifications': ['P.Eng designation'],
+         'recommended_actions': ['WES credential assessment', 'EIT registration', 'APEGA or provincial engineering association membership', 'Supervised experience → P.Eng exam'],
+         'max_score_without_cert': 70},
+
+        # Education
+        {'id': 'teacher_educator', 'sector': 'education', 'title': 'Teacher / Educator', 'tier': 2,
+         'core_skills': ['Provincial teaching certification (OCT/ATA)', 'Canadian curriculum standards', 'Classroom management'],
+         'supporting_skills': ['ECE certification', 'Special education', 'Educational technology'],
+         'missing_certifications': ['Provincial teaching certification'],
+         'recommended_actions': ['WES credential assessment', 'Provincial teaching cert application', 'Substitute teaching as entry point'],
+         'max_score_without_cert': 70},
+
+        # Legal
+        {'id': 'legal_assistant', 'sector': 'legal', 'title': 'Legal Assistant / Paralegal', 'tier': 2,
+         'core_skills': ['Legal research (CanLII)', 'McGill Guide citation format', 'Document preparation', 'Client intake'],
+         'supporting_skills': ['Case management software', 'Billing and trust accounting', 'E-filing'],
+         'missing_certifications': ['NCA assessment (for lawyers)', 'Law Society paralegal license'],
+         'recommended_actions': ['NCA assessment', 'Law Society of Ontario paralegal license', 'CanLII training'],
+         'max_score_without_cert': 70},
+
+        # HR
+        {'id': 'hr_generalist', 'sector': 'human_resources', 'title': 'HR Generalist', 'tier': 3,
+         'core_skills': ['HRIS (Workday, BambooHR, or similar)', 'Canadian employment law', 'Recruitment/ATS systems', 'Compensation & benefits'],
+         'supporting_skills': ['Employee relations', 'Performance management', 'Diversity & inclusion'],
+         'missing_certifications': ['CPHR (Certified Professional in Human Resources)'],
+         'terminology_gap': '"HR Manager" abroad may map to "HR Coordinator" or "HR Generalist" in Canada',
+         'recommended_actions': ['CPHR certification pathway', 'Familiarize with provincial employment standards', 'Gain ATS/HRIS experience'],
+         'max_score_without_cert': 70},
+
+        # Marketing
+        {'id': 'digital_marketing', 'sector': 'marketing', 'title': 'Digital Marketing Specialist', 'tier': 3,
+         'core_skills': ['Google Ads', 'Meta Ads', 'SEO/SEM', 'Google Analytics', 'Email marketing'],
+         'supporting_skills': ['Content strategy', 'Social media management', 'Copywriting'],
+         'missing_certifications': ['Google Ads certification', 'HubSpot Inbound'],
+         'recommended_actions': ['Google Ads certification (free)', 'HubSpot certifications (free)', 'Build portfolio with measurable results'],
+         'max_score_without_cert': 70},
+    ]
+
+    for job_data in JOBS:
+        JobTitle.objects.update_or_create(
+            id=job_data['id'],
+            defaults=job_data,
+        )

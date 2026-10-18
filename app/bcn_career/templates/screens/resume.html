@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Resume | BCN Career Assessment{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
+  <div class="w-full max-w-lg">
+    <h2 class="text-2xl font-bold text-white mb-2 text-center">How do you want to share your experience?</h2>
+    <p class="text-zinc-400 mb-8 text-center text-sm">Upload your resume or answer 5 quick questions. Both give equally good results.</p>
+
+    {% if error %}
+    <div class="bg-red-950/50 border border-red-800/50 rounded-xl p-4 mb-6">
+      <p class="text-red-300 text-sm">{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Upload mode -->
+    <div id="upload-section" class="space-y-4">
+      <form method="post" enctype="multipart/form-data" id="upload-form">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="upload">
+        <div id="drop-zone" class="w-full border-2 border-dashed border-zinc-700 hover:border-zinc-500 rounded-xl p-10 text-center cursor-pointer bg-bcn-card transition-all">
+          <svg class="w-10 h-10 text-zinc-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          <p class="text-white font-medium">Drop your resume here</p>
+          <p class="text-sm text-zinc-500 mt-1">or click to browse</p>
+          <p class="text-xs text-zinc-600 mt-3">PDF or Word · Max 5MB</p>
+          <input type="file" name="resume" id="resume-input" accept=".pdf,.doc,.docx" class="hidden">
+        </div>
+        <div id="file-info" class="hidden bg-bcn-card border border-bcn-border rounded-xl p-4 mt-3">
+          <div class="flex items-center gap-3">
+            <svg class="w-8 h-8 text-bcn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <div class="flex-1 min-w-0">
+              <p class="text-white font-medium truncate" id="file-name"></p>
+              <p class="text-xs text-zinc-500" id="file-size"></p>
+            </div>
+          </div>
+        </div>
+        <button type="submit" id="upload-btn" class="hidden mt-4 w-full bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold py-3 rounded-xl transition-all duration-200">
+          Analyze my resume →
+        </button>
+      </form>
+
+      <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-bcn-border"></div></div>
+        <div class="relative flex justify-center"><span class="bg-bcn-dark px-4 text-sm text-zinc-500">or</span></div>
+      </div>
+
+      <!-- Manual mode -->
+      <button onclick="showManual()" class="w-full p-6 rounded-xl border border-bcn-border bg-bcn-card hover:border-bcn-gold/30 transition-all duration-200 text-left group">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-bcn-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-bcn-gold/20 transition-colors">
+            <svg class="w-5 h-5 text-bcn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </div>
+          <div>
+            <p class="font-semibold text-white group-hover:text-bcn-gold transition-colors">Quick questions</p>
+            <p class="text-sm text-zinc-500 mt-0.5">Answer 5 questions about your experience. Takes about 2 minutes.</p>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- Manual form (hidden by default) -->
+    <div id="manual-section" class="hidden space-y-4">
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="manual">
+
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Top 5 skills</label>
+          <input type="text" name="top_skills" placeholder="e.g. Python, SQL, Financial Reporting, Excel, Stakeholder Management"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+          <p class="text-xs text-zinc-600 mt-1">Separate with commas</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Years of experience</label>
+          <input type="number" name="years_experience" placeholder="e.g. 8"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Highest credential</label>
+          <input type="text" name="highest_credential" placeholder="e.g. ICAN, BSc Computer Science"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Current or most recent title</label>
+          <input type="text" name="current_title" placeholder="e.g. Compliance Officer"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Target title in Canada</label>
+          <input type="text" name="target_title" placeholder="e.g. AML Analyst"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="showUpload()" class="text-zinc-500 hover:text-zinc-300 text-sm transition-colors">← Back to options</button>
+          <button type="submit" class="group flex items-center gap-2 bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-6 py-3 rounded-xl transition-all duration-200">
+            Analyze my skills →
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex items-center justify-between mt-8">
+      <a href="{% url 'sector' %}" class="text-zinc-500 hover:text-zinc-300 text-sm transition-colors">← Back</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('resume-input');
+const fileInfo = document.getElementById('file-info');
+const uploadBtn = document.getElementById('upload-btn');
+const fileName = document.getElementById('file-name');
+const fileSize = document.getElementById('file-size');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-bcn-gold', 'bg-bcn-gold/5'); });
+dropZone.addEventListener('dragleave', () => { dropZone.classList.remove('border-bcn-gold', 'bg-bcn-gold/5'); });
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('border-bcn-gold', 'bg-bcn-gold/5');
+  if (e.dataTransfer.files[0]) { fileInput.files = e.dataTransfer.files; showFile(e.dataTransfer.files[0]); }
+});
+fileInput.addEventListener('change', e => { if (e.target.files[0]) showFile(e.target.files[0]); });
+
+function showFile(file) {
+  fileName.textContent = file.name;
+  fileSize.textContent = Math.round(file.size / 1024) + ' KB';
+  fileInfo.classList.remove('hidden');
+  uploadBtn.classList.remove('hidden');
+  dropZone.classList.add('hidden');
+}
+
+function showManual() {
+  document.getElementById('upload-section').classList.add('hidden');
+  document.getElementById('manual-section').classList.remove('hidden');
+}
+function showUpload() {
+  document.getElementById('manual-section').classList.add('hidden');
+  document.getElementById('upload-section').classList.remove('hidden');
+}
+</script>
+{% endblock %}
