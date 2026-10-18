@@ -193,6 +193,30 @@ def search_jobs(keyword, location="", province="", max_results=10):
     return jobs
 
 
+COMPANY_SUFFIXES = {'inc', 'incorporated', 'ltd', 'limited', 'corp', 'corporation',
+                    'co', 'company', 'llp', 'lp', 'ulc', 'the'}
+
+
+def normalize_company(name):
+    """'Acme Bookkeeping Ltd.' and 'ACME BOOKKEEPING' compare equal."""
+    words = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).split()
+    return ' '.join(w for w in words if w not in COMPANY_SUFFIXES)
+
+
+def verified_only(jobs):
+    """Keep only postings from employers BCN has verified, and mark them.
+    Unverified Job Bank postings are never shown (Banks, 2026-10-10)."""
+    from .models import VerifiedEmployer
+    verified = {normalize_company(e.name): e
+                for e in VerifiedEmployer.objects.filter(status='verified')}
+    out = []
+    for j in jobs:
+        employer = verified.get(normalize_company(j.get('company')))
+        if employer:
+            out.append(dict(j, verified_by_bcn=True, employer_website=employer.website))
+    return out
+
+
 def search_jobs_for_skills(user_skills, location="", max_results=10):
     """
     Search Job Bank using user's top skills as search terms.

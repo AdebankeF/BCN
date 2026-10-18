@@ -50,20 +50,15 @@
     {% if live_jobs %}
     <section class="mb-8">
       <div class="flex items-center gap-2 mb-4">
-        <h3 class="text-sm font-semibold text-bcn-gold uppercase tracking-wider">Live jobs on Canada Job Bank</h3>
-        <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Live</span>
+        <h3 class="text-sm font-semibold text-bcn-gold uppercase tracking-wider">Verified jobs from Canada Job Bank</h3>
+        <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Verified by BCN</span>
       </div>
-      <p class="text-xs text-zinc-500 mb-4">Current postings matching your top skills{% if user_city %} in {{ user_city }}{% endif %}</p>
+      <p class="text-xs text-zinc-500 mb-4">Current postings matching your top skills{% if user_city %} in {{ user_city }}{% endif %}, from employers BCN has checked. Never pay to apply for a job.</p>
       <div class="grid gap-3 sm:grid-cols-2">
         {% for job in live_jobs %}
         {% include "components/job_card.html" with job=job %}
         {% endfor %}
       </div>
-      <a href="https://www.jobbank.gc.ca/jobsearch/jobsearch" target="_blank" rel="noopener noreferrer"
-         class="mt-4 inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-bcn-gold transition-colors">
-        Search more on Job Bank
-        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-      </a>
     </section>
     {% endif %}
 
