@@ -2,7 +2,7 @@ from django.contrib import admin
 from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
-    MemberConnection,
+    MemberConnection, VerifiedEmployer,
 )
 
 
@@ -64,3 +64,10 @@ class MemberConnectionAdmin(admin.ModelAdmin):
     list_display = ['requester', 'target', 'status', 'created_at']
     list_filter = ['status']
     search_fields = ['requester__username', 'target__username', 'message']
+
+
+@admin.register(VerifiedEmployer)
+class VerifiedEmployerAdmin(admin.ModelAdmin):
+    list_display = ['name', 'status', 'website', 'verified_at']
+    list_filter = ['status']
+    search_fields = ['name', 'website', 'notes']
