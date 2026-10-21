@@ -46,7 +46,7 @@
       <h2 class="text-lg font-bold text-white mb-1">My resume &amp; skills</h2>
       <div class="bg-bcn-card border border-bcn-border rounded-xl p-5 mt-4 text-sm space-y-1.5">
         {% if latest_skills %}
-        <p><span class="text-zinc-500">Last updated:</span> <span class="text-white">{{ latest_skills.created_at|date:"M j, Y" }}</span> <span class="text-zinc-500">({% if latest_skills.resume_file %}resume upload{% else %}answered questions{% endif %})</span></p>
+        <p><span class="text-zinc-500">Last updated:</span> <span class="text-white">{{ latest_skills.created_at|date:"M j, Y" }}</span> <span class="text-zinc-500">({% if latest_skills.resume_file %}resume upload · <a href="{% url 'my_resume' %}" class="text-bcn-gold hover:underline">download my resume</a>{% else %}answered questions{% endif %})</span></p>
         <p><span class="text-zinc-500">Skills:</span> <span class="text-white">{{ latest_skills.extracted_skills|slice:":8"|join:", " }}{% if latest_skills.extracted_skills|length > 8 %} and {{ latest_skills.extracted_skills|length|add:"-8" }} more{% endif %}</span></p>
         {% else %}
         <p class="text-zinc-400">You haven't added a resume or skills yet.</p>
