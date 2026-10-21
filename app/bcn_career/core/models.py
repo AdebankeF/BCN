@@ -1,6 +1,10 @@
 import uuid
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.contrib.auth.models import User
+
+# Upper bound for SkillProfile.years_experience; resume.html's max= must match
+MAX_YEARS_EXPERIENCE = 60
 
 
 JOURNEY_CHOICES = [
@@ -121,7 +125,9 @@ class SkillProfile(models.Model):
     source = models.CharField(max_length=20, choices=SOURCE_CHOICES)
     resume_file = models.FileField(upload_to=resume_path, blank=True, null=True)
     extracted_skills = models.JSONField(default=list)
-    years_experience = models.IntegerField(null=True, blank=True)
+    years_experience = models.IntegerField(
+        null=True, blank=True,
+        validators=[MinValueValidator(0), MaxValueValidator(MAX_YEARS_EXPERIENCE)])
     highest_credential = models.CharField(max_length=200, blank=True)
     current_title = models.CharField(max_length=200, blank=True)
     target_title = models.CharField(max_length=200, blank=True)

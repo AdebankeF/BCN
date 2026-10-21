@@ -19,7 +19,7 @@ from django.contrib import messages
 from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
-    NEWSLETTER_CONSENT_TEXT,
+    NEWSLETTER_CONSENT_TEXT, MAX_YEARS_EXPERIENCE,
 )
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
@@ -217,12 +217,18 @@ def resume_view(request):
         elif mode == 'manual':
             skills_raw = request.POST.get('top_skills', '')
             skills = [s.strip() for s in skills_raw.split(',') if s.strip()]
-            years = request.POST.get('years_experience', '')
+            years = request.POST.get('years_experience', '').strip()
+            if years and not (re.fullmatch(r'[0-9]{1,2}', years) and int(years) <= MAX_YEARS_EXPERIENCE):
+                return render(request, 'screens/resume.html', {
+                    'error': f'Years of experience must be a whole number from 0 to {MAX_YEARS_EXPERIENCE}.',
+                    'show_manual': True,
+                    'values': request.POST,
+                })
             sp = SkillProfile.objects.create(
                 user=request.user,
                 source='manual_entry',
                 extracted_skills=skills,
-                years_experience=int(years) if years.isdigit() else None,
+                years_experience=int(years) if years else None,
                 highest_credential=request.POST.get('highest_credential', ''),
                 current_title=request.POST.get('current_title', ''),
                 target_title=request.POST.get('target_title', ''),
