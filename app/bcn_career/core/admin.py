@@ -1,9 +1,10 @@
 import csv
 
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.db import models
 from django.http import HttpResponse
 from .models import (
-    Profile, JobTitle, SkillProfile, GapReport,
+    VERIFICATION_VALID_DAYS, Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
     MemberConnection, VerifiedEmployer, NewsletterSubscriber,
 )
@@ -70,11 +71,62 @@ class MemberConnectionAdmin(admin.ModelAdmin):
     search_fields = ['requester__username', 'target__username', 'message']
 
 
+class VerificationStateFilter(admin.SimpleListFilter):
+    title = 'verification'
+    parameter_name = 'verification'
+
+    def lookups(self, request, model_admin):
+        return [('current', 'Current (shown on the site)'), ('expired', 'Due for re-check (hidden)'),
+                ('incomplete', 'Verified but missing email domain or notes (hidden)')]
+
+    def queryset(self, request, queryset):
+        from datetime import timedelta
+        from django.db.models import Q
+        from django.utils import timezone
+        cutoff = timezone.localdate() - timedelta(days=VERIFICATION_VALID_DAYS)
+        verified = queryset.filter(status='verified')
+        incomplete = Q(email_domain='') | Q(notes='')
+        if self.value() == 'current':
+            return verified.filter(verified_at__gt=cutoff).exclude(incomplete)
+        if self.value() == 'expired':
+            return verified.filter(verified_at__lte=cutoff)
+        if self.value() == 'incomplete':
+            return verified.filter(incomplete)
+        return queryset
+
+
+@admin.action(description='Re-checked today: renew verification for 6 months')
+def mark_rechecked(modeladmin, request, queryset):
+    """Only renews rows that still pass the check (logged notes, confirmed email domain)."""
+    from django.core.exceptions import ValidationError
+    from django.utils import timezone
+    renewed, refused = 0, []
+    for e in queryset.filter(status='verified'):
+        try:
+            e.full_clean()
+        except ValidationError:
+            refused.append(e.name)
+            continue
+        e.verified_at = timezone.localdate()
+        e.save()
+        renewed += 1
+    modeladmin.message_user(request, f'Renewed {renewed} employer(s) for 6 months.')
+    if refused:
+        modeladmin.message_user(request, 'Not renewed, fix the email domain or notes first: ' + ', '.join(refused),
+                                level=messages.WARNING)
+
+
 @admin.register(VerifiedEmployer)
 class VerifiedEmployerAdmin(admin.ModelAdmin):
-    list_display = ['name', 'status', 'website', 'directory_url', 'verified_at']
-    list_filter = ['status', 'verified_at']
-    search_fields = ['name', 'website', 'notes']
+    list_display = ['name', 'status', 'website', 'email_domain', 'verified_at', 'expires']
+    list_filter = ['status', VerificationStateFilter, 'verified_at']
+    search_fields = ['name', 'website', 'email_domain', 'notes']
+    actions = [mark_rechecked]
+    formfield_overrides = {models.URLField: {'assume_scheme': 'https'}}
+
+    @admin.display(description='Re-check by')
+    def expires(self, obj):
+        return obj.verification_expires
 
 
 @admin.action(description='Export selected to CSV (with consent records)')

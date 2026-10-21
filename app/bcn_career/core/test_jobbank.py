@@ -23,7 +23,8 @@ MATCH = {
 class VerifiedOnlyTests(TestCase):
     def setUp(self):
         VerifiedEmployer.objects.create(name='Acme Bookkeeping', website='https://acme.ca',
-                                        status='verified', notes='Website and Chamber listing checked')
+                                        email_domain='acme.ca', status='verified',
+                                        notes='Website and Chamber listing checked')
         VerifiedEmployer.objects.create(name='Shady', website='https://shady.ca', status='suspect')
         VerifiedEmployer.objects.create(name='Unknown Co', website='https://unknown.ca')
 
@@ -37,6 +38,9 @@ class VerifiedOnlyTests(TestCase):
         with self.assertRaises(ValidationError):
             e.full_clean()
         e.notes = 'Own website lists the role; Red Deer Chamber member'
+        with self.assertRaises(ValidationError):
+            e.full_clean()
+        e.email_domain = 'info@new.ca'
         e.full_clean()
         e.save()
         self.assertIsNotNone(e.verified_at)

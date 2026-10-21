@@ -206,9 +206,62 @@ class Transaction(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
+# Free-mail and ISP domains never count as a company email domain, and these
+# hosts are listings or social pages, not a company's own website
+FREE_MAIL_DOMAINS = {
+    'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.ca', 'ymail.com', 'hotmail.com',
+    'hotmail.ca', 'outlook.com', 'live.com', 'live.ca', 'msn.com', 'icloud.com', 'me.com',
+    'mac.com', 'aol.com', 'protonmail.com', 'proton.me', 'gmx.com', 'gmx.net', 'mail.com',
+    'yandex.com', 'zoho.com', 'zohomail.com', 'shaw.ca', 'telus.net', 'rogers.com',
+    'sympatico.ca', 'bell.net', 'eastlink.ca', 'sasktel.net',
+}
+NOT_COMPANY_SITES = {
+    'facebook.com', 'instagram.com', 'linkedin.com', 'x.com', 'twitter.com', 'tiktok.com',
+    'google.com', 'sites.google.com', 'business.site', 'wixsite.com', 'jobbank.gc.ca',
+    'indeed.com', 'ca.indeed.com', 'kijiji.ca', 'craigslist.org', 'glassdoor.com', 'glassdoor.ca',
+}
+
+# Banks, 2026-10-21: re-check every verified employer every 6 months
+VERIFICATION_VALID_DAYS = 183
+
+
+def clean_domain(value):
+    """'info@Acme.ca', '@acme.ca' and 'https://www.acme.ca/jobs' all give 'acme.ca'."""
+    from urllib.parse import urlsplit
+    value = (value or '').strip().lower()
+    if '://' in value:
+        value = urlsplit(value).hostname or ''
+    value = value.rsplit('@', 1)[-1].strip('/. ')
+    return value[4:] if value.startswith('www.') else value
+
+
+def _same_or_subdomain(a, b):
+    return a == b or a.endswith('.' + b) or b.endswith('.' + a)
+
+
+def _is_listed(domain, listed):
+    return any(domain == d or domain.endswith('.' + d) for d in listed)
+
+
+def email_domain_problem(website, email_domain):
+    """Why this employer's email domain can't confirm it, or None if it can.
+    The domain must belong to the company's own website and not be free mail."""
+    domain, site = clean_domain(email_domain), clean_domain(website)
+    if not domain or '.' not in domain:
+        return 'Enter the domain of an email address published on the company website, such as acme.ca.'
+    if _is_listed(domain, FREE_MAIL_DOMAINS):
+        return 'A free-mail address (Gmail, Yahoo, Hotmail and so on) does not confirm an employer.'
+    if not site or _is_listed(site, NOT_COMPANY_SITES):
+        return "The website must be the company's own site, not a social page or job board."
+    if not _same_or_subdomain(domain, site):
+        return f'The email domain {domain} does not match the website {site}.'
+    return None
+
+
 class VerifiedEmployer(models.Model):
     """Employers BCN has checked. Job Bank postings are shown only from these
-    (Banks, 2026-10-10: about half of Job Bank postings are fake)."""
+    (Banks, 2026-10-10: about half of Job Bank postings are fake). Verification
+    needs a confirmed company email domain and lapses after 6 months (2026-10-21)."""
     STATUS_CHOICES = [
         ('pending', 'Not checked yet'),
         ('verified', 'Verified by BCN'),
@@ -217,21 +270,46 @@ class VerifiedEmployer(models.Model):
 
     name = models.CharField(max_length=200, unique=True, help_text="Employer name as it appears on Job Bank")
     website = models.URLField(help_text="The company's own website")
+    email_domain = models.CharField(max_length=253, blank=True, help_text="Domain of a company email address published on its own website, e.g. acme.ca from info@acme.ca. Must match the website. Gmail, Yahoo and other free mail never count.")
     directory_url = models.URLField(blank=True, help_text="Where the company or role also appears (Chamber, AAA, industry association)")
     # New employers start unchecked, so adding one never shows its postings by itself
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
-    notes = models.TextField(blank=True, help_text="Log the check: website, directory, red flags looked for (posting repeated for years, Gmail/Yahoo-only contact, no web presence beyond job postings)")
-    verified_at = models.DateField(null=True, blank=True, help_text="Date of the last check that marked this employer verified")
+    notes = models.TextField(blank=True, help_text="Log the check: website, where the company email was published, directory, red flags looked for (posting repeated for years, Gmail/Yahoo-only contact, no web presence beyond job postings)")
+    verified_at = models.DateField(null=True, blank=True, help_text="Date of the last check that marked this employer verified. Postings stop showing 6 months after it until someone re-checks.")
 
     class Meta:
         ordering = ['name']
 
+    @property
+    def verification_expires(self):
+        from datetime import timedelta
+        return self.verified_at + timedelta(days=VERIFICATION_VALID_DAYS) if self.verified_at else None
+
+    def is_currently_verified(self, today=None):
+        """Verified, with a logged check, a confirmed email domain and a check under 6 months old.
+        Checked again here because a bulk update skips clean()."""
+        from django.utils import timezone
+        today = today or timezone.localdate()
+        return (self.status == 'verified' and bool(self.notes.strip()) and self.verified_at is not None
+                and today < self.verification_expires
+                and email_domain_problem(self.website, self.email_domain) is None)
+
     def clean(self):
         from django.core.exceptions import ValidationError
-        if self.status == 'verified' and not self.notes.strip():
-            raise ValidationError({'notes': 'Log the check before marking an employer verified.'})
+        self.email_domain = clean_domain(self.email_domain)
+        if self.status != 'verified':
+            return
+        errors = {}
+        if not self.notes.strip():
+            errors['notes'] = 'Log the check before marking an employer verified.'
+        problem = email_domain_problem(self.website, self.email_domain)
+        if problem:
+            errors['email_domain'] = problem
+        if errors:
+            raise ValidationError(errors)
 
     def save(self, *args, **kwargs):
+        self.email_domain = clean_domain(self.email_domain)
         if self.status == 'verified' and not self.verified_at:
             from django.utils import timezone
             self.verified_at = timezone.localdate()

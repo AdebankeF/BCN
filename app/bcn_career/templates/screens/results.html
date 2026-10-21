@@ -63,7 +63,7 @@
       <p class="text-xs text-slate-600 mb-2">Postings from the last 30 days that match your top skills{% if user_city %} near {{ user_city }}{% endif %}. We only show a few, and only from employers we've checked.</p>
       <details class="mb-4">
         <summary class="text-xs text-bcn-green cursor-pointer">What "Employer verified by BCN" means</summary>
-        <p class="text-xs text-slate-600 mt-2">A person at BCN checked that the employer has its own real website and also appears in a business directory such as a Chamber of Commerce, and wrote down that check. We match postings to employers by name. We don't check each posting, so apply through the employer's own website when you can, and check that you're allowed to work in the role.</p>
+        <p class="text-xs text-slate-600 mt-2">A person at BCN checked that the employer has its own real website, publishes a company email address on that website's domain (not Gmail or Yahoo), and also appears in a business directory such as a Chamber of Commerce, and wrote down that check. We re-check every employer every 6 months and stop showing their postings if we haven't. We match postings to employers by name. We don't check each posting, so apply through the employer's own website when you can, and check that you're allowed to work in the role.</p>
       </details>
       <div class="grid gap-3 sm:grid-cols-2">
         {% for job in live_jobs %}
