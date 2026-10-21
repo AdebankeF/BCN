@@ -3,11 +3,11 @@
 
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10 animate-fade-in">
-  <div class="w-full max-w-md bg-bcn-card border border-bcn-border rounded-xl p-8 text-center">
-    <h1 class="text-xl font-bold text-white mb-3">{{ intro.role.title }}{% if intro.role.city %} in {{ intro.role.city }}{% endif %}</h1>
-    <p class="text-zinc-400 text-sm mb-6">{% if answer == "yes" %}Share your profile with this employer?{% else %}Decline this introduction? Nothing will be shared.{% endif %}</p>
+  <div class="w-full max-w-md bg-white border border-bcn-line rounded-xl p-8 text-center">
+    <h1 class="text-xl font-bold text-bcn-navy mb-3">{{ intro.role.title }}{% if intro.role.city %} in {{ intro.role.city }}{% endif %}</h1>
+    <p class="text-slate-600 text-sm mb-6">{% if answer == "yes" %}Share your profile with this employer?{% else %}Decline this introduction? Nothing will be shared.{% endif %}</p>
     <form method="post">{% csrf_token %}
-      <button type="submit" class="bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-6 py-3 rounded-xl">{% if answer == "yes" %}Yes, share my profile{% else %}No thanks{% endif %}</button>
+      <button type="submit" class="bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl">{% if answer == "yes" %}Yes, share my profile{% else %}No thanks{% endif %}</button>
     </form>
   </div>
 </div>
