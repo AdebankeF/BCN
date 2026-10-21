@@ -51,9 +51,11 @@ class ZeptoMailBackend(BaseEmailBackend):
         for content, mimetype in getattr(message, 'alternatives', []):
             if mimetype == 'text/html':
                 payload['htmlbody'] = content
+        # Accept the token as ZeptoMail's copy button gives it, prefix and all.
+        token = settings.ZEPTOMAIL_TOKEN.strip().removeprefix('Zoho-enczapikey').strip()
         response = requests.post(
             settings.ZEPTOMAIL_API_URL, json=payload, timeout=15,
-            headers={'Authorization': f'Zoho-enczapikey {settings.ZEPTOMAIL_TOKEN}',
+            headers={'Authorization': f'Zoho-enczapikey {token}',
                      'Accept': 'application/json'})
         if response.status_code >= 300:
             raise RuntimeError(f'ZeptoMail refused the email ({response.status_code}): {response.text[:300]}')

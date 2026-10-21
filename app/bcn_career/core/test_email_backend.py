@@ -30,6 +30,12 @@ class ZeptoMailBackendTests(TestCase):
         self.assertEqual(body['subject'], 'Hello')
         self.assertEqual(body['textbody'], 'Plain body')
 
+    @override_settings(ZEPTOMAIL_TOKEN='Zoho-enczapikey tok123 ')
+    @patch('core.email_backend.requests.post', return_value=FakeResponse(201))
+    def test_token_pasted_with_prefix_still_works(self, post):
+        mail.send_mail('Hi', 'b', 'info@blackcatalystnetwork.ca', ['a@example.com'])
+        self.assertEqual(post.call_args.kwargs['headers']['Authorization'], 'Zoho-enczapikey tok123')
+
     @patch('core.email_backend.requests.post', return_value=FakeResponse(201))
     def test_html_alternative_is_included(self, post):
         m = EmailMultiAlternatives('Hi', 'text', 'info@blackcatalystnetwork.ca', ['a@example.com'])
