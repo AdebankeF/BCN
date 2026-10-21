@@ -1,6 +1,6 @@
 # Putting the app on the live server
 
-Target: a DigitalOcean Droplet in Toronto (Ubuntu 24.04, Basic Regular 2 GB, backups on, SSH key login), so member data stays in Canada. The same steps work on AWS Lightsail in Montréal.
+Target: a DigitalOcean Droplet in Toronto (Ubuntu 24.04, Basic Regular, 1 GB for the beta or 2 GB at launch, backups on, SSH key login), so member data stays in Canada. The same steps work on AWS Lightsail in Montréal.
 
 How it runs:
 - **gunicorn** runs the app as the `bcn` user, on `127.0.0.1:8000` only.
