@@ -197,6 +197,69 @@ class IntroductionTests(TestCase):
         self.assertIn('Leave the Talent Pool', body)
 
 
+class SharingTests(TestCase):
+    def setUp(self):
+        self.talent = make_member('s@x.ca')
+        self.role = EmployerRole.objects.create(company='HiddenCo', title='Bookkeeper', city='Brooks')
+        self.intro = Introduction.objects.create(talent=self.talent, role=self.role)
+        self.admin = User.objects.create_superuser('admin', 'admin@x.ca', 'pw')
+
+    def run_action(self):
+        self.client.force_login(self.admin)
+        return self.client.post(reverse('admin:talent_introduction_changelist'), {
+            'action': 'mark_shared', '_selected_action': [self.intro.pk]}, follow=True)
+
+    def test_mark_shared_only_after_member_approves(self):
+        self.run_action()
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'pending')
+        Introduction.objects.filter(pk=self.intro.pk).update(status='approved')
+        self.run_action()
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'shared')
+        self.assertIsNotNone(self.intro.shared_at)
+
+    def test_cannot_mark_shared_after_member_leaves(self):
+        Introduction.objects.filter(pk=self.intro.pk).update(status='approved')
+        self.talent.opt_out(); self.talent.save()
+        self.run_action()
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'approved')
+
+    def test_admin_cannot_set_status_by_hand(self):
+        self.client.force_login(self.admin)
+        url = reverse('admin:talent_introduction_change', args=[self.intro.pk])
+        self.client.post(url, {'talent': self.talent.pk, 'role': self.role.pk, 'status': 'approved'})
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'pending')
+
+    def test_command_expires_unanswered_requests(self):
+        old = Introduction.objects.create(
+            talent=self.talent, role=EmployerRole.objects.create(company='C', title='Clerk'))
+        Introduction.objects.filter(pk=old.pk).update(
+            requested_at=timezone.now() - timedelta(days=8))
+        call_command('talent_reconfirm', stdout=open('/dev/null', 'w'))
+        old.refresh_from_db(); self.intro.refresh_from_db()
+        self.assertEqual(old.status, 'expired')
+        self.assertEqual(self.intro.status, 'pending')
+
+    def test_profile_lists_introductions_without_company(self):
+        self.client.force_login(self.talent.user)
+        r = self.client.get(reverse('profile'))
+        self.assertContains(r, 'Your introductions')
+        self.assertContains(r, 'Bookkeeper in Brooks')
+        self.assertContains(r, 'Waiting for your answer')
+        self.assertContains(r, reverse('talent_intro_respond', args=[self.intro.token, 'yes']))
+        self.assertNotContains(r, 'HiddenCo')
+
+    def test_profile_hides_answer_links_once_answered(self):
+        self.client.post(reverse('talent_intro_respond', args=[self.intro.token, 'no']))
+        self.client.force_login(self.talent.user)
+        r = self.client.get(reverse('profile'))
+        self.assertContains(r, 'You said no')
+        self.assertNotContains(r, reverse('talent_intro_respond', args=[self.intro.token, 'yes']))
+
+
 class AdminExportTests(TestCase):
     def test_csv_excludes_opted_out(self):
         make_member('in@x.ca')
