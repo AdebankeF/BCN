@@ -49,4 +49,4 @@ Copy the new code with the same `rsync` command, then run:
 ```
 ssh root@IP bash /srv/bcn/app/deploy/update.sh
 ```
-That installs packages, runs migrations, collects static files, restarts the app and runs the launch check.
+That installs packages, runs migrations, reloads the role list from `seed_jobs` (this overwrites any admin edits to those roles), re-scores saved reports against it, collects static files, restarts the app and runs the launch check.
