@@ -18,7 +18,7 @@ except Exception:
 
 
 def _skill_lexicon():
-    """Build the full list of skills/certs we can recognise, from the KB."""
+    """Build the full list of skills/certs we can recognize, from the KB."""
     from .models import JobTitle
 
     seen = {}
@@ -137,7 +137,7 @@ def extract_skills(file_obj, kind='pdf'):
 
     if not cleaned:
         return [], True, (
-            "We scanned your resume but didn't recognise known skill keywords. "
+            "We scanned your resume but didn't recognize known skill keywords. "
             "Please add your skills below so we can still match you."
         )
 
