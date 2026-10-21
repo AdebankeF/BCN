@@ -40,58 +40,65 @@ def normalize_skill(skill):
     return ' '.join(expanded)
 
 
-def build_skill_set(skills):
-    """Build a normalized set of skills with partial matches."""
-    normalized = set()
-    for skill in skills:
-        ns = normalize_skill(skill)
-        normalized.add(ns)
-        # Add individual words (lower threshold to 2 chars for abbreviations)
-        for word in ns.split():
-            if len(word) >= 2:
-                normalized.add(word)
-    return normalized
+# Words too common to prove a skill on their own: "management" alone must not
+# count as "CRM software" or "Classroom management".
+GENERIC_WORDS = {
+    'management', 'manager', 'managing', 'communication', 'communications', 'analysis',
+    'service', 'services', 'software', 'system', 'systems', 'data', 'skills', 'skill',
+    'knowledge', 'basics', 'basic', 'advanced', 'tools', 'tool', 'experience', 'support',
+    'accuracy', 'proficiency', 'os', 'and', 'the', 'for', 'with', 'of', 'in', 'or', 'to', 'a',
+    'an', 'on', 'other', 'similar', 'etc',
+}
+
+
+def _key_words(phrase):
+    """Distinctive words of a normalized phrase, with simple plurals folded."""
+    out = set()
+    for w in phrase.split():
+        if len(w) < 2 or w in GENERIC_WORDS:
+            continue
+        out.add(w[:-1] if len(w) > 4 and w.endswith('s') and not w.endswith('ss') else w)
+    return out
+
+
+def _alternatives(required_skill):
+    """'Ticketing systems (ServiceNow or Zendesk)' -> the whole phrase, 'Ticketing systems',
+    'ServiceNow', 'Zendesk'. 'KYC/KYB' -> 'KYC', 'KYB'. Any one alternative is enough."""
+    parts = [required_skill]
+    outside = re.sub(r'\([^)]*\)', ' ', required_skill)
+    inside = ' or '.join(re.findall(r'\(([^)]*)\)', required_skill))
+    for chunk in (outside, inside):
+        parts += [p for p in re.split(r'\s+or\s+|/|,', chunk) if p.strip()]
+    return [normalize_skill(p) for p in parts]
+
+
+def _covers(user_words, required_words):
+    """All distinctive words for a short skill; at least 2/3 of them for a long one."""
+    if not required_words:
+        return False
+    hit = len(user_words & required_words)
+    need = len(required_words) if len(required_words) <= 2 else -(-2 * len(required_words) // 3)
+    return hit >= need
+
+
+def matching_skill(user_skills, required_skill):
+    """Return the member's skill that proves required_skill, or None.
+
+    Each of the member's skills is compared on its own (words from two different
+    skills are never combined), and generic words never count.
+    """
+    alts = _alternatives(required_skill)
+    for us in user_skills:
+        nu = normalize_skill(us)
+        uw = _key_words(nu)
+        for alt in alts:
+            if nu == alt or _covers(uw, _key_words(alt)):
+                return us
+    return None
 
 
 def skill_matches(user_skills, required_skill):
-    """Check if a user's skills match a required skill — generous matching."""
-    normalized = normalize_skill(required_skill)
-
-    # Exact match
-    if normalized in user_skills:
-        return True
-
-    # Partial containment — check both directions
-    for us in user_skills:
-        if len(us) >= 3 and us in normalized:
-            return True
-        if len(normalized) >= 3 and normalized in us:
-            return True
-
-    # Word-level match — lower threshold to 40% for compound skills
-    required_words = [w for w in normalized.split() if len(w) >= 2]
-    if required_words:
-        matched = sum(1 for w in required_words if w in user_skills)
-        if matched >= max(1, len(required_words) * 0.4):
-            return True
-
-    # Check if ANY user skill word appears in ANY required skill word
-    user_words = set()
-    for us in user_skills:
-        for w in us.split():
-            if len(w) >= 3:
-                user_words.add(w)
-
-    req_words = set()
-    for w in normalized.split():
-        if len(w) >= 3:
-            req_words.add(w)
-
-    overlap = user_words & req_words
-    if overlap and len(overlap) >= 1:
-        return True
-
-    return False
+    return matching_skill(user_skills, required_skill) is not None
 
 
 CERT_WORDS = {'certified', 'certification', 'certificate', 'cert', 'designation',
@@ -152,23 +159,30 @@ def score_match(user_skills, job, highest_credential=None):
     Score a user's skills against a job title.
     Returns a dict with score, matched/missing skills, band, and notes.
     """
-    skill_set = build_skill_set(normalize_skills(user_skills))
+    expanded = normalize_skills(user_skills)
+    # Which of the member's own skills each match came from (shown on the gap card).
+    # A Nigerian-phrasing equivalent is credited to the member's original wording.
+    origin = {}
+    for us in user_skills:
+        for eq in normalize_skills([us]):
+            origin.setdefault(eq, us)
+    matched_from = {}
 
-    # Score core skills
-    core_matched = []
-    core_missing = []
+    core_matched, core_missing = [], []
     for skill in job.core_skills:
-        if skill_matches(skill_set, skill):
+        via = matching_skill(expanded, skill)
+        if via:
             core_matched.append(skill)
+            matched_from[skill] = origin.get(via, via)
         else:
             core_missing.append(skill)
 
-    # Score supporting skills
-    supporting_matched = []
-    supporting_missing = []
+    supporting_matched, supporting_missing = [], []
     for skill in job.supporting_skills:
-        if skill_matches(skill_set, skill):
+        via = matching_skill(expanded, skill)
+        if via:
             supporting_matched.append(skill)
+            matched_from[skill] = origin.get(via, via)
         else:
             supporting_missing.append(skill)
 
@@ -211,6 +225,7 @@ def score_match(user_skills, job, highest_credential=None):
         'core_missing': core_missing,
         'supporting_matched': supporting_matched,
         'supporting_missing': supporting_missing,
+        'matched_from': matched_from,
         'cert_missing': cert_missing,
         'cert_capped': cert_capped,
         'certs_held': held,
