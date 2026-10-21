@@ -70,3 +70,4 @@ class VerifiedOnlyTests(TestCase):
             html = self.client.get('/results/').content.decode()
         self.assertNotIn('Unknown Co', html)
         self.assertNotIn('Job Bank', html)
+

@@ -62,7 +62,7 @@
       <div class="flex items-center gap-4">
         {% if user.is_authenticated %}
           <a href="{% url 'network' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Community</a>
-          <span class="text-xs text-bcn-muted">{{ user.first_name }}</span>
+          <a href="{% url 'profile' %}" class="text-xs text-bcn-muted hover:text-white transition-colors" title="My profile">{{ user.first_name|default:"My profile" }}</a>
           <a href="{% url 'logout' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Sign out</a>
         {% else %}
           <a href="{% url 'login' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Sign in</a>
