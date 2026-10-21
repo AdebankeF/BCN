@@ -8,6 +8,9 @@ SOFTWARE_TITLE_NOTE = '"Software Engineer" abroad is usually posted as "Software
 FINANCIAL_ENGINEER_NOTE = ('"Financial Engineer" is rarely a job title in Canada. Financial engineering and '
                            'MFE graduates are usually hired as Quantitative Analyst, Quantitative Developer, '
                            'Model Validation Analyst or Derivatives / Structuring Analyst.')
+AI_SAFETY_NOTE = ('AI safety is a small, fast-growing field. Most roles sit in AI labs, research institutes '
+                  '(Mila, Vector Institute, Amii), government AI safety institutes and non-profits, and many are '
+                  'in the US or remote.')
 PUBLIC_SECTOR_NOTE = ('The federal public service gives preference to Canadian citizens in external hiring, and many '
                       'federal roles are bilingual. Look for "English essential" postings, and apply to provincial '
                       'and city roles too, which usually only need the right to work in Canada.')
@@ -433,7 +436,7 @@ class Command(BaseCommand):
              'max_score_without_cert': 85},
 
             # AI roles (added 2026-10-21). Data Scientist / Machine Learning Developer is above.
-            {'id': 'ai_llm_developer', 'sector': 'technology', 'title': 'AI / LLM Application Developer', 'tier': 3,
+            {'id': 'ai_llm_developer', 'sector': 'ai', 'title': 'AI / LLM Application Developer', 'tier': 3,
              'core_skills': ['Python', 'Large language models (LLMs)', 'Retrieval-augmented generation (RAG)',
                              'Prompt engineering', 'REST APIs'],
              'supporting_skills': ['Vector databases', 'LangChain or LlamaIndex', 'Cloud platform (AWS/Azure/GCP)'],
@@ -445,7 +448,7 @@ class Command(BaseCommand):
                                      'Cloud AI certification (e.g. Azure AI Engineer Associate)'],
              'max_score_without_cert': 100},
 
-            {'id': 'mlops_specialist', 'sector': 'technology',
+            {'id': 'mlops_specialist', 'sector': 'ai',
              'title': 'MLOps / Machine Learning Platform Specialist', 'tier': 3,
              'core_skills': ['Python', 'Model deployment', 'Docker/Kubernetes', 'CI/CD pipelines', 'Model monitoring'],
              'supporting_skills': ['MLflow or Kubeflow', 'Cloud platform (AWS/Azure/GCP)', 'Linux'],
@@ -455,7 +458,7 @@ class Command(BaseCommand):
                                      'AWS Machine Learning or Azure AI Engineer certification', 'MLflow tutorials'],
              'max_score_without_cert': 85},
 
-            {'id': 'ai_product_manager', 'sector': 'technology', 'title': 'AI Product Manager', 'tier': 2,
+            {'id': 'ai_product_manager', 'sector': 'ai', 'title': 'AI Product Manager', 'tier': 2,
              'core_skills': ['Product roadmap', 'AI/ML fundamentals', 'User research', 'Agile/Scrum', 'Product metrics'],
              'supporting_skills': ['Stakeholder alignment', 'Responsible AI', 'Jira'],
              'missing_certifications': [],
@@ -605,6 +608,105 @@ class Command(BaseCommand):
                                 'Advisor" or "Communications Officer" at Canadian banks, governments and cities.',
              'recommended_actions': ['Portfolio of 3-5 writing samples (news release, web page, social posts)',
                                      'Learn Canadian Press style', 'Plain-language writing course'],
+             'max_score_without_cert': 100},
+            # AI & Machine Learning (Banks, 2026-10-21): AI safety roles plus the wider AI career map
+            {'id': 'ai_safety_researcher', 'sector': 'ai', 'title': 'AI Safety / Alignment Researcher', 'tier': 2,
+             'core_skills': ['Python', 'Machine learning', 'Deep learning (PyTorch)', 'Research methods',
+                             'Technical writing'],
+             'supporting_skills': ['Interpretability', 'Reinforcement learning', 'Linear algebra and probability'],
+             'missing_certifications': [],
+             'terminology_gap': 'Postings say "Research Scientist", "Research Engineer" or "Member of Technical '
+                                'Staff" on a safety, alignment or interpretability team. ' + AI_SAFETY_NOTE,
+             'recommended_actions': ['Free AI safety course (BlueDot Impact)',
+                                     'Work through the free ARENA alignment curriculum',
+                                     'Replicate one published safety paper and write it up publicly',
+                                     'Apply to research programs such as MATS'],
+             'max_score_without_cert': 100,
+             'special_warning': 'Few roles and strong competition. A public research project or paper usually '
+                                'counts for more than a job title. Expect a structured path of 6-18 months.'},
+
+            {'id': 'ai_evals_red_team', 'sector': 'ai', 'title': 'AI Evaluations & Red-Teaming Specialist',
+             'tier': 3,
+             'core_skills': ['Testing methodology', 'Python', 'Large language models (LLMs)', 'Prompt engineering',
+                             'Report writing'],
+             'supporting_skills': ['Security testing', 'Data analysis', 'Risk assessment'],
+             'missing_certifications': [],
+             'terminology_gap': 'QA testers, security analysts and auditors move into this. Postings say "AI '
+                                'Evaluations Engineer", "Red Teamer", "Model Behaviour Analyst" or "AI Quality '
+                                'Analyst". ' + AI_SAFETY_NOTE,
+             'recommended_actions': ['Learn Inspect, the open-source evaluation framework from the UK AI '
+                                     'Security Institute', 'Build and publish one evaluation of an open model',
+                                     'Free AI safety course (BlueDot Impact)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'ai_policy_analyst', 'sector': 'ai', 'title': 'AI Policy Analyst (AI Safety & Governance)',
+             'tier': 3,
+             'core_skills': ['Policy research', 'AI risk assessment', 'Briefing notes', 'Stakeholder consultation',
+                             'Report writing'],
+             'supporting_skills': ['AI/ML fundamentals', 'Regulatory compliance', 'Legislative interpretation'],
+             'missing_certifications': [],
+             'terminology_gap': 'Lawyers, compliance officers, economists and public servants move into this. '
+                                'Postings say "AI Policy Analyst", "Technology Policy Advisor" or "Digital Policy '
+                                'Analyst". ' + PUBLIC_SECTOR_NOTE,
+             'recommended_actions': ['Free AI governance course (BlueDot Impact)',
+                                     'Read the NIST AI RMF, the EU AI Act summary and Canada\'s voluntary code of '
+                                     'conduct on generative AI', 'Write one 2-page policy brief on an AI risk'],
+             'max_score_without_cert': 100},
+
+            {'id': 'trust_safety_specialist', 'sector': 'ai', 'title': 'Trust & Safety Specialist', 'tier': 3,
+             'core_skills': ['Policy enforcement', 'Investigation', 'Risk assessment', 'Case management',
+                             'Content moderation'],
+             'supporting_skills': ['Fraud detection', 'Data analysis', 'Report writing'],
+             'missing_certifications': [],
+             'terminology_gap': 'Fraud, AML and compliance investigators fit well. Postings say "Trust & Safety '
+                                'Analyst", "Integrity Specialist", "Platform Policy Analyst" or "AI Safety '
+                                'Operations".',
+             'recommended_actions': ['Free Trust & Safety curriculum (Trust & Safety Professional Association)',
+                                     'Rewrite your fraud or AML cases as policy-enforcement examples',
+                                     'Learn how AI products handle misuse (read a few public usage policies)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'ai_trainer', 'sector': 'ai', 'title': 'AI Trainer / AI Data Specialist', 'tier': 1,
+             'core_skills': ['Domain expertise in target industry', 'Writing and editing', 'Attention to detail',
+                             'Data labelling', 'Quality assurance'],
+             'supporting_skills': ['Prompt engineering', 'Research skills', 'Excel'],
+             'missing_certifications': [],
+             'terminology_gap': 'Accountants, lawyers, nurses, engineers and teachers are hired as subject-matter '
+                                'experts to write and check AI answers in their field. Postings say "AI Trainer", '
+                                '"AI Data Specialist", "Annotation Specialist" or "Subject Matter Expert (AI)".',
+             'recommended_actions': ['Apply directly through AI companies\' own careers pages',
+                                     'Show 3 examples of you checking or correcting AI answers in your field',
+                                     'Learn prompt engineering basics'],
+             'max_score_without_cert': 100,
+             'special_warning': 'Much of this work is contract or gig work with changing hours. Never pay to join '
+                                'a platform or to get tasks: real platforms pay you.'},
+
+            {'id': 'ai_adoption_lead', 'sector': 'ai', 'title': 'AI Adoption & Training Lead', 'tier': 3,
+             'core_skills': ['Generative AI tools (e.g. Microsoft Copilot, ChatGPT)', 'Training delivery',
+                             'Change management', 'Process improvement', 'Stakeholder communication'],
+             'supporting_skills': ['Workflow automation (Power Automate or Zapier)', 'Project management',
+                                   'Responsible AI'],
+             'missing_certifications': ['Microsoft Azure AI Fundamentals (AI-900) (preferred)'],
+             'terminology_gap': 'Trainers, HR, business analysts and project managers move into this. Postings '
+                                'say "AI Adoption Lead", "AI Enablement Specialist", "Copilot Champion" or '
+                                '"Digital Transformation Specialist (AI)".',
+             'recommended_actions': ['Microsoft Azure AI Fundamentals (AI-900)',
+                                     'Automate one real workflow with AI and write up the time saved',
+                                     'Run a short AI literacy session and collect feedback'],
+             'max_score_without_cert': 100},
+
+            {'id': 'ml_research_scientist', 'sector': 'ai', 'title': 'Machine Learning Research Scientist',
+             'tier': 2,
+             'core_skills': ['Deep learning (PyTorch)', 'Research methods', 'Research publications', 'Python',
+                             'Linear algebra and probability'],
+             'supporting_skills': ['Experiment design', 'Distributed training', 'Technical writing'],
+             'missing_certifications': [],
+             'terminology_gap': 'University lecturers and researchers with ML publications fit here. Industry also '
+                                'posts "Applied Scientist" or "Research Engineer", which value strong engineering '
+                                'over a PhD.',
+             'recommended_actions': ['Put your papers and code on GitHub and Google Scholar',
+                                     'Look at research programs at Mila, the Vector Institute and Amii',
+                                     'Contribute to an open-source ML project'],
              'max_score_without_cert': 100},
         ]
 
