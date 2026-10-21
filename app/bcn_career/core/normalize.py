@@ -460,7 +460,17 @@ def normalize_title(title):
             entry = TITLE_EQUIVALENTS[i]
             canadian, job_ids = entry[1], entry[2]
             original = ' '.join((title or '').split())
-            note = entry[3] if len(entry) > 3 else '"{original}" is usually called {canadian} in Canada.'
+            if len(entry) > 3:
+                note = entry[3]
+            else:
+                # "Compliance Officer" -> "Compliance Officer or AML Analyst" would repeat itself:
+                # name only the other titles.
+                others = [t for t in re.split(r',\s*|\s+or\s+', canadian)
+                          if t.strip().lower() != original.lower()]
+                if len(others) < len(re.split(r',\s*|\s+or\s+', canadian)) and others:
+                    note = '"{original}" is used in Canada too. Also search for ' + ' or '.join(others) + '.'
+                else:
+                    note = '"{original}" is usually called {canadian} in Canada.'
             return {
                 'original': original,
                 'canadian_title': canadian,
