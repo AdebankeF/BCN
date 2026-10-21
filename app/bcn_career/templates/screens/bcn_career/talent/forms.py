@@ -1,0 +1,43 @@
+from django import forms
+
+from .models import TalentProfile
+
+REQUIRED_TO_JOIN = ['province', 'job_type', 'work_setup', 'available_from']
+
+
+class TalentOptInForm(forms.ModelForm):
+    join = forms.BooleanField(
+        required=False, initial=False,
+        label='Yes, include me in the BCN Talent Pool',
+    )
+    work_authorized = forms.NullBooleanField(
+        required=False,
+        label='Are you legally able to work in Canada?',
+        widget=forms.Select(choices=[('', 'Select'), ('true', 'Yes'), ('false', 'No')]),
+    )
+
+    class Meta:
+        model = TalentProfile
+        fields = ['province', 'job_type', 'work_setup', 'relocation',
+                  'relocation_cities', 'available_from', 'work_authorized']
+        widgets = {
+            'available_from': forms.DateInput(attrs={'type': 'date'}),
+        }
+        labels = {
+            'province': 'Province you live in',
+            'job_type': 'Open to',
+            'work_setup': 'Work setup',
+            'relocation': 'Willing to relocate?',
+            'relocation_cities': 'Which cities? (optional)',
+            'available_from': 'Earliest start date',
+        }
+
+    def clean(self):
+        data = super().clean()
+        if data.get('join'):
+            for f in REQUIRED_TO_JOIN:
+                if not data.get(f):
+                    self.add_error(f, 'Required to join the Talent Pool.')
+            if data.get('work_authorized') is None:
+                self.add_error('work_authorized', 'Please answer yes or no.')
+        return data

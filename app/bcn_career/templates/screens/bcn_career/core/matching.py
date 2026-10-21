@@ -1,0 +1,227 @@
+"""
+BCN Career Skills Matching Engine
+Weighted scoring: core skills = 2 pts, supporting = 1 pt
+Certification cap at 70% if required cert is missing
+"""
+
+import re
+
+
+def normalize_skill(skill):
+    """Normalize a skill string for comparison."""
+    s = skill.lower()
+    s = re.sub(r'[/\\()]', ' ', s)
+    s = re.sub(r'\s+', ' ', s).strip()
+    # Common synonyms / aliases
+    ALIASES = {
+        'crm': 'customer relationship management',
+        'hris': 'human resource information system',
+        'ats': 'applicant tracking system',
+        'sql': 'structured query language',
+        'pm': 'project management',
+        'ux': 'user experience',
+        'ui': 'user interface',
+        'cs': 'customer success',
+        'qa': 'quality assurance',
+        'devops': 'development operations',
+        'ml': 'machine learning',
+        'ai': 'artificial intelligence',
+        'bi': 'business intelligence',
+        'pa': 'personal assistant',
+        'ea': 'executive assistant',
+    }
+    words = s.split()
+    expanded = []
+    for w in words:
+        expanded.append(ALIASES.get(w, w))
+    return ' '.join(expanded)
+
+
+def build_skill_set(skills):
+    """Build a normalized set of skills with partial matches."""
+    normalized = set()
+    for skill in skills:
+        ns = normalize_skill(skill)
+        normalized.add(ns)
+        # Add individual words (lower threshold to 2 chars for abbreviations)
+        for word in ns.split():
+            if len(word) >= 2:
+                normalized.add(word)
+    return normalized
+
+
+def skill_matches(user_skills, required_skill):
+    """Check if a user's skills match a required skill — generous matching."""
+    normalized = normalize_skill(required_skill)
+
+    # Exact match
+    if normalized in user_skills:
+        return True
+
+    # Partial containment — check both directions
+    for us in user_skills:
+        if len(us) >= 3 and us in normalized:
+            return True
+        if len(normalized) >= 3 and normalized in us:
+            return True
+
+    # Word-level match — lower threshold to 40% for compound skills
+    required_words = [w for w in normalized.split() if len(w) >= 2]
+    if required_words:
+        matched = sum(1 for w in required_words if w in user_skills)
+        if matched >= max(1, len(required_words) * 0.4):
+            return True
+
+    # Check if ANY user skill word appears in ANY required skill word
+    user_words = set()
+    for us in user_skills:
+        for w in us.split():
+            if len(w) >= 3:
+                user_words.add(w)
+
+    req_words = set()
+    for w in normalized.split():
+        if len(w) >= 3:
+            req_words.add(w)
+
+    overlap = user_words & req_words
+    if overlap and len(overlap) >= 1:
+        return True
+
+    return False
+
+
+def score_match(user_skills, job):
+    """
+    Score a user's skills against a job title.
+    Returns a dict with score, matched/missing skills, band, and notes.
+    """
+    skill_set = build_skill_set(user_skills)
+
+    # Score core skills
+    core_matched = []
+    core_missing = []
+    for skill in job.core_skills:
+        if skill_matches(skill_set, skill):
+            core_matched.append(skill)
+        else:
+            core_missing.append(skill)
+
+    # Score supporting skills
+    supporting_matched = []
+    supporting_missing = []
+    for skill in job.supporting_skills:
+        if skill_matches(skill_set, skill):
+            supporting_matched.append(skill)
+        else:
+            supporting_missing.append(skill)
+
+    # Calculate weighted score
+    core_weight = 2
+    supporting_weight = 1
+    max_core = len(job.core_skills) * core_weight
+    max_supporting = len(job.supporting_skills) * supporting_weight
+    total_max = max_core + max_supporting
+
+    earned_core = len(core_matched) * core_weight
+    earned_supporting = len(supporting_matched) * supporting_weight
+    total_earned = earned_core + earned_supporting
+
+    raw_score = (total_earned / total_max * 100) if total_max > 0 else 0
+
+    # Certification cap
+    cert_missing = len(job.missing_certifications) > 0
+    cert_capped = False
+    if cert_missing and raw_score > job.max_score_without_cert:
+        raw_score = job.max_score_without_cert
+        cert_capped = True
+
+    score = round(raw_score)
+
+    # Determine band
+    if score >= 80:
+        band = 'strong'
+    elif score >= 50:
+        band = 'close'
+    else:
+        band = 'not_shown'
+
+    return {
+        'job': job,
+        'score': score,
+        'core_matched': core_matched,
+        'core_missing': core_missing,
+        'supporting_matched': supporting_matched,
+        'supporting_missing': supporting_missing,
+        'cert_missing': cert_missing,
+        'cert_capped': cert_capped,
+        'band': band,
+        'terminology_note': job.terminology_gap or None,
+        'special_warning': job.special_warning or None,
+        'total_core': len(job.core_skills),
+    }
+
+
+def get_results_for_user(user_skills, target_sectors, target_title=None, highest_credential=None):
+    """Run matching against all jobs, return sorted results.
+    Shows jobs from selected sectors at 30%+, plus top matches from other sectors.
+    Optionally boosts jobs that match the user's stated target title or credential.
+    """
+    from .models import JobTitle
+
+    target_words = set()
+    if target_title:
+        for w in re.sub(r'[^a-z0-9 ]', ' ', target_title.lower()).split():
+            if len(w) >= 3 and w not in {'and', 'the', 'for', 'with'}:
+                target_words.add(w)
+
+    credential_norm = (highest_credential or '').lower()
+    cert_boost_jobs = []
+    if 'ican' in credential_norm:
+        cert_boost_jobs.append('financial_analyst')
+
+    # Primary: selected sectors, 30%+ threshold
+    primary_jobs = JobTitle.objects.filter(sector__in=target_sectors)
+    results = []
+    for job in primary_jobs:
+        result = score_match(user_skills, job)
+        if result['score'] >= 30:
+            result['from_selected_sector'] = True
+            results.append(result)
+
+    # Secondary: other sectors, 50%+ threshold (shows transferable skills)
+    other_jobs = JobTitle.objects.exclude(sector__in=target_sectors)
+    for job in other_jobs:
+        result = score_match(user_skills, job)
+        if result['score'] >= 50:
+            result['from_selected_sector'] = False
+            results.append(result)
+
+    # Apply target-title and credential boosts (never reduce a score)
+    for r in results:
+        job_words = set()
+        for w in re.sub(r'[^a-z0-9 ]', ' ', r['job'].title.lower()).split():
+            if len(w) >= 3:
+                job_words.add(w)
+        overlap = target_words & job_words
+        if overlap and r['job'].id not in cert_boost_jobs:
+            max_boost = 15
+            boost = min(8 + 3 * len(overlap), max_boost)
+            r['score'] = min(100, r['score'] + boost)
+            r['target_bump'] = True
+            r['recomputed_band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
+            r['band'] = r['recomputed_band']
+        if r['job'].id in cert_boost_jobs:
+            r['score'] = min(100, r['score'] + 5)
+            r['credential_bump'] = True
+            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else r['band'])
+
+    # Sort: selected sectors first, then strong > close, then by score
+    results.sort(key=lambda r: (
+        0 if r.get('from_selected_sector') else 1,
+        0 if r['band'] == 'strong' else 1,
+        -r['score']
+    ))
+
+    # Always return at least 5 if available
+    return results[:15]

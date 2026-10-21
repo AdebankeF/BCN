@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Create Account | BCN Career Assessment{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
+  <div class="w-full max-w-md">
+    <h2 class="text-2xl font-bold text-white mb-2">Create your account</h2>
+    <p class="text-zinc-400 mb-8 text-sm">Your results will be saved so you can come back anytime.</p>
+
+    <form method="post" class="space-y-5">
+      {% csrf_token %}
+
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Full name</label>
+        <input type="text" name="name" value="{{ form.name|default:'' }}" placeholder="e.g. Adaeze Okonkwo"
+          class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        {% if errors.name %}<p class="text-red-400 text-xs mt-1">{{ errors.name }}</p>{% endif %}
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Email address</label>
+        <input type="email" name="email" value="{{ form.email|default:'' }}" placeholder="you@example.com"
+          class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        {% if errors.email %}<p class="text-red-400 text-xs mt-1">{{ errors.email }}</p>{% endif %}
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">City</label>
+          <input type="text" name="city" value="{{ form.city|default:'' }}" placeholder="e.g. Calgary"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+          {% if errors.city %}<p class="text-red-400 text-xs mt-1">{{ errors.city }}</p>{% endif %}
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-zinc-300 mb-1.5">Country</label>
+          <input type="text" name="country" value="{{ form.country|default:'' }}" placeholder="e.g. Nigeria"
+            class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+          {% if errors.country %}<p class="text-red-400 text-xs mt-1">{{ errors.country }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Password</label>
+        <input type="password" name="password" placeholder="At least 8 characters"
+          class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        {% if errors.password %}<p class="text-red-400 text-xs mt-1">{{ errors.password }}</p>{% endif %}
+      </div>
+
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" name="consent" value="1" class="mt-1 rounded border-zinc-600 bg-bcn-card text-bcn-gold focus:ring-bcn-gold/30">
+        <span class="text-sm text-zinc-400 leading-relaxed">
+          I agree to the <a href="#" class="text-bcn-gold hover:underline">Privacy Policy</a> and
+          <a href="#" class="text-bcn-gold hover:underline">Terms of Use</a>.
+          I understand my resume data will be processed to generate my career report.
+        </span>
+      </label>
+      {% if errors.consent %}<p class="text-red-400 text-xs">{{ errors.consent }}</p>{% endif %}
+
+      <div class="flex items-center justify-between pt-2">
+        <a href="{% url 'landing' %}" class="text-zinc-500 hover:text-zinc-300 text-sm transition-colors">← Back</a>
+        <button type="submit" class="group flex items-center gap-2 bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-6 py-3 rounded-xl transition-all duration-200">
+          Continue
+          <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <p class="text-center text-sm text-zinc-500 mt-6">
+      Already have an account? <a href="{% url 'login' %}" class="text-bcn-gold hover:underline">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

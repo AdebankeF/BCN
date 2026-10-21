@@ -1,0 +1,111 @@
+import secrets
+from datetime import timedelta
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+
+CONSENT_VERSION = '2026-10-v1'
+
+PROVINCE_CHOICES = [
+    ('AB', 'Alberta'), ('BC', 'British Columbia'), ('MB', 'Manitoba'),
+    ('NB', 'New Brunswick'), ('NL', 'Newfoundland and Labrador'),
+    ('NS', 'Nova Scotia'), ('NT', 'Northwest Territories'), ('NU', 'Nunavut'),
+    ('ON', 'Ontario'), ('PE', 'Prince Edward Island'), ('QC', 'Quebec'),
+    ('SK', 'Saskatchewan'), ('YT', 'Yukon'),
+]
+
+
+class TalentProfile(models.Model):
+    JOB_TYPES = [('full_time', 'Full-time'), ('contract', 'Contract'),
+                 ('part_time', 'Part-time'), ('any', 'Any')]
+    WORK_SETUPS = [('in_person', 'In-person'), ('hybrid', 'Hybrid'),
+                   ('remote', 'Remote'), ('any', 'Any')]
+    RELOCATION = [('yes', 'Yes'), ('no', 'No'), ('maybe', 'Maybe')]
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                related_name='talent_profile')
+    opted_in = models.BooleanField(default=False)
+    consent_version = models.CharField(max_length=20, blank=True)
+    opted_in_at = models.DateTimeField(null=True, blank=True)
+    opted_out_at = models.DateTimeField(null=True, blank=True)
+
+    # The core app stores city/country only, so province is asked here.
+    province = models.CharField(max_length=2, choices=PROVINCE_CHOICES, blank=True)
+    job_type = models.CharField(max_length=20, choices=JOB_TYPES, blank=True)
+    work_setup = models.CharField(max_length=20, choices=WORK_SETUPS, blank=True)
+    relocation = models.CharField(max_length=10, choices=RELOCATION, blank=True)
+    relocation_cities = models.CharField(max_length=255, blank=True)
+    available_from = models.DateField(null=True, blank=True)
+    work_authorized = models.BooleanField(null=True)  # yes/no only
+
+    last_confirmed_at = models.DateTimeField(null=True, blank=True)
+    reconfirm_sent_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def opt_in(self):
+        now = timezone.now()
+        self.opted_in = True
+        self.consent_version = CONSENT_VERSION
+        self.opted_in_at = now
+        self.last_confirmed_at = now
+        self.opted_out_at = None
+
+    def opt_out(self):
+        self.opted_in = False
+        self.opted_out_at = timezone.now()
+
+    def is_stale(self, days=90):
+        return (not self.last_confirmed_at or
+                timezone.now() - self.last_confirmed_at > timedelta(days=days))
+
+    def __str__(self):
+        return f"{self.user} ({'in' if self.opted_in else 'out'})"
+
+
+class EmployerRole(models.Model):
+    """A role BCN is sourcing for (entered by admin or the outreach agent)."""
+    company = models.CharField(max_length=200)
+    title = models.CharField(max_length=200)
+    city = models.CharField(max_length=100, blank=True)
+    province = models.CharField(max_length=2, choices=PROVINCE_CHOICES, default='AB')
+    posting_url = models.URLField(blank=True)
+    notes = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.title} — {self.company}"
+
+
+def _token():
+    return secrets.token_urlsafe(32)
+
+
+class Introduction(models.Model):
+    """Per-role consent: nothing is shared until the candidate approves."""
+    STATUS = [('pending', 'Pending candidate'), ('approved', 'Approved'),
+              ('declined', 'Declined'), ('shared', 'Shared with employer'),
+              ('expired', 'Expired')]
+
+    talent = models.ForeignKey(TalentProfile, on_delete=models.CASCADE,
+                               related_name='introductions')
+    role = models.ForeignKey(EmployerRole, on_delete=models.CASCADE,
+                             related_name='introductions')
+    status = models.CharField(max_length=20, choices=STATUS, default='pending')
+    token = models.CharField(max_length=64, unique=True, default=_token)
+    requested_at = models.DateTimeField(auto_now_add=True)
+    responded_at = models.DateTimeField(null=True, blank=True)
+    expires_days = 7
+
+    class Meta:
+        unique_together = ('talent', 'role')
+
+    def is_expired(self):
+        return timezone.now() > self.requested_at + timedelta(days=self.expires_days)
+
+    def can_share(self):
+        return self.status == 'approved' and self.talent.opted_in
+
+    def __str__(self):
+        return f"{self.talent.user} → {self.role} ({self.status})"
