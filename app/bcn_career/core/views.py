@@ -1,5 +1,6 @@
 import json
 import random
+import re
 import secrets
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
@@ -21,6 +22,8 @@ from .resume_parser import extract_skills
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
+# Only plain web links on member profiles: a "javascript:" link would run in other members' browsers
+SAFE_URL_RE = re.compile(r'^https?://[^\s<>"\']+$', re.IGNORECASE)
 SECTOR_MAP = dict(SECTOR_CHOICES)
 
 
@@ -52,6 +55,9 @@ def register_view(request):
             errors['password'] = 'Password must be at least 8 characters'
         if not consent:
             errors['consent'] = 'You must agree to the Privacy Policy and Terms'
+
+        if not errors and User.objects.filter(username__iexact=email).exists():
+            errors['email'] = 'An account with this email already exists. Please sign in.'
 
         if errors:
             return render(request, 'screens/register.html', {'errors': errors, 'form': request.POST})
@@ -396,7 +402,11 @@ def profile_view(request):
         profile.show_in_directory = request.POST.get('show_in_directory') == 'on'
         profile.professional_headline = request.POST.get('professional_headline', '').strip()
         profile.bio = request.POST.get('bio', '').strip()
-        profile.linkedin_url = request.POST.get('linkedin_url', '').strip()
+        linkedin = request.POST.get('linkedin_url', '').strip()
+        if linkedin and not SAFE_URL_RE.match(linkedin):
+            return render(request, 'screens/profile.html', _profile_context(
+                request.user, link_error='Enter a full web address starting with https://'))
+        profile.linkedin_url = linkedin
         profile.open_to_referrals = request.POST.get('open_to_referrals') == 'on'
         profile.save()
         return render(request, 'screens/profile.html', _profile_context(request.user, saved=True))
@@ -462,6 +472,7 @@ def member_view(request, user_id):
         'journey_stage': profile.get_journey_stage_display() if profile.journey_stage else '',
         'open_to_referrals': profile.open_to_referrals,
         'connected': connected,
+        'safe_linkedin': profile.linkedin_url if SAFE_URL_RE.match(profile.linkedin_url or '') else '',
     })
 
 
