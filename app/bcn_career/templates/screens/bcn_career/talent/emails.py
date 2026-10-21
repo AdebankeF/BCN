@@ -1,0 +1,52 @@
+from django.conf import settings
+from django.core import signing
+from django.core.mail import send_mail
+from django.urls import reverse
+
+RECONFIRM_SALT = 'talent-reconfirm'
+
+FOOTER = (
+    "\n\n— BCN Talent · Black Catalyst Network\n"
+    "142-25 Belvedere Pk SE, Calgary, AB T2A 0M3 · info@blackcatalystnetwork.ca\n"
+    "You're receiving this because you joined the BCN Talent Pool.\n"
+    "Leave the Talent Pool: {leave_link}"
+)
+
+
+def reconfirm_link(profile, action):
+    token = signing.dumps(profile.user_id, salt=RECONFIRM_SALT)
+    return settings.SITE_URL + reverse('talent_reconfirm', args=[token, action])
+
+
+def send_introduction_request(intro):
+    """Ask the candidate to approve sharing their profile for one role."""
+    user = intro.talent.user
+    role = intro.role
+    link = lambda answer: settings.SITE_URL + reverse(
+        'talent_intro_respond', args=[intro.token, answer])
+    where = f" in {role.city}" if role.city else ''
+    body = (
+        f"Hi {user.first_name or 'there'},\n\n"
+        f"An employer is hiring a {role.title}{where}. "
+        f"Would you like BCN to share your profile with them?\n\n"
+        f"Yes, share my profile: {link('yes')}\n"
+        f"No thanks: {link('no')}\n\n"
+        f"This link expires in {intro.expires_days} days. Nothing is shared unless you say yes."
+        + FOOTER.format(leave_link=reconfirm_link(intro.talent, 'leave'))
+    )
+    send_mail('An employer is hiring for a role that fits your skills', body,
+              settings.DEFAULT_FROM_EMAIL, [user.email])
+
+
+def send_reconfirm(profile):
+    """90-day check-in: still looking / update / leave."""
+    body = (
+        f"Hi {profile.user.first_name or 'there'},\n\n"
+        "You're in the BCN Talent Pool. Please confirm:\n\n"
+        f"Still looking: {reconfirm_link(profile, 'still')}\n"
+        f"Update my details: {reconfirm_link(profile, 'update')}\n"
+        f"Leave the pool: {reconfirm_link(profile, 'leave')}"
+        + FOOTER.format(leave_link=reconfirm_link(profile, 'leave'))
+    )
+    send_mail('Are you still open to opportunities?', body,
+              settings.DEFAULT_FROM_EMAIL, [profile.user.email])
