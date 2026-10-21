@@ -34,6 +34,9 @@
   {% if r.cert_capped %}
   <div class="bg-purple-950/30 border border-purple-800/40 rounded-lg p-3 mb-3">
     <p class="text-xs text-purple-200">Your score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}. Employers here screen for it, so more skills alone won't take you past this. It isn't a judgment of your experience.</p>
+    {% if r.missing_certifications|length > 1 %}
+    <p class="text-xs text-purple-300 mt-1.5">You only need one of these. Pick the one that fits your budget and timing.</p>
+    {% endif %}
   </div>
   {% endif %}
 
