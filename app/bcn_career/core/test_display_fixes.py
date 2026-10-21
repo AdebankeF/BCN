@@ -42,6 +42,8 @@ class TypoSweepTests(SimpleTestCase):
             src = open(path).read()
             self.assertNotIn(' license', src.replace('licensed', ''), path)
             self.assertNotIn("' provincial", src, path)
+        # "O11" is not a real course or designation; C11 is a CIP course (insuranceinstitute.ca)
+        self.assertNotIn('O11', open('core/management/commands/seed_jobs.py').read())
 
     def test_no_known_typos(self):
         import pathlib
