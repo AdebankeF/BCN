@@ -212,7 +212,7 @@ class Command(BaseCommand):
              'core_skills': ['Risk assessment basics', 'Data entry accuracy', 'Policy documentation', 'Excel', 'Communication'],
              'supporting_skills': ['Attention to detail', 'Time management', 'Problem solving'],
              'missing_certifications': [],
-             'recommended_actions': ['C11 or O11 insurance designation basics', 'Excel advanced', 'Learn insurance terminology'],
+             'recommended_actions': ['CIP course C11: Principles and Practice of Insurance (Insurance Institute of Canada)', 'Excel advanced', 'Learn insurance terminology'],
              'max_score_without_cert': 100},
 
             {'id': 'product_marketing_manager', 'sector': 'product_marketing', 'title': 'Product Marketing Manager', 'tier': 2,
@@ -247,7 +247,7 @@ class Command(BaseCommand):
              'core_skills': ['Claims investigation', 'Policy interpretation', 'Negotiation', 'Documentation', 'Communication'],
              'supporting_skills': ['Excel', 'Time management', 'Problem solving'],
              'missing_certifications': ['Provincial insurance licence'],
-             'recommended_actions': ['Provincial insurance licence exam', 'C11 or O11 designation', 'Claims management software training'],
+             'recommended_actions': ['Provincial insurance licence exam', 'CIP courses C11 and C110: Essentials of Loss Adjusting (Insurance Institute of Canada)', 'Claims management software training'],
              'max_score_without_cert': 70},
 
             {'id': 'logistics_coordinator', 'sector': 'supply_chain', 'title': 'Logistics Coordinator', 'tier': 3,
