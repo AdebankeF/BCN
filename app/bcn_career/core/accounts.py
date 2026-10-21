@@ -17,8 +17,8 @@ def delete_member(user):
 
     Payment records stay for tax law but lose the link to the person (user set to
     null). Everything else (profile, skills, resumes on disk, reports, share links,
-    Talent Pool consent and introductions, connections, outcomes, email-failure
-    log rows) is deleted.
+    Talent Pool consent and introductions, connections, newsletter consent,
+    outcomes, email-failure log rows) is deleted.
     """
     from .models import KitFailure, SkillProfile, Transaction
     for sp in SkillProfile.objects.filter(user=user):

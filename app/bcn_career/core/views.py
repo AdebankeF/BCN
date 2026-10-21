@@ -8,15 +8,18 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
+from django.core import signing
 from django.core.exceptions import ValidationError
 from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
+from django.contrib import messages
 
 from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
+    NEWSLETTER_CONSENT_TEXT,
 )
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
@@ -24,6 +27,7 @@ from .jobbank import search_jobs as jb_search, verified_only
 from .resume_parser import extract_skills, sniff_type
 from . import throttle
 from .accounts import delete_member
+from . import newsletter
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -347,7 +351,39 @@ def results_view(request):
         'user_city': user_city,
         'directory_members': directory_members,
         'rescored_at': gr.rescored_at,
+        'newsletter_text': NEWSLETTER_CONSENT_TEXT,
+        'newsletter_subscribed': newsletter.is_subscribed(request.user),
     })
+
+
+EMAIL_REPORT_LIMIT = 5  # report emails per member per hour
+
+
+@login_required
+@require_POST
+def email_report_view(request):
+    """Email the member a copy of their results. The newsletter box is separate and
+    optional: the report sends whether or not it is ticked (CASL)."""
+    gr_id = request.session.get('gap_report_id')
+    gr = (GapReport.objects.filter(id=gr_id, user=request.user).first() if gr_id else None) \
+        or GapReport.objects.filter(user=request.user).order_by('-created_at').first()
+    if not gr:
+        return redirect('resume')
+    if request.POST.get('newsletter') == 'on':
+        newsletter.subscribe(request.user, newsletter.SOURCE_EMAIL_REPORT)
+    if throttle.is_limited('email_report', request.user.pk, EMAIL_REPORT_LIMIT):
+        messages.info(request, "We've already sent your report a few times this hour. Please check your inbox, or try again later.")
+        return redirect('results')
+    throttle.hit('email_report', request.user.pk, 60 * 60)
+    try:
+        newsletter.send_report(request.user, gr)
+    except Exception:
+        import logging
+        logging.getLogger(__name__).exception('Report email failed for user %s', request.user.pk)
+        messages.info(request, "Sorry, we couldn't send the email just now. Please try again in a few minutes.")
+        return redirect('results')
+    messages.success(request, f"We've emailed your report to {request.user.email}.")
+    return redirect('results')
 
 
 def booking_link():
@@ -388,6 +424,8 @@ def _profile_context(user, **extra):
         'has_results': GapReport.objects.filter(user=user).exists(),
         'journey_label': profile.get_journey_stage_display() if profile.journey_stage else '',
         'sector_labels': [SECTOR_MAP.get(s, s) for s in profile.target_sectors],
+        'newsletter_subscribed': newsletter.is_subscribed(user),
+        'newsletter_text': NEWSLETTER_CONSENT_TEXT,
     }
     ctx.update(extra)
     return ctx
@@ -418,6 +456,12 @@ def profile_view(request):
         profile.country = country
         profile.save(update_fields=['city', 'country'])
         return render(request, 'screens/profile.html', _profile_context(user, account_saved=True))
+    if request.method == 'POST' and request.POST.get('section') == 'newsletter':
+        if request.POST.get('newsletter') == 'on':
+            newsletter.subscribe(request.user, newsletter.SOURCE_PROFILE)
+        else:
+            newsletter.unsubscribe(request.user)
+        return render(request, 'screens/profile.html', _profile_context(request.user, newsletter_saved=True))
     if request.method == 'POST':
         profile.show_in_directory = request.POST.get('show_in_directory') == 'on'
         profile.professional_headline = request.POST.get('professional_headline', '').strip()
@@ -444,6 +488,21 @@ def delete_account_view(request):
     logout(request)
     delete_member(user)
     return render(request, 'screens/account_deleted.html')
+
+
+def newsletter_unsubscribe_view(request, token):
+    """Unsubscribe link in every newsletter. CASL: it must keep working, so it never
+    expires, and it needs no sign-in. GET asks, POST unsubscribes (so email scanners
+    that open links don't unsubscribe people)."""
+    try:
+        user_id = signing.loads(token, salt=newsletter.UNSUBSCRIBE_SALT)
+    except signing.BadSignature:
+        raise Http404
+    user = get_object_or_404(User, pk=user_id)
+    if request.method == 'POST':
+        newsletter.unsubscribe(user)
+        return render(request, 'screens/newsletter_unsubscribed.html')
+    return render(request, 'screens/newsletter_unsubscribe.html')
 
 
 @login_required
