@@ -1,11 +1,15 @@
 from django.urls import path
-from . import views
+from . import password_reset, views
 
 urlpatterns = [
     path('', views.landing, name='landing'),
     path('signup/', views.register_view, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),
+    path('forgot-password/', password_reset.ForgotPasswordView.as_view(), name='password_reset'),
+    path('forgot-password/sent/', password_reset.ResetSentView.as_view(), name='password_reset_sent'),
+    path('reset/<uidb64>/<token>/', password_reset.SetNewPasswordView.as_view(), name='password_reset_confirm'),
+    path('reset/done/', password_reset.ResetCompleteView.as_view(), name='password_reset_complete'),
     path('journey/', views.journey_view, name='journey'),
     path('sector/', views.sector_view, name='sector'),
     path('resume/', views.resume_view, name='resume'),
