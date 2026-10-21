@@ -74,6 +74,9 @@ DATABASES = {
     }
 }
 
+# Email sign-in ignores letter case (see core/auth_backend.py).
+AUTHENTICATION_BACKENDS = ['core.auth_backend.EmailOrUsernameBackend']
+
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
      'OPTIONS': {'min_length': 10}},

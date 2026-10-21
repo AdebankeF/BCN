@@ -41,7 +41,7 @@ def register_view(request):
     """Screen 1: Create Account."""
     if request.method == 'POST':
         name = request.POST.get('name', '').strip()
-        email = request.POST.get('email', '').strip()
+        email = request.POST.get('email', '').strip().lower()
         city = request.POST.get('city', '').strip()
         country = request.POST.get('country', '').strip()
         password = request.POST.get('password', '')
