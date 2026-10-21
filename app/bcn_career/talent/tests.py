@@ -341,3 +341,55 @@ class MatchingTests(TestCase):
             p = make_member(email, title='Relationship Officer')
             SkillProfile.objects.filter(user=p.user).update(extracted_skills=['Cooking'])
         self.assertEqual(len(candidates_for(role)), 2)
+
+
+class LaunchHardeningTests(TestCase):
+    def setUp(self):
+        self.talent = make_member('h@x.ca')
+        self.role = EmployerRole.objects.create(company='Acme', title='Bookkeeper', city='Red Deer')
+        self.intro = Introduction.objects.create(talent=self.talent, role=self.role)
+
+    def test_answer_rejected_if_expiry_job_ran_first(self):
+        url = reverse('talent_intro_respond', args=[self.intro.token, 'yes'])
+        # The page was opened while pending; the request expires before the click lands
+        Introduction.objects.filter(pk=self.intro.pk).update(status='expired')
+        self.client.post(url)
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'expired')
+
+    def test_mark_shared_rechecks_member_left_after_page_loaded(self):
+        Introduction.objects.filter(pk=self.intro.pk).update(status='approved')
+        self.intro.refresh_from_db()
+        stale_copy = Introduction.objects.select_related('talent').get(pk=self.intro.pk)
+        self.talent.opt_out(); self.talent.save()
+        self.assertTrue(stale_copy.can_share())  # in-memory copy still says opted in
+        self.assertFalse(stale_copy.mark_shared())
+        self.intro.refresh_from_db()
+        self.assertEqual(self.intro.status, 'approved')
+
+    def test_leave_link_works_after_reconfirm_window(self):
+        from unittest.mock import patch
+        link = local_path(reconfirm_link(self.talent, 'leave'))
+        still = local_path(reconfirm_link(self.talent, 'still'))
+        later = timezone.now() + timedelta(days=75)
+        with patch('django.core.signing.time.time', return_value=later.timestamp()):
+            self.client.post(still)
+            self.talent.refresh_from_db()
+            self.assertTrue(self.talent.opted_in)
+            self.client.post(link)
+        self.talent.refresh_from_db()
+        self.assertFalse(self.talent.opted_in)
+
+    def test_csv_excludes_stale_consent(self):
+        stale = make_member('stale@x.ca')
+        TalentProfile.objects.filter(pk=stale.pk).update(
+            last_confirmed_at=timezone.now() - timedelta(days=91))
+        admin = User.objects.create_superuser('admin', 'admin@x.ca', 'pw')
+        self.client.force_login(admin)
+        r = self.client.post(reverse('admin:talent_talentprofile_changelist'), {
+            'action': 'export_csv',
+            '_selected_action': list(TalentProfile.objects.values_list('pk', flat=True)),
+        })
+        csv = r.content.decode()
+        self.assertIn('h@x.ca', csv)
+        self.assertNotIn('stale@x.ca', csv)
