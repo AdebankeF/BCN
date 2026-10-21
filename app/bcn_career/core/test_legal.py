@@ -27,7 +27,7 @@ class LegalPagesTests(TestCase):
     def test_privacy_covers_contact_storage_and_regulator(self):
         r = self.client.get('/privacy/')
         for text in ('Black Catalyst Network Inc.', 'Privacy Officer', 'info@blackcatalystnetwork.ca',
-                     '142-25 Belvedere Pk SE, Calgary, AB T2A 0M3', 'PIPA', 'PIPEDA',
+                     'PIPA', 'PIPEDA',
                      'We never sell your data', 'DigitalOcean', 'Zoho ZeptoMail',
                      'stored in Canada', '6 months', 'oipc.ab.ca', '18 and over',
                      'Social Insurance Number'):
@@ -43,5 +43,7 @@ class LegalPagesTests(TestCase):
     def test_no_employer_guarantee_licence_or_placement_claims(self):
         for url in ('/privacy/', '/terms/'):
             body = self.client.get(url).content.decode().lower()
+            # Banks, 2026-10-21: no home address on the legal pages
+            self.assertNotIn('belvedere', body, url)
             for banned in ('replacement guarantee', '90-day replacement', 'licence number', 'license number', 'placement', 'placed'):
                 self.assertNotIn(banned, body, f'{banned!r} on {url}')
