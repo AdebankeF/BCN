@@ -24,3 +24,19 @@ class LoginCaseTests(TestCase):
             'name': 'Ada Obi', 'email': 'Ada@Example.com', 'city': 'Calgary', 'country': 'Canada',
             'password': 'S3cure-pass-123', 'consent': 'on'})
         self.assertTrue(User.objects.filter(username='ada@example.com').exists())
+
+
+class PasswordRuleTests(TestCase):
+    def test_signup_rejects_password_without_number_or_symbol(self):
+        r = self.client.post(reverse('register'), {
+            'name': 'Ada Obi', 'email': 'ada@example.com', 'city': 'Calgary', 'country': 'Canada',
+            'password': 'longenoughpassword', 'consent': 'on'})
+        self.assertContains(r, 'one number and one special character')
+        self.assertFalse(User.objects.filter(username='ada@example.com').exists())
+
+    def test_symbol_without_number_is_rejected(self):
+        from django.contrib.auth.password_validation import validate_password
+        from django.core.exceptions import ValidationError
+        with self.assertRaises(ValidationError):
+            validate_password('long-enough-password')
+        validate_password('long-enough-pass7')
