@@ -219,12 +219,14 @@ def posting_age_days(date_posted, today=None):
 def verified_only(jobs, today=None):
     """Keep only fresh postings from employers BCN has verified, and mark them.
     Unverified Job Bank postings are never shown (Banks, 2026-10-10). An employer
-    counts as verified only with a logged check (notes) and a verification date.
+    counts as verified only with a logged check (notes), a confirmed company email
+    domain and a check from the last 6 months (VerifiedEmployer.is_currently_verified).
     Postings older than MAX_POSTING_AGE_DAYS are dropped: fresh and few beats stale."""
     from .models import VerifiedEmployer
     verified = {normalize_company(e.name): e
                 for e in VerifiedEmployer.objects.filter(status='verified', verified_at__isnull=False)
-                .exclude(notes='')}
+                .exclude(notes='').exclude(email_domain='')
+                if e.is_currently_verified(today)}
     out = []
     for j in jobs:
         employer = verified.get(normalize_company(j.get('company')))

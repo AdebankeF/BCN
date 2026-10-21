@@ -98,6 +98,7 @@ class RescoreTests(TestCase):
 class FreshVerifiedJobsTests(TestCase):
     def setUp(self):
         VerifiedEmployer.objects.create(name='Acme', website='https://acme.ca', status='verified',
+                                        email_domain='acme.ca',
                                         notes='Website + Chamber listing checked')
 
     def test_stale_postings_hidden(self):
