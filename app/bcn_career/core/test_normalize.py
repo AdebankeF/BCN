@@ -59,7 +59,8 @@ class NormalizeSkillsTests(SimpleTestCase):
     def test_skills_in_text(self):
         text = 'Led deposit mobilization and handled STR filing to the NFIU.'
         self.assertEqual(set(skills_in_text(text)),
-                         {'Account management', 'Relationship building', 'Transaction monitoring'})
+                         {'Account management', 'Relationship building', 'Client relationship management',
+                          'Transaction monitoring'})
 
 
 class TablesMatchKnowledgeBaseTests(TestCase):
@@ -104,9 +105,12 @@ class MatchingUsesNormalizationTests(TestCase):
         self.assertNotIn('customer_success_manager', before)
         self.assertIn('customer_success_manager', after)
 
+        # Account Manager is in another sector and under 50% on skills alone,
+        # so it shows only through the title equivalence, with a boost
+        self.assertNotIn('account_manager', before)
         am = after['account_manager']
         self.assertTrue(am['title_equivalent'])
-        self.assertGreater(am['score'], before['account_manager']['score'])
+        self.assertGreater(am['score'], score_match(RO_SKILLS, am['job'])['score'])
         self.assertIn('Senior Relationship Officer', am['terminology_note'])
 
     def test_boost_respects_cert_cap(self):
