@@ -45,7 +45,7 @@ class SecurityTests(TestCase):
     def test_duplicate_email_signup_shows_error_not_crash(self):
         self.client.logout()
         r = self.client.post('/signup/', {'name': 'Ada Two', 'email': 'A@x.ca', 'city': 'Calgary',
-                                          'country': 'Canada', 'password': 'longpass123',
+                                          'country': 'Canada', 'password': 'longpass-123',
                                           'consent': 'on'})
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, 'already exists')
