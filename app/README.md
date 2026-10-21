@@ -23,6 +23,9 @@ python3 manage.py migrate && python3 manage.py seed_jobs
 python3 manage.py runserver
 ```
 
+## Title and skill equivalents
+`core/normalize.py` maps titles and skill wording common in Nigeria to the Canadian titles and skills the matcher uses. For example, a bank "Relationship Officer" matches Account Manager, Client Relations Manager and Customer Success Manager, and "deposit mobilisation" counts as account management. Results show a terminology note for these jobs. The talent-pool matcher and resume scan use the same tables. To add an equivalent, edit the tables at the top of that file and run `python3 manage.py test core.test_normalize`, which checks every entry points at a real job and skill.
+
 ## Talent Pool operations
 - **Emails** print to the terminal until `.env` sets `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` plus the Zoho login (`EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`) and `SITE_URL` (the live address, used in email links).
 - **Introductions:** Admin → Introductions → Add. Saving emails the member a yes/no link that expires after 7 days. Only opted-in members can be picked. The email names the role and city, not the company. Share a profile only when the introduction shows **Approved**.
