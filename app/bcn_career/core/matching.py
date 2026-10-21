@@ -13,15 +13,16 @@ from .normalize import normalize_skills, normalize_title
 # `manage.py rescore_reports` so members' saved results match what they'd get today.
 MATCHER_VERSION = '2026-10-21.2'
 
-# A job whose certifications are all "preferred" (not required) caps at 85%,
-# not the hard 70% used for licences like P.Eng (Banks, 2026-10-21).
+# A job whose certifications are all "preferred" (not required) caps at 85%:
+# not the hard 70% of a licence like P.Eng, and not uncapped (Banks, 2026-10-21).
+# This overrides the job's own max_score_without_cert.
 PREFERRED_CERT_CAP = 85
 
 
 def cert_cap(job):
     certs = job.missing_certifications
     if certs and all('preferred' in c.lower() for c in certs):
-        return max(job.max_score_without_cert, PREFERRED_CERT_CAP)
+        return PREFERRED_CERT_CAP
     return job.max_score_without_cert
 
 

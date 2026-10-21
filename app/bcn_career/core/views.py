@@ -156,6 +156,10 @@ def resume_view(request):
                 source='resume_upload',
                 resume_file=file,
                 extracted_skills=skills,
+                # Asked on the upload path too, so uploaders get title translation and cert checks
+                highest_credential=request.POST.get('highest_credential', '').strip(),
+                current_title=request.POST.get('current_title', '').strip(),
+                target_title=request.POST.get('target_title', '').strip(),
             )
             request.session['skill_profile_id'] = str(sp.id)
             if warning:
