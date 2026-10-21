@@ -1,61 +1,61 @@
 {# Reusable match card component. Plain words only: every term a newcomer may not know gets one line. #}
 <div class="rounded-xl border p-5 transition-all
-  {% if r.band == 'strong' %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-bcn-gold/5 border-bcn-gold/20{% endif %}">
+  {% if r.band == 'strong' %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-bcn-leaf/5 border-bcn-leaf/40{% endif %}">
 
   <div class="flex items-start justify-between mb-3">
     <div>
-      <h4 class="text-white font-semibold">{{ r.job_title }}</h4>
+      <h4 class="text-bcn-navy font-semibold">{{ r.job_title }}</h4>
       <p class="text-xs text-bcn-muted mt-0.5">{{ r.get_sector_display|default:r.sector }}</p>
     </div>
     <div class="text-right">
-      <span class="text-2xl font-bold {% if r.band == 'strong' %}text-bcn-green-light{% else %}text-bcn-gold{% endif %}">
+      <span class="text-2xl font-bold {% if r.band == 'strong' %}text-bcn-green{% else %}text-bcn-green{% endif %}">
         {{ r.score }}%
       </span>
       {% if not public and r.previous_score is not None and r.previous_score != r.score %}
-      <p class="text-[10px] text-zinc-500 mt-0.5">was {{ r.previous_score }}% before our matching fix</p>
+      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}% before our matching fix</p>
       {% endif %}
     </div>
   </div>
 
-  <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden mb-3">
+  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
     <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% elif r.score >= 60 %}score-bar-close{% else %}bg-orange-500{% endif %}"
          style="width: {{ r.score }}%"></div>
   </div>
 
   {% if not public %}
-  <p class="text-xs text-zinc-400 mb-1">
-    You showed <span class="text-white font-medium">{{ r.core_matched|length }}</span> of the
-    <span class="text-white font-medium">{{ r.total_core|default:"?" }}</span> core skills employers ask for in this role.
+  <p class="text-xs text-slate-600 mb-1">
+    You showed <span class="text-bcn-navy font-medium">{{ r.core_matched|length }}</span> of the
+    <span class="text-bcn-navy font-medium">{{ r.total_core|default:"?" }}</span> core skills employers ask for in this role.
   </p>
-  <p class="text-xs text-zinc-500 mb-3">
+  <p class="text-xs text-slate-600 mb-3">
     {% if r.tier == 1 %}You're close. Here's the one thing to sort.{% elif r.tier == 2 %}Your skills transfer. There's a structured path and a realistic timeline.{% else %}Your skills are real. Here's how Canadian employers need to see them.{% endif %}
   </p>
 
   {% if r.cert_capped %}
-  <div class="bg-purple-950/30 border border-purple-800/40 rounded-lg p-3 mb-3">
-    <p class="text-xs text-purple-200">Your score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}. Employers here screen for it, so more skills alone won't take you past this. It isn't a judgment of your experience.</p>
+  <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 mb-3">
+    <p class="text-xs text-bcn-navy">Your score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}. Employers here screen for it, so more skills alone won't take you past this. It isn't a judgment of your experience.</p>
     {% if r.missing_certifications|length > 1 %}
-    <p class="text-xs text-purple-300 mt-1.5">You only need one of these. Pick the one that fits your budget and timing.</p>
+    <p class="text-xs text-slate-700 mt-1.5">You only need one of these. Pick the one that fits your budget and timing.</p>
     {% endif %}
   </div>
   {% endif %}
 
   {% if r.terminology_note %}
-  <div class="bg-zinc-900/60 border border-zinc-700/50 rounded-lg p-3 mb-3">
-    <p class="text-xs text-zinc-400">
-      <span class="text-bcn-gold font-medium">In Canadian words: </span>{{ r.terminology_note }}
+  <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-3">
+    <p class="text-xs text-slate-600">
+      <span class="text-bcn-green font-medium">In Canadian words: </span>{{ r.terminology_note }}
     </p>
   </div>
   {% endif %}
 
   {% if r.special_warning %}
-  <div class="bg-red-950/30 border border-red-800/40 rounded-lg p-3 mb-3">
-    <p class="text-xs text-red-300">{{ r.special_warning }}</p>
+  <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-3">
+    <p class="text-xs text-red-700">{{ r.special_warning }}</p>
   </div>
   {% endif %}
 
   <details class="group">
-    <summary class="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer">
+    <summary class="flex items-center gap-1 text-xs text-slate-600 hover:text-bcn-navy transition-colors cursor-pointer">
       <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
       Why this score, your gaps, and what to do next
     </summary>
@@ -63,21 +63,21 @@
     <div class="mt-4 space-y-3 animate-fade-in">
       {% if r.matched_from %}
       <div>
-        <p class="text-xs font-medium text-bcn-green-light mb-1.5">What matched</p>
+        <p class="text-xs font-medium text-bcn-green mb-1.5">What matched</p>
         <ul class="space-y-1">
           {% for pair in r.matched_from %}
-          <li class="text-xs text-zinc-400">{{ pair.0 }} <span class="text-zinc-600">← your skill “{{ pair.1 }}”</span></li>
+          <li class="text-xs text-slate-600">{{ pair.0 }} <span class="text-slate-600">← your skill “{{ pair.1 }}”</span></li>
           {% endfor %}
         </ul>
       </div>
       {% endif %}
       {% if r.core_missing %}
       <div>
-        <p class="text-xs font-medium text-red-400 mb-0.5">Gaps that matter most</p>
-        <p class="text-[11px] text-zinc-500 mb-1.5">Core skills for this role you haven't shown yet.</p>
+        <p class="text-xs font-medium text-red-700 mb-0.5">Gaps that matter most</p>
+        <p class="text-[11px] text-slate-600 mb-1.5">Core skills for this role you haven't shown yet.</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:":3" %}
-          <span class="text-xs bg-red-950/50 border border-red-800/40 text-red-300 px-2 py-1 rounded-md">{{ s }}</span>
+          <span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
           {% endfor %}
         </div>
       </div>
@@ -85,14 +85,14 @@
 
       {% if r.core_missing|length > 3 or r.supporting_missing %}
       <div>
-        <p class="text-xs font-medium text-amber-400 mb-0.5">Nice to have</p>
-        <p class="text-[11px] text-zinc-500 mb-1.5">Helpful, but not what gets you screened out.</p>
+        <p class="text-xs font-medium text-amber-800 mb-0.5">Nice to have</p>
+        <p class="text-[11px] text-slate-600 mb-1.5">Helpful, but not what gets you screened out.</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:"3:" %}
-          <span class="text-xs bg-amber-950/50 border border-amber-800/40 text-amber-300 px-2 py-1 rounded-md">{{ s }}</span>
+          <span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
           {% endfor %}
           {% for s in r.supporting_missing %}
-          <span class="text-xs bg-amber-950/50 border border-amber-800/40 text-amber-300 px-2 py-1 rounded-md">{{ s }}</span>
+          <span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
           {% endfor %}
         </div>
       </div>
@@ -100,24 +100,24 @@
 
       {% if r.missing_certifications and not r.cert_capped %}
       <div>
-        <p class="text-xs font-medium text-purple-400 mb-1.5">Certifications employers may ask for</p>
+        <p class="text-xs font-medium text-bcn-blue mb-1.5">Certifications employers may ask for</p>
         <div class="flex flex-wrap gap-1.5">
           {% for c in r.missing_certifications %}
-          <span class="text-xs bg-purple-950/50 border border-purple-800/40 text-purple-300 px-2 py-1 rounded-md">{{ c }}</span>
+          <span class="text-xs bg-sky-50 border border-sky-200 text-bcn-blue px-2 py-1 rounded-md">{{ c }}</span>
           {% endfor %}
         </div>
       </div>
       {% endif %}
 
       {% if r.recommended_actions %}
-      <div class="bg-bcn-gold/10 border border-bcn-gold/20 rounded-lg p-3">
-        <p class="text-xs font-medium text-bcn-gold mb-1">Your next step this week</p>
-        <p class="text-xs text-zinc-300">{{ r.recommended_actions.0 }}</p>
+      <div class="bg-bcn-leaf/10 border border-bcn-leaf/40 rounded-lg p-3">
+        <p class="text-xs font-medium text-bcn-green mb-1">Your next step this week</p>
+        <p class="text-xs text-slate-700">{{ r.recommended_actions.0 }}</p>
         {% if r.recommended_actions|length > 1 %}
-        <p class="text-[11px] text-zinc-500 mt-2">After that:</p>
+        <p class="text-[11px] text-slate-600 mt-2">After that:</p>
         <ul class="space-y-1 mt-1">
           {% for action in r.recommended_actions|slice:"1:" %}
-          <li class="text-xs text-zinc-400 flex items-start gap-1.5"><span class="text-bcn-gold mt-0.5">→</span> {{ action }}</li>
+          <li class="text-xs text-slate-600 flex items-start gap-1.5"><span class="text-bcn-green mt-0.5">→</span> {{ action }}</li>
           {% endfor %}
         </ul>
         {% endif %}
