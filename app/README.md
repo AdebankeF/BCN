@@ -15,6 +15,9 @@ Rebuilt on 2026-10-18 from the OpenCode session export (every file write/edit re
 3. `python3 manage.py migrate` (talent now has 0002, which adds the shared date) (talent's migration depends only on auth, not on core's migrations).
 4. `python3 manage.py test talent`
 
+## Live server
+See `bcn_career/deploy/README.md`: a Toronto DigitalOcean Droplet with gunicorn, Caddy (automatic HTTPS), nightly backups and the scheduled jobs.
+
 ## Run locally
 ```
 pip3 install -r requirements.txt
