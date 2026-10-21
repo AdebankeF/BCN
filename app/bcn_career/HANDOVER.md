@@ -76,7 +76,7 @@ BOOKING_URL=https://calendar.app.google/your-link-here
 | 0 — Value Preview | `/` | Landing page. Shows sample results (AML Analyst 82%, Business Analyst 64%) before asking for account. User sees output first, then commits. |
 | 1 — Create Account | `/signup/` | Name, email, city, country, password, consent checkbox. Creates Django user + profile. |
 | 2 — Journey Stage | `/journey/` | Single select: Pre-arrival / Just arrived / Been here a while. |
-| 3 — Target Sector | `/sector/` | Multi-select chips across 12 sectors. Coming soon sectors are greyed out. |
+| 3 — Target Sector | `/sector/` | Multi-select chips across 13 sectors (Government & Public Sector added 2026-10-21). Coming soon sectors are greyed out. |
 | 4 — Resume Upload | `/resume/` | Two equal options: Upload (PDF/Word, max 5MB) OR answer 5 quick questions. |
 | 5 — Skills Profile | `/skills/` | Displays extracted skills as toggleable chips. User reviews before proceeding. |
 | 6 — Results | `/results/` | Strong matches (80%+) shown in green, close matches (50–79%) in gold. Expandable gap cards. Share button generates public link. |
@@ -108,7 +108,7 @@ BOOKING_URL=https://calendar.app.google/your-link-here
 
 ## 7. Knowledge Base (Job Titles)
 
-### Currently Loaded (13 job titles)
+### Currently Loaded (66 job titles as of 2026-10-21; the table below is the original 13)
 
 | Job Title | Sector | Tier | Core Skills |
 |-----------|--------|------|-------------|
@@ -221,7 +221,7 @@ bcn_career/
 │   ├── urls.py                  ← 11 URL routes
 │   ├── management/
 │   │   └── commands/
-│   │       └── seed_jobs.py     ← Seeds 13 job titles into database
+│   │       └── seed_jobs.py     ← Seeds 66 job titles into database
 │   └── migrations/
 ├── templates/
 │   ├── base.html                ← Base layout: header, logo, Tailwind CDN, BCN colours

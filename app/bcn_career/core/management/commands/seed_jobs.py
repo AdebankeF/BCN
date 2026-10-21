@@ -8,6 +8,9 @@ SOFTWARE_TITLE_NOTE = '"Software Engineer" abroad is usually posted as "Software
 FINANCIAL_ENGINEER_NOTE = ('"Financial Engineer" is rarely a job title in Canada. Financial engineering and '
                            'MFE graduates are usually hired as Quantitative Analyst, Quantitative Developer, '
                            'Model Validation Analyst or Derivatives / Structuring Analyst.')
+PUBLIC_SECTOR_NOTE = ('The federal public service gives preference to Canadian citizens in external hiring, and many '
+                      'federal roles are bilingual. Look for "English essential" postings, and apply to provincial '
+                      'and city roles too, which usually only need the right to work in Canada.')
 
 
 class Command(BaseCommand):
@@ -31,11 +34,15 @@ class Command(BaseCommand):
              'max_score_without_cert': 70},
             {'id': 'business_analyst', 'sector': 'finance', 'title': 'Business Analyst', 'tier': 3,
              'core_skills': ['Requirements gathering', 'Process documentation', 'Agile/Scrum', 'Jira', 'Stakeholder management'],
-             'supporting_skills': ['SQL basics', 'Excel', 'Report writing'],
-             'missing_certifications': ['Agile/Scrum certification'],
-             'terminology_gap': '"Systems Analyst" abroad = "Business Analyst" in Canada',
-             'recommended_actions': ['Scrum certification', 'Free Jira training (Atlassian)', 'SQL on Kaggle'],
-             'max_score_without_cert': 70},
+             'supporting_skills': ['SQL basics', 'Excel', 'Report writing', 'Business process mapping (BPMN or Visio)',
+                                   'User acceptance testing (UAT)'],
+             # Canadian bank and government BA postings list CBAP/ECBA and Scrum as assets, not musts
+             'missing_certifications': ['CBAP or CCBA or ECBA (preferred)', 'Scrum certification (preferred)'],
+             'terminology_gap': '"Systems Analyst" abroad = "Business Analyst" in Canada. BA roles in IT teams are '
+                                'often posted as "Business Systems Analyst" or "IT Business Analyst".',
+             'recommended_actions': ['IIBA ECBA (entry) or CBAP (experienced)', 'Free Jira training (Atlassian)',
+                                     'SQL on Kaggle', 'Write up one requirements-to-UAT case study from past work'],
+             'max_score_without_cert': 85},
             {'id': 'data_analyst', 'sector': 'technology', 'title': 'Data Analyst', 'tier': 3,
              'core_skills': ['SQL (advanced)', 'Power BI or Tableau', 'Domain expertise in target industry', 'Portfolio of projects'],
              'supporting_skills': ['Python', 'Excel', 'Data storytelling'],
@@ -383,6 +390,222 @@ class Command(BaseCommand):
              'recommended_actions': ['CFA Level 1', 'Canadian Securities Course (CSC)',
                                      'Bloomberg Market Concepts (free)'],
              'max_score_without_cert': 85},
+
+            # Roles common at Canadian banks, governments and cities (added 2026-10-21 after a Business
+            # Analyst got one weak match). Drawn from NOC / Job Bank profiles and public postings at the
+            # big banks, the Government of Canada, provinces and large cities; skills are paraphrased.
+            {'id': 'business_systems_analyst', 'sector': 'technology',
+             'title': 'Business Systems Analyst / IT Business Analyst', 'tier': 3,
+             'core_skills': ['Requirements gathering', 'Business process mapping (BPMN or Visio)',
+                             'User acceptance testing (UAT)', 'SQL', 'Solution design'],
+             'supporting_skills': ['Jira', 'Agile/Scrum', 'Data analysis'],
+             'missing_certifications': ['CBAP or CCBA or ECBA (preferred)'],
+             'terminology_gap': 'NOC 21221 (business systems specialists). Banks post it as "Business Systems '
+                                'Analyst"; the Government of Canada hires it in the IT group (IT-02/IT-03) as '
+                                '"IT Business Analyst".',
+             'recommended_actions': ['IIBA ECBA or CBAP', 'SQL on Kaggle',
+                                     'Show one project where you took requirements through UAT to go-live'],
+             'max_score_without_cert': 85},
+
+            {'id': 'project_manager', 'sector': 'technology', 'title': 'Project Manager', 'tier': 2,
+             'core_skills': ['Project planning', 'Budget management', 'Risk management', 'Stakeholder management',
+                             'Agile or Waterfall delivery'],
+             'supporting_skills': ['Microsoft Project or Asana', 'Change management', 'Status reporting'],
+             'missing_certifications': ['PMP (preferred)'],
+             'terminology_gap': '"Project Manager" at Canadian banks, governments and cities usually asks for '
+                                'PMP as an asset. Without Canadian experience, "Project Coordinator" is a common '
+                                'first step.',
+             'recommended_actions': ['PMP (or CAPM if you are short of PMP hours)', 'Learn MS Project or Smartsheet',
+                                     'Quantify past projects (budget, team size, timeline)'],
+             'max_score_without_cert': 85},
+
+            {'id': 'cybersecurity_analyst', 'sector': 'technology', 'title': 'Cybersecurity Analyst', 'tier': 1,
+             'core_skills': ['Security monitoring (SIEM)', 'Incident response', 'Vulnerability management',
+                             'Network security', 'Identity and access management (IAM)'],
+             'supporting_skills': ['Risk assessment', 'Scripting (Bash or Python)', 'Cloud platform (AWS/Azure/GCP)'],
+             'missing_certifications': ['CompTIA Security+ or CISSP (preferred)'],
+             'terminology_gap': '"Information Security Officer" abroad is often "Cybersecurity Analyst" or "IT '
+                                'Security Analyst" in Canada.',
+             'recommended_actions': ['CompTIA Security+', 'Free SOC labs (TryHackMe, Blue Team Labs)',
+                                     'ISC2 Certified in Cybersecurity (free entry exam)'],
+             'special_warning': 'Many government and bank security roles need a security clearance, and '
+                                'checks of years spent abroad can take several months.',
+             'max_score_without_cert': 85},
+
+            # AI roles (added 2026-10-21). Data Scientist / Machine Learning Developer is above.
+            {'id': 'ai_llm_developer', 'sector': 'technology', 'title': 'AI / LLM Application Developer', 'tier': 3,
+             'core_skills': ['Python', 'Large language models (LLMs)', 'Retrieval-augmented generation (RAG)',
+                             'Prompt engineering', 'REST APIs'],
+             'supporting_skills': ['Vector databases', 'LangChain or LlamaIndex', 'Cloud platform (AWS/Azure/GCP)'],
+             'missing_certifications': [],
+             'terminology_gap': '"AI Engineer", "GenAI Engineer" and "LLM Engineer" abroad are often posted as '
+                                '"AI Developer" or "Generative AI Developer" in Canada. ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['Build and deploy one RAG app on public data, with a write-up of how you '
+                                     'tested it', 'Learn evaluation of LLM output (accuracy, safety)',
+                                     'Cloud AI certification (e.g. Azure AI Engineer Associate)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'mlops_specialist', 'sector': 'technology',
+             'title': 'MLOps / Machine Learning Platform Specialist', 'tier': 3,
+             'core_skills': ['Python', 'Model deployment', 'Docker/Kubernetes', 'CI/CD pipelines', 'Model monitoring'],
+             'supporting_skills': ['MLflow or Kubeflow', 'Cloud platform (AWS/Azure/GCP)', 'Linux'],
+             'missing_certifications': ['Cloud ML certification (preferred)'],
+             'terminology_gap': '"MLOps Engineer" or "ML Platform Engineer" abroad. ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['Deploy a model with monitoring and a CI/CD pipeline, end to end',
+                                     'AWS Machine Learning or Azure AI Engineer certification', 'MLflow tutorials'],
+             'max_score_without_cert': 85},
+
+            {'id': 'ai_product_manager', 'sector': 'technology', 'title': 'AI Product Manager', 'tier': 2,
+             'core_skills': ['Product roadmap', 'AI/ML fundamentals', 'User research', 'Agile/Scrum', 'Product metrics'],
+             'supporting_skills': ['Stakeholder alignment', 'Responsible AI', 'Jira'],
+             'missing_certifications': [],
+             'recommended_actions': ['Ship or spec one AI feature with success metrics',
+                                     'Short AI course for product managers', 'Learn AI risk basics (NIST AI RMF)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'ai_governance_analyst', 'sector': 'finance',
+             'title': 'AI Governance / Responsible AI Analyst', 'tier': 2,
+             'core_skills': ['AI risk assessment', 'Model risk management', 'Regulatory compliance',
+                             'Policy development', 'Audit support'],
+             'supporting_skills': ['OSFI guidelines (E-23, Basel III)', 'Responsible AI', 'Report writing'],
+             'missing_certifications': ['IAPP AIGP (preferred)'],
+             'terminology_gap': 'Banks, insurers and governments hire this inside risk, compliance or model risk '
+                                'teams. Canadian banks follow OSFI Guideline E-23, which covers AI models; postings '
+                                'also cite the NIST AI RMF and the EU AI Act.',
+             'recommended_actions': ['IAPP AIGP', 'Read OSFI Guideline E-23 and the NIST AI RMF (both free)',
+                                     'Write an AI risk assessment for a public AI tool'],
+             'max_score_without_cert': 85},
+
+            # Banking
+            {'id': 'personal_banking_advisor', 'sector': 'finance',
+             'title': 'Personal Banking Advisor / Financial Services Representative', 'tier': 3,
+             'core_skills': ['Client needs assessment', 'Banking products', 'Upselling', 'Client communication',
+                             'KYC/KYB'],
+             'supporting_skills': ['CRM software', 'Cash handling', 'Issue resolution'],
+             'missing_certifications': ['Mutual fund licence (preferred; banks often sponsor it after hire)'],
+             'terminology_gap': 'A Nigerian bank "Relationship Officer" or "Customer Service Officer" is closest '
+                                'to "Personal Banking Associate / Advisor" or "Financial Services Representative" '
+                                'at a Canadian branch.',
+             'recommended_actions': ['Investment Funds in Canada (IFC) or Canadian Securities Course (CSC)',
+                                     'Learn RRSP, TFSA and FHSA basics', 'Show sales and referral numbers from past roles'],
+             'max_score_without_cert': 85},
+
+            {'id': 'financial_advisor', 'sector': 'finance', 'title': 'Financial Advisor / Planner', 'tier': 2,
+             'core_skills': ['Financial planning', 'Investment products', 'Client needs assessment',
+                             'Retirement planning (RRSP/TFSA)', 'Regulatory compliance'],
+             'supporting_skills': ['CRM software', 'Relationship building', 'Presentation skills'],
+             'missing_certifications': ['Securities or mutual fund licence (CSC or IFC)', 'CFP (preferred)'],
+             'terminology_gap': 'Selling investments in Canada needs registration with the provincial securities '
+                                'regulator, usually after the CSC or IFC course.',
+             'recommended_actions': ['Canadian Securities Course (CSC) or IFC', 'Learn RRSP, TFSA, RESP and FHSA rules',
+                                     'Start as a Personal Banking Advisor while you get licensed'],
+             'max_score_without_cert': 70},
+
+            {'id': 'credit_analyst', 'sector': 'finance', 'title': 'Credit Analyst / Credit Adjudicator', 'tier': 2,
+             'core_skills': ['Credit analysis', 'Financial statement analysis', 'Risk assessment', 'Loan underwriting',
+                             'Excel (advanced)'],
+             'supporting_skills': ['Report writing', 'Market research', 'Stakeholder communication'],
+             'missing_certifications': [],
+             'terminology_gap': 'A Nigerian bank "Credit Officer" or "Credit Analyst" maps to "Credit Analyst" or '
+                                '"Credit Adjudicator" (retail or commercial) in Canada.',
+             'recommended_actions': ['Credit analysis course (e.g. CSI or Moody\'s)', 'Excel financial modeling',
+                                     'Write up a credit memo on a public company'],
+             'max_score_without_cert': 100},
+
+            {'id': 'fraud_analyst', 'sector': 'finance', 'title': 'Fraud Analyst / Investigator', 'tier': 3,
+             'core_skills': ['Fraud detection', 'Transaction monitoring', 'Case management', 'Investigation',
+                             'Data analysis'],
+             'supporting_skills': ['Excel', 'Report writing', 'Client communication'],
+             'missing_certifications': ['CFE (preferred)'],
+             'recommended_actions': ['ACFE Certified Fraud Examiner (CFE)', 'Learn common Canadian fraud types '
+                                     '(Canadian Anti-Fraud Centre, free)', 'Excel and SQL for case analysis'],
+             'max_score_without_cert': 85},
+
+            {'id': 'operational_risk_analyst', 'sector': 'finance', 'title': 'Operational Risk Analyst', 'tier': 2,
+             'core_skills': ['Operational risk management', 'Risk and control self-assessment (RCSA)',
+                             'Control testing', 'Regulatory compliance', 'Issue management'],
+             'supporting_skills': ['Risk assessment', 'Report writing', 'Excel'],
+             'missing_certifications': ['FRM or PRM (preferred)'],
+             'terminology_gap': 'A Nigerian bank "Risk Officer" or "Internal Control Officer" doing controls work '
+                                'is closest to "Operational Risk Analyst" or "Risk and Control Analyst" in Canada.',
+             'recommended_actions': ['FRM Part I or PRM', 'Read OSFI Guideline E-21 (operational risk, free)',
+                                     'Show RCSA or control-testing results from past roles'],
+             'max_score_without_cert': 85},
+
+            {'id': 'internal_auditor', 'sector': 'finance', 'title': 'Internal Auditor', 'tier': 2,
+             'core_skills': ['Internal audit', 'Audit planning', 'Control testing', 'Risk assessment', 'Audit reporting'],
+             'supporting_skills': ['Excel', 'Data analysis', 'IFRS standards'],
+             'missing_certifications': ['CIA or CPA (preferred)'],
+             'recommended_actions': ['IIA Certified Internal Auditor (CIA)', 'CPA (ICAN members get exemptions)',
+                                     'Data analytics for audit (Excel, ACL or IDEA)'],
+             'max_score_without_cert': 85},
+
+            # Government and public sector (federal, provincial and municipal)
+            {'id': 'policy_analyst', 'sector': 'public_sector', 'title': 'Policy Analyst', 'tier': 3,
+             'core_skills': ['Policy research', 'Policy development', 'Briefing notes', 'Stakeholder consultation',
+                             'Report writing'],
+             'supporting_skills': ['Data analysis', 'Legislative interpretation', 'Project management'],
+             'missing_certifications': [],
+             'terminology_gap': 'Federal policy jobs are mostly in the EC group; provinces use titles like "Policy '
+                                'and Program Analyst"; cities post "Policy Advisor" or "Policy Coordinator".',
+             'recommended_actions': ['Write two sample briefing notes in Canadian format', 'Learn plain-language '
+                                     'writing', 'Apply to recruitment programs (e.g. federal RPL or provincial '
+                                     'internships)'],
+             'special_warning': PUBLIC_SECTOR_NOTE,
+             'max_score_without_cert': 100},
+
+            {'id': 'program_officer', 'sector': 'public_sector', 'title': 'Program Officer / Program Coordinator',
+             'tier': 3,
+             'core_skills': ['Program delivery', 'Program evaluation', 'Eligibility assessment',
+                             'Stakeholder communication', 'Documentation'],
+             'supporting_skills': ['Budget tracking', 'Report writing', 'Microsoft Office'],
+             'missing_certifications': [],
+             'terminology_gap': 'NGO "Programme Officer" or "M&E Officer" work maps to "Program Officer" (federal PM '
+                                'group), "Program Coordinator" (provinces and cities) or "Grants Officer".',
+             'recommended_actions': ['Describe past programs with numbers (budget, people served, results)',
+                                     'Learn results-based management and logic models',
+                                     'Watch federal, provincial and city job sites weekly'],
+             'special_warning': PUBLIC_SECTOR_NOTE,
+             'max_score_without_cert': 100},
+
+            {'id': 'client_services_officer', 'sector': 'public_sector',
+             'title': 'Client Services Officer (Service Canada, CRA, 311)', 'tier': 3,
+             'core_skills': ['Client communication', 'Eligibility assessment', 'Issue resolution',
+                             'Data entry accuracy', 'Confidentiality'],
+             'supporting_skills': ['Microsoft Office', 'Multitasking', 'French language'],
+             'missing_certifications': [],
+             'terminology_gap': 'Service Canada hires "Citizen Services Officers" and "Payment Services Officers" '
+                                '(PM-01), the CRA hires "Call Centre Agents", and cities hire "311 Customer Service '
+                                'Representatives". A good entry point to public service.',
+             'recommended_actions': ['Practise situational and written tests used in federal hiring',
+                                     'Show volume and accuracy from past customer service roles',
+                                     'Free French courses if you are aiming at bilingual roles'],
+             'special_warning': PUBLIC_SECTOR_NOTE,
+             'max_score_without_cert': 100},
+
+            {'id': 'procurement_officer', 'sector': 'public_sector', 'title': 'Procurement / Contracting Officer',
+             'tier': 3,
+             'core_skills': ['Procurement planning', 'RFP preparation and evaluation', 'Contract management',
+                             'Vendor management', 'Procurement policy and trade agreements'],
+             'supporting_skills': ['Negotiation', 'Excel', 'Report writing'],
+             'missing_certifications': ['SCMP (preferred)'],
+             'terminology_gap': 'Federal buyers are in the PG group ("Procurement Officer", "Contracting '
+                                'Officer"); provinces, cities, universities and banks post "Buyer" or "Procurement '
+                                'Specialist".',
+             'recommended_actions': ['Supply Chain Canada SCMP', 'Learn the Canadian Free Trade Agreement basics',
+                                     'Browse public tenders on CanadaBuys to learn the language'],
+             'max_score_without_cert': 85},
+
+            {'id': 'communications_advisor', 'sector': 'marketing', 'title': 'Communications Advisor', 'tier': 3,
+             'core_skills': ['Communications planning', 'Writing and editing', 'Media relations', 'Social media',
+                             'Stakeholder communication'],
+             'supporting_skills': ['Plain language writing', 'Issues management', 'Content creation'],
+             'missing_certifications': [],
+             'terminology_gap': '"Corporate Communications Officer" or "PR Officer" abroad = "Communications '
+                                'Advisor" or "Communications Officer" at Canadian banks, governments and cities.',
+             'recommended_actions': ['Portfolio of 3-5 writing samples (news release, web page, social posts)',
+                                     'Learn Canadian Press style', 'Plain-language writing course'],
+             'max_score_without_cert': 100},
         ]
 
         created = 0
