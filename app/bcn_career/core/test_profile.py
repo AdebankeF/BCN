@@ -15,7 +15,7 @@ class MyProfileTests(TestCase):
         self.client.force_login(self.u)
 
     def test_name_in_header_links_to_profile(self):
-        self.assertContains(self.client.get('/profile/'), 'href="/profile/" class="text-xs text-bcn-muted hover:text-white transition-colors" title="My profile">Ada</a>', html=False)
+        self.assertContains(self.client.get('/profile/'), 'href="/profile/" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap" title="My profile">Ada</a>', html=False)
 
     def test_edit_account_details_keeps_directory_settings(self):
         r = self.client.post('/profile/', {'section': 'account', 'first_name': 'Adebanke',

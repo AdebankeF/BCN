@@ -4,15 +4,15 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="text-center max-w-2xl mb-10">
-    <div class="inline-flex items-center gap-2 bg-bcn-gold/10 border border-bcn-gold/20 rounded-full px-4 py-1.5 mb-6">
+    <div class="inline-flex items-center gap-2 bg-bcn-leaf/10 border border-bcn-leaf/40 rounded-full px-4 py-1.5 mb-6">
       <span class="w-2 h-2 bg-bcn-gold rounded-full animate-pulse-gold"></span>
-      <span class="text-bcn-gold text-xs font-medium tracking-wide uppercase">Free Career Assessment</span>
+      <span class="text-bcn-green text-xs font-medium tracking-wide uppercase">Free Career Assessment</span>
     </div>
-    <h1 class="text-4xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+    <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy mb-4 leading-tight">
       See where your skills<br>
-      <span class="text-bcn-gold">stand in Canada</span>
+      <span class="text-bcn-green">stand in Canada</span>
     </h1>
-    <p class="text-lg text-zinc-400 max-w-xl mx-auto">
+    <p class="text-lg text-slate-600 max-w-xl mx-auto">
       Upload your resume and discover how your experience maps to Canadian job
       titles — plus exactly what's missing.
     </p>
@@ -21,34 +21,34 @@
   <div class="w-full max-w-lg space-y-4 mb-10">
     <div class="rounded-xl border p-5 bg-bcn-green/10 border-bcn-green/30">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-white font-semibold">AML Analyst</h3>
-        <span class="text-2xl font-bold text-bcn-green-light">82%</span>
+        <h3 class="text-bcn-navy font-semibold">AML Analyst</h3>
+        <span class="text-2xl font-bold text-bcn-green">82%</span>
       </div>
-      <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden mb-3">
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
         <div class="h-full rounded-full score-bar-strong" style="width: 82%"></div>
       </div>
-      <span class="text-sm text-zinc-400">Based on <span class="text-white font-medium">4 of 5</span> required skills matched</span>
-      <p class="text-xs text-zinc-500 mt-2">Missing: CAMS certification</p>
+      <span class="text-sm text-slate-600">Based on <span class="text-bcn-navy font-medium">4 of 5</span> required skills matched</span>
+      <p class="text-xs text-slate-600 mt-2">Missing: CAMS certification</p>
     </div>
 
-    <div class="rounded-xl border p-5 bg-amber-950/50 border-amber-800/50">
+    <div class="rounded-xl border p-5 bg-amber-50 border-amber-200">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-white font-semibold">Business Analyst</h3>
-        <span class="text-2xl font-bold text-amber-400">64%</span>
+        <h3 class="text-bcn-navy font-semibold">Business Analyst</h3>
+        <span class="text-2xl font-bold text-amber-800">64%</span>
       </div>
-      <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden mb-3">
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
         <div class="h-full rounded-full score-bar-close" style="width: 64%"></div>
       </div>
-      <span class="text-sm text-zinc-400">Based on <span class="text-white font-medium">3 of 5</span> required skills matched</span>
-      <p class="text-xs text-zinc-500 mt-2">Missing: Jira, Agile/Scrum</p>
+      <span class="text-sm text-slate-600">Based on <span class="text-bcn-navy font-medium">3 of 5</span> required skills matched</span>
+      <p class="text-xs text-slate-600 mt-2">Missing: Jira, Agile/Scrum</p>
     </div>
   </div>
 
-  <p class="text-sm text-zinc-500 mb-6 text-center max-w-md">
+  <p class="text-sm text-slate-600 mb-6 text-center max-w-md">
     Based on 5 real newcomer profiles. Your results will be personalized to your exact experience.
   </p>
 
-  <a href="{% url 'register' %}" class="group inline-flex items-center gap-2 bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-8 py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-bcn-gold/20">
+  <a href="{% url 'register' %}" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-bcn-green/20">
     Get my free report
     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
   </a>

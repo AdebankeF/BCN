@@ -8,29 +8,32 @@
   <meta name="description" content="Free AI-powered career readiness tool for Black professionals and skilled newcomers in Canada.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {# Free stand-ins for the brand fonts (Grift headings, Aktiv Grotesk Extended body) until BCN has a web licence. To switch, change this link and fontFamily below. #}
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Brand guide: green-led on white. Navy text, dark green primary, light green secondary,
+    // gold only for small accents, blue and brown sparingly.
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             bcn: {
-              gold: '#F2AF32',
-              'gold-light': '#f5c462',
-              'gold-dark': '#d99a1a',
+              navy: '#032742',
               green: '#1f7b44',
-              'green-light': '#2a9e57',
-              dark: '#032742',
-              'dark-deep': '#021c30',
-              card: '#0a3050',
-              'card-hover': '#0e3a5e',
-              border: '#144060',
-              muted: '#7A7A7A',
+              'green-dark': '#17613a',
+              leaf: '#65bc46',
+              gold: '#f2af32',
+              blue: '#0579ac',
+              brown: '#75441b',
+              bg: '#f5f7f6',
+              line: '#d9e2dd',
+              muted: '#4a5d6c',
             }
           },
           fontFamily: {
-            sans: ['Roboto', 'sans-serif'],
+            sans: ['Archivo', 'system-ui', 'sans-serif'],
+            heading: ['Outfit', 'Archivo', 'sans-serif'],
           }
         }
       }
@@ -41,31 +44,32 @@
     .animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
     @keyframes scale-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
     .animate-scale-in { animation: scale-in 0.2s ease-out forwards; }
-    @keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 rgba(242,175,50,0.3); } 50% { box-shadow: 0 0 0 8px rgba(242,175,50,0); } }
+    @keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 rgba(242,175,50,0.45); } 50% { box-shadow: 0 0 0 8px rgba(242,175,50,0); } }
     .animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-    .shimmer { background: linear-gradient(90deg, transparent 25%, rgba(242,175,50,0.08) 50%, transparent 75%); background-size: 200% 100%; animation: shimmer 2s ease-in-out infinite; }
-    .score-bar-strong { background: linear-gradient(90deg, #1f7b44, #35c965); }
-    .score-bar-close { background: linear-gradient(90deg, #d97706, #f59e0b); }
-    body { background: #032742; color: #ededed; font-family: 'Roboto', sans-serif; }
-    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #144060; border-radius: 3px; }
+    .shimmer { background: linear-gradient(90deg, transparent 25%, rgba(101,188,70,0.12) 50%, transparent 75%); background-size: 200% 100%; animation: shimmer 2s ease-in-out infinite; }
+    .score-bar-strong { background: linear-gradient(90deg, #1f7b44, #65bc46); }
+    .score-bar-close { background: linear-gradient(90deg, #e09a1c, #f2af32); }
+    body { background: #f5f7f6; color: #032742; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 105%; }
+    h1, h2, h3 { font-family: 'Outfit', 'Archivo', sans-serif; letter-spacing: -0.01em; }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c5d1cb; border-radius: 3px; }
   </style>
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-full antialiased">
-  <header class="fixed top-0 left-0 right-0 z-50 bg-bcn-dark/90 backdrop-blur-md border-b border-bcn-border/50">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-bcn-line">
     <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="https://blackcatalystnetwork.ca" class="flex items-center gap-3">
-        <img src="{% static 'images/bcn-logo.png' %}" alt="Black Catalyst Network" class="h-8 w-auto">
-        <span class="text-white font-semibold text-sm hidden sm:block">Black Catalyst Network</span>
+      <a href="https://blackcatalystnetwork.ca" class="flex items-center gap-2.5">
+        <img src="{% static 'images/bcn-logo.png' %}" alt="" class="h-8 w-auto">
+        <span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
       </a>
       <div class="flex items-center gap-4">
         {% if user.is_authenticated %}
-          <a href="{% url 'network' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Community</a>
-          <a href="{% url 'profile' %}" class="text-xs text-bcn-muted hover:text-white transition-colors" title="My profile">{{ user.first_name|default:"My profile" }}</a>
-          <a href="{% url 'logout' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Sign out</a>
+          <a href="{% url 'network' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Community</a>
+          <a href="{% url 'profile' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap" title="My profile">{{ user.first_name|default:"My profile" }}</a>
+          <a href="{% url 'logout' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Sign out</a>
         {% else %}
-          <a href="{% url 'login' %}" class="text-xs text-bcn-muted hover:text-white transition-colors">Sign in</a>
+          <a href="{% url 'login' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Sign in</a>
         {% endif %}
       </div>
     </div>
@@ -75,16 +79,16 @@
     {% if messages %}
     <div class="max-w-lg mx-auto px-6 pt-6">
       {% for message in messages %}
-      <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-3 text-bcn-green-light text-sm">{{ message }}</div>
+      <div class="bg-bcn-leaf/10 border border-bcn-leaf/40 rounded-xl p-3 text-bcn-green text-sm">{{ message }}</div>
       {% endfor %}
     </div>
     {% endif %}
     {% block progress %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="px-6 py-6 text-center text-[11px] text-zinc-500 border-t border-bcn-border/40">
+  <footer class="px-6 py-6 text-center text-[11px] text-slate-600 bg-white border-t border-bcn-line">
     BCN will never charge you for a job. If anyone asks you for money using BCN's name, it's a scam. Report it to
-    <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-gold">info@blackcatalystnetwork.ca</a>.
+    <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green underline">info@blackcatalystnetwork.ca</a>.
     <div class="mt-2">
       <a href="{% url 'privacy' %}" class="hover:underline">Privacy Policy</a> ·
       <a href="{% url 'terms' %}" class="hover:underline">Terms of Use</a>

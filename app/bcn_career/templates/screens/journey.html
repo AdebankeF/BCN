@@ -4,54 +4,54 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-lg">
-    <h2 class="text-2xl font-bold text-white mb-2 text-center">Where are you in your journey?</h2>
-    <p class="text-zinc-400 mb-8 text-center text-sm">This helps us tailor your results and recommendations.</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-2 text-center">Where are you in your journey?</h2>
+    <p class="text-slate-600 mb-8 text-center text-sm">This helps us tailor your results and recommendations.</p>
 
     <form method="post">
       {% csrf_token %}
       <div class="space-y-3">
-        <label class="flex items-center gap-4 p-4 rounded-xl border bg-bcn-card border-bcn-border hover:border-zinc-600 cursor-pointer transition-all has-[:checked]:bg-bcn-gold/10 has-[:checked]:border-bcn-gold/50">
+        <label class="flex items-center gap-4 p-4 rounded-xl border bg-white border-bcn-line hover:border-slate-400 cursor-pointer transition-all has-[:checked]:bg-bcn-leaf/10 has-[:checked]:border-bcn-green/60">
           <input type="radio" name="journey_stage" value="pre_arrival" class="sr-only peer">
-          <div class="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center peer-checked:bg-bcn-gold/20">
-            <svg class="w-5 h-5 text-zinc-400 peer-checked:text-bcn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center peer-checked:bg-bcn-leaf/20">
+            <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-white">Pre-arrival</p>
-            <p class="text-sm text-zinc-500">Still outside Canada, preparing to move</p>
+            <p class="font-semibold text-bcn-navy">Pre-arrival</p>
+            <p class="text-sm text-slate-600">Still outside Canada, preparing to move</p>
           </div>
-          <div class="w-5 h-5 rounded-full border-2 border-zinc-600 peer-checked:border-bcn-gold peer-checked:bg-bcn-gold flex items-center justify-center">
-            <div class="w-2 h-2 bg-bcn-dark rounded-full opacity-0 peer-checked:opacity-100"></div>
+          <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green flex items-center justify-center">
+            <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
           </div>
         </label>
 
-        <label class="flex items-center gap-4 p-4 rounded-xl border bg-bcn-card border-bcn-border hover:border-zinc-600 cursor-pointer transition-all has-[:checked]:bg-bcn-gold/10 has-[:checked]:border-bcn-gold/50">
+        <label class="flex items-center gap-4 p-4 rounded-xl border bg-white border-bcn-line hover:border-slate-400 cursor-pointer transition-all has-[:checked]:bg-bcn-leaf/10 has-[:checked]:border-bcn-green/60">
           <input type="radio" name="journey_stage" value="just_arrived" class="sr-only peer">
-          <div class="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center peer-checked:bg-bcn-gold/20">
-            <svg class="w-5 h-5 text-zinc-400 peer-checked:text-bcn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center peer-checked:bg-bcn-leaf/20">
+            <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-white">Just arrived</p>
-            <p class="text-sm text-zinc-500">In Canada less than 6 months</p>
+            <p class="font-semibold text-bcn-navy">Just arrived</p>
+            <p class="text-sm text-slate-600">In Canada less than 6 months</p>
           </div>
-          <div class="w-5 h-5 rounded-full border-2 border-zinc-600 peer-checked:border-bcn-gold peer-checked:bg-bcn-gold"></div>
+          <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green"></div>
         </label>
 
-        <label class="flex items-center gap-4 p-4 rounded-xl border bg-bcn-card border-bcn-border hover:border-zinc-600 cursor-pointer transition-all has-[:checked]:bg-bcn-gold/10 has-[:checked]:border-bcn-gold/50">
+        <label class="flex items-center gap-4 p-4 rounded-xl border bg-white border-bcn-line hover:border-slate-400 cursor-pointer transition-all has-[:checked]:bg-bcn-leaf/10 has-[:checked]:border-bcn-green/60">
           <input type="radio" name="journey_stage" value="been_here" class="sr-only peer">
-          <div class="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center peer-checked:bg-bcn-gold/20">
-            <svg class="w-5 h-5 text-zinc-400 peer-checked:text-bcn-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center peer-checked:bg-bcn-leaf/20">
+            <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-white">Been here a while</p>
-            <p class="text-sm text-zinc-500">In Canada 1+ years</p>
+            <p class="font-semibold text-bcn-navy">Been here a while</p>
+            <p class="text-sm text-slate-600">In Canada 1+ years</p>
           </div>
-          <div class="w-5 h-5 rounded-full border-2 border-zinc-600 peer-checked:border-bcn-gold peer-checked:bg-bcn-gold"></div>
+          <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green"></div>
         </label>
       </div>
 
       <div class="flex items-center justify-between mt-8">
-        <a href="{% url 'register' %}" class="text-zinc-500 hover:text-zinc-300 text-sm transition-colors">← Back</a>
-        <button type="submit" class="group flex items-center gap-2 bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-6 py-3 rounded-xl transition-all duration-200">
+        <a href="{% url 'register' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← Back</a>
+        <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200">
           Continue
           <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </button>
