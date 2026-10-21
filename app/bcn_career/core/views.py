@@ -93,7 +93,7 @@ def journey_view(request):
             profile = request.user.profile
             profile.journey_stage = stage
             profile.save()
-            return redirect('sector')
+            return redirect('profile' if request.GET.get('from') == 'profile' else 'sector')
     return render(request, 'screens/journey.html')
 
 
@@ -116,7 +116,7 @@ def sector_view(request):
             profile = request.user.profile
             profile.target_sectors = valid
             profile.save()
-            return redirect('resume')
+            return redirect('profile' if request.GET.get('from') == 'profile' else 'resume')
         return render(request, 'screens/sector.html', {'sectors': sectors, 'error': 'Select at least one available sector'})
 
     return render(request, 'screens/sector.html', {'sectors': sectors})
@@ -253,10 +253,13 @@ def skills_view(request):
 def results_view(request):
     """Screen 6: Results with match scores and gaps."""
     gr_id = request.session.get('gap_report_id')
-    if not gr_id:
-        return redirect('resume')
-
-    gr = get_object_or_404(GapReport, id=gr_id, user=request.user)
+    if gr_id:
+        gr = get_object_or_404(GapReport, id=gr_id, user=request.user)
+    else:
+        gr = GapReport.objects.filter(user=request.user).order_by('-created_at').first()
+        if not gr:
+            return redirect('resume')
+        request.session['gap_report_id'] = str(gr.id)
     results = gr.results
 
     strong = [r for r in results if r['band'] == 'strong']
@@ -355,10 +358,44 @@ def cta_view(request):
     })
 
 
+def _profile_context(user, **extra):
+    profile = user.profile
+    ctx = {
+        'profile': profile,
+        'latest_skills': SkillProfile.objects.filter(user=user).order_by('-created_at').first(),
+        'has_results': GapReport.objects.filter(user=user).exists(),
+        'journey_label': profile.get_journey_stage_display() if profile.journey_stage else '',
+        'sector_labels': [SECTOR_MAP.get(s, s) for s in profile.target_sectors],
+    }
+    ctx.update(extra)
+    return ctx
+
+
 @login_required
 def profile_view(request):
-    """Edit directory profile: opt in, headline, bio, LinkedIn, referrals."""
+    """My profile: account details, resume/skills, directory profile, Talent Pool."""
     profile = request.user.profile
+    if request.method == 'POST' and request.POST.get('section') == 'account':
+        user = request.user
+        first = request.POST.get('first_name', '').strip()
+        city = request.POST.get('city', '').strip()
+        country = request.POST.get('country', '').strip()
+        errors = {}
+        if not first:
+            errors['first_name'] = 'First name is required'
+        if not city:
+            errors['city'] = 'City is required'
+        if not country:
+            errors['country'] = 'Country is required'
+        if errors:
+            return render(request, 'screens/profile.html', _profile_context(user, account_errors=errors))
+        user.first_name = first
+        user.last_name = request.POST.get('last_name', '').strip()
+        user.save(update_fields=['first_name', 'last_name'])
+        profile.city = city
+        profile.country = country
+        profile.save(update_fields=['city', 'country'])
+        return render(request, 'screens/profile.html', _profile_context(user, account_saved=True))
     if request.method == 'POST':
         profile.show_in_directory = request.POST.get('show_in_directory') == 'on'
         profile.professional_headline = request.POST.get('professional_headline', '').strip()
@@ -366,11 +403,8 @@ def profile_view(request):
         profile.linkedin_url = request.POST.get('linkedin_url', '').strip()
         profile.open_to_referrals = request.POST.get('open_to_referrals') == 'on'
         profile.save()
-        return render(request, 'screens/profile.html', {
-            'profile': profile,
-            'saved': True,
-        })
-    return render(request, 'screens/profile.html', {'profile': profile})
+        return render(request, 'screens/profile.html', _profile_context(request.user, saved=True))
+    return render(request, 'screens/profile.html', _profile_context(request.user))
 
 
 @login_required
