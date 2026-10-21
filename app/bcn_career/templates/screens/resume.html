@@ -86,32 +86,32 @@
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Top 5 skills</label>
-          <input type="text" name="top_skills" placeholder="e.g. Python, SQL, Financial Reporting, Excel, Stakeholder Management"
+          <input type="text" name="top_skills" value="{{ values.top_skills }}" placeholder="e.g. Python, SQL, Financial Reporting, Excel, Stakeholder Management"
             class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-all">
           <p class="text-xs text-slate-600 mt-1">Separate with commas</p>
         </div>
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Years of experience</label>
-          <input type="number" name="years_experience" placeholder="e.g. 8"
+          <input type="number" name="years_experience" min="0" max="60" step="1" inputmode="numeric" placeholder="e.g. 8" value="{{ values.years_experience }}"
             class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-all">
         </div>
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Highest credential</label>
-          <input type="text" name="highest_credential" placeholder="e.g. ICAN, BSc Computer Science"
+          <input type="text" name="highest_credential" value="{{ values.highest_credential }}" placeholder="e.g. ICAN, BSc Computer Science"
             class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-all">
         </div>
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Current or most recent title</label>
-          <input type="text" name="current_title" placeholder="e.g. Compliance Officer"
+          <input type="text" name="current_title" value="{{ values.current_title }}" placeholder="e.g. Compliance Officer"
             class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-all">
         </div>
 
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1.5">Target title in Canada</label>
-          <input type="text" name="target_title" placeholder="e.g. AML Analyst"
+          <input type="text" name="target_title" value="{{ values.target_title }}" placeholder="e.g. AML Analyst"
             class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-all">
         </div>
 
@@ -165,5 +165,6 @@ function showUpload() {
   document.getElementById('manual-section').classList.add('hidden');
   document.getElementById('upload-section').classList.remove('hidden');
 }
+{% if show_manual %}showManual();{% endif %}
 </script>
 {% endblock %}
