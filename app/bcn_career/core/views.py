@@ -208,6 +208,7 @@ def skills_view(request):
             profile.target_sectors,
             target_title=sp.target_title,
             highest_credential=sp.highest_credential,
+            current_title=sp.current_title,
         )
 
         # Save gap report
@@ -232,6 +233,7 @@ def skills_view(request):
                 'missing_certifications': r['job'].missing_certifications,
                 'target_bump': bool(r.get('target_bump')),
                 'credential_bump': bool(r.get('credential_bump')),
+                'title_equivalent': bool(r.get('title_equivalent')),
             })
 
         gr = GapReport.objects.create(

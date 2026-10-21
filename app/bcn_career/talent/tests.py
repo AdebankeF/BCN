@@ -334,3 +334,10 @@ class MatchingTests(TestCase):
         make_member('reloc@x.ca', province='ON', relocation='yes')
         emails = sorted(p.user.email for p in candidates_for(self.role))
         self.assertEqual(emails, ['a@x.ca', 'b@x.ca', 'reloc@x.ca'])
+
+    def test_nigerian_title_fits_canadian_role(self):
+        role = EmployerRole.objects.create(company='Acme', title='Account Manager', city='Calgary')
+        for email in ('ro1@x.ca', 'ro2@x.ca'):
+            p = make_member(email, title='Relationship Officer')
+            SkillProfile.objects.filter(user=p.user).update(extracted_skills=['Cooking'])
+        self.assertEqual(len(candidates_for(role)), 2)

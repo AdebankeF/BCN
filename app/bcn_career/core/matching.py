@@ -6,6 +6,8 @@ Certification cap at 70% if required cert is missing
 
 import re
 
+from .normalize import normalize_skills, normalize_title
+
 
 def normalize_skill(skill):
     """Normalize a skill string for comparison."""
@@ -96,7 +98,7 @@ def score_match(user_skills, job):
     Score a user's skills against a job title.
     Returns a dict with score, matched/missing skills, band, and notes.
     """
-    skill_set = build_skill_set(user_skills)
+    skill_set = build_skill_set(normalize_skills(user_skills))
 
     # Score core skills
     core_matched = []
@@ -162,12 +164,24 @@ def score_match(user_skills, job):
     }
 
 
-def get_results_for_user(user_skills, target_sectors, target_title=None, highest_credential=None):
+def get_results_for_user(user_skills, target_sectors, target_title=None, highest_credential=None,
+                         current_title=None):
     """Run matching against all jobs, return sorted results.
     Shows jobs from selected sectors at 30%+, plus top matches from other sectors.
     Optionally boosts jobs that match the user's stated target title or credential.
+    Jobs that are the Canadian equivalent of the user's current or target title
+    (e.g. "Relationship Officer" -> Account Manager) show at 30%+ from any sector
+    and get a small boost plus a terminology note.
     """
     from .models import JobTitle
+
+    # Canadian equivalents of the user's own titles: job id -> note
+    equivalents = {}
+    for t in (current_title, target_title):
+        eq = normalize_title(t)
+        if eq:
+            for job_id in eq['job_ids']:
+                equivalents.setdefault(job_id, eq['note'])
 
     target_words = set()
     if target_title:
@@ -193,12 +207,14 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
     other_jobs = JobTitle.objects.exclude(sector__in=target_sectors)
     for job in other_jobs:
         result = score_match(user_skills, job)
-        if result['score'] >= 50:
+        threshold = 30 if job.id in equivalents else 50
+        if result['score'] >= threshold:
             result['from_selected_sector'] = False
             results.append(result)
 
     # Apply target-title and credential boosts (never reduce a score)
     for r in results:
+        target_boost = 0
         job_words = set()
         for w in re.sub(r'[^a-z0-9 ]', ' ', r['job'].title.lower()).split():
             if len(w) >= 3:
@@ -207,6 +223,7 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
         if overlap and r['job'].id not in cert_boost_jobs:
             max_boost = 15
             boost = min(8 + 3 * len(overlap), max_boost)
+            target_boost = boost
             r['score'] = min(100, r['score'] + boost)
             r['target_bump'] = True
             r['recomputed_band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
@@ -215,6 +232,14 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
             r['score'] = min(100, r['score'] + 5)
             r['credential_bump'] = True
             r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else r['band'])
+        if r['job'].id in equivalents:
+            # Doesn't stack past the target-title cap, and never lifts a cert-capped score
+            boost = min(10, 15 - target_boost)
+            ceiling = r['job'].max_score_without_cert if r['cert_missing'] else 100
+            r['score'] = max(r['score'], min(ceiling, r['score'] + boost))
+            r['title_equivalent'] = True
+            r['terminology_note'] = equivalents[r['job'].id]
+            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
 
     # Sort: selected sectors first, then strong > close, then by score
     results.sort(key=lambda r: (
