@@ -43,6 +43,9 @@ def extract_text_from_pdf(file_obj):
         return ''
 
 
+# Was 12, which cut a typical Business Analyst resume down to its generic skills.
+MAX_RESUME_SKILLS = 25
+
 MAX_DOCX_XML_BYTES = 10 * 1024 * 1024  # guards against zip bombs
 
 
@@ -103,15 +106,23 @@ def extract_skills(file_obj, kind='pdf'):
     text_lower = ' '.join(text.lower().split())
     lexicon = _skill_lexicon()
 
-    matched = []
+    # (position in the resume, skill): skills are kept in the order the resume mentions
+    # them, so the cap below never drops short, specific skills (SQL, Jira) in favour
+    # of long generic ones ("Stakeholder communication").
+    found = []
     for skill in lexicon:
         needle = re.sub(r'\s+', ' ', skill.lower().strip())
         # Normalize separators in the document the same way
-        if needle and re.sub(r'[/\\()]', ' ', needle) in text_lower:
-            matched.append(skill)
+        pos = text_lower.find(re.sub(r'[/\\()]', ' ', needle)) if needle else -1
+        if pos >= 0:
+            found.append((pos, skill))
 
     # Foreign phrasing the lexicon misses ("deposit mobilisation", "CBN regulations")
-    for skill in skills_in_text(text_lower):
+    for phrase_pos, skill in skills_in_text(text_lower, with_positions=True):
+        found.append((phrase_pos, skill))
+
+    matched = []
+    for _, skill in sorted(found, key=lambda x: x[0]):
         if skill not in matched:
             matched.append(skill)
 
@@ -130,4 +141,4 @@ def extract_skills(file_obj, kind='pdf'):
             "Please add your skills below so we can still match you."
         )
 
-    return cleaned[:12], True, None
+    return cleaned[:MAX_RESUME_SKILLS], True, None

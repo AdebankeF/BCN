@@ -11,7 +11,7 @@ from .normalize import normalize_skills, normalize_title
 
 # Stamped on every saved report. Bump it whenever scoring changes, then run
 # `manage.py rescore_reports` so members' saved results match what they'd get today.
-MATCHER_VERSION = '2026-10-21.3'
+MATCHER_VERSION = '2026-10-21.4'
 
 # A job whose certifications are all "preferred" (not required) caps at 85%:
 # not the hard 70% of a licence like P.Eng, and not uncapped (Banks, 2026-10-21).
@@ -254,6 +254,33 @@ def score_match(user_skills, job, highest_credential=None):
     }
 
 
+def _clean_title(text):
+    s = re.sub(r'[^a-z0-9 ]', ' ', (text or '').lower())
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _title_alternatives(title):
+    """'Financial / Accounting Analyst' -> 'financial accounting analyst', 'accounting analyst'.
+    'Mobile Developer (iOS / Android)' -> 'mobile developer'. One-word pieces are dropped,
+    so "Analyst" alone never names a job."""
+    base = re.sub(r'\([^)]*\)', ' ', title)
+    parts = [base] + re.split(r'\s*/\s*|\s+or\s+', base)
+    # 'Financial / Accounting Analyst': the head noun belongs to both sides
+    pieces = re.split(r'\s*/\s*', base)
+    if len(pieces) == 2 and ' ' not in pieces[0].strip() and ' ' in pieces[1].strip():
+        parts.append(pieces[0] + ' ' + pieces[1].split()[-1])
+    out = []
+    for p in parts:
+        c = _clean_title(p)
+        if len(c.split()) >= 2 and c not in out:
+            out.append(c)
+    return out
+
+
+def _has_phrase(haystack, phrase):
+    return re.search(r'(^| )' + re.escape(phrase) + r'( |$)', haystack) is not None
+
+
 def get_results_for_user(user_skills, target_sectors, target_title=None, highest_credential=None,
                          current_title=None):
     """Run matching against all jobs, return sorted results.
@@ -272,6 +299,16 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
         if eq:
             for job_id in eq['job_ids']:
                 equivalents.setdefault(job_id, eq['note'])
+
+    # Jobs the member's own title names outright ("Senior Business Analyst" -> Business
+    # Analyst). These show at 30%+ from any sector, like the equivalents above: before,
+    # a Business Analyst who picked Technology never saw Business Analyst (a Finance job).
+    own_titles = ' '.join(_clean_title(t) for t in (current_title, target_title) if t)
+    direct = set()
+    if own_titles:
+        for job in JobTitle.objects.all():
+            if any(_has_phrase(own_titles, alt) for alt in _title_alternatives(job.title)):
+                direct.add(job.id)
 
     target_words = set()
     if target_title:
@@ -297,7 +334,7 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
     other_jobs = JobTitle.objects.exclude(sector__in=target_sectors)
     for job in other_jobs:
         result = score_match(user_skills, job, highest_credential)
-        threshold = 30 if job.id in equivalents else 50
+        threshold = 30 if job.id in equivalents or job.id in direct else 50
         if result['score'] >= threshold:
             result['from_selected_sector'] = False
             results.append(result)
