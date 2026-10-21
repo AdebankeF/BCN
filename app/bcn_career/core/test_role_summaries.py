@@ -25,6 +25,7 @@ class RoleSummaryTests(TestCase):
     def test_summaries_are_short_and_make_no_claims(self):
         for job_id, (summary, day) in ROLE_INFO.items():
             self.assertLessEqual(len(summary.split()), 40, job_id)
+            self.assertEqual(summary.count('. '), 0, f'{job_id}: summary should be one sentence')
             self.assertLessEqual(len(day), 3, job_id)
             text = ' '.join([summary] + day).lower()
             self.assertIsNone(re.search(r'\$|\bsalary|in demand|high demand|\d+ ?%', text), job_id)
@@ -56,3 +57,10 @@ class RoleSummaryTests(TestCase):
     def test_report_email_includes_summary(self):
         u, gr = self._member_with_report('ai_trainer')
         self.assertIn('What this job is: Teaches AI systems', report_body(u, gr))
+
+    def test_admin_edit_to_summary_keeps_file_typical_day(self):
+        from .role_summaries import info_for
+        JobTitle.objects.filter(id='fraud_analyst').update(summary='Edited.', day_to_day=[])
+        info = info_for('fraud_analyst')
+        self.assertEqual(info['summary'], 'Edited.')
+        self.assertEqual(info['day_to_day'], ROLE_INFO['fraud_analyst'][1])
