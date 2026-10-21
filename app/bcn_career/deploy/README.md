@@ -34,7 +34,15 @@ How it runs:
    ssh root@IP sudo -u bcn /srv/bcn/venv/bin/python /srv/bcn/app/manage.py launch_check
    ```
    All checks should pass. Then open `https://careers.blackcatalystnetwork.ca` and run the beta-gate journey by hand.
-6. **Email (optional for the first test).** To send real introduction emails, edit `/srv/bcn/app/.env` on the server. Turn on the `EMAIL_*` lines with a Zoho app-specific password, then run `systemctl restart bcn-career`.
+6. **Email.** DigitalOcean blocks SMTP on every Droplet (support confirmed it won't lift the block), so the site sends through Zoho ZeptoMail's web API instead. Set it up like this:
+   - Create a ZeptoMail account in the Canada region and verify blackcatalystnetwork.ca. That means adding the TXT/CNAME records it shows in Namecheap → Advanced DNS. Keep the existing Zoho Mail records.
+   - Create a Mail Agent and copy its Send Mail token.
+   - Add these lines to `/srv/bcn/app/.env` on the server, then run `systemctl restart bcn-career`:
+     ```
+     ZEPTOMAIL_TOKEN=<token>
+     ZEPTOMAIL_API_URL=https://api.zeptomail.ca/v1.1/email
+     ```
+   Until then, emails only print to the server log (`journalctl -u bcn-career`).
 
 ## Updating later
 Copy the new code with the same `rsync` command, then run:
