@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Terms of Use | BCN Career Assessment{% endblock %}
+{% block extra_head %}{% include "components/legal_styles.html" %}{% endblock %}
+
+{% block content %}
+<article class="legal max-w-2xl mx-auto px-6 py-10">
+  <h1>Terms of Use</h1>
+  <p class="updated">Last updated: {{ updated }}</p>
+
+  <h2>Who this agreement is with</h2>
+  <p>These terms are an agreement between you and <strong>Black Catalyst Network Inc.</strong> ("BCN", "we"). By creating an account, you agree to them and to our <a href="{% url 'privacy' %}">Privacy Policy</a>.</p>
+
+  <h2>Your account</h2>
+  <ul>
+    <li>You must be 18 or older.</li>
+    <li>Give true information about yourself.</li>
+    <li>Keep one account only.</li>
+    <li>Keep your password private. You're responsible for what happens under your account.</li>
+  </ul>
+
+  <h2>What your results are, and aren't</h2>
+  <p>Your results are automated estimates. They're not a promise of a job, an interview or a salary.</p>
+  <p>Nothing in the app is immigration, legal or financial advice. For those, speak to a licensed professional.</p>
+
+  <h2>Job postings</h2>
+  <p>Job postings come from employers BCN has checked, but BCN isn't the employer. Confirm the role with the employer before you apply.</p>
+
+  <h2>Candidates never pay</h2>
+  <p>The app is free, and candidates never pay for a job. If anyone asks you for money for a job using BCN's name, it's a scam. Please report it to <a href="mailto:info@blackcatalystnetwork.ca">info@blackcatalystnetwork.ca</a>.</p>
+
+  <h2>Employment Accelerator</h2>
+  <p>The Employment Accelerator is optional. It has its own price and terms, which you'll see before you sign up, and it doesn't guarantee a job.</p>
+
+  <h2>Talent Pool</h2>
+  <p>The Talent Pool is optional. We ask you about each role separately, and nothing is shared with an employer unless you say yes to that role. We don't guarantee any matches or introductions. You can leave at any time.</p>
+
+  <h2>Community directory</h2>
+  <p><strong>Community referrals, no vouching, no guarantees.</strong></p>
+  <p>If you use the directory:</p>
+  <ul>
+    <li>Be respectful.</li>
+    <li>No spam, sales pitches or paid "job offers".</li>
+    <li>Don't collect other members' information.</li>
+    <li>Don't pretend to be someone else.</li>
+  </ul>
+  <p>BCN may remove content or suspend accounts that break these rules.</p>
+
+  <h2>Your resume</h2>
+  <p>You keep ownership of your resume. You give BCN permission to process it so the app can work for you, for example to find your skills and produce your report.</p>
+
+  <h2>Ending your account</h2>
+  <p>You can delete your account at any time from your profile page. BCN may suspend accounts that break these terms.</p>
+
+  <h2>Limits on our responsibility</h2>
+  <p>The app is provided "as is". To the extent the law allows, BCN isn't responsible for:</p>
+  <ul>
+    <li>decisions you make based on your results;</li>
+    <li>the actions of employers or other members;</li>
+    <li>indirect losses.</li>
+  </ul>
+
+  <h2>Law and contact</h2>
+  <p>These terms are governed by the laws of Alberta and the federal laws of Canada that apply there.</p>
+  <p>Questions? Contact Black Catalyst Network Inc., 600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246, <a href="mailto:info@blackcatalystnetwork.ca">info@blackcatalystnetwork.ca</a>.</p>
+</article>
+{% endblock %}
