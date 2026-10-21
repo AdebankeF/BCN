@@ -14,6 +14,7 @@ urlpatterns = [
     path('cta/', views.cta_view, name='cta'),
     path('profile/', views.profile_view, name='profile'),
     path('profile/resume/', views.my_resume_view, name='my_resume'),
+    path('profile/delete/', views.delete_account_view, name='delete_account'),
     path('network/', views.network_view, name='network'),
     path('network/<int:user_id>/', views.member_view, name='member'),
     path('network/connect/<int:user_id>/', views.connect_view, name='connect'),

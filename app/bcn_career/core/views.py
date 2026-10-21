@@ -21,8 +21,9 @@ from .models import (
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
-from .resume_parser import extract_skills
+from .resume_parser import extract_skills, sniff_type
 from . import throttle
+from .accounts import delete_member
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -162,12 +163,19 @@ def resume_view(request):
                 return render(request, 'screens/resume.html', {'error': 'Please select a file'})
             if file.size > 5 * 1024 * 1024:
                 return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
-            allowed = ['application/pdf', 'application/msword',
-                       'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
-            if file.content_type not in allowed:
-                return render(request, 'screens/resume.html', {'error': 'Please upload a PDF or Word document'})
+            # Check the file's real type from its contents; the browser's label can't be trusted
+            kind = sniff_type(file)
+            if kind == 'doc':
+                return render(request, 'screens/resume.html', {'error': (
+                    "This is an older Word file (.doc), which we can't read. In Word or Google Docs, "
+                    "choose Save As or Download and pick .docx or PDF, then upload that. "
+                    "Or answer 5 quick questions instead.")})
+            if kind not in ('pdf', 'docx'):
+                return render(request, 'screens/resume.html', {'error': (
+                    "This file isn't a PDF or Word (.docx) document, so we can't read it. "
+                    "Please upload a PDF or .docx, or answer 5 quick questions instead.")})
 
-            skills, parsed_ok, warning = extract_skills(file)
+            skills, parsed_ok, warning = extract_skills(file, kind)
             sp = SkillProfile.objects.create(
                 user=request.user,
                 source='resume_upload',
@@ -401,6 +409,19 @@ def profile_view(request):
         profile.save()
         return render(request, 'screens/profile.html', _profile_context(request.user, saved=True))
     return render(request, 'screens/profile.html', _profile_context(request.user))
+
+
+@login_required
+@require_POST
+def delete_account_view(request):
+    """Delete the member's account and data, after they confirm with their password."""
+    if not request.user.check_password(request.POST.get('password', '')):
+        return render(request, 'screens/profile.html', _profile_context(
+            request.user, delete_error="That password isn't right, so nothing was deleted."))
+    user = request.user
+    logout(request)
+    delete_member(user)
+    return render(request, 'screens/account_deleted.html')
 
 
 @login_required

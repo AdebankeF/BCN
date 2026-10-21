@@ -96,6 +96,10 @@ LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/resume/'
 LOGOUT_REDIRECT_URL = '/'
 
+# Resumes are deleted 6 months after a member's last activity (Banks, 2026-10-21).
+# Run `manage.py purge_old_resumes` daily.
+RESUME_RETENTION_DAYS = 183
+
 # File upload limits
 FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024

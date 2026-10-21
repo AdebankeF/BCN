@@ -105,7 +105,7 @@ class JobTitle(models.Model):
 def resume_path(instance, filename):
     """Random file name, so a resume's location can't be guessed from the member's name."""
     ext = filename.rsplit('.', 1)[-1].lower() if '.' in filename else ''
-    return f"resumes/{uuid.uuid4().hex}{'.' + ext if ext in ('pdf', 'doc', 'docx') else ''}"
+    return f"resumes/{uuid.uuid4().hex}{'.' + ext if ext in ('pdf', 'docx') else ''}"
 
 
 class SkillProfile(models.Model):
@@ -195,7 +195,8 @@ class Transaction(models.Model):
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    # Kept after account deletion (tax records) but unlinked from the person
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     stripe_session_id = models.CharField(max_length=200, blank=True)
     amount_cad = models.IntegerField(default=20000)  # cents
     currency = models.CharField(max_length=3, default='cad')

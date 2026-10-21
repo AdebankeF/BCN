@@ -62,9 +62,9 @@ class IntroductionAdmin(admin.ModelAdmin):
     actions = [mark_shared]
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
-        # Only opted-in members can be asked about a role.
+        # Only members with current consent and work authorization can be asked about a role.
         if db_field.name == 'talent':
-            kwargs['queryset'] = TalentProfile.objects.filter(opted_in=True).select_related('user')
+            kwargs['queryset'] = Introduction.eligible_talent().select_related('user')
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     def save_model(self, request, obj, form, change):

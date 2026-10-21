@@ -51,3 +51,16 @@ Run these where the app actually serves members, with that copy's own `.env`:
 4. `python3 manage.py launch_check` prints PASS or FAIL with evidence for each check, and exits with 1 if anything fails. Keep the output as the record.
 
 Members download only their own resume, from their profile page (`/profile/resume/`). Nothing under `/media/` is served.
+
+## Phases 1–2 (2026-10-21, not merged until Phase 0 passes)
+
+- **Matcher version:** every saved report records `matcher_version`. After a scoring change, bump `MATCHER_VERSION` in `core/matching.py` and run `python3 manage.py rescore_reports`. It re-runs every older report, keeps each old score as `previous_score`, and shows the member a note explaining why their scores moved.
+- **Boosts need evidence:** the target-title boost (up to 15) and the Canadian-title boost (up to 10) scale with the share of the job's core skills the member has shown. No core skill shown means no boost.
+- **Preferred certs:** a job whose certifications are all "(preferred)" caps at 85%, overriding its own max_score_without_cert.
+- **Jobs:** only "Employer verified by BCN" employers with logged notes and a verified date, and only postings from the last 30 days.
+- **Logins:** 5 failed attempts per email (20 per IP address) lock sign-in for 15 minutes. Passwords need 10+ characters and can't be common, all digits, or close to the member's name or email.
+- **/api/jobs/** is for signed-in members only, 20 searches a minute.
+- **Delete my account** (profile page, password required) deletes everything, including resume files on disk. Payment records stay but are unlinked from the person.
+- **Resume retention:** run `python3 manage.py purge_old_resumes` daily. It deletes resume files 6 months after a member's last activity and keeps their skills.
+- **Introductions** can only be created for members in the pool who have reconfirmed within 90 days and said yes to work authorization.
+- **Uploads** are checked by their real contents: PDF and .docx are read, and old .doc files get a clear "save as .docx or PDF" message.
