@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import re
 import secrets
@@ -6,7 +7,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.http import JsonResponse
+from django.http import FileResponse, Http404, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -412,6 +413,17 @@ def profile_view(request):
         profile.save()
         return render(request, 'screens/profile.html', _profile_context(request.user, saved=True))
     return render(request, 'screens/profile.html', _profile_context(request.user))
+
+
+@login_required
+def my_resume_view(request):
+    """A member downloads their own latest resume. No one else can: there is no public URL."""
+    sp = (SkillProfile.objects.filter(user=request.user).exclude(resume_file='')
+          .exclude(resume_file=None).order_by('-created_at').first())
+    if not sp or not sp.resume_file.storage.exists(sp.resume_file.name):
+        raise Http404
+    return FileResponse(sp.resume_file.open('rb'), as_attachment=True,
+                        filename=f'my-resume{os.path.splitext(sp.resume_file.name)[1]}')
 
 
 @login_required

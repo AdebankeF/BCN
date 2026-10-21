@@ -40,3 +40,14 @@ python3 manage.py runserver
 - **Security defaults (2026-10-21):** DEBUG is now off unless `.env` says `DJANGO_DEBUG=True` (your Mac's `.env` already does). With DEBUG off, the app refuses to start without a real `DJANGO_SECRET_KEY`, and only serves the hosts in `DJANGO_ALLOWED_HOSTS`. Uploaded resumes get random file names and are never served over the web. On the Mac, run `python3 manage.py makemigrations core` rather than copying `core/migrations/0004_resume_random_names.py`.
 - **Talent Pool hardening:** the "Leave the Talent Pool" link in emails never expires (CASL). Answering an introduction and "Mark as shared" re-check the request's state in the database at that moment. The CSV export skips members who haven't reconfirmed in 90 days.
 - **Skill matching is strict (Banks, 2026-10-21):** a required skill counts only when one of the member's own skills covers its distinctive words (all of them for a 1–2 word skill, 2/3 for longer ones). Generic words like management, communication, analysis, service, software, systems and data never count on their own, and words from two different skills are never combined. "A or B", "A/B" and bracketed tools are alternatives, so "ServiceNow" matches "Ticketing systems (ServiceNow or Zendesk)". The gap card's "What matched" list shows which of the member's skills each match came from. Edit `GENERIC_WORDS` in `core/matching.py` to tune it.
+
+## Phase 0 runbook (before any new member uses the app)
+
+Run these where the app actually serves members, with that copy's own `.env`:
+
+1. Update the code to `main`, then run `python3 manage.py migrate` (on the Mac, `makemigrations core` first; see above).
+2. Put a new secret key in `.env` (`python3 -c "import secrets; print(secrets.token_urlsafe(50))"`), set `DJANGO_DEBUG=False`, and set `DJANGO_ALLOWED_HOSTS` to the real domain. Change every admin password with `python3 manage.py changepassword <name>`.
+3. `python3 manage.py launch_fixups` shows what would change. `python3 manage.py launch_fixups --apply` then turns off every share link made before the fix, gives old resumes random names, deletes orphaned resume files, and clears unsafe profile links.
+4. `python3 manage.py launch_check` prints PASS or FAIL with evidence for each check, and exits with 1 if anything fails. Keep the output as the record.
+
+Members download only their own resume, from their profile page (`/profile/resume/`). Nothing under `/media/` is served.
