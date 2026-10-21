@@ -158,6 +158,32 @@
       {% endwith %}
     </div>
 
+    <div class="mt-10 pt-8 border-t border-bcn-border" id="newsletter">
+      <h2 class="text-lg font-bold text-white mb-1">BCN newsletter</h2>
+      {% if newsletter_saved %}
+      <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-3 my-3">
+        <p class="text-bcn-green-light text-sm">{% if newsletter_subscribed %}You're subscribed to the BCN newsletter.{% else %}You're unsubscribed from the BCN newsletter.{% endif %}</p>
+      </div>
+      {% endif %}
+      <p class="text-zinc-400 text-sm mb-4">
+        {% if newsletter_subscribed %}You get the BCN newsletter with career tips, events and opportunities.
+        {% else %}You don't get the BCN newsletter.{% endif %}
+      </p>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="section" value="newsletter">
+        {% if newsletter_subscribed %}
+        <button type="submit" class="bg-bcn-card border border-bcn-border hover:border-bcn-gold/40 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-colors">Unsubscribe from the newsletter</button>
+        {% else %}
+        <label class="flex items-start gap-2.5 mb-4 cursor-pointer">
+          <input type="checkbox" name="newsletter" class="mt-0.5 w-4 h-4 accent-[#F2AF32] flex-shrink-0">
+          <span class="text-sm text-zinc-400">{{ newsletter_text }}</span>
+        </label>
+        <button type="submit" class="bg-bcn-card border border-bcn-border hover:border-bcn-gold/40 text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-colors">Save newsletter choice</button>
+        {% endif %}
+      </form>
+    </div>
+
     <div class="mt-10 pt-8 border-t border-bcn-border" id="delete">
       <h2 class="text-lg font-bold text-white mb-1">Delete my account</h2>
       <p class="text-zinc-400 text-sm mb-4">This permanently deletes your account, profile, skills, uploaded resumes, results, share links, Talent Pool answers and connections. It can't be undone. If you paid for a service, we keep the payment record for tax law, but it no longer shows who you are.</p>

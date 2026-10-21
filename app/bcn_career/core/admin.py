@@ -1,8 +1,11 @@
+import csv
+
 from django.contrib import admin
+from django.http import HttpResponse
 from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
-    MemberConnection, VerifiedEmployer,
+    MemberConnection, VerifiedEmployer, NewsletterSubscriber,
 )
 
 
@@ -72,3 +75,36 @@ class VerifiedEmployerAdmin(admin.ModelAdmin):
     list_display = ['name', 'status', 'website', 'directory_url', 'verified_at']
     list_filter = ['status', 'verified_at']
     search_fields = ['name', 'website', 'notes']
+
+
+@admin.action(description='Export selected to CSV (with consent records)')
+def export_newsletter_csv(modeladmin, request, queryset):
+    resp = HttpResponse(content_type='text/csv')
+    resp['Content-Disposition'] = 'attachment; filename=newsletter_subscribers.csv'
+    w = csv.writer(resp)
+    w.writerow(['email', 'first_name', 'consented_at', 'consent_text', 'source',
+                'unsubscribed', 'unsubscribed_at'])
+    for s in queryset.select_related('user'):
+        w.writerow([s.email, s.user.first_name, s.consented_at.isoformat(), s.consent_text,
+                    s.source, 'yes' if s.unsubscribed_at else 'no',
+                    s.unsubscribed_at.isoformat() if s.unsubscribed_at else ''])
+    return resp
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    """Consent records are proof under CASL, so nobody edits them by hand."""
+    list_display = ['email', 'first_name', 'consented_at', 'source', 'unsubscribed_at']
+    list_filter = ['source', ('unsubscribed_at', admin.EmptyFieldListFilter)]
+    search_fields = ['email', 'user__first_name']
+    actions = [export_newsletter_csv]
+
+    @admin.display(description='First name')
+    def first_name(self, obj):
+        return obj.user.first_name
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False

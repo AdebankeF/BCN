@@ -239,3 +239,28 @@ class VerifiedEmployer(models.Model):
 
     def __str__(self):
         return f"{self.name} ({self.get_status_display()})"
+
+
+NEWSLETTER_CONSENT_TEXT = ("Yes, send me the BCN newsletter with career tips, events and "
+                           "opportunities. I can unsubscribe at any time.")
+
+
+class NewsletterSubscriber(models.Model):
+    """CASL consent record for the BCN newsletter. BCN has no newsletter tool yet,
+    so the list lives here and is exported to CSV from admin (Banks, 2026-10-21)."""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='newsletter')
+    email = models.EmailField(help_text="Email the member agreed with")
+    consented_at = models.DateTimeField()
+    consent_text = models.TextField(help_text="The exact checkbox wording the member ticked")
+    source = models.CharField(max_length=100, help_text="Where the member agreed")
+    unsubscribed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-consented_at']
+
+    @property
+    def is_subscribed(self):
+        return self.unsubscribed_at is None
+
+    def __str__(self):
+        return f"{self.email} ({'subscribed' if self.is_subscribed else 'unsubscribed'})"

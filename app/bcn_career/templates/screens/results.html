@@ -74,6 +74,21 @@
     {% endif %}
 
     <div class="mt-10 space-y-4">
+      <form method="post" action="{% url 'email_report' %}" class="bg-bcn-card border border-bcn-border rounded-xl p-5" id="email-report">
+        {% csrf_token %}
+        <h3 class="text-sm font-semibold text-white mb-1">Email me my report</h3>
+        <p class="text-xs text-zinc-500 mb-3">We'll send your matches, scores, main gaps and next steps to {{ user.email }}. Your resume is never attached.</p>
+        {% if newsletter_subscribed %}
+        <p class="text-xs text-zinc-500 mb-3">You get the BCN newsletter. You can unsubscribe on your <a href="{% url 'profile' %}#newsletter" class="text-bcn-gold hover:underline">profile page</a>.</p>
+        {% else %}
+        <label class="flex items-start gap-2.5 mb-3 cursor-pointer">
+          <input type="checkbox" name="newsletter" class="mt-0.5 w-4 h-4 accent-[#F2AF32] flex-shrink-0">
+          <span class="text-xs text-zinc-400">{{ newsletter_text }}</span>
+        </label>
+        {% endif %}
+        <button type="submit" class="bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm">Email me my report</button>
+      </form>
+
       <div>
         <div class="flex items-center gap-4">
           <button onclick="copyShare()" class="flex items-center gap-2 text-bcn-gold hover:text-bcn-gold-light text-sm font-medium transition-colors" id="share-btn">
