@@ -7,7 +7,7 @@ Rebuilt on 2026-10-18 from the OpenCode session export (every file write/edit re
 - `.env`, `db.sqlite3` and `media/` are not here (secrets and member data).
 - `manage.py`, `wsgi.py`, `asgi.py`, `core/apps.py` and `core/migrations/0001_initial.py` were regenerated. **Keep the Mac's own `core/migrations/`.** Don't copy this repo's core migrations over them.
 - The logo is `brand/BCN_logo_wide.png`.
-- Every rebuilt file matches the byte size of the Mac copy in the 2026-10-09 review zip. The one file missing is `templates/screens/share.html` (the public share page at `/results/<token>/`). A sub-agent wrote it, and the export doesn't include sub-agent edits. Copy it from the Mac, or that page will error.
+- Every rebuilt file matches the byte size of the Mac copy in the 2026-10-09 review zip. `templates/screens/share.html` (the public share page at `/results/<token>/`) was missing from the export; Banks uploaded it from the Mac on 2026-10-21.
 
 ## Adding the Talent Pool to the Mac copy
 1. Copy the `talent/` folder into the project.
