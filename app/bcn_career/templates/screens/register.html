@@ -49,8 +49,8 @@
       <label class="flex items-start gap-3 cursor-pointer">
         <input type="checkbox" name="consent" value="1" class="mt-1 rounded border-zinc-600 bg-bcn-card text-bcn-gold focus:ring-bcn-gold/30">
         <span class="text-sm text-zinc-400 leading-relaxed">
-          I agree to the <a href="#" class="text-bcn-gold hover:underline">Privacy Policy</a> and
-          <a href="#" class="text-bcn-gold hover:underline">Terms of Use</a>.
+          I agree to the <a href="{% url 'privacy' %}" target="_blank" rel="noopener" class="text-bcn-gold hover:underline">Privacy Policy</a> and
+          <a href="{% url 'terms' %}" target="_blank" rel="noopener" class="text-bcn-gold hover:underline">Terms of Use</a>.
           I understand my resume data will be processed to generate my career report.
         </span>
       </label>

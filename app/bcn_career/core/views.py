@@ -32,6 +32,20 @@ SAFE_URL_RE = re.compile(r'^https?://[^\s<>"\']+$', re.IGNORECASE)
 SECTOR_MAP = dict(SECTOR_CHOICES)
 
 
+# Shown as "Last updated" on both legal pages. Change it whenever either page changes.
+LEGAL_UPDATED = 'October 21, 2026'
+
+
+def privacy_view(request):
+    """Privacy Policy. Public: people read it before they sign up."""
+    return render(request, 'screens/privacy.html', {'updated': LEGAL_UPDATED})
+
+
+def terms_view(request):
+    """Terms of Use. Public: people read it before they sign up."""
+    return render(request, 'screens/terms.html', {'updated': LEGAL_UPDATED})
+
+
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
     return render(request, 'screens/landing.html')
