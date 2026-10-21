@@ -24,3 +24,37 @@ class DisplayFixTests(SimpleTestCase):
 class LandingTests(TestCase):
     def test_no_unconfirmed_profile_count(self):
         self.assertNotContains(self.client.get('/'), 'real newcomer profiles')
+
+
+class TypoSweepTests(SimpleTestCase):
+    """Whole-app typo sweep (Banks, 2026-10-21)."""
+
+    def test_skill_counts_pluralize(self):
+        skills = open('templates/screens/skills.html').read()
+        self.assertIn('skill{{ skills|length|pluralize }}', skills)
+        self.assertIn('Tap any skill to remove it', skills)
+        self.assertNotIn('Untap', skills)
+        self.assertIn('skill{{ total_skills|pluralize }}', open('templates/screens/results.html').read())
+        self.assertIn('year{{ summary.years|pluralize }}', open('talent/templates/talent/opt_in.html').read())
+
+    def test_canadian_licence_spelling_in_role_data(self):
+        for path in ('core/management/commands/seed_jobs.py', 'core/views.py'):
+            src = open(path).read()
+            self.assertNotIn(' license', src.replace('licensed', ''), path)
+            self.assertNotIn("' provincial", src, path)
+
+    def test_no_known_typos(self):
+        import pathlib
+        for p in list(pathlib.Path('templates').rglob('*.*')) + list(pathlib.Path('talent/templates').rglob('*.*')) \
+                + [pathlib.Path('core/resume_parser.py'), pathlib.Path('talent/emails.py')]:
+            text = p.read_text()
+            for typo in ('matchs', 'recognise', 'short path to closure'):
+                self.assertNotIn(typo, text, f'{typo} in {p}')
+
+    def test_intro_email_article(self):
+        from talent.emails import _a_or_an
+        self.assertEqual(_a_or_an('Office Administrator'), 'an')
+        self.assertEqual(_a_or_an('AML Analyst'), 'an')
+        self.assertEqual(_a_or_an('HR Coordinator'), 'an')
+        self.assertEqual(_a_or_an('Bookkeeper'), 'a')
+        self.assertEqual(_a_or_an('Project Coordinator'), 'a')

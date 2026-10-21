@@ -21,13 +21,13 @@
         <svg class="w-5 h-5 text-bcn-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
         <div>
           <p class="text-bcn-green font-medium">Your experience is real.</p>
-          <p class="text-bcn-green text-sm mt-0.5">We've identified {{ skills|length }} skills{% if source_label %} from {{ source_label }}{% endif %}. Review and remove anything that doesn't apply.</p>
+          <p class="text-bcn-green text-sm mt-0.5">We've identified {{ skills|length }} skill{{ skills|length|pluralize }}{% if source_label %} from {{ source_label }}{% endif %}. Review and remove anything that doesn't apply.</p>
         </div>
       </div>
     </div>
 
     <h2 class="text-2xl font-bold text-bcn-navy mb-2">Your skills profile</h2>
-    <p class="text-slate-600 mb-6 text-sm">Untap any skill to remove it before we run the match.</p>
+    <p class="text-slate-600 mb-6 text-sm">Tap any skill to remove it before we run the match.</p>
 
     <form method="post">
       {% csrf_token %}

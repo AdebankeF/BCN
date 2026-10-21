@@ -26,7 +26,7 @@
     <div class="bg-white border border-bcn-line rounded-xl p-5 mb-6 text-sm space-y-1.5">
       <p><span class="text-slate-600">Profession:</span> <span class="text-bcn-navy">{{ summary.profession }}</span></p>
       <p><span class="text-slate-600">Top skills:</span> <span class="text-bcn-navy">{{ summary.skills|join:", " }}</span></p>
-      {% if summary.years is not None %}<p><span class="text-slate-600">Experience:</span> <span class="text-bcn-navy">{{ summary.years }} years</span></p>{% endif %}
+      {% if summary.years is not None %}<p><span class="text-slate-600">Experience:</span> <span class="text-bcn-navy">{{ summary.years }} year{{ summary.years|pluralize }}</span></p>{% endif %}
       <a href="{% url 'resume' %}" class="inline-block text-xs text-bcn-green hover:text-bcn-green-dark pt-1">Something wrong? Edit</a>
     </div>
     {% endif %}
