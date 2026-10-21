@@ -1,6 +1,7 @@
 import csv
 
 from django.contrib import admin, messages
+from django.db import models
 from django.http import HttpResponse
 
 from .emails import send_introduction_request
@@ -40,6 +41,7 @@ class EmployerRoleAdmin(admin.ModelAdmin):
     list_display = ['title', 'company', 'city', 'province', 'created_at']
     list_filter = ['province']
     search_fields = ['title', 'company']
+    formfield_overrides = {models.URLField: {'assume_scheme': 'https'}}
 
 
 @admin.action(description='Mark as shared with employer (approved only)')

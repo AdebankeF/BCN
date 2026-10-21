@@ -313,7 +313,7 @@ This was created for the earlier Node.js version but the schema translates direc
 
 | Layer | Tool | Cost |
 |-------|------|------|
-| Framework | Django 4.2 (Python) | Free |
+| Framework | Django 5.2 LTS (Python 3.10+) | Free |
 | Database (dev) | SQLite | Free |
 | Database (prod) | Supabase or PostgreSQL | Free tier |
 | Frontend | Django templates + Tailwind CDN | Free |
