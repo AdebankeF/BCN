@@ -124,8 +124,12 @@ BOOKING_URL = config('BOOKING_URL', default='#')
 # Absolute links in emails (Talent Pool introductions and check-ins)
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
 
-# Email: prints to the terminal until SMTP (Zoho) is set in .env
-EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.console.EmailBackend')
+# Email: prints to the terminal until ZeptoMail is set in .env. DigitalOcean blocks
+# SMTP on Droplets, so the live site sends through ZeptoMail's web API instead.
+ZEPTOMAIL_TOKEN = config('ZEPTOMAIL_TOKEN', default='')
+ZEPTOMAIL_API_URL = config('ZEPTOMAIL_API_URL', default='https://api.zeptomail.com/v1.1/email')
+EMAIL_BACKEND = config('EMAIL_BACKEND', default='core.email_backend.ZeptoMailBackend' if ZEPTOMAIL_TOKEN
+                       else 'django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.zoho.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
