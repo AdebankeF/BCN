@@ -7,8 +7,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.http import FileResponse, Http404, JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
@@ -21,6 +22,7 @@ from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
 from .resume_parser import extract_skills
+from . import throttle
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -53,8 +55,11 @@ def register_view(request):
             errors['city'] = 'City is required'
         if not country:
             errors['country'] = 'Country is required'
-        if len(password) < 8:
-            errors['password'] = 'Password must be at least 8 characters'
+        try:
+            validate_password(password, user=User(username=email, email=email,
+                                                  first_name=name.split()[0] if name else ''))
+        except ValidationError as e:
+            errors['password'] = ' '.join(e.messages)
         if not consent:
             errors['consent'] = 'You must agree to the Privacy Policy and Terms'
 
@@ -78,14 +83,26 @@ def register_view(request):
     return render(request, 'screens/register.html')
 
 
+LOGIN_MAX_FAILURES = 5          # per email, and per IP address (x4)
+LOGIN_LOCKOUT_SECONDS = 15 * 60
+
+
 def login_view(request):
     if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
+        email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
+        ip = throttle.client_ip(request)
+        if (throttle.is_limited('login-email', email, LOGIN_MAX_FAILURES)
+                or throttle.is_limited('login-ip', ip, LOGIN_MAX_FAILURES * 4)):
+            return render(request, 'screens/login.html', {
+                'error': 'Too many attempts. Please wait 15 minutes and try again.'}, status=429)
         user = authenticate(request, username=email, password=password)
         if user:
+            throttle.reset('login-email', email)
             login(request, user)
             return redirect('resume')
+        throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
+        throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
     return render(request, 'screens/login.html')
 
@@ -524,12 +541,19 @@ def share_view(request, token):
     })
 
 
-@csrf_exempt
+API_JOBS_PER_MINUTE = 20
+
+
 def api_search_jobs(request):
-    """JSON API: GET /api/jobs/?q=nurse&loc=Calgary&max=10"""
+    """JSON API for signed-in members: GET /api/jobs/?q=nurse&loc=Calgary&max=10"""
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Sign in to search jobs'}, status=401)
+    if throttle.hit('api-jobs', request.user.pk, 60) > API_JOBS_PER_MINUTE:
+        return JsonResponse({'error': 'Too many searches. Try again in a minute.'}, status=429)
     keyword = request.GET.get('q', '').strip()
     location = request.GET.get('loc', '').strip()
-    max_results = min(int(request.GET.get('max', 10)), 20)
+    max_param = request.GET.get('max', '10')
+    max_results = min(int(max_param), 20) if max_param.isdigit() else 10
 
     if not keyword:
         return JsonResponse({'error': 'Provide a search term via ?q='}, status=400)
