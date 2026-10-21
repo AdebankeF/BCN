@@ -7,7 +7,7 @@ from .emails import send_introduction_request
 from .models import EmployerRole, Introduction, TalentProfile
 
 
-@admin.action(description='Export selected (opted-in only) to CSV')
+@admin.action(description='Export selected (opted-in, confirmed in last 90 days) to CSV')
 def export_csv(modeladmin, request, queryset):
     resp = HttpResponse(content_type='text/csv')
     resp['Content-Disposition'] = 'attachment; filename=talent_pool.csv'
@@ -16,6 +16,8 @@ def export_csv(modeladmin, request, queryset):
                 'work_setup', 'relocation', 'relocation_cities', 'available_from',
                 'work_authorized', 'last_confirmed_at'])
     for p in queryset.filter(opted_in=True).select_related('user'):
+        if p.is_stale():
+            continue  # consent not reconfirmed in 90 days
         w.writerow([p.user_id, p.user.first_name, p.user.last_name, p.user.email,
                     p.province, p.job_type, p.work_setup, p.relocation, p.relocation_cities,
                     p.available_from, p.work_authorized, p.last_confirmed_at])

@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core import signing
@@ -100,9 +102,15 @@ def introduction_respond(request, token, answer):
         return render(request, 'talent/intro_closed.html', {'intro': intro})
     # GET only shows a confirm button, so link scanners in mail apps can't answer for them.
     if request.method == 'POST':
-        intro.status = 'approved' if answer == 'yes' else 'declined'
-        intro.responded_at = timezone.now()
-        intro.save()
+        # Conditional update: only a still-pending, unexpired request from a member still
+        # in the pool can be answered, even if the expiry job or another click runs at once.
+        cutoff = timezone.now() - timedelta(days=Introduction.expires_days)
+        updated = Introduction.objects.filter(
+            pk=intro.pk, status='pending', requested_at__gte=cutoff, talent__opted_in=True,
+        ).update(status='approved' if answer == 'yes' else 'declined', responded_at=timezone.now())
+        intro.refresh_from_db()
+        if not updated:
+            return render(request, 'talent/intro_closed.html', {'intro': intro})
         return render(request, 'talent/intro_done.html', {'intro': intro})
     return render(request, 'talent/intro_confirm.html', {'intro': intro, 'answer': answer})
 
@@ -111,8 +119,11 @@ def reconfirm(request, token, action):
     """One-click 90-day check-in. Token = signed user id (see talent_reconfirm)."""
     if action not in ('still', 'update', 'leave'):
         raise Http404
+    # "Leave" is the unsubscribe link in every email; CASL needs it to keep working
+    # (at least 60 days), so it never expires. The other actions do.
+    max_age = None if action == 'leave' else RECONFIRM_MAX_AGE
     try:
-        user_id = signing.loads(token, salt=RECONFIRM_SALT, max_age=RECONFIRM_MAX_AGE)
+        user_id = signing.loads(token, salt=RECONFIRM_SALT, max_age=max_age)
     except signing.BadSignature:
         return render(request, 'talent/intro_closed.html')
     profile = get_object_or_404(TalentProfile, user_id=user_id)
