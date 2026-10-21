@@ -16,6 +16,7 @@ urlpatterns = [
     path('network/', views.network_view, name='network'),
     path('network/<int:user_id>/', views.member_view, name='member'),
     path('network/connect/<int:user_id>/', views.connect_view, name='connect'),
+    path('results/share-link/', views.share_link_view, name='share_link'),
     path('results/<str:token>/', views.share_view, name='share'),
     path('api/jobs/', views.api_search_jobs, name='api_jobs'),
 ]
