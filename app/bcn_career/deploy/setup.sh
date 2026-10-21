@@ -10,6 +10,12 @@ apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
 DEBIAN_FRONTEND=noninteractive apt-get install -y python3-venv sqlite3 caddy ufw unattended-upgrades
 
+# 1 GB of swap so a small server doesn't run out of memory while reading a PDF
+if ! swapon --show | grep -q .; then
+  fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 # Firewall: SSH and web only
 ufw allow OpenSSH
 ufw allow 80/tcp
