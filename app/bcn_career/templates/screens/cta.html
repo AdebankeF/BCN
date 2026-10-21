@@ -63,23 +63,30 @@
       </div>
       <p class="text-xs text-zinc-500 mb-6">Training and coaching only. No subscriptions. No hidden fees.</p>
 
+      {% if booking_url %}
       <a href="{{ booking_url }}" target="_blank" rel="noopener" class="group flex items-center justify-center gap-2 w-full bg-bcn-gold hover:bg-bcn-gold-light text-bcn-dark font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-bcn-gold/20 text-sm">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         Join the Employment Accelerator
         <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
       </a>
+      {% else %}
+      <div class="flex items-center justify-center w-full bg-bcn-gold/20 text-bcn-gold font-semibold px-6 py-3.5 rounded-xl text-sm cursor-default">Coming soon</div>
+      <p class="text-xs text-zinc-500 text-center mt-2">Booking opens shortly. Questions? Email <a href="mailto:info@blackcatalystnetwork.ca" class="underline">info@blackcatalystnetwork.ca</a>.</p>
+      {% endif %}
 
       <p class="text-xs text-zinc-600 text-center mt-4">
         This is a preparation program. No guaranteed outcomes.
       </p>
     </div>
 
+    {% if booking_url %}
     <div class="text-center">
       <a href="{{ booking_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300 transition-colors">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         Book a free intro call first
       </a>
     </div>
+    {% endif %}
 
   </div>
 </div>

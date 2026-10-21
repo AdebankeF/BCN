@@ -70,3 +70,13 @@ class CertCapTests(TestCase):
         aml = next(r for r in results if r['job'].id == 'aml_analyst')
         self.assertEqual(aml['score'], 100)
         self.assertEqual(aml['band'], 'strong')
+
+    def test_card_says_one_cert_is_enough(self):
+        from django.template.loader import render_to_string
+        r = {'job_title': 'Compliance Officer', 'sector': 'finance', 'band': 'close', 'score': 70, 'cert_capped': True, 'cert_cap': 70,
+             'missing_certifications': ['CAMS', 'CRCM'], 'core_matched': [], 'total_core': 4}
+        html = render_to_string('components/match_card.html', {'r': r})
+        self.assertIn('CAMS or CRCM', html)
+        self.assertIn('You only need one of these', html)
+        r['missing_certifications'] = ['CAMS']
+        self.assertNotIn('You only need one of these', render_to_string('components/match_card.html', {'r': r}))
