@@ -42,6 +42,8 @@ class TypoSweepTests(SimpleTestCase):
             src = open(path).read()
             self.assertNotIn(' license', src.replace('licensed', ''), path)
             self.assertNotIn("' provincial", src, path)
+        # "O11" is not a real course or designation; C11 is a CIP course (insuranceinstitute.ca)
+        self.assertNotIn('O11', open('core/management/commands/seed_jobs.py').read())
 
     def test_no_known_typos(self):
         import pathlib
@@ -58,3 +60,29 @@ class TypoSweepTests(SimpleTestCase):
         self.assertEqual(_a_or_an('HR Coordinator'), 'an')
         self.assertEqual(_a_or_an('Bookkeeper'), 'a')
         self.assertEqual(_a_or_an('Project Coordinator'), 'a')
+
+
+class SectorWaitlistNoteTests(TestCase):
+    """The "Coming soon" note shows only when a sector really is coming soon (tester feedback, 2026-10-21)."""
+    NOTE = 'will have a waitlist'
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.client.force_login(User.objects.create_user('ada@x.ca', 'ada@x.ca', 'Longpass123!'))
+
+    def test_hidden_when_every_sector_is_available(self):
+        from unittest import mock
+        from .models import SECTOR_CHOICES
+        with mock.patch.dict('core.views.SECTOR_STATUS', {k: 'available' for k, _ in SECTOR_CHOICES}, clear=True):
+            r = self.client.get('/sector/')
+        self.assertNotContains(r, self.NOTE)
+        self.assertNotContains(r, 'Coming soon')
+
+    def test_shown_when_a_sector_is_coming_soon(self):
+        from unittest import mock
+        from .models import SECTOR_CHOICES
+        status = {k: 'available' for k, _ in SECTOR_CHOICES}
+        status[SECTOR_CHOICES[0][0]] = 'coming_soon'
+        with mock.patch.dict('core.views.SECTOR_STATUS', status, clear=True):
+            r = self.client.get('/sector/')
+        self.assertContains(r, self.NOTE)
