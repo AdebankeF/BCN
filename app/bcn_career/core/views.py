@@ -155,6 +155,7 @@ def sector_view(request):
         }
         for k, v in SECTOR_CHOICES
     ]
+    has_coming_soon = any(s['status'] == 'coming_soon' for s in sectors)
 
     if request.method == 'POST':
         selected = request.POST.getlist('sectors')
@@ -164,9 +165,11 @@ def sector_view(request):
             profile.target_sectors = valid
             profile.save()
             return redirect('profile' if request.GET.get('from') == 'profile' else 'resume')
-        return render(request, 'screens/sector.html', {'sectors': sectors, 'error': 'Select at least one available sector'})
+        return render(request, 'screens/sector.html', {
+            'sectors': sectors, 'has_coming_soon': has_coming_soon,
+            'error': 'Select at least one available sector'})
 
-    return render(request, 'screens/sector.html', {'sectors': sectors})
+    return render(request, 'screens/sector.html', {'sectors': sectors, 'has_coming_soon': has_coming_soon})
 
 
 @login_required

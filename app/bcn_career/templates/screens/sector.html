@@ -38,9 +38,11 @@
         {% endfor %}
       </div>
 
+      {% if has_coming_soon %}
       <p class="text-xs text-slate-600 text-center mt-4">
         Sectors marked "Coming soon" will have a waitlist. Available sectors provide full results now.
       </p>
+      {% endif %}
 
       <div class="flex items-center justify-between mt-8">
         <a href="{% url 'journey' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← Back</a>
