@@ -135,6 +135,26 @@
         </form>
         {% if user.talent_profile.opted_in %}<a href="{% url 'talent_opt_in' %}" class="text-sm text-bcn-gold hover:text-bcn-gold-light">Update my details</a>{% endif %}
       </div>
+      {% with intros=user.talent_profile.introductions.all %}
+      {% if intros %}
+      <h3 class="text-sm font-semibold text-white mt-6 mb-2">Your introductions</h3>
+      <ul class="space-y-2">
+        {% for intro in intros %}
+        <li class="flex flex-wrap items-center gap-x-4 gap-y-1 p-3 rounded-xl border border-bcn-border bg-bcn-card text-sm">
+          <span class="text-white">{{ intro.role.title }}{% if intro.role.city %} in {{ intro.role.city }}{% endif %}</span>
+          <span class="text-zinc-500">{{ intro.requested_at|date:"M j, Y" }}</span>
+          <span class="text-zinc-400">{{ intro.member_status }}</span>
+          {% if intro.status == 'pending' and not intro.is_expired and user.talent_profile.opted_in %}
+          <span class="ml-auto flex gap-3">
+            <a href="{% url 'talent_intro_respond' intro.token 'yes' %}" class="text-bcn-gold hover:text-bcn-gold-light">Yes, share</a>
+            <a href="{% url 'talent_intro_respond' intro.token 'no' %}" class="text-zinc-400 hover:text-zinc-200">No thanks</a>
+          </span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% endwith %}
     </div>
   </div>
 </div>
