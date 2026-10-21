@@ -11,7 +11,7 @@ from .normalize import normalize_skills, normalize_title
 
 # Stamped on every saved report. Bump it whenever scoring changes, then run
 # `manage.py rescore_reports` so members' saved results match what they'd get today.
-MATCHER_VERSION = '2026-10-21.2'
+MATCHER_VERSION = '2026-10-21.3'
 
 # A job whose certifications are all "preferred" (not required) caps at 85%:
 # not the hard 70% of a licence like P.Eng, and not uncapped (Banks, 2026-10-21).
@@ -52,6 +52,8 @@ def normalize_skill(skill):
         'bi': 'business intelligence',
         'pa': 'personal assistant',
         'ea': 'executive assistant',
+        # British spelling, common on Nigerian resumes
+        'modelling': 'modeling',
     }
     words = s.split()
     expanded = []
