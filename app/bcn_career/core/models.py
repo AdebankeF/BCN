@@ -27,6 +27,7 @@ SECTOR_CHOICES = [
     ('insurance_accounting', 'Insurance & Accounting'),
     ('product_marketing', 'Product Marketing & Management'),
     ('public_sector', 'Government & Public Sector'),
+    ('ai', 'AI & Machine Learning'),
 ]
 
 SECTOR_STATUS = {
@@ -43,6 +44,7 @@ SECTOR_STATUS = {
     'insurance_accounting': 'complete',
     'product_marketing': 'complete',
     'public_sector': 'complete',
+    'ai': 'complete',
 }
 
 
