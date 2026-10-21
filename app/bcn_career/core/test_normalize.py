@@ -127,3 +127,12 @@ class MatchingUsesNormalizationTests(TestCase):
         unknown = get_results_for_user(RO_SKILLS, ['finance'], current_title='Astronaut')
         self.assertEqual([(r['job'].id, r['score']) for r in plain],
                          [(r['job'].id, r['score']) for r in unknown])
+
+
+class SameTitleNoteTests(TestCase):
+    def test_note_does_not_repeat_the_members_own_title(self):
+        note = normalize_title('Compliance Officer')['note']
+        self.assertEqual(note, '"Compliance Officer" is used in Canada too. Also search for AML Analyst.')
+
+    def test_default_note_unchanged_for_other_titles(self):
+        self.assertIn('is usually called', normalize_title('Relationship Officer')['note'])

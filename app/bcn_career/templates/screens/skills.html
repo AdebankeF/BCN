@@ -33,7 +33,7 @@
       {% csrf_token %}
       <div class="flex flex-wrap gap-2 mb-8">
         {% for skill in skills %}
-        <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-bcn-green/40 bg-bcn-leaf/15 text-bcn-green cursor-pointer transition-all duration-200 animate-scale-in has-[:checked]:bg-slate-100 has-[:checked]:border-slate-200 has-[:checked]:text-slate-600 has-[:checked]:line-through">
+        <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border border-slate-200 bg-slate-100 text-slate-600 line-through cursor-pointer transition-all duration-200 animate-scale-in has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green has-[:checked]:no-underline">
           <input type="checkbox" name="skills" value="{{ skill }}" checked class="sr-only">
           <svg class="w-3.5 h-3.5 check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           {{ skill }}
