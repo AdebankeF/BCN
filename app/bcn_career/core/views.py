@@ -336,6 +336,14 @@ def results_view(request):
     })
 
 
+def booking_link():
+    # Until a real booking page is set in .env, the page shows "Coming soon"
+    url = settings.BOOKING_URL or ''
+    if not url.startswith('https://') or 'your-link-here' in url:
+        return ''
+    return url
+
+
 @login_required
 def cta_view(request):
     """Screen 7: CTA — Employment Accelerator pitch + Stripe checkout."""
@@ -353,7 +361,7 @@ def cta_view(request):
     return render(request, 'screens/cta.html', {
         'strong_count': strong_count,
         'close_count': close_count,
-        'booking_url': settings.BOOKING_URL,
+        'booking_url': booking_link(),
         'stripe_key': settings.STRIPE_PUBLISHABLE_KEY,
     })
 
