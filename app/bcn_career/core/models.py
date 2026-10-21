@@ -101,6 +101,8 @@ class JobTitle(models.Model):
     newcomer_typically_has = models.JSONField(default=list, blank=True)
     newcomer_typically_missing = models.JSONField(default=list, blank=True)
     special_warning = models.TextField(blank=True)
+    summary = models.TextField(blank=True, help_text='One plain sentence: what this job is. Shown under the title on results.')
+    day_to_day = models.JSONField(default=list, blank=True, help_text='Up to 3 short points: a typical day in this role.')
 
     class Meta:
         verbose_name_plural = "Job titles"

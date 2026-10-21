@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .models import NEWSLETTER_CONSENT_TEXT, NewsletterSubscriber
+from .role_summaries import info_for
 
 UNSUBSCRIBE_SALT = 'newsletter-unsubscribe'
 SOURCE_EMAIL_REPORT = 'career app – email report'
@@ -59,6 +60,9 @@ def _match_lines(rows):
     lines = []
     for r in rows:
         lines.append(f"• {r['job_title']}: {r['score']}%")
+        summary = info_for(r['job_id'])['summary'] if r.get('job_id') else ''
+        if summary:
+            lines.append(f"  What this job is: {summary}")
         gaps = r.get('core_missing') or []
         if gaps:
             lines.append(f"  Main gaps: {', '.join(gaps[:3])}")

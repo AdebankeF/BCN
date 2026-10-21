@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from core.models import JobTitle
+from core.role_summaries import ROLE_INFO
 
 
 ENGINEER_TITLE_NOTE = ('In Alberta, Ontario and Quebec, the title "engineer" can require a provincial '
@@ -712,6 +713,7 @@ class Command(BaseCommand):
 
         created = 0
         for job_data in JOBS:
+            job_data['summary'], job_data['day_to_day'] = ROLE_INFO.get(job_data['id'], ('', []))
             _, was_created = JobTitle.objects.update_or_create(
                 id=job_data['id'],
                 defaults=job_data,
