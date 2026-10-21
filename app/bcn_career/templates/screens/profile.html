@@ -157,6 +157,19 @@
       {% endif %}
       {% endwith %}
     </div>
+
+    <div class="mt-10 pt-8 border-t border-bcn-border" id="delete">
+      <h2 class="text-lg font-bold text-white mb-1">Delete my account</h2>
+      <p class="text-zinc-400 text-sm mb-4">This permanently deletes your account, profile, skills, uploaded resumes, results, share links, Talent Pool answers and connections. It can't be undone. If you paid for a service, we keep the payment record for tax law, but it no longer shows who you are.</p>
+      {% if delete_error %}<p class="text-red-400 text-sm mb-3">{{ delete_error }}</p>{% endif %}
+      <form method="post" action="{% url 'delete_account' %}" class="flex flex-wrap items-center gap-3"
+            onsubmit="return confirm('Delete your account and all your data? This cannot be undone.');">
+        {% csrf_token %}
+        <input type="password" name="password" required placeholder="Your password"
+          class="bg-bcn-card border border-bcn-border rounded-xl px-4 py-2.5 text-white placeholder-zinc-600 text-sm">
+        <button type="submit" class="bg-red-900/60 hover:bg-red-800 border border-red-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl">Delete my account</button>
+      </form>
+    </div>
   </div>
 </div>
 {% endblock %}

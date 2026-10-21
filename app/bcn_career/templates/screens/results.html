@@ -7,6 +7,13 @@
     <h2 class="text-2xl font-bold text-white mb-2">Your career match results</h2>
     <p class="text-bcn-muted mb-8 text-sm">Based on {{ total_skills }} skills from your profile</p>
 
+    {% if rescored_at %}
+    <div class="bg-bcn-card border border-bcn-gold/30 rounded-xl p-4 mb-8">
+      <p class="text-sm text-white font-medium mb-1">Your scores changed because we fixed how we match</p>
+      <p class="text-xs text-zinc-400">On {{ rescored_at|date:"F j" }} we made matching stricter. A skill now counts only when something you told us really covers it. Before, one shared word like "management" could count. Some scores went down, but the ones you see now are what a Canadian employer is likely to see. Each card shows your old score next to the new one.</p>
+    </div>
+    {% endif %}
+
     {% if strong %}
     <section class="mb-8">
       <h3 class="text-sm font-semibold text-bcn-green-light uppercase tracking-wider mb-4">Strong matches</h3>
@@ -50,10 +57,14 @@
     {% if live_jobs %}
     <section class="mb-8">
       <div class="flex items-center gap-2 mb-4">
-        <h3 class="text-sm font-semibold text-bcn-gold uppercase tracking-wider">Verified jobs from Canada Job Bank</h3>
-        <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Verified by BCN</span>
+        <h3 class="text-sm font-semibold text-bcn-gold uppercase tracking-wider">Jobs from Canada Job Bank</h3>
+        <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Employer verified by BCN</span>
       </div>
-      <p class="text-xs text-zinc-500 mb-4">Current postings matching your top skills{% if user_city %} in {{ user_city }}{% endif %}, from employers BCN has checked. Never pay to apply for a job.</p>
+      <p class="text-xs text-zinc-500 mb-2">Postings from the last 30 days that match your top skills{% if user_city %} near {{ user_city }}{% endif %}. We only show a few, and only from employers we've checked.</p>
+      <details class="mb-4">
+        <summary class="text-xs text-bcn-gold cursor-pointer">What "Employer verified by BCN" means</summary>
+        <p class="text-xs text-zinc-400 mt-2">A person at BCN checked that the employer has its own real website and also appears in a business directory such as a Chamber of Commerce, and wrote down that check. We match postings to employers by name. We don't check each posting, so apply through the employer's own website when you can, and check that you're allowed to work in the role.</p>
+      </details>
       <div class="grid gap-3 sm:grid-cols-2">
         {% for job in live_jobs %}
         {% include "components/job_card.html" with job=job %}

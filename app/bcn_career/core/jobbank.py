@@ -203,16 +203,33 @@ def normalize_company(name):
     return ' '.join(w for w in words if w not in COMPANY_SUFFIXES)
 
 
-def verified_only(jobs):
-    """Keep only postings from employers BCN has verified, and mark them.
-    Unverified Job Bank postings are never shown (Banks, 2026-10-10)."""
+MAX_POSTING_AGE_DAYS = 30
+
+
+def posting_age_days(date_posted, today=None):
+    """Days since a Job Bank date like "October 15, 2026"; None if unreadable."""
+    from datetime import date, datetime
+    try:
+        posted = datetime.strptime(_clean(date_posted), '%B %d, %Y').date()
+    except (TypeError, ValueError):
+        return None
+    return ((today or date.today()) - posted).days
+
+
+def verified_only(jobs, today=None):
+    """Keep only fresh postings from employers BCN has verified, and mark them.
+    Unverified Job Bank postings are never shown (Banks, 2026-10-10). An employer
+    counts as verified only with a logged check (notes) and a verification date.
+    Postings older than MAX_POSTING_AGE_DAYS are dropped: fresh and few beats stale."""
     from .models import VerifiedEmployer
     verified = {normalize_company(e.name): e
-                for e in VerifiedEmployer.objects.filter(status='verified')}
+                for e in VerifiedEmployer.objects.filter(status='verified', verified_at__isnull=False)
+                .exclude(notes='')}
     out = []
     for j in jobs:
         employer = verified.get(normalize_company(j.get('company')))
-        if employer:
+        age = posting_age_days(j.get('date_posted'), today)
+        if employer and (age is None or age <= MAX_POSTING_AGE_DAYS):
             out.append(dict(j, verified_by_bcn=True, employer_website=employer.website))
     return out
 

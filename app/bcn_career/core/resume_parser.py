@@ -43,9 +43,57 @@ def extract_text_from_pdf(file_obj):
         return ''
 
 
-def extract_skills(file_obj):
+MAX_DOCX_XML_BYTES = 10 * 1024 * 1024  # guards against zip bombs
+
+
+def sniff_type(file_obj):
+    """Real file type from its first bytes, not the name or what the browser claims:
+    'pdf', 'docx', 'doc' (old binary Word), or None."""
+    import zipfile
+    pos = file_obj.tell() if hasattr(file_obj, 'tell') else 0
+    head = file_obj.read(8)
+    file_obj.seek(pos)
+    if head.startswith(b'%PDF-'):
+        return 'pdf'
+    if head.startswith(b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'):
+        return 'doc'
+    if head.startswith(b'PK\x03\x04'):
+        try:
+            with zipfile.ZipFile(file_obj) as z:
+                ok = 'word/document.xml' in z.namelist()
+        except zipfile.BadZipFile:
+            ok = False
+        file_obj.seek(pos)
+        return 'docx' if ok else None
+    return None
+
+
+def extract_text_from_docx(file_obj):
+    """Plain text of a .docx (paragraph by paragraph). Returns '' if unreadable."""
+    import zipfile
+    from xml.etree import ElementTree
+    w = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    try:
+        with zipfile.ZipFile(file_obj) as z:
+            info = z.getinfo('word/document.xml')
+            if info.file_size > MAX_DOCX_XML_BYTES:
+                return ''
+            root = ElementTree.fromstring(z.read(info))
+    except Exception:
+        return ''
+    paragraphs = []
+    for p in root.iter(f'{w}p'):
+        text = ''.join(t.text or '' for t in p.iter(f'{w}t'))
+        if text.strip():
+            paragraphs.append(text)
+    return '\n'.join(paragraphs)
+
+
+def extract_skills(file_obj, kind='pdf'):
     """Return (skills, source_flag, warning_or_None)."""
-    text = extract_text_from_pdf(file_obj)
+    text = extract_text_from_docx(file_obj) if kind == 'docx' else extract_text_from_pdf(file_obj)
+    if hasattr(file_obj, 'seek'):
+        file_obj.seek(0)
     if not text.strip():
         return [], False, (
             "We couldn't read text from this file (it may be a scanned image). "
