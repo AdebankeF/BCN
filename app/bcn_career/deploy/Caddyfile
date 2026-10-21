@@ -1,0 +1,21 @@
+# Caddy gets and renews the HTTPS certificate for BCN_DOMAIN on its own.
+BCN_DOMAIN {
+	encode gzip
+	request_body {
+		max_size 6MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+	}
+	# Resumes in media/ are never served; only CSS and images are
+	handle_path /static/* {
+		root * /var/www/bcn-static
+		file_server
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8000
+	}
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=BCN career app (gunicorn)
+After=network.target
+
+[Service]
+User=bcn
+Group=bcn
+WorkingDirectory=/srv/bcn/app
+ExecStart=/srv/bcn/venv/bin/gunicorn bcn_career.wsgi:application --bind 127.0.0.1:8000 --workers 3 --timeout 60 --access-logfile -
+# New files (resumes, the database) are readable by the bcn user only
+UMask=0077
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

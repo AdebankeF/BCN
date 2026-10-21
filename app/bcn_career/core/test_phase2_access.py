@@ -56,3 +56,21 @@ class ApiJobsAccessTests(TestCase):
             self.assertEqual(self.client.get('/api/jobs/?q=x&max=abc').status_code, 200)
             codes = [self.client.get('/api/jobs/?q=x').status_code for _ in range(25)]
         self.assertIn(429, codes)
+
+
+class ClientIpTests(TestCase):
+    def request(self, **meta):
+        from django.test import RequestFactory
+        return RequestFactory().get('/', **meta)
+
+    def test_uses_remote_addr_without_proxy(self):
+        from .throttle import client_ip
+        req = self.request(REMOTE_ADDR='10.0.0.5', HTTP_X_FORWARDED_FOR='1.2.3.4')
+        self.assertEqual(client_ip(req), '10.0.0.5')
+
+    def test_behind_proxy_uses_last_forwarded_address(self):
+        from django.test import override_settings
+        from .throttle import client_ip
+        req = self.request(REMOTE_ADDR='127.0.0.1', HTTP_X_FORWARDED_FOR='6.6.6.6, 203.0.113.9')
+        with override_settings(BEHIND_PROXY=True):
+            self.assertEqual(client_ip(req), '203.0.113.9')
