@@ -15,7 +15,7 @@ class NormalizeTitleTests(SimpleTestCase):
         self.assertIn('account_manager', eq['job_ids'])
         self.assertIn('client_relations', eq['job_ids'])
         self.assertEqual(eq['note'], '"Relationship Officer" is usually called '
-                                     'Account Manager or Client Relations Manager in Canada.')
+                                     'Account Manager, Client Relations Manager or Personal Banking Advisor in Canada.')
 
     def test_grades_punctuation_and_abbreviations(self):
         for title in ['Senior Relationship Officer', 'relationship officer II',
