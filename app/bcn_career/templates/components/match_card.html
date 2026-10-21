@@ -18,6 +18,10 @@
     </div>
   </div>
 
+  {% with info=r.job_id|role_info %}{% if info.summary %}
+  <p class="text-sm text-slate-700 leading-snug mb-3"><span class="font-medium text-bcn-navy">What this job is:</span> {{ info.summary }}</p>
+  {% endif %}{% endwith %}
+
   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
     <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% elif r.score >= 60 %}score-bar-close{% else %}bg-orange-500{% endif %}"
          style="width: {{ r.score }}%"></div>
@@ -62,6 +66,14 @@
     </summary>
 
     <div class="mt-4 space-y-3 animate-fade-in">
+      {% with info=r.job_id|role_info %}{% if info.day_to_day %}
+      <div>
+        <p class="text-xs font-medium text-bcn-navy mb-1.5">A typical day</p>
+        <ul class="space-y-1">
+          {% for d in info.day_to_day %}<li class="text-xs text-slate-600 flex gap-1.5"><span class="text-bcn-green">•</span>{{ d }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}{% endwith %}
       {% if r.matched_from %}
       <div>
         <p class="text-xs font-medium text-bcn-green mb-1.5">What matched</p>
