@@ -134,6 +134,10 @@ class GapReport(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='gap_reports')
     skill_profile = models.ForeignKey(SkillProfile, on_delete=models.CASCADE)
     results = models.JSONField(default=list)
+    # Which matcher produced these results ('' = before versioning, 2026-10-21)
+    matcher_version = models.CharField(max_length=20, blank=True)
+    rescored_at = models.DateTimeField(null=True, blank=True,
+                                       help_text="When a matcher fix changed this member's saved scores")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

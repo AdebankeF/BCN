@@ -17,7 +17,8 @@ from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
 )
-from .matching import get_results_for_user
+from .matching import MATCHER_VERSION
+from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
 from .resume_parser import extract_skills
 
@@ -212,46 +213,11 @@ def skills_view(request):
         sp.save()
 
         # Run matching — use target title + credential to bias results
-        profile = request.user.profile
-        results = get_results_for_user(
-            kept,
-            profile.target_sectors,
-            target_title=sp.target_title,
-            highest_credential=sp.highest_credential,
-            current_title=sp.current_title,
-        )
-
-        # Save gap report
-        report_data = []
-        for r in results:
-            report_data.append({
-                'job_id': r['job'].id,
-                'job_title': r['job'].title,
-                'sector': r['job'].sector,
-                'tier': r['job'].tier,
-                'score': r['score'],
-                'band': r['band'],
-                'core_matched': r['core_matched'],
-                'core_missing': r['core_missing'],
-                'supporting_matched': r['supporting_matched'],
-                'supporting_missing': r['supporting_missing'],
-                'matched_from': [[req, mine] for req, mine in r['matched_from'].items()],
-                'cert_missing': r['cert_missing'],
-                'cert_capped': r['cert_capped'],
-                'terminology_note': r['terminology_note'],
-                'special_warning': r['special_warning'],
-                'recommended_actions': r['job'].recommended_actions,
-                'missing_certifications': r['missing_certifications'],
-                'certs_held': r['certs_held'],
-                'target_bump': bool(r.get('target_bump')),
-                'credential_bump': bool(r.get('credential_bump')),
-                'title_equivalent': bool(r.get('title_equivalent')),
-            })
-
         gr = GapReport.objects.create(
             user=request.user,
             skill_profile=sp,
-            results=report_data,
+            results=match_skill_profile(sp, request.user.profile.target_sectors),
+            matcher_version=MATCHER_VERSION,
         )
         request.session['gap_report_id'] = str(gr.id)
         return redirect('results')
@@ -337,6 +303,7 @@ def results_view(request):
         'live_jobs': live_jobs[:8],
         'user_city': user_city,
         'directory_members': directory_members,
+        'rescored_at': gr.rescored_at,
     })
 
 

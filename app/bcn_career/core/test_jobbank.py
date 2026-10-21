@@ -73,7 +73,7 @@ class VerifiedOnlyTests(TestCase):
         self.assertIn('Acme Bookkeeping'.lower(), html.lower())
         self.assertNotIn('Unknown Co', html)
         self.assertNotIn('Shady', html)
-        self.assertIn('Verified by BCN', html)
+        self.assertIn('Employer verified by BCN', html)
 
     def test_results_page_hides_section_when_nothing_verified(self):
         VerifiedEmployer.objects.all().delete()
