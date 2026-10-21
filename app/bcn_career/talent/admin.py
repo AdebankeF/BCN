@@ -53,13 +53,33 @@ def mark_shared(modeladmin, request, queryset):
             'from members still in the pool, can be shared.', messages.WARNING)
 
 
+EMAIL_FAILED = ("The request email to {who} didn't send. They can still answer it on their "
+                "profile page. Select it and run \"Resend introduction email\" once email works.")
+
+
+@admin.action(description='Resend introduction email (pending only)')
+def resend_request(modeladmin, request, queryset):
+    sent = failed = 0
+    for intro in queryset.filter(status='pending').select_related('talent__user', 'role'):
+        if intro.is_expired():
+            continue
+        if send_introduction_request(intro):
+            sent += 1
+        else:
+            failed += 1
+    modeladmin.message_user(request, f'Resent {sent} introduction emails.')
+    if failed:
+        modeladmin.message_user(request, f'{failed} still failed. Check the email settings.',
+                                messages.ERROR)
+
+
 @admin.register(Introduction)
 class IntroductionAdmin(admin.ModelAdmin):
-    list_display = ['talent', 'role', 'status', 'requested_at', 'responded_at', 'shared_at']
-    list_filter = ['status']
+    list_display = ['talent', 'role', 'status', 'requested_at', 'email_sent_at', 'responded_at', 'shared_at']
+    list_filter = ['status', ('email_sent_at', admin.EmptyFieldListFilter)]
     # Only the member can approve or decline, so status is never edited by hand.
-    readonly_fields = ['status', 'token', 'responded_at', 'shared_at']
-    actions = [mark_shared]
+    readonly_fields = ['status', 'token', 'email_sent_at', 'responded_at', 'shared_at']
+    actions = [mark_shared, resend_request]
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         # Only members with current consent and work authorization can be asked about a role.
@@ -69,5 +89,5 @@ class IntroductionAdmin(admin.ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         super().save_model(request, obj, form, change)
-        if not change:
-            send_introduction_request(obj)
+        if not change and not send_introduction_request(obj):
+            self.message_user(request, EMAIL_FAILED.format(who=obj.talent.user), messages.ERROR)

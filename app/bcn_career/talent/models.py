@@ -97,6 +97,8 @@ class Introduction(models.Model):
     requested_at = models.DateTimeField(auto_now_add=True)
     responded_at = models.DateTimeField(null=True, blank=True)
     shared_at = models.DateTimeField(null=True, blank=True)
+    # Empty means the request email hasn't gone out (yet): admin can resend it
+    email_sent_at = models.DateTimeField(null=True, blank=True)
     expires_days = 7
 
     # Wording shown to the member on their profile page.

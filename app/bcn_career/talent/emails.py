@@ -19,7 +19,23 @@ def reconfirm_link(profile, action):
 
 
 def send_introduction_request(intro):
-    """Ask the candidate to approve sharing their profile for one role."""
+    """Ask the candidate to approve sharing their profile for one role.
+    Returns True if the email went out. A failure is logged and recorded, never
+    raised: the request still shows on the member's profile page, and admin can
+    resend it."""
+    import logging
+    from django.utils import timezone
+    try:
+        _send_introduction_email(intro)
+    except Exception:
+        logging.getLogger(__name__).exception('Introduction email failed for %s', intro.pk)
+        return False
+    intro.email_sent_at = timezone.now()
+    intro.save(update_fields=['email_sent_at'])
+    return True
+
+
+def _send_introduction_email(intro):
     user = intro.talent.user
     role = intro.role
     link = lambda answer: settings.SITE_URL + reverse(
