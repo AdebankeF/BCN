@@ -1,1 +1,9 @@
 __pycache__/
+*.pyc
+
+# Never commit member data: databases and uploaded resumes, anywhere in the repo.
+db.sqlite3
+*.sqlite3
+*.sqlite3-journal
+media/
+resumes/

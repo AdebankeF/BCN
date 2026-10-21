@@ -12,7 +12,7 @@ Rebuilt on 2026-10-18 from the OpenCode session export (every file write/edit re
 ## Adding the Talent Pool to the Mac copy
 1. Copy the `talent/` folder into the project.
 2. Copy over these changed files, or apply their diffs: `bcn_career/settings.py` (adds `'talent'` to INSTALLED_APPS, plus SITE_URL and email settings), `bcn_career/urls.py` (`talent/`), `templates/base.html` (messages), `templates/screens/results.html` (Talent Pool card), `templates/screens/profile.html` (join/leave toggle).
-3. `python3 manage.py migrate` (talent's migration depends only on auth, not on core's migrations).
+3. `python3 manage.py migrate` (talent now has 0002, which adds the shared date) (talent's migration depends only on auth, not on core's migrations).
 4. `python3 manage.py test talent`
 
 ## Run locally
@@ -25,8 +25,8 @@ python3 manage.py runserver
 
 ## Talent Pool operations
 - **Emails** print to the terminal until `.env` sets `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` plus the Zoho login (`EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`) and `SITE_URL` (the live address, used in email links).
-- **Introductions:** Admin → Introductions → Add. Saving emails the member a yes/no link that expires after 7 days. Only opted-in members can be picked. The email names the role and city, not the company. Share a profile only when the introduction shows **Approved**.
-- **90-day check-in:** run `python3 manage.py talent_reconfirm` once a day (cron, or the host's scheduler). Each member gets at most one email per 90-day cycle. Members who don't answer stay out of matching (`is_stale`) until they confirm.
+- **Introductions:** Admin → Introductions → Add. Saving emails the member a yes/no link that expires after 7 days. Only opted-in members can be picked. The email names the role and city, not the company. Only the member can approve or decline, so the status can't be edited by hand. Share a profile only when the introduction shows **Approved**, then select it and run "Mark as shared with employer" (it skips anything the member hasn't approved or where they've left the pool). Members see their introductions, with role and city only, on their profile page and can answer pending ones there.
+- **90-day check-in:** run `python3 manage.py talent_reconfirm` once a day (cron, or the host's scheduler). Each member gets at most one email per 90-day cycle. Members who don't answer stay out of matching (`is_stale`) until they confirm. The same run marks introduction requests nobody answered within 7 days as Expired.
 - **Export:** Admin → Talent profiles → select rows → "Export selected (opted-in only) to CSV".
 - **Job Bank postings (verified only):** the results page and `/api/jobs/` show a Job Bank posting only if its employer is in Admin → Verified employers with status "Verified by BCN". Each one shows a "Verified by BCN" badge. Add an employer only after the CLAUDE.md check: the company has its own website, and the company or role is also listed on a Chamber, AAA or industry-association site. Also look for red flags (no web presence beyond job postings, the same posting repeated for years, only a Gmail/Yahoo contact) and record the check in Notes. Mark failures "SUSPECT". Matching ignores capitals and endings like Ltd/Inc. With no verified employers, the Job Bank section doesn't appear at all.
   - On the Mac copy, run `python3 manage.py makemigrations core` instead of copying `core/migrations/0002_verifiedemployer.py`, because the Mac already has its own 0002.

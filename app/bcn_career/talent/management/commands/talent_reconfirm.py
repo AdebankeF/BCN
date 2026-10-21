@@ -5,13 +5,16 @@ from django.db.models import F, Q
 from django.utils import timezone
 
 from talent.emails import send_reconfirm
-from talent.models import TalentProfile
+from talent.models import Introduction, TalentProfile
 
 
 class Command(BaseCommand):
-    help = 'Email opted-in members not confirmed in 90 days (once per 90-day cycle).'
+    help = ('Email opted-in members not confirmed in 90 days (once per 90-day cycle), '
+            'and close introduction requests nobody answered within 7 days.')
 
     def handle(self, *args, **opts):
+        expired = Introduction.expire_pending()
+        self.stdout.write(f'Expired {expired} unanswered introductions.')
         cutoff = timezone.now() - timedelta(days=90)
         stale = (
             TalentProfile.objects
