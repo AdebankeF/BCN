@@ -1,7 +1,8 @@
 """
 BCN Career Skills Matching Engine
 Weighted scoring: core skills = 2 pts, supporting = 1 pt
-Certification cap at 70% if required cert is missing
+Certification cap at 70% if the member doesn't hold any of the job's certifications.
+The cap is final: no title or credential boost lifts a score past it.
 """
 
 import re
@@ -93,7 +94,60 @@ def skill_matches(user_skills, required_skill):
     return False
 
 
-def score_match(user_skills, job):
+CERT_WORDS = {'certified', 'certification', 'certificate', 'cert', 'designation',
+              'license', 'licence', 'licensed', 'chartered'}
+CERT_GENERIC = CERT_WORDS | {'preferred', 'level', 'for', 'lawyers', 'the', 'of'}
+
+
+def _cert_tokens(text, drop_brackets=False):
+    """'P.Eng' -> ['PEng'], 'CompTIA A+' -> ['CompTIA', 'A']; keeps original case."""
+    text = (text or '').replace('.', '')
+    if drop_brackets:
+        text = re.sub(r'\([^)]*\)', ' ', text)
+    return re.findall(r'[A-Za-z0-9]+', text)
+
+
+def _is_acronym(token):
+    return len(token) >= 2 and token.isupper()
+
+
+def held_certifications(user_skills, highest_credential, job):
+    """Which of the job's certifications the member says they hold.
+
+    A cert counts when its name words (or its acronym, e.g. CAMS, CPHR) appear in
+    the member's highest credential, or in a skill that reads like a credential
+    ("CAMS certified", "Licensed paralegal"). A bare acronym on its own also counts,
+    unless the job lists it as a skill too ("CPA enrollment", "AWS"), since then
+    it may only describe the skill.
+    """
+    entries = [(t, True) for t in [highest_credential] if t]
+    entries += [(s, False) for s in user_skills or []]
+    entries = [({w.lower() for w in _cert_tokens(t)}, is_cred) for t, is_cred in entries]
+    skill_words = {w.lower() for s in list(job.core_skills) + list(job.supporting_skills)
+                   for w in _cert_tokens(s)}
+
+    held = []
+    for cert in job.missing_certifications:
+        for alt in re.split(r'\s+or\s+', cert):
+            tokens = [w for w in _cert_tokens(alt, drop_brackets=True) if w.lower() not in CERT_GENERIC]
+            acronyms = [w.lower() for w in tokens if _is_acronym(w)]
+            key = acronyms or [w.lower() for w in tokens]
+            if not key:
+                continue
+            for words, is_cred in entries:
+                if not set(key) <= words:
+                    continue
+                bare = (len(key) == 1 and acronyms and words == set(key)
+                        and key[0] not in skill_words)
+                if is_cred or words & CERT_WORDS or bare:
+                    held.append(cert)
+                    break
+            if cert in held:
+                break
+    return held
+
+
+def score_match(user_skills, job, highest_credential=None):
     """
     Score a user's skills against a job title.
     Returns a dict with score, matched/missing skills, band, and notes.
@@ -131,8 +185,10 @@ def score_match(user_skills, job):
 
     raw_score = (total_earned / total_max * 100) if total_max > 0 else 0
 
-    # Certification cap
-    cert_missing = len(job.missing_certifications) > 0
+    # Certification cap: applies only when the member holds none of the job's certs
+    held = held_certifications(user_skills, highest_credential, job)
+    missing_certs = [c for c in job.missing_certifications if c not in held]
+    cert_missing = bool(job.missing_certifications) and not held
     cert_capped = False
     if cert_missing and raw_score > job.max_score_without_cert:
         raw_score = job.max_score_without_cert
@@ -157,6 +213,8 @@ def score_match(user_skills, job):
         'supporting_missing': supporting_missing,
         'cert_missing': cert_missing,
         'cert_capped': cert_capped,
+        'certs_held': held,
+        'missing_certifications': missing_certs,
         'band': band,
         'terminology_note': job.terminology_gap or None,
         'special_warning': job.special_warning or None,
@@ -198,7 +256,7 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
     primary_jobs = JobTitle.objects.filter(sector__in=target_sectors)
     results = []
     for job in primary_jobs:
-        result = score_match(user_skills, job)
+        result = score_match(user_skills, job, highest_credential)
         if result['score'] >= 30:
             result['from_selected_sector'] = True
             results.append(result)
@@ -206,7 +264,7 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
     # Secondary: other sectors, 50%+ threshold (shows transferable skills)
     other_jobs = JobTitle.objects.exclude(sector__in=target_sectors)
     for job in other_jobs:
-        result = score_match(user_skills, job)
+        result = score_match(user_skills, job, highest_credential)
         threshold = 30 if job.id in equivalents else 50
         if result['score'] >= threshold:
             result['from_selected_sector'] = False
@@ -240,6 +298,11 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
             r['title_equivalent'] = True
             r['terminology_note'] = equivalents[r['job'].id]
             r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
+        # The certification cap is final: boosts never lift a score past it
+        if r['cert_missing'] and r['score'] > r['job'].max_score_without_cert:
+            r['score'] = r['job'].max_score_without_cert
+            r['cert_capped'] = True
+            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
 
     # Sort: selected sectors first, then strong > close, then by score
     results.sort(key=lambda r: (
@@ -248,5 +311,4 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
         -r['score']
     ))
 
-    # Always return at least 5 if available
     return results[:15]

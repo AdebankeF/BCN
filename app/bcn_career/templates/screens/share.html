@@ -16,7 +16,7 @@
       <h3 class="text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-4">Strong matches</h3>
       <div class="space-y-3">
         {% for r in strong %}
-        {% include "components/match_card.html" with r=r %}
+        {% include "components/match_card.html" with r=r public=True %}
         {% endfor %}
       </div>
     </section>
@@ -27,7 +27,7 @@
       <h3 class="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-4">Close — with gaps</h3>
       <div class="space-y-3">
         {% for r in close %}
-        {% include "components/match_card.html" with r=r %}
+        {% include "components/match_card.html" with r=r public=True %}
         {% endfor %}
       </div>
     </section>

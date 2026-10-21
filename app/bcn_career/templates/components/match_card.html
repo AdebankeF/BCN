@@ -13,7 +13,7 @@
       <span class="text-2xl font-bold {% if r.band == 'strong' %}text-bcn-green-light{% else %}text-bcn-gold{% endif %}">
         {{ r.score }}%
       </span>
-      {% if r.cert_capped %}
+      {% if r.cert_capped and not public %}
       <p class="text-[10px] text-bcn-gold-dark mt-0.5">Capped: missing cert</p>
       {% endif %}
     </div>
@@ -24,6 +24,7 @@
          style="width: {{ r.score }}%"></div>
   </div>
 
+  {% if not public %}
   <p class="text-xs text-zinc-400 mb-3">
     Based on <span class="text-white font-medium">{{ r.core_matched|length }}</span> of
     <span class="text-white font-medium">{{ r.total_core }}</span> required skills matched
@@ -97,4 +98,5 @@
       {% endif %}
     </div>
   </details>
+  {% endif %}
 </div>

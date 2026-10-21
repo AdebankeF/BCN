@@ -47,7 +47,7 @@ def candidates_for(role, min_matches=2):
         if not sp:
             continue
         title_fit = role_words & (_title_words(sp.current_title) | _title_words(sp.target_title))
-        skill_fit = any(score_match(sp.extracted_skills, j)['score'] >= MIN_SCORE for j in jobs)
+        skill_fit = any(score_match(sp.extracted_skills, j, sp.highest_credential)['score'] >= MIN_SCORE for j in jobs)
         if title_fit or skill_fit:
             matched.append(p)
     return matched if len(matched) >= min_matches else []
