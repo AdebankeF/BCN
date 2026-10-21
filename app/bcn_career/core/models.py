@@ -22,6 +22,7 @@ SECTOR_CHOICES = [
     ('supply_chain', 'Supply Chain & Logistics'),
     ('insurance_accounting', 'Insurance & Accounting'),
     ('product_marketing', 'Product Marketing & Management'),
+    ('public_sector', 'Government & Public Sector'),
 ]
 
 SECTOR_STATUS = {
@@ -37,6 +38,7 @@ SECTOR_STATUS = {
     'supply_chain': 'complete',
     'insurance_accounting': 'complete',
     'product_marketing': 'complete',
+    'public_sector': 'complete',
 }
 
 
