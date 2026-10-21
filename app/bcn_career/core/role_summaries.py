@@ -11,7 +11,7 @@ ROLE_INFO = {
         'Helps banks and payment companies spot and report money laundering and terrorist financing by '
         'reviewing customers and unusual transactions.',
         ['Review alerts on unusual transactions', 'Check customer identity and risk (KYC)',
-         'Write up findings and file reports to FINTRAC when needed']),
+         'Write up findings and file reports to FINTRAC, Canada\'s financial intelligence unit, when needed']),
     'financial_analyst': (
         'Prepares and explains the numbers behind a business: financial statements, budgets and forecasts, '
         'so managers can make decisions.',
@@ -231,8 +231,8 @@ ROLE_INFO = {
         'some matters.',
         ['Research law and draft documents', 'Prepare court and tribunal filings', 'Interview clients and manage files']),
     'immigration_consultant': (
-        'Advises and represents people applying to immigrate, study or work in Canada. It is a regulated '
-        'profession: consultants must be licensed by the College of Immigration and Citizenship Consultants (CICC).',
+        'Advises and represents people applying to immigrate, study or work in Canada, and must be licensed by '
+        'the College of Immigration and Citizenship Consultants (CICC) to do so.',
         ['Assess clients\' immigration options', 'Prepare and submit applications', 'Answer government requests on files']),
 
     # Projects, operations, supply chain
@@ -261,8 +261,8 @@ ROLE_INFO = {
 
     # Engineering
     'mechanical_civil_engineer': (
-        'Designs and oversees buildings, roads, machines or systems. In Canada, practising as an engineer needs a '
-        'provincial licence (P.Eng.).',
+        'Designs and oversees buildings, roads, machines or systems, and must hold a provincial licence (P.Eng.) '
+        'to practise as an engineer in Canada.',
         ['Design and check plans', 'Visit sites and solve technical problems', 'Make sure work meets codes and standards']),
 
     # Government & public sector
@@ -279,8 +279,7 @@ def info_for(job_id):
     """{'summary', 'day_to_day'} for a role: the database copy (editable in admin) first,
     then this file, so saved reports show summaries without being re-scored."""
     from .models import JobTitle
-    row = JobTitle.objects.filter(id=job_id).values('summary', 'day_to_day').first()
-    if row and row['summary']:
-        return row
+    row = JobTitle.objects.filter(id=job_id).values('summary', 'day_to_day').first() or {}
     summary, day = ROLE_INFO.get(job_id, ('', []))
-    return {'summary': summary, 'day_to_day': day}
+    # field by field, so an admin edit to one field never blanks the other
+    return {'summary': row.get('summary') or summary, 'day_to_day': row.get('day_to_day') or day}
