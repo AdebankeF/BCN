@@ -68,6 +68,6 @@ class MemberConnectionAdmin(admin.ModelAdmin):
 
 @admin.register(VerifiedEmployer)
 class VerifiedEmployerAdmin(admin.ModelAdmin):
-    list_display = ['name', 'status', 'website', 'verified_at']
-    list_filter = ['status']
+    list_display = ['name', 'status', 'website', 'directory_url', 'verified_at']
+    list_filter = ['status', 'verified_at']
     search_fields = ['name', 'website', 'notes']

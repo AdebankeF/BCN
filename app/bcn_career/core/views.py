@@ -1,11 +1,14 @@
 import json
-import uuid
+import random
+import secrets
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
 
 from .models import (
@@ -230,7 +233,8 @@ def skills_view(request):
                 'terminology_note': r['terminology_note'],
                 'special_warning': r['special_warning'],
                 'recommended_actions': r['job'].recommended_actions,
-                'missing_certifications': r['job'].missing_certifications,
+                'missing_certifications': r['missing_certifications'],
+                'certs_held': r['certs_held'],
                 'target_bump': bool(r.get('target_bump')),
                 'credential_bump': bool(r.get('credential_bump')),
                 'title_equivalent': bool(r.get('title_equivalent')),
@@ -268,19 +272,9 @@ def results_view(request):
     close = [r for r in results if r['band'] == 'close']
     near_miss = [r for r in results if r['band'] == 'not_shown']
 
-    # Generate share link
-    share_token = None
+    # A public link exists only once the member asks for one (share_link_view)
     existing = ShareToken.objects.filter(user=request.user, gap_report=gr, is_active=True).first()
-    if existing:
-        share_token = existing.token
-    else:
-        token = uuid.uuid4().hex[:12]
-        ShareToken.objects.create(
-            user=request.user,
-            gap_report=gr,
-            token=f"bcn-{token}",
-        )
-        share_token = f"bcn-{token}"
+    share_token = existing.token if existing else None
 
     # Fetch live jobs from Canada Job Bank based on matched titles
     live_jobs = []
@@ -317,14 +311,14 @@ def results_view(request):
         if len(live_jobs) >= 8:
             break
 
-    # Directory of members in the user's sectors
-    directory_members = (
-        Profile.objects
-        .filter(show_in_directory=True)
-        .exclude(user=request.user)
-        .select_related('user')
-        .order_by('?')[:3]
-    )
+    # Directory of opted-in members who share at least one of the user's sectors
+    my_sectors = set(request.user.profile.target_sectors or [])
+    directory_members = [
+        p for p in Profile.objects.filter(show_in_directory=True)
+        .exclude(user=request.user).select_related('user')
+        if my_sectors & set(p.target_sectors or [])
+    ]
+    directory_members = random.sample(directory_members, min(3, len(directory_members)))
 
     return render(request, 'screens/results.html', {
         'strong': strong,
@@ -414,11 +408,13 @@ def network_view(request):
     """Community directory — opt-in members, filterable by sector."""
     selected_sector = request.GET.get('sector', '')
     qs = Profile.objects.filter(show_in_directory=True).exclude(user=request.user).select_related('user')
-    if selected_sector and selected_sector in dict(SECTOR_CHOICES):
-        qs = qs.filter(target_sectors__contains=[selected_sector])
+    sector_ok = selected_sector in dict(SECTOR_CHOICES)
 
     members = []
     for p in qs.order_by('-created_at'):
+        # Filtered in Python: SQLite has no JSON "contains" lookup
+        if sector_ok and selected_sector not in (p.target_sectors or []):
+            continue
         sectors = [SECTOR_MAP.get(s, s) for s in p.target_sectors] if p.target_sectors else []
         top_sector = sectors[0] if sectors else '—'
         members.append({
@@ -485,12 +481,34 @@ def connect_view(request, user_id):
         target=target,
         defaults={'status': 'requested', 'message': message},
     )
-    next_url = request.POST.get('next') or f'/network/{target.id}/'
+    next_url = request.POST.get('next')
+    if not next_url or not url_has_allowed_host_and_scheme(
+            next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        next_url = f'/network/{target.id}/'
     return redirect(next_url)
 
 
+@login_required
+@require_POST
+def share_link_view(request):
+    """Turn the public link for the member's current report on (returns its URL) or off."""
+    gr_id = request.session.get('gap_report_id')
+    gr = get_object_or_404(GapReport, id=gr_id, user=request.user) if gr_id else None
+    if request.POST.get('action') == 'off':
+        ShareToken.objects.filter(user=request.user, is_active=True).update(is_active=False)
+        return JsonResponse({'active': False})
+    if not gr:
+        return JsonResponse({'error': 'No report to share'}, status=404)
+    st = ShareToken.objects.filter(user=request.user, gap_report=gr, is_active=True).first()
+    if not st:
+        st = ShareToken.objects.create(user=request.user, gap_report=gr,
+                                       token=f"bcn-{secrets.token_urlsafe(16)}")
+    return JsonResponse({'active': True, 'url': request.build_absolute_uri(f'/results/{st.token}/')})
+
+
 def share_view(request, token):
-    """Public share page — no login required."""
+    """Public share page — no login required. Shows only match titles and scores:
+    no gaps, missing certifications, skills, email or contact details."""
     st = get_object_or_404(ShareToken, token=token, is_active=True)
     st.view_count += 1
     st.save(update_fields=['view_count'])
@@ -500,7 +518,8 @@ def share_view(request, token):
     strong = [r for r in results if r['band'] == 'strong'][:3]
     close = [r for r in results if r['band'] == 'close'][:3]
 
-    first_name = st.user.first_name or st.user.username.split('@')[0]
+    # Never fall back to the username: it is the member's email address
+    first_name = st.user.first_name or 'A BCN member'
 
     return render(request, 'screens/share.html', {
         'first_name': first_name,
