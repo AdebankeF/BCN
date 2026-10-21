@@ -96,16 +96,41 @@ class Introduction(models.Model):
     token = models.CharField(max_length=64, unique=True, default=_token)
     requested_at = models.DateTimeField(auto_now_add=True)
     responded_at = models.DateTimeField(null=True, blank=True)
+    shared_at = models.DateTimeField(null=True, blank=True)
     expires_days = 7
+
+    # Wording shown to the member on their profile page.
+    MEMBER_STATUS = {'pending': 'Waiting for your answer', 'approved': 'You said yes',
+                     'declined': 'You said no', 'shared': 'Shared with the employer',
+                     'expired': 'Expired, no answer'}
 
     class Meta:
         unique_together = ('talent', 'role')
+        ordering = ['-requested_at']
 
     def is_expired(self):
         return timezone.now() > self.requested_at + timedelta(days=self.expires_days)
 
     def can_share(self):
         return self.status == 'approved' and self.talent.opted_in
+
+    def mark_shared(self):
+        """Record that BCN sent the profile to the employer. Only after the member said yes."""
+        if not self.can_share():
+            return False
+        self.status = 'shared'
+        self.shared_at = timezone.now()
+        self.save(update_fields=['status', 'shared_at'])
+        return True
+
+    def member_status(self):
+        return self.MEMBER_STATUS.get(self.status, self.status)
+
+    @classmethod
+    def expire_pending(cls):
+        """Close pending requests older than expires_days. Returns how many."""
+        cutoff = timezone.now() - timedelta(days=cls.expires_days)
+        return cls.objects.filter(status='pending', requested_at__lt=cutoff).update(status='expired')
 
     def __str__(self):
         return f"{self.talent.user} → {self.role} ({self.status})"

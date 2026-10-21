@@ -1,6 +1,6 @@
 import csv
 
-from django.contrib import admin
+from django.contrib import admin, messages
 from django.http import HttpResponse
 
 from .emails import send_introduction_request
@@ -40,11 +40,24 @@ class EmployerRoleAdmin(admin.ModelAdmin):
     search_fields = ['title', 'company']
 
 
+@admin.action(description='Mark as shared with employer (approved only)')
+def mark_shared(modeladmin, request, queryset):
+    shared = sum(intro.mark_shared() for intro in queryset.select_related('talent'))
+    skipped = queryset.count() - shared
+    modeladmin.message_user(request, f'Marked {shared} as shared with the employer.')
+    if skipped:
+        modeladmin.message_user(
+            request, f'Skipped {skipped}: only introductions the member approved, '
+            'from members still in the pool, can be shared.', messages.WARNING)
+
+
 @admin.register(Introduction)
 class IntroductionAdmin(admin.ModelAdmin):
-    list_display = ['talent', 'role', 'status', 'requested_at', 'responded_at']
+    list_display = ['talent', 'role', 'status', 'requested_at', 'responded_at', 'shared_at']
     list_filter = ['status']
-    readonly_fields = ['token', 'responded_at']
+    # Only the member can approve or decline, so status is never edited by hand.
+    readonly_fields = ['status', 'token', 'responded_at', 'shared_at']
+    actions = [mark_shared]
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         # Only opted-in members can be asked about a role.
