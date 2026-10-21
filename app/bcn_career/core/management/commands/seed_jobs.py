@@ -2,6 +2,14 @@ from django.core.management.base import BaseCommand
 from core.models import JobTitle
 
 
+ENGINEER_TITLE_NOTE = ('In Alberta, Ontario and Quebec, the title "engineer" can require a provincial '
+                       'engineering licence (APEGA, PEO, OIQ), so many employers post these roles without it.')
+SOFTWARE_TITLE_NOTE = '"Software Engineer" abroad is usually posted as "Software Developer" in Canada. ' + ENGINEER_TITLE_NOTE
+FINANCIAL_ENGINEER_NOTE = ('"Financial Engineer" is rarely a job title in Canada. Financial engineering and '
+                           'MFE graduates are usually hired as Quantitative Analyst, Quantitative Developer, '
+                           'Model Validation Analyst or Derivatives / Structuring Analyst.')
+
+
 class Command(BaseCommand):
     help = 'Seed the database with job titles from the product brief'
 
@@ -38,7 +46,8 @@ class Command(BaseCommand):
             {'id': 'software_developer', 'sector': 'technology', 'title': 'Software Developer', 'tier': 1,
              'core_skills': ['Python or Java', 'Cloud platform (AWS/Azure/GCP)', 'Git/version control', 'Agile'],
              'supporting_skills': ['REST APIs', 'Code review', 'Open source contributions'],
-             'missing_certifications': ['AWS or Azure certification'],
+             'missing_certifications': ['AWS or Azure certification (preferred)'],
+             'terminology_gap': SOFTWARE_TITLE_NOTE,
              'recommended_actions': ['AWS or Azure free cert', 'GitHub portfolio', 'Open source contributions'],
              'max_score_without_cert': 70},
             {'id': 'it_support', 'sector': 'technology', 'title': 'IT Support / Desktop Analyst', 'tier': 1,
@@ -275,6 +284,105 @@ class Command(BaseCommand):
              'missing_certifications': [],
              'recommended_actions': ['Research ethics certification', 'SPSS or R basics', 'Academic writing workshop'],
              'max_score_without_cert': 100},
+
+            # Software development (added 2026-10-21 after beta feedback: no dev roles to match)
+            {'id': 'full_stack_developer', 'sector': 'technology', 'title': 'Full-Stack / Web Developer', 'tier': 3,
+             'core_skills': ['JavaScript or TypeScript', 'React or Angular', 'Node.js', 'HTML/CSS', 'SQL'],
+             'supporting_skills': ['REST APIs', 'Git/version control', 'Web accessibility (WCAG)'],
+             'missing_certifications': [],
+             'terminology_gap': SOFTWARE_TITLE_NOTE,
+             'recommended_actions': ['Deployed portfolio project with a public GitHub repo',
+                                     'Learn WCAG accessibility basics (Canadian public-sector sites must meet them)',
+                                     'Practise technical interviews (data structures and system design)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'mobile_developer', 'sector': 'technology', 'title': 'Mobile Developer (iOS / Android)', 'tier': 3,
+             'core_skills': ['Swift or Kotlin', 'iOS or Android development', 'Mobile UI development', 'REST APIs'],
+             'supporting_skills': ['Flutter or React Native', 'Git/version control', 'App store publishing'],
+             'missing_certifications': [],
+             'terminology_gap': SOFTWARE_TITLE_NOTE,
+             'recommended_actions': ['Publish an app to the App Store or Google Play', 'GitHub portfolio',
+                                     'Practise technical interviews'],
+             'max_score_without_cert': 100},
+
+            {'id': 'devops_cloud', 'sector': 'technology', 'title': 'Cloud / DevOps Specialist', 'tier': 1,
+             'core_skills': ['Cloud platform (AWS/Azure/GCP)', 'CI/CD pipelines', 'Docker/Kubernetes',
+                             'Infrastructure as code (Terraform)', 'Linux'],
+             'supporting_skills': ['Scripting (Bash or Python)', 'Monitoring and logging', 'Networking'],
+             'missing_certifications': ['AWS, Azure or Google Cloud certification (preferred)'],
+             'terminology_gap': '"DevOps Engineer", "Cloud Engineer" and "Site Reliability Engineer" abroad '
+                                'are often posted as "Cloud Specialist", "DevOps Specialist" or "Cloud '
+                                'Administrator" in Canada. ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['AWS Solutions Architect Associate, Azure Administrator (AZ-104) or Google '
+                                     'Associate Cloud Engineer', 'Terraform Associate', 'Home lab on a free cloud tier'],
+             'max_score_without_cert': 85},
+
+            {'id': 'data_engineer', 'sector': 'technology', 'title': 'Data Engineer / ETL Developer', 'tier': 3,
+             'core_skills': ['SQL (advanced)', 'Python', 'ETL pipelines',
+                             'Data warehousing (Snowflake or Redshift or BigQuery)', 'Apache Spark'],
+             'supporting_skills': ['Airflow', 'Cloud platform (AWS/Azure/GCP)', 'Data modeling'],
+             'missing_certifications': [],
+             'terminology_gap': ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['End-to-end pipeline portfolio project', 'Databricks or Snowflake free training',
+                                     'Cloud data certification (e.g. Azure Data Engineer Associate)'],
+             'max_score_without_cert': 100},
+
+            {'id': 'data_scientist', 'sector': 'technology', 'title': 'Data Scientist / Machine Learning Developer', 'tier': 3,
+             'core_skills': ['Python', 'Machine learning', 'Statistical modeling', 'SQL',
+                             'ML frameworks (scikit-learn or TensorFlow or PyTorch)'],
+             'supporting_skills': ['Data visualization', 'A/B testing', 'Cloud platform (AWS/Azure/GCP)'],
+             'missing_certifications': [],
+             'terminology_gap': '"Machine Learning Engineer" abroad is often posted as "Machine Learning '
+                                'Developer" or "Data Scientist" in Canada. ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['Kaggle or open-data portfolio with written results',
+                                     'Show one model taken to production', 'Domain-specific project in your past industry'],
+             'max_score_without_cert': 100},
+
+            # Quantitative finance and financial engineering (added 2026-10-21)
+            {'id': 'quant_analyst', 'sector': 'finance', 'title': 'Quantitative Analyst', 'tier': 2,
+             'core_skills': ['Derivatives pricing', 'Stochastic calculus', 'Python or C++',
+                             'Statistical modeling', 'Time series analysis'],
+             'supporting_skills': ['Monte Carlo simulation', 'SQL', 'Bloomberg terminal'],
+             'missing_certifications': ['CFA or FRM (preferred)'],
+             'terminology_gap': FINANCIAL_ENGINEER_NOTE,
+             'recommended_actions': ['FRM Part I (GARP) or CFA Level 1',
+                                     'Pricing or backtesting project in Python on GitHub',
+                                     'Bloomberg Market Concepts (free)'],
+             'max_score_without_cert': 85},
+
+            {'id': 'quant_developer', 'sector': 'finance', 'title': 'Quantitative Developer', 'tier': 3,
+             'core_skills': ['C++', 'Python', 'Algorithms and data structures', 'Financial instruments', 'Linux'],
+             'supporting_skills': ['SQL', 'Git/version control', 'Multithreading'],
+             'missing_certifications': [],
+             'terminology_gap': FINANCIAL_ENGINEER_NOTE,
+             'recommended_actions': ['Pricing library or trading-system project on GitHub',
+                                     'Practise C++ and algorithm interviews',
+                                     'Canadian Securities Course (CSC) for markets background'],
+             'max_score_without_cert': 100},
+
+            {'id': 'model_validation_analyst', 'sector': 'finance',
+             'title': 'Model Validation / Quantitative Risk Analyst', 'tier': 2,
+             'core_skills': ['Model validation', 'Market risk (VaR)', 'Credit risk modeling',
+                             'Statistical modeling', 'Python or R'],
+             'supporting_skills': ['SQL', 'OSFI guidelines (E-23, Basel III)', 'Report writing'],
+             'missing_certifications': ['FRM or PRM (preferred)'],
+             'terminology_gap': '"Risk Analyst" or "Risk Officer" in a Nigerian bank doing model or Basel work '
+                                'is closest to "Model Validation Analyst" or "Market / Credit Risk Analyst" in '
+                                'Canada. Canadian banks follow OSFI Guideline E-23 (model risk).',
+             'recommended_actions': ['FRM Part I (GARP) or PRM', 'Read OSFI Guideline E-23 (free)',
+                                     'Write up a model validation report on a public model'],
+             'max_score_without_cert': 85},
+
+            {'id': 'derivatives_structuring_analyst', 'sector': 'finance',
+             'title': 'Derivatives / Structuring Analyst', 'tier': 2,
+             'core_skills': ['Derivatives pricing', 'Structured products', 'Hedging strategies',
+                             'Excel (advanced)', 'Python or VBA'],
+             'supporting_skills': ['Bloomberg terminal', 'Risk analysis', 'Client presentations'],
+             'missing_certifications': ['CFA (preferred)'],
+             'terminology_gap': FINANCIAL_ENGINEER_NOTE,
+             'recommended_actions': ['CFA Level 1', 'Canadian Securities Course (CSC)',
+                                     'Bloomberg Market Concepts (free)'],
+             'max_score_without_cert': 85},
         ]
 
         created = 0
