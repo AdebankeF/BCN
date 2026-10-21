@@ -102,6 +102,12 @@ class JobTitle(models.Model):
         return f"{self.title} ({self.get_sector_display()})"
 
 
+def resume_path(instance, filename):
+    """Random file name, so a resume's location can't be guessed from the member's name."""
+    ext = filename.rsplit('.', 1)[-1].lower() if '.' in filename else ''
+    return f"resumes/{uuid.uuid4().hex}{'.' + ext if ext in ('pdf', 'doc', 'docx') else ''}"
+
+
 class SkillProfile(models.Model):
     SOURCE_CHOICES = [
         ('resume_upload', 'Resume Upload'),
@@ -111,7 +117,7 @@ class SkillProfile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='skill_profiles')
     source = models.CharField(max_length=20, choices=SOURCE_CHOICES)
-    resume_file = models.FileField(upload_to='resumes/', blank=True, null=True)
+    resume_file = models.FileField(upload_to=resume_path, blank=True, null=True)
     extracted_skills = models.JSONField(default=list)
     years_experience = models.IntegerField(null=True, blank=True)
     highest_credential = models.CharField(max_length=200, blank=True)

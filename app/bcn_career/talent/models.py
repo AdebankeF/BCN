@@ -118,10 +118,15 @@ class Introduction(models.Model):
         """Record that BCN sent the profile to the employer. Only after the member said yes."""
         if not self.can_share():
             return False
-        self.status = 'shared'
-        self.shared_at = timezone.now()
-        self.save(update_fields=['status', 'shared_at'])
-        return True
+        # Re-checked in the database at the moment of sharing, in case the member
+        # left the pool after the admin page loaded.
+        now = timezone.now()
+        updated = Introduction.objects.filter(
+            pk=self.pk, status='approved', talent__opted_in=True,
+        ).update(status='shared', shared_at=now)
+        if updated:
+            self.status, self.shared_at = 'shared', now
+        return bool(updated)
 
     def member_status(self):
         return self.MEMBER_STATUS.get(self.status, self.status)

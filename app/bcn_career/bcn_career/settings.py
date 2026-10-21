@@ -2,14 +2,26 @@
 Django settings for bcn_career project.
 """
 
+import sys
 from pathlib import Path
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = config('DJANGO_SECRET_KEY', default='django-insecure-change-me-in-production')
-DEBUG = config('DJANGO_DEBUG', default=True, cast=bool)
-ALLOWED_HOSTS = ['*']
+# Safe by default: debug pages and the placeholder key only when DJANGO_DEBUG=True in .env
+DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
+_LOCAL = DEBUG or 'test' in sys.argv[1:2] or 'makemigrations' in sys.argv[1:2]
+SECRET_KEY = config('DJANGO_SECRET_KEY', default='django-insecure-change-me-in-production' if _LOCAL else '')
+if not SECRET_KEY or (not _LOCAL and SECRET_KEY.startswith('django-insecure')):
+    from django.core.exceptions import ImproperlyConfigured
+    raise ImproperlyConfigured('Set a real DJANGO_SECRET_KEY in .env before running with DEBUG off.')
+ALLOWED_HOSTS = config('DJANGO_ALLOWED_HOSTS', default='localhost,127.0.0.1',
+                       cast=lambda v: [h.strip() for h in v.split(',') if h.strip()])
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 INSTALLED_APPS = [
     'django.contrib.admin',

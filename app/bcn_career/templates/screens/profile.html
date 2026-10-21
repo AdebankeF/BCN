@@ -100,6 +100,7 @@
         <label class="block text-sm font-medium text-zinc-300 mb-1.5">LinkedIn profile URL</label>
         <input type="url" name="linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/yourname"
           class="w-full bg-bcn-card border border-bcn-border rounded-xl px-4 py-3 text-white placeholder-zinc-600 focus:outline-none focus:border-bcn-gold/50 focus:ring-1 focus:ring-bcn-gold/30 transition-all">
+        {% if link_error %}<p class="text-red-400 text-xs mt-1">{{ link_error }}</p>{% endif %}
         <p class="text-xs text-zinc-600 mt-1">Include this so members can reach you directly. If omitted, they'll send a connect request through the app.</p>
       </div>
 
