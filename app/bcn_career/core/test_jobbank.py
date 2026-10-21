@@ -53,6 +53,8 @@ class VerifiedOnlyTests(TestCase):
         self.assertTrue(jobs[0]['verified_by_bcn'])
 
     def test_api_hides_unverified(self):
+        u = User.objects.create_user('api@x.ca', 'api@x.ca', 'longpass123')
+        self.client.force_login(u)
         with patch('core.views.jb_search', return_value=POSTINGS):
             data = self.client.get('/api/jobs/?q=bookkeeper').json()
         self.assertEqual(data['count'], 1)
@@ -73,7 +75,7 @@ class VerifiedOnlyTests(TestCase):
         self.assertIn('Acme Bookkeeping'.lower(), html.lower())
         self.assertNotIn('Unknown Co', html)
         self.assertNotIn('Shady', html)
-        self.assertIn('Verified by BCN', html)
+        self.assertIn('Employer verified by BCN', html)
 
     def test_results_page_hides_section_when_nothing_verified(self):
         VerifiedEmployer.objects.all().delete()

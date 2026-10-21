@@ -30,7 +30,8 @@ class SkillProfileAdmin(admin.ModelAdmin):
 
 @admin.register(GapReport)
 class GapReportAdmin(admin.ModelAdmin):
-    list_display = ['user', 'created_at']
+    list_display = ['user', 'matcher_version', 'rescored_at', 'created_at']
+    list_filter = ['matcher_version']
     search_fields = ['user__username']
 
 

@@ -7,8 +7,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.http import FileResponse, Http404, JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
@@ -17,9 +18,12 @@ from .models import (
     Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, MemberConnection, SECTOR_CHOICES, SECTOR_STATUS,
 )
-from .matching import get_results_for_user
+from .matching import MATCHER_VERSION
+from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
-from .resume_parser import extract_skills
+from .resume_parser import extract_skills, sniff_type
+from . import throttle
+from .accounts import delete_member
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -52,8 +56,11 @@ def register_view(request):
             errors['city'] = 'City is required'
         if not country:
             errors['country'] = 'Country is required'
-        if len(password) < 8:
-            errors['password'] = 'Password must be at least 8 characters'
+        try:
+            validate_password(password, user=User(username=email, email=email,
+                                                  first_name=name.split()[0] if name else ''))
+        except ValidationError as e:
+            errors['password'] = ' '.join(e.messages)
         if not consent:
             errors['consent'] = 'You must agree to the Privacy Policy and Terms'
 
@@ -77,14 +84,26 @@ def register_view(request):
     return render(request, 'screens/register.html')
 
 
+LOGIN_MAX_FAILURES = 5          # per email, and per IP address (x4)
+LOGIN_LOCKOUT_SECONDS = 15 * 60
+
+
 def login_view(request):
     if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
+        email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
+        ip = throttle.client_ip(request)
+        if (throttle.is_limited('login-email', email, LOGIN_MAX_FAILURES)
+                or throttle.is_limited('login-ip', ip, LOGIN_MAX_FAILURES * 4)):
+            return render(request, 'screens/login.html', {
+                'error': 'Too many attempts. Please wait 15 minutes and try again.'}, status=429)
         user = authenticate(request, username=email, password=password)
         if user:
+            throttle.reset('login-email', email)
             login(request, user)
             return redirect('resume')
+        throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
+        throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
     return render(request, 'screens/login.html')
 
@@ -144,17 +163,28 @@ def resume_view(request):
                 return render(request, 'screens/resume.html', {'error': 'Please select a file'})
             if file.size > 5 * 1024 * 1024:
                 return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
-            allowed = ['application/pdf', 'application/msword',
-                       'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
-            if file.content_type not in allowed:
-                return render(request, 'screens/resume.html', {'error': 'Please upload a PDF or Word document'})
+            # Check the file's real type from its contents; the browser's label can't be trusted
+            kind = sniff_type(file)
+            if kind == 'doc':
+                return render(request, 'screens/resume.html', {'error': (
+                    "This is an older Word file (.doc), which we can't read. In Word or Google Docs, "
+                    "choose Save As or Download and pick .docx or PDF, then upload that. "
+                    "Or answer 5 quick questions instead.")})
+            if kind not in ('pdf', 'docx'):
+                return render(request, 'screens/resume.html', {'error': (
+                    "This file isn't a PDF or Word (.docx) document, so we can't read it. "
+                    "Please upload a PDF or .docx, or answer 5 quick questions instead.")})
 
-            skills, parsed_ok, warning = extract_skills(file)
+            skills, parsed_ok, warning = extract_skills(file, kind)
             sp = SkillProfile.objects.create(
                 user=request.user,
                 source='resume_upload',
                 resume_file=file,
                 extracted_skills=skills,
+                # Asked on the upload path too, so uploaders get title translation and cert checks
+                highest_credential=request.POST.get('highest_credential', '').strip(),
+                current_title=request.POST.get('current_title', '').strip(),
+                target_title=request.POST.get('target_title', '').strip(),
             )
             request.session['skill_profile_id'] = str(sp.id)
             if warning:
@@ -212,46 +242,11 @@ def skills_view(request):
         sp.save()
 
         # Run matching — use target title + credential to bias results
-        profile = request.user.profile
-        results = get_results_for_user(
-            kept,
-            profile.target_sectors,
-            target_title=sp.target_title,
-            highest_credential=sp.highest_credential,
-            current_title=sp.current_title,
-        )
-
-        # Save gap report
-        report_data = []
-        for r in results:
-            report_data.append({
-                'job_id': r['job'].id,
-                'job_title': r['job'].title,
-                'sector': r['job'].sector,
-                'tier': r['job'].tier,
-                'score': r['score'],
-                'band': r['band'],
-                'core_matched': r['core_matched'],
-                'core_missing': r['core_missing'],
-                'supporting_matched': r['supporting_matched'],
-                'supporting_missing': r['supporting_missing'],
-                'matched_from': [[req, mine] for req, mine in r['matched_from'].items()],
-                'cert_missing': r['cert_missing'],
-                'cert_capped': r['cert_capped'],
-                'terminology_note': r['terminology_note'],
-                'special_warning': r['special_warning'],
-                'recommended_actions': r['job'].recommended_actions,
-                'missing_certifications': r['missing_certifications'],
-                'certs_held': r['certs_held'],
-                'target_bump': bool(r.get('target_bump')),
-                'credential_bump': bool(r.get('credential_bump')),
-                'title_equivalent': bool(r.get('title_equivalent')),
-            })
-
         gr = GapReport.objects.create(
             user=request.user,
             skill_profile=sp,
-            results=report_data,
+            results=match_skill_profile(sp, request.user.profile.target_sectors),
+            matcher_version=MATCHER_VERSION,
         )
         request.session['gap_report_id'] = str(gr.id)
         return redirect('results')
@@ -337,6 +332,7 @@ def results_view(request):
         'live_jobs': live_jobs[:8],
         'user_city': user_city,
         'directory_members': directory_members,
+        'rescored_at': gr.rescored_at,
     })
 
 
@@ -413,6 +409,19 @@ def profile_view(request):
         profile.save()
         return render(request, 'screens/profile.html', _profile_context(request.user, saved=True))
     return render(request, 'screens/profile.html', _profile_context(request.user))
+
+
+@login_required
+@require_POST
+def delete_account_view(request):
+    """Delete the member's account and data, after they confirm with their password."""
+    if not request.user.check_password(request.POST.get('password', '')):
+        return render(request, 'screens/profile.html', _profile_context(
+            request.user, delete_error="That password isn't right, so nothing was deleted."))
+    user = request.user
+    logout(request)
+    delete_member(user)
+    return render(request, 'screens/account_deleted.html')
 
 
 @login_required
@@ -553,12 +562,19 @@ def share_view(request, token):
     })
 
 
-@csrf_exempt
+API_JOBS_PER_MINUTE = 20
+
+
 def api_search_jobs(request):
-    """JSON API: GET /api/jobs/?q=nurse&loc=Calgary&max=10"""
+    """JSON API for signed-in members: GET /api/jobs/?q=nurse&loc=Calgary&max=10"""
+    if not request.user.is_authenticated:
+        return JsonResponse({'error': 'Sign in to search jobs'}, status=401)
+    if throttle.hit('api-jobs', request.user.pk, 60) > API_JOBS_PER_MINUTE:
+        return JsonResponse({'error': 'Too many searches. Try again in a minute.'}, status=429)
     keyword = request.GET.get('q', '').strip()
     location = request.GET.get('loc', '').strip()
-    max_results = min(int(request.GET.get('max', 10)), 20)
+    max_param = request.GET.get('max', '10')
+    max_results = min(int(max_param), 20) if max_param.isdigit() else 10
 
     if not keyword:
         return JsonResponse({'error': 'Provide a search term via ?q='}, status=400)

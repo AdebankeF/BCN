@@ -1,6 +1,5 @@
 {# Live job card — Canada Job Bank posting from a BCN-verified employer #}
-<a href="{{ job.url }}" target="_blank" rel="noopener noreferrer"
-   class="block rounded-xl border border-bcn-border/50 bg-bcn-card/50 p-4 hover:bg-bcn-card-hover hover:border-bcn-gold/30 transition-all duration-200 group">
+<div class="block rounded-xl border border-bcn-border/50 bg-bcn-card/50 p-4 hover:bg-bcn-card-hover hover:border-bcn-gold/30 transition-all duration-200 group">
   <div class="flex items-start justify-between gap-3">
     <div class="min-w-0 flex-1">
       <h4 class="text-white font-medium text-sm group-hover:text-bcn-gold transition-colors truncate">
@@ -29,15 +28,17 @@
     <span>{{ job.date_posted }}</span>
     {% endif %}
     {% if job.verified_by_bcn %}
-    <span class="px-1.5 py-0.5 rounded bg-bcn-gold/10 text-bcn-gold">Verified by BCN</span>
+    <span class="px-1.5 py-0.5 rounded bg-bcn-gold/10 text-bcn-gold">Employer verified by BCN</span>
     {% endif %}
     {% if job.direct_apply %}
     <span class="px-1.5 py-0.5 rounded bg-bcn-green/20 text-bcn-green-light">Direct Apply</span>
     {% endif %}
   </div>
 
-  <div class="mt-2 flex items-center gap-1 text-[10px] text-zinc-600">
-    <span>via {{ job.source|default:"Job Bank" }}</span>
-    <svg class="w-3 h-3 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+  <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+    <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer" class="text-bcn-gold hover:underline">See the posting on {{ job.source|default:"Job Bank" }} →</a>
+    {% if job.employer_website %}
+    <a href="{{ job.employer_website }}" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:underline">Employer's own website →</a>
+    {% endif %}
   </div>
-</a>
+</div>

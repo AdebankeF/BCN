@@ -9,6 +9,26 @@ import re
 
 from .normalize import normalize_skills, normalize_title
 
+# Stamped on every saved report. Bump it whenever scoring changes, then run
+# `manage.py rescore_reports` so members' saved results match what they'd get today.
+MATCHER_VERSION = '2026-10-21.2'
+
+# A job whose certifications are all "preferred" (not required) caps at 85%:
+# not the hard 70% of a licence like P.Eng, and not uncapped (Banks, 2026-10-21).
+# This overrides the job's own max_score_without_cert.
+PREFERRED_CERT_CAP = 85
+
+
+def cert_cap(job):
+    certs = job.missing_certifications
+    if certs and all('preferred' in c.lower() for c in certs):
+        return PREFERRED_CERT_CAP
+    return job.max_score_without_cert
+
+
+def band_for(score):
+    return 'strong' if score >= 80 else ('close' if score >= 50 else 'not_shown')
+
 
 def normalize_skill(skill):
     """Normalize a skill string for comparison."""
@@ -204,19 +224,13 @@ def score_match(user_skills, job, highest_credential=None):
     missing_certs = [c for c in job.missing_certifications if c not in held]
     cert_missing = bool(job.missing_certifications) and not held
     cert_capped = False
-    if cert_missing and raw_score > job.max_score_without_cert:
-        raw_score = job.max_score_without_cert
+    if cert_missing and raw_score > cert_cap(job):
+        raw_score = cert_cap(job)
         cert_capped = True
 
     score = round(raw_score)
 
-    # Determine band
-    if score >= 80:
-        band = 'strong'
-    elif score >= 50:
-        band = 'close'
-    else:
-        band = 'not_shown'
+    band = band_for(score)
 
     return {
         'job': job,
@@ -229,6 +243,7 @@ def score_match(user_skills, job, highest_credential=None):
         'cert_missing': cert_missing,
         'cert_capped': cert_capped,
         'certs_held': held,
+        'cert_cap': cert_cap(job),
         'missing_certifications': missing_certs,
         'band': band,
         'terminology_note': job.terminology_gap or None,
@@ -285,39 +300,33 @@ def get_results_for_user(user_skills, target_sectors, target_title=None, highest
             result['from_selected_sector'] = False
             results.append(result)
 
-    # Apply target-title and credential boosts (never reduce a score)
+    # Boosts never reduce a score, and scale with evidence: the share of the job's
+    # core skills the member has actually shown. No core skill matched, no boost.
     for r in results:
-        target_boost = 0
+        evidence = len(r['core_matched']) / r['total_core'] if r['total_core'] else 0
         job_words = set()
         for w in re.sub(r'[^a-z0-9 ]', ' ', r['job'].title.lower()).split():
             if len(w) >= 3:
                 job_words.add(w)
-        overlap = target_words & job_words
-        if overlap and r['job'].id not in cert_boost_jobs:
-            max_boost = 15
-            boost = min(8 + 3 * len(overlap), max_boost)
-            target_boost = boost
-            r['score'] = min(100, r['score'] + boost)
-            r['target_bump'] = True
-            r['recomputed_band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
-            r['band'] = r['recomputed_band']
+        target_boost = 0
+        if target_words & job_words and r['job'].id not in cert_boost_jobs:
+            target_boost = round(15 * evidence)
+            if target_boost:
+                r['score'] = min(100, r['score'] + target_boost)
+                r['target_bump'] = True
         if r['job'].id in cert_boost_jobs:
             r['score'] = min(100, r['score'] + 5)
             r['credential_bump'] = True
-            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else r['band'])
         if r['job'].id in equivalents:
-            # Doesn't stack past the target-title cap, and never lifts a cert-capped score
-            boost = min(10, 15 - target_boost)
-            ceiling = r['job'].max_score_without_cert if r['cert_missing'] else 100
-            r['score'] = max(r['score'], min(ceiling, r['score'] + boost))
+            # Doesn't stack past 15 points in total with the target-title boost
+            r['score'] = min(100, r['score'] + min(round(10 * evidence), 15 - target_boost))
             r['title_equivalent'] = True
             r['terminology_note'] = equivalents[r['job'].id]
-            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
         # The certification cap is final: boosts never lift a score past it
-        if r['cert_missing'] and r['score'] > r['job'].max_score_without_cert:
-            r['score'] = r['job'].max_score_without_cert
+        if r['cert_missing'] and r['score'] > cert_cap(r['job']):
+            r['score'] = cert_cap(r['job'])
             r['cert_capped'] = True
-            r['band'] = 'strong' if r['score'] >= 80 else ('close' if r['score'] >= 50 else 'not_shown')
+        r['band'] = band_for(r['score'])
 
     # Sort: selected sectors first, then strong > close, then by score
     results.sort(key=lambda r: (

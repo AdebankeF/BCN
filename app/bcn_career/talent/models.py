@@ -97,6 +97,8 @@ class Introduction(models.Model):
     requested_at = models.DateTimeField(auto_now_add=True)
     responded_at = models.DateTimeField(null=True, blank=True)
     shared_at = models.DateTimeField(null=True, blank=True)
+    # Empty means the request email hasn't gone out (yet): admin can resend it
+    email_sent_at = models.DateTimeField(null=True, blank=True)
     expires_days = 7
 
     # Wording shown to the member on their profile page.
@@ -107,6 +109,27 @@ class Introduction(models.Model):
     class Meta:
         unique_together = ('talent', 'role')
         ordering = ['-requested_at']
+
+    def clean(self):
+        """No introduction without current consent: in the pool, reconfirmed within
+        90 days, and a yes to being authorized to work in Canada."""
+        from django.core.exceptions import ValidationError
+        t = getattr(self, 'talent', None)
+        if t is None:
+            return
+        if not t.opted_in:
+            raise ValidationError({'talent': 'This member has left the Talent Pool.'})
+        if t.is_stale():
+            raise ValidationError({'talent': "This member hasn't reconfirmed in 90 days. "
+                                             'Wait for them to confirm before asking.'})
+        if t.work_authorized is not True:
+            raise ValidationError({'talent': "This member hasn't confirmed they can work in Canada."})
+
+    @classmethod
+    def eligible_talent(cls):
+        cutoff = timezone.now() - timedelta(days=90)
+        return TalentProfile.objects.filter(opted_in=True, work_authorized=True,
+                                            last_confirmed_at__gte=cutoff)
 
     def is_expired(self):
         return timezone.now() > self.requested_at + timedelta(days=self.expires_days)
