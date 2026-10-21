@@ -234,6 +234,7 @@ def skills_view(request):
                 'core_missing': r['core_missing'],
                 'supporting_matched': r['supporting_matched'],
                 'supporting_missing': r['supporting_missing'],
+                'matched_from': [[req, mine] for req, mine in r['matched_from'].items()],
                 'cert_missing': r['cert_missing'],
                 'cert_capped': r['cert_capped'],
                 'terminology_note': r['terminology_note'],

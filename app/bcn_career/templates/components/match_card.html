@@ -47,10 +47,20 @@
   <details class="group">
     <summary class="flex items-center gap-1 text-xs text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer">
       <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      View gaps & recommended actions
+      View matches, gaps & recommended actions
     </summary>
 
     <div class="mt-4 space-y-3 animate-fade-in">
+      {% if r.matched_from %}
+      <div>
+        <p class="text-xs font-medium text-bcn-green-light mb-1.5">What matched</p>
+        <ul class="space-y-1">
+          {% for pair in r.matched_from %}
+          <li class="text-xs text-zinc-400">{{ pair.0 }} <span class="text-zinc-600">← your skill “{{ pair.1 }}”</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
       {% if r.core_missing %}
       <div>
         <p class="text-xs font-medium text-red-400 mb-1.5">Missing core skills</p>

@@ -138,8 +138,8 @@ SKILL_EQUIVALENTS = {
     'internal control': ['Audit support', 'Risk assessment'],
     'internal audit': ['Audit support'],
     # Relationship / sales (Nigerian bank RO work)
-    'deposit mobilization': ['Account management', 'Relationship building'],
-    'deposit mobilisation': ['Account management', 'Relationship building'],
+    'deposit mobilization': ['Account management', 'Relationship building', 'Client relationship management'],
+    'deposit mobilisation': ['Account management', 'Relationship building', 'Client relationship management'],
     'liability generation': ['Account management', 'Relationship building'],
     'portfolio management': ['Account management'],
     'customer relationship': ['Relationship management', 'Client relationship management'],
