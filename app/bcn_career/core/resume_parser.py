@@ -8,6 +8,8 @@ a profile.
 
 import re
 
+from .normalize import skills_in_text
+
 try:
     import pdfplumber
     PDF_READY = True
@@ -58,6 +60,11 @@ def extract_skills(file_obj):
         needle = re.sub(r'\s+', ' ', skill.lower().strip())
         # Normalize separators in the document the same way
         if needle and re.sub(r'[/\\()]', ' ', needle) in text_lower:
+            matched.append(skill)
+
+    # Foreign phrasing the lexicon misses ("deposit mobilisation", "CBN regulations")
+    for skill in skills_in_text(text_lower):
+        if skill not in matched:
             matched.append(skill)
 
     # De-duplicate near-identical results and cap the list
