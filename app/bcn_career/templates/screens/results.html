@@ -63,15 +63,21 @@
     {% endif %}
 
     <div class="mt-10 space-y-4">
-      <button onclick="copyShare()" class="flex items-center gap-2 text-bcn-gold hover:text-bcn-gold-light text-sm font-medium transition-colors" id="share-btn">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-        <span id="share-text">Share your results</span>
-      </button>
+      <div>
+        <div class="flex items-center gap-4">
+          <button onclick="copyShare()" class="flex items-center gap-2 text-bcn-gold hover:text-bcn-gold-light text-sm font-medium transition-colors" id="share-btn">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span id="share-text">{% if share_token %}Copy your share link{% else %}Share your results{% endif %}</span>
+          </button>
+          <button onclick="shareOff()" id="share-off" class="text-xs text-zinc-500 hover:text-zinc-300 underline {% if not share_token %}hidden{% endif %}">Turn off link</button>
+        </div>
+        <p class="text-xs text-zinc-500 mt-1.5">Anyone with the link sees your first name and top match titles and scores. Your gaps, skills and contact details stay private.</p>
+      </div>
 
       {% if directory_members %}
       <div class="bg-bcn-card border border-bcn-border rounded-xl p-5">
         <div class="flex items-center gap-2 mb-3">
-          <h3 class="text-sm font-semibold text-white">Connect with members near you</h3>
+          <h3 class="text-sm font-semibold text-white">Connect with members in your sectors</h3>
           <span class="text-[10px] bg-bcn-gold/10 text-bcn-gold px-2 py-0.5 rounded-full">Community</span>
         </div>
         <p class="text-xs text-zinc-500 mb-4">People in your sectors who've opted in to be found.</p>
@@ -119,10 +125,29 @@
 </div>
 
 <script>
+function postShare(action) {
+  const body = new URLSearchParams({action: action});
+  return fetch('{% url "share_link" %}', {
+    method: 'POST', body: body,
+    headers: {'X-CSRFToken': '{{ csrf_token }}'},
+  }).then(r => r.json());
+}
 function copyShare() {
-  navigator.clipboard.writeText('{{ request.scheme }}://{{ request.get_host }}/results/{{ share_token }}/');
-  document.getElementById('share-text').textContent = 'Link copied!';
-  setTimeout(() => { document.getElementById('share-text').textContent = 'Share your results'; }, 2000);
+  // The public link is created only when the member asks for it
+  postShare('on').then(data => {
+    if (!data.url) return;
+    navigator.clipboard.writeText(data.url);
+    document.getElementById('share-off').classList.remove('hidden');
+    document.getElementById('share-text').textContent = 'Link copied!';
+    setTimeout(() => { document.getElementById('share-text').textContent = 'Copy your share link'; }, 2000);
+  });
+}
+function shareOff() {
+  postShare('off').then(() => {
+    document.getElementById('share-off').classList.add('hidden');
+    document.getElementById('share-text').textContent = 'Link turned off';
+    setTimeout(() => { document.getElementById('share-text').textContent = 'Share your results'; }, 2000);
+  });
 }
 </script>
 {% endblock %}

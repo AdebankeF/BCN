@@ -197,6 +197,7 @@ class VerifiedEmployer(models.Model):
     """Employers BCN has checked. Job Bank postings are shown only from these
     (Banks, 2026-10-10: about half of Job Bank postings are fake)."""
     STATUS_CHOICES = [
+        ('pending', 'Not checked yet'),
         ('verified', 'Verified by BCN'),
         ('suspect', 'SUSPECT - do not show'),
     ]
@@ -204,12 +205,26 @@ class VerifiedEmployer(models.Model):
     name = models.CharField(max_length=200, unique=True, help_text="Employer name as it appears on Job Bank")
     website = models.URLField(help_text="The company's own website")
     directory_url = models.URLField(blank=True, help_text="Where the company or role also appears (Chamber, AAA, industry association)")
-    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='verified')
+    # New employers start unchecked, so adding one never shows its postings by itself
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
     notes = models.TextField(blank=True, help_text="Log the check: website, directory, red flags looked for (posting repeated for years, Gmail/Yahoo-only contact, no web presence beyond job postings)")
-    verified_at = models.DateField(auto_now_add=True)
+    verified_at = models.DateField(null=True, blank=True, help_text="Date of the last check that marked this employer verified")
 
     class Meta:
         ordering = ['name']
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        if self.status == 'verified' and not self.notes.strip():
+            raise ValidationError({'notes': 'Log the check before marking an employer verified.'})
+
+    def save(self, *args, **kwargs):
+        if self.status == 'verified' and not self.verified_at:
+            from django.utils import timezone
+            self.verified_at = timezone.localdate()
+        elif self.status != 'verified':
+            self.verified_at = None
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.name} ({self.get_status_display()})"

@@ -22,8 +22,27 @@ MATCH = {
 
 class VerifiedOnlyTests(TestCase):
     def setUp(self):
-        VerifiedEmployer.objects.create(name='Acme Bookkeeping', website='https://acme.ca')
+        VerifiedEmployer.objects.create(name='Acme Bookkeeping', website='https://acme.ca',
+                                        status='verified', notes='Website and Chamber listing checked')
         VerifiedEmployer.objects.create(name='Shady', website='https://shady.ca', status='suspect')
+        VerifiedEmployer.objects.create(name='Unknown Co', website='https://unknown.ca')
+
+    def test_new_employer_starts_unchecked_and_is_hidden(self):
+        self.assertEqual(VerifiedEmployer.objects.get(name='Unknown Co').status, 'pending')
+        self.assertNotIn('2', [j['job_number'] for j in verified_only(POSTINGS)])
+
+    def test_verifying_needs_a_logged_check_and_sets_date(self):
+        from django.core.exceptions import ValidationError
+        e = VerifiedEmployer(name='New Co', website='https://new.ca', status='verified')
+        with self.assertRaises(ValidationError):
+            e.full_clean()
+        e.notes = 'Own website lists the role; Red Deer Chamber member'
+        e.full_clean()
+        e.save()
+        self.assertIsNotNone(e.verified_at)
+        e.status = 'suspect'
+        e.save()
+        self.assertIsNone(e.verified_at)
 
     def test_normalize_company(self):
         self.assertEqual(normalize_company('Acme Bookkeeping Ltd.'), normalize_company('ACME BOOKKEEPING'))
