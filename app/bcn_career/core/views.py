@@ -767,8 +767,8 @@ def seed_knowledge_base():
         {'id': 'legal_assistant', 'sector': 'legal', 'title': 'Legal Assistant / Paralegal', 'tier': 2,
          'core_skills': ['Legal research (CanLII)', 'McGill Guide citation format', 'Document preparation', 'Client intake'],
          'supporting_skills': ['Case management software', 'Billing and trust accounting', 'E-filing'],
-         'missing_certifications': ['NCA assessment (for lawyers)', 'Law Society paralegal license'],
-         'recommended_actions': ['NCA assessment', 'Law Society of Ontario paralegal license', 'CanLII training'],
+         'missing_certifications': ['NCA assessment (for lawyers)', 'Law Society paralegal licence'],
+         'recommended_actions': ['NCA assessment', 'Law Society of Ontario paralegal licence', 'CanLII training'],
          'max_score_without_cert': 70},
 
         # HR
@@ -777,7 +777,7 @@ def seed_knowledge_base():
          'supporting_skills': ['Employee relations', 'Performance management', 'Diversity & inclusion'],
          'missing_certifications': ['CPHR (Certified Professional in Human Resources)'],
          'terminology_gap': '"HR Manager" abroad may map to "HR Coordinator" or "HR Generalist" in Canada',
-         'recommended_actions': ['CPHR certification pathway', 'Familiarize with provincial employment standards', 'Gain ATS/HRIS experience'],
+         'recommended_actions': ['CPHR certification pathway', 'Learn your provincial employment standards', 'Gain ATS/HRIS experience'],
          'max_score_without_cert': 70},
 
         # Marketing

@@ -13,6 +13,16 @@ FOOTER = (
 )
 
 
+def _a_or_an(title):
+    """'an Office Administrator', 'an HR Coordinator', 'a Bookkeeper'."""
+    first = title.split()[0] if title.split() else ''
+    if first[:1].lower() in 'aeiou':
+        return 'an'
+    if first.isupper() and first[:1] in 'FHLMNRSX':  # acronyms said letter by letter
+        return 'an'
+    return 'a'
+
+
 def reconfirm_link(profile, action):
     token = signing.dumps(profile.user_id, salt=RECONFIRM_SALT)
     return settings.SITE_URL + reverse('talent_reconfirm', args=[token, action])
@@ -43,7 +53,7 @@ def _send_introduction_email(intro):
     where = f" in {role.city}" if role.city else ''
     body = (
         f"Hi {user.first_name or 'there'},\n\n"
-        f"An employer is hiring a {role.title}{where}. "
+        f"An employer is hiring {_a_or_an(role.title)} {role.title}{where}. "
         f"Would you like BCN to share your profile with them?\n\n"
         f"Yes, share my profile: {link('yes')}\n"
         f"No thanks: {link('no')}\n\n"
