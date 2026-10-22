@@ -14,6 +14,7 @@
 - Rules from the master that apply everywhere:
   - No stat goes public until Banks confirms it, and never invent figures.
   - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
+  - **Olamide goes by "Lami"** in anything public (videos, posts, site). Keep "later joined by Joel" in the timeline; his date goes in the sentence only (Banks, 2026-10-22).
   - Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails.
   - Keep the admin phone off the website. Email signatures are fine.
   - Fellowship essays (ERA, MATS, BASE, Amii): brainstorming and research only, no essay drafting.
