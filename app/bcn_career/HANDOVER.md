@@ -61,9 +61,6 @@ Location: `/Users/banks/Documents/Default Project/bcn_career/.env`
 ```
 DJANGO_SECRET_KEY=change-me-in-production-use-a-real-secret
 DJANGO_DEBUG=True
-ANTHROPIC_API_KEY=
-STRIPE_PUBLISHABLE_KEY=
-STRIPE_SECRET_KEY=
 BOOKING_URL=https://calendar.app.google/your-link-here
 ```
 

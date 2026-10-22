@@ -4,6 +4,7 @@ from django.contrib import admin, messages
 from django.db import models
 from django.http import HttpResponse
 
+from core.csv_safe import safe_row
 from .emails import send_introduction_request
 from .models import EmployerRole, Introduction, TalentProfile
 
@@ -19,9 +20,9 @@ def export_csv(modeladmin, request, queryset):
     for p in queryset.filter(opted_in=True).select_related('user'):
         if p.is_stale():
             continue  # consent not reconfirmed in 90 days
-        w.writerow([p.user_id, p.user.first_name, p.user.last_name, p.user.email,
-                    p.province, p.job_type, p.work_setup, p.relocation, p.relocation_cities,
-                    p.available_from, p.work_authorized, p.last_confirmed_at])
+        w.writerow(safe_row([p.user_id, p.user.first_name, p.user.last_name, p.user.email,
+                             p.province, p.job_type, p.work_setup, p.relocation, p.relocation_cities,
+                             p.available_from, p.work_authorized, p.last_confirmed_at]))
     return resp
 
 

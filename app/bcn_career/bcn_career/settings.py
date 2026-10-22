@@ -22,6 +22,15 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    # Caddy already redirects to HTTPS and sends HSTS; Django says the same so
+    # `manage.py check --deploy` shows the live settings are safe.
+    # If HTTPS pages ever loop, set DJANGO_SSL_REDIRECT=False in .env (Caddy still redirects).
+    SECURE_SSL_REDIRECT = config('DJANGO_SSL_REDIRECT', default=True, cast=bool)
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+
+# HSTS preload is a choice for the whole blackcatalystnetwork.ca domain, not this subdomain.
+SILENCED_SYSTEM_CHECKS = ['security.W021']
 
 # True on the live server, where Caddy sits in front (see deploy/README.md)
 BEHIND_PROXY = config('DJANGO_BEHIND_PROXY', default=False, cast=bool)
@@ -45,6 +54,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'core.middleware.PermissionsPolicyMiddleware',
 ]
 
 ROOT_URLCONF = 'bcn_career.urls'
@@ -121,9 +131,6 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 # API keys (set in .env or environment)
-ANTHROPIC_API_KEY = config('ANTHROPIC_API_KEY', default='')
-STRIPE_PUBLISHABLE_KEY = config('STRIPE_PUBLISHABLE_KEY', default='')
-STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY', default='')
 BOOKING_URL = config('BOOKING_URL', default='#')
 
 # Absolute links in emails (Talent Pool introductions and check-ins)
@@ -141,3 +148,5 @@ EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='BCN Talent <info@blackcatalystnetwork.ca>')
+# Who hears about admin login lockouts (core/admin_login.py)
+SECURITY_ALERT_EMAIL = config('SECURITY_ALERT_EMAIL', default='info@blackcatalystnetwork.ca')

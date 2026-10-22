@@ -66,6 +66,17 @@
       </a>
       {% endfor %}
     </div>
+    {% if page.has_other_pages %}
+    <nav class="flex items-center justify-center gap-4 mt-6 text-sm" aria-label="Directory pages">
+      {% if page.has_previous %}
+      <a href="?{% if selected_sector %}sector={{ selected_sector|urlencode }}&amp;{% endif %}page={{ page.previous_page_number }}" class="text-bcn-green hover:text-bcn-green-dark">← Previous</a>
+      {% endif %}
+      <span class="text-slate-600">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}
+      <a href="?{% if selected_sector %}sector={{ selected_sector|urlencode }}&amp;{% endif %}page={{ page.next_page_number }}" class="text-bcn-green hover:text-bcn-green-dark">Next →</a>
+      {% endif %}
+    </nav>
+    {% endif %}
     {% else %}
     <div class="bg-white border border-bcn-line rounded-xl p-10 text-center">
       <p class="text-slate-600 mb-2">No members in this sector yet.</p>

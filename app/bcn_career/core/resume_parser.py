@@ -28,6 +28,10 @@ def _skill_lexicon():
     return sorted(seen.keys(), key=len, reverse=True)
 
 
+# A resume is a few pages; reading only the first ones stops a huge PDF tying up the server
+MAX_PDF_PAGES = 10
+
+
 def extract_text_from_pdf(file_obj):
     """Extract plain text from a PDF file object. Returns '' if unreadable."""
     if not PDF_READY:
@@ -35,7 +39,7 @@ def extract_text_from_pdf(file_obj):
     try:
         with pdfplumber.open(file_obj) as pdf:
             parts = []
-            for page in pdf.pages:
+            for page in pdf.pages[:MAX_PDF_PAGES]:
                 text = page.extract_text() or ''
                 parts.append(text)
             return '\n'.join(parts)

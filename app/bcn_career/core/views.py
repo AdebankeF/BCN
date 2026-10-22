@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import random
 import re
@@ -9,6 +10,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core import signing
+from django.core.paginator import Paginator
 from django.core.exceptions import ValidationError
 from django.http import FileResponse, Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
 from django.templatetags.static import static
@@ -31,6 +33,8 @@ from . import throttle
 from .accounts import delete_member
 from . import newsletter
 from .first_jobs import first_job_cards, is_new_to_work
+
+security_log = logging.getLogger('bcn.security')
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -100,6 +104,9 @@ def landing(request):
     return render(request, 'screens/landing.html')
 
 
+SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
+
+
 def register_view(request):
     """Screen 1: Create Account."""
     if request.method == 'POST':
@@ -132,6 +139,10 @@ def register_view(request):
         if not errors and User.objects.filter(username__iexact=email).exists():
             errors['email'] = 'An account with this email already exists. Please sign in.'
 
+        ip = throttle.client_ip(request)
+        if not errors and throttle.is_limited('signup-ip', ip, SIGNUPS_PER_IP_PER_HOUR):
+            errors['email'] = 'Too many new accounts from this network. Please try again in an hour.'
+
         if errors:
             return render(request, 'screens/register.html', {'errors': errors, 'form': request.POST})
 
@@ -143,6 +154,7 @@ def register_view(request):
             last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else '',
         )
         Profile.objects.create(user=user, city=city, country=country)
+        throttle.hit('signup-ip', ip, 60 * 60)
         login(request, user)
         return redirect('journey')
 
@@ -167,8 +179,10 @@ def login_view(request):
             throttle.reset('login-email', email)
             login(request, user)
             return redirect('resume')
-        throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
-        throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
+        email_count = throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
+        ip_count = throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
+        if email_count == LOGIN_MAX_FAILURES or ip_count == LOGIN_MAX_FAILURES * 4:
+            security_log.warning('Member login locked: email=%r ip=%s', email, ip)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
     return render(request, 'screens/login.html')
 
@@ -219,6 +233,9 @@ def sector_view(request):
     return render(request, 'screens/sector.html', {'sectors': sectors, 'has_coming_soon': has_coming_soon})
 
 
+UPLOADS_PER_HOUR = 10
+
+
 @login_required
 def resume_view(request):
     """Screen 4: Resume Upload or Manual Entry."""
@@ -231,6 +248,9 @@ def resume_view(request):
                 return render(request, 'screens/resume.html', {'error': 'Please select a file'})
             if file.size > 5 * 1024 * 1024:
                 return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
+            if throttle.hit('upload', request.user.pk, 60 * 60) > UPLOADS_PER_HOUR:
+                return render(request, 'screens/resume.html', {
+                    'error': 'You have uploaded a lot of files this hour. Please try again later.'}, status=429)
             # Check the file's real type from its contents; the browser's label can't be trusted
             kind = sniff_type(file)
             if kind == 'doc':
@@ -359,7 +379,7 @@ def results_view(request):
     near_miss = [r for r in results if r['band'] == 'not_shown']
 
     # A public link exists only once the member asks for one (share_link_view)
-    existing = ShareToken.objects.filter(user=request.user, gap_report=gr, is_active=True).first()
+    existing = ShareToken.objects.live().filter(user=request.user, gap_report=gr).first()
     share_token = existing.token if existing else None
 
     # Fetch live jobs from Canada Job Bank based on matched titles
@@ -448,7 +468,6 @@ def email_report_view(request):
     try:
         newsletter.send_report(request.user, gr)
     except Exception:
-        import logging
         logging.getLogger(__name__).exception('Report email failed for user %s', request.user.pk)
         messages.info(request, "Sorry, we couldn't send the email just now. Please try again in a few minutes.")
         return redirect('results')
@@ -482,7 +501,6 @@ def cta_view(request):
         'strong_count': strong_count,
         'close_count': close_count,
         'booking_url': booking_link(),
-        'stripe_key': settings.STRIPE_PUBLISHABLE_KEY,
     })
 
 
@@ -589,6 +607,9 @@ def my_resume_view(request):
                         filename=f'my-resume{os.path.splitext(sp.resume_file.name)[1]}')
 
 
+DIRECTORY_PAGE_SIZE = 24
+
+
 @login_required
 def network_view(request):
     """Community directory — opt-in members, filterable by sector."""
@@ -606,7 +627,8 @@ def network_view(request):
         members.append({
             'user': p.user,
             'profile': p,
-            'first_name': p.user.first_name or p.user.username.split('@')[0],
+            # Never fall back to the username: it is the member's email address
+            'first_name': p.user.first_name or 'A BCN member',
             'headline': p.professional_headline or top_sector,
             'sectors': sectors[:2],
             'city': p.city,
@@ -620,8 +642,12 @@ def network_view(request):
     for c in MemberConnection.objects.filter(requester=request.user).select_related('target'):
         connected.add(c.target.username)
 
+    # One page at a time, so nobody can copy the whole directory in one request
+    page = Paginator(members, DIRECTORY_PAGE_SIZE).get_page(request.GET.get('page'))
+
     return render(request, 'screens/network.html', {
-        'members': members,
+        'members': page.object_list,
+        'page': page,
         'selected_sector': selected_sector,
         'sectors': [{'id': k, 'name': v} for k, v in SECTOR_CHOICES],
         'connected': connected,
@@ -641,7 +667,7 @@ def member_view(request, user_id):
     return render(request, 'screens/member.html', {
         'member_user': user,
         'profile': profile,
-        'first_name': user.first_name or user.username.split('@')[0],
+        'first_name': user.first_name or 'A BCN member',
         'headline': profile.professional_headline or sectors[0],
         'sectors': sectors,
         'city': profile.city or 'Canada',
@@ -686,17 +712,17 @@ def share_link_view(request):
         return JsonResponse({'active': False})
     if not gr:
         return JsonResponse({'error': 'No report to share'}, status=404)
-    st = ShareToken.objects.filter(user=request.user, gap_report=gr, is_active=True).first()
+    st = ShareToken.objects.live().filter(user=request.user, gap_report=gr).first()
     if not st:
         st = ShareToken.objects.create(user=request.user, gap_report=gr,
-                                       token=f"bcn-{secrets.token_urlsafe(16)}")
+                                       token=f"bcn-{secrets.token_urlsafe(32)}")
     return JsonResponse({'active': True, 'url': request.build_absolute_uri(f'/results/{st.token}/')})
 
 
 def share_view(request, token):
     """Public share page — no login required. Shows only match titles and scores:
     no gaps, missing certifications, skills, email or contact details."""
-    st = get_object_or_404(ShareToken, token=token, is_active=True)
+    st = get_object_or_404(ShareToken.objects.live(), token=token)
     st.view_count += 1
     st.save(update_fields=['view_count'])
 
@@ -708,12 +734,15 @@ def share_view(request, token):
     # Never fall back to the username: it is the member's email address
     first_name = st.user.first_name or 'A BCN member'
 
-    return render(request, 'screens/share.html', {
+    response = render(request, 'screens/share.html', {
         'first_name': first_name,
         'strong': strong,
         'close': close,
         'token': token,
     })
+    # Keep shared results out of search engines
+    response['X-Robots-Tag'] = 'noindex, nofollow'
+    return response
 
 
 API_JOBS_PER_MINUTE = 20
