@@ -3,6 +3,7 @@ from core.models import JobTitle
 from core.jobs_lanes import LANE_JOBS, QUALIFY_JOBS
 from core.jobs_comms_engagement import COMMS_JOBS
 from core.jobs_risk_privacy import RISK_PRIVACY_JOBS
+from core.market_scan import apply_scan
 from core.role_summaries import ROLE_INFO
 
 
@@ -727,6 +728,7 @@ class Command(BaseCommand):
 
         created = 0
         for job_data in JOBS:
+            apply_scan(job_data)
             job_data['summary'], job_data['day_to_day'] = ROLE_INFO.get(job_data['id'], ('', []))
             _, was_created = JobTitle.objects.update_or_create(
                 id=job_data['id'],
