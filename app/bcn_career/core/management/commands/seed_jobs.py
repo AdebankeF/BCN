@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from core.models import JobTitle
 from core.jobs_lanes import LANE_JOBS, QUALIFY_JOBS
+from core.jobs_comms_engagement import COMMS_JOBS
 from core.jobs_risk_privacy import RISK_PRIVACY_JOBS
 from core.role_summaries import ROLE_INFO
 
@@ -616,7 +617,8 @@ class Command(BaseCommand):
              'supporting_skills': ['Plain language writing', 'Issues management', 'Content creation'],
              'missing_certifications': [],
              'terminology_gap': '"Corporate Communications Officer" or "PR Officer" abroad = "Communications '
-                                'Advisor" or "Communications Officer" at Canadian banks, governments and cities.',
+                                'Advisor" or "Communications Officer" at Canadian banks, governments and cities. '
+                                'The Government of Canada posts these in its IS (Information Services) group.',
              'recommended_actions': ['Portfolio of 3-5 writing samples (news release, web page, social posts)',
                                      'Learn Canadian Press style', 'Plain-language writing course'],
              'max_score_without_cert': 100},
@@ -721,7 +723,7 @@ class Command(BaseCommand):
              'max_score_without_cert': 100},
         ]
 
-        JOBS += LANE_JOBS + QUALIFY_JOBS + RISK_PRIVACY_JOBS
+        JOBS += LANE_JOBS + QUALIFY_JOBS + RISK_PRIVACY_JOBS + COMMS_JOBS
 
         created = 0
         for job_data in JOBS:

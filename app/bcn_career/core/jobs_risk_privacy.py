@@ -27,7 +27,7 @@ RISK_PRIVACY_JOBS = [
     {'id': 'it_risk_grc_analyst', 'sector': 'risk_privacy', 'title': 'IT Risk / GRC Analyst', 'tier': 2,
      'core_skills': ['IT control frameworks', 'IT audit', 'Risk assessment', 'Control testing',
                      'Regulatory compliance'],
-     'supporting_skills': ['Third-party risk assessment', 'Policy development', 'Documentation'],
+     'supporting_skills': ['Third-party risk', 'Policy development', 'Documentation'],
      'missing_certifications': [],
      'terminology_gap': 'GRC means governance, risk and compliance. IT auditors, information security officers '
                         'and internal control staff move into these roles.',
@@ -38,7 +38,7 @@ RISK_PRIVACY_JOBS = [
 
     {'id': 'third_party_risk_analyst', 'sector': 'risk_privacy', 'title': 'Third-Party / Vendor Risk Analyst',
      'tier': 2,
-     'core_skills': ['Third-party risk assessment', 'Risk assessment', 'Due diligence', 'Contract review',
+     'core_skills': ['Third-party risk', 'Risk assessment', 'Due diligence', 'Contract review',
                      'Risk reporting'],
      'supporting_skills': ['Vendor management', 'Regulatory compliance', 'Excel'],
      'missing_certifications': [],
