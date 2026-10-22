@@ -49,6 +49,10 @@
 - **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
 - **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton. **Added by Banks 2026-10-07:** towns near Calgary: Airdrie, Strathmore, Cochrane, Chestermere, Okotoks, High River.
 
+## Videos (Banks, 2026-10-22)
+- Always make two cuts: horizontal (1920x1080) and vertical (1080x1920).
+- Style Banks approved: white background, kinetic text, real app screenshots in a browser frame, GSAP with spring easing and morphing transitions (one shape reshapes from scene to scene), click sounds plus a quiet pad, no voiceover. No figures, salaries or names beyond what she has cleared.
+
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
 - **Email:** the business address is info@blackcatalystnetwork.ca on **Zoho**. Create drafts in **Zoho Mail** through the custom "Zoho Mail" connector (Zoho MCP). Banks reviews and sends them. Gmail (personal Gmail (private)) is connected too, but use it only for tests to Banks herself. **Only create drafts for employers. Never send.**
