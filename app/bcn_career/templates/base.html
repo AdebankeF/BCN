@@ -80,10 +80,12 @@
         <img src="{% static 'images/bcn-logo.png' %}" alt="" class="h-8 w-auto">
         {# Signed in, the menu has four links, so the name only fits from tablet width up #}
         {% if user.is_authenticated %}<span class="hidden md:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
-        {% else %}<span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>{% endif %}
+        {% else %}<span class="hidden min-[500px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>{% endif %}
       </a>
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <a href="{% url 'emerging' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Emerging<span class="hidden min-[400px]:inline"> careers</span></a>
+        {% if user.is_authenticated %}<a href="{% url 'resume_template' %}" class="hidden md:inline text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Resume template</a>
+        {% else %}<a href="{% url 'resume_template' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Resume<span class="hidden min-[400px]:inline"> template</span></a>{% endif %}
         {% if user.is_authenticated %}
           <a href="{% url 'network' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Community</a>
           <a href="{% url 'profile' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap truncate max-w-[7rem]" title="My profile">{{ user.first_name|default:"My profile" }}</a>
