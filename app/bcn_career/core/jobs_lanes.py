@@ -528,13 +528,13 @@ LANE_JOBS = [
      'core_skills': ['Architectural design', 'AutoCAD or Revit', 'Construction drawings', 'Building codes',
                      'Site visits'],
      'supporting_skills': ['Building envelope', 'Wood-frame construction', 'Client communication'],
-     'missing_certifications': ['Architect licence (AAA in Alberta, via CACB)'],
+     'missing_certifications': ['Architect licence, AAA in Alberta via CACB (preferred)'],
      'terminology_gap': 'Architects trained abroad usually start as Architectural Designer or Technologist while '
                         'licensing (often 3-4 years through the CACB and the Alberta Association of Architects). '
                         'Apply for architecture roles, not generic project manager roles.',
      'recommended_actions': ['Submit your documents to the CACB early', 'Learn Revit and the Alberta Building Code',
                              'Apply to small architecture firms as a designer or technologist'],
-     'max_score_without_cert': 70},
+     'max_score_without_cert': 85},
 
     {'id': 'urban_planner', 'sector': 'public_sector', 'title': 'Urban Planner', 'tier': 2,
      'core_skills': ['Land use planning', 'Policy research', 'Development review', 'GIS',
@@ -546,4 +546,107 @@ LANE_JOBS = [
      'recommended_actions': ['Look at APPI membership and the RPP pathway', 'Learn your city\'s land use bylaw',
                              'Apply to municipalities and planning consultancies'],
      'max_score_without_cert': 85},
+]
+
+
+# Licensed paths for internationally trained professionals, and work they can start while they write
+# their exams (Banks, 2026-10-22). Bridges are listed per licensed role in core/bridges.py.
+QUALIFY_JOBS = [
+    {'id': 'physician', 'sector': 'health_community', 'title': 'Physician (internationally trained)', 'tier': 2,
+     'core_skills': ['Patient assessment', 'Diagnosis', 'Treatment planning', 'Prescribing',
+                     'Clinical documentation'],
+     'supporting_skills': ['Patient education', 'Electronic health records', 'Teamwork'],
+     'missing_certifications': ['Medical licence (CPSA in Alberta, after MCC exams and residency or a practice-ready assessment)'],
+     'terminology_gap': '"Medical Officer", "House Officer" or "Doctor" abroad needs a Canadian licence before you can '
+                        'practise. Most internationally trained doctors verify credentials with the Medical Council '
+                        'of Canada, pass the MCCQE Part I, then enter residency or a practice-ready assessment. '
+                        + ITC_NOTE,
+     'recommended_actions': ['Open your physiciansapply.ca account and verify your credentials',
+                             'Book the MCCQE Part I', 'Look at the Alberta International Medical Graduate (AIMG) program',
+                             'Start a work-while-you-qualify role to build Canadian references'],
+     'max_score_without_cert': 70},
+
+    {'id': 'pharmacist', 'sector': 'health_community', 'title': 'Pharmacist (internationally trained)', 'tier': 2,
+     'core_skills': ['Medication review', 'Prescription checking', 'Patient counselling', 'Drug interactions',
+                     'Pharmacy law'],
+     'supporting_skills': ['Pharmacy software', 'Compounding', 'Inventory management'],
+     'missing_certifications': ['Pharmacist licence (Alberta College of Pharmacy, after PEBC exams)'],
+     'terminology_gap': 'Pharmacists trained abroad pass the PEBC evaluation and qualifying exams and complete practical '
+                        'training before registering. ' + ITC_NOTE,
+     'recommended_actions': ['Apply to the Pharmacy Examining Board of Canada (PEBC) for document evaluation',
+                             'Prepare for the PEBC Evaluating Exam', 'Start as a pharmacy assistant to learn Canadian practice'],
+     'max_score_without_cert': 70},
+
+    {'id': 'pharmacy_assistant', 'sector': 'health_community', 'title': 'Pharmacy Assistant', 'tier': 1,
+     'core_skills': ['Prescription intake', 'Customer service', 'Inventory management', 'Pharmacy software',
+                     'Attention to detail'],
+     'supporting_skills': ['Insurance billing', 'Medical terminology', 'Cash handling'],
+     'missing_certifications': [],
+     'terminology_gap': 'Pharmacy assistants are not a licensed role in Alberta, so pharmacists and pharmacy '
+                        'technicians trained abroad can start here while they write their exams.',
+     'recommended_actions': ['Learn the drug names you\'ll see most (brand and generic)',
+                             'Apply to community pharmacies and grocery-store pharmacies',
+                             'Tell the pharmacist you\'re writing PEBC exams: many will mentor you'],
+     'max_score_without_cert': 100},
+
+    {'id': 'clinical_research_coordinator', 'sector': 'health_community', 'title': 'Clinical Research Coordinator',
+     'tier': 3,
+     'core_skills': ['Good Clinical Practice', 'Informed consent', 'Study coordination', 'Data collection',
+                     'Research ethics'],
+     'supporting_skills': ['Medical terminology', 'Regulatory documents', 'Patient communication'],
+     'missing_certifications': ['GCP training certificate (preferred)'],
+     'terminology_gap': 'Doctors, pharmacists, nurses and scientists trained abroad often start here while they write '
+                        'licensing exams. Postings say "Clinical Research Coordinator", "Research Assistant (Clinical)" '
+                        'or "Clinical Trials Assistant".',
+     'recommended_actions': ['Complete a free online Good Clinical Practice (GCP) course',
+                             'Apply to university hospitals and research institutes',
+                             'Highlight any trials or research you did abroad'],
+     'max_score_without_cert': 85},
+
+    {'id': 'drug_safety_associate', 'sector': 'health_community',
+     'title': 'Drug Safety / Pharmacovigilance Associate', 'tier': 3,
+     'core_skills': ['Adverse event reporting', 'Medical terminology', 'Case processing', 'Regulatory reporting',
+                     'Attention to detail'],
+     'supporting_skills': ['MedDRA coding', 'Medical writing', 'Safety databases'],
+     'missing_certifications': [],
+     'terminology_gap': 'Pharmacists, doctors and nurses trained abroad move into this without a Canadian licence. '
+                        'Postings say "Drug Safety Associate", "Pharmacovigilance Specialist" or "Case Processor", '
+                        'often at pharmaceutical companies and research organisations, sometimes remote.',
+     'recommended_actions': ['Take a short pharmacovigilance course', 'Learn MedDRA coding basics',
+                             'Apply to pharmaceutical companies and contract research organisations'],
+     'max_score_without_cert': 100},
+
+    {'id': 'medical_lab_assistant', 'sector': 'health_community', 'title': 'Medical Laboratory Assistant', 'tier': 1,
+     'core_skills': ['Specimen collection', 'Phlebotomy', 'Specimen processing', 'Laboratory safety',
+                     'Data entry'],
+     'supporting_skills': ['Patient communication', 'Medical terminology', 'Quality control'],
+     'missing_certifications': ['Medical laboratory assistant certificate (preferred)'],
+     'terminology_gap': 'Medical laboratory scientists trained abroad often work as Medical Laboratory Assistants or '
+                        'Phlebotomists while completing CSMLS certification.',
+     'recommended_actions': ['Take a phlebotomy course', 'Look at the CSMLS laboratory assistant certification',
+                             'Apply to community labs and hospitals'],
+     'max_score_without_cert': 85},
+
+    {'id': 'rehab_assistant', 'sector': 'health_community', 'title': 'Rehabilitation / Physiotherapy Assistant',
+     'tier': 1,
+     'core_skills': ['Therapeutic exercise', 'Mobility assistance', 'Patient care', 'Clinical documentation',
+                     'Equipment setup'],
+     'supporting_skills': ['Patient education', 'First aid and CPR', 'Teamwork'],
+     'missing_certifications': [],
+     'terminology_gap': 'Physiotherapists trained abroad often start as Physiotherapy Assistants or Rehabilitation '
+                        'Assistants under a registered physiotherapist while completing their CAPR assessment.',
+     'recommended_actions': ['Get first aid and CPR certification', 'Apply to physiotherapy clinics and hospitals',
+                             'Ask about tuition support for your licensing exams'],
+     'max_score_without_cert': 100},
+
+    {'id': 'veterinary_assistant', 'sector': 'science_agriculture', 'title': 'Veterinary Assistant', 'tier': 1,
+     'core_skills': ['Animal handling', 'Animal care', 'Cleaning and sterilisation', 'Client service',
+                     'Record keeping'],
+     'supporting_skills': ['Reception duties', 'Inventory management', 'Teamwork'],
+     'missing_certifications': [],
+     'terminology_gap': 'Veterinarians and veterinary technologists trained abroad often start as Veterinary Assistants '
+                        'while they complete licensing.',
+     'recommended_actions': ['Apply to clinics, shelters and boarding facilities',
+                             'Tell the clinic you\'re qualifying as a vet or technologist', 'Learn the clinic software from demos'],
+     'max_score_without_cert': 100},
 ]

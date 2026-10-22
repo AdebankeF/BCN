@@ -470,6 +470,43 @@ ROLE_INFO = {
         'Plans how land, housing, transport and public spaces in towns and cities should develop and be used.',
         ['Study data, maps and community input', 'Review development proposals against plans and rules',
          'Write reports and present recommendations']),
+
+    # Licensed paths and work while you qualify (Banks, 2026-10-22)
+    'physician': (
+        'Diagnoses and treats illness and injury, and doctors trained abroad must pass Canadian exams and be licensed '
+        'by the provincial college of physicians before they can practise.',
+        ['Assess and examine patients', 'Diagnose, prescribe and plan treatment', 'Record care and refer to specialists']),
+    'pharmacist': (
+        'Checks prescriptions, advises patients and other health workers on medicines, and must pass Canadian exams and '
+        'register with the provincial pharmacy regulator to practise.',
+        ['Check and approve prescriptions', 'Counsel patients on how to take medicines safely',
+         'Review medication plans with doctors and nurses']),
+    'pharmacy_assistant': (
+        'Supports pharmacists and pharmacy technicians by handling prescriptions, customers, stock and billing, a role '
+        'that needs no licence in Alberta.',
+        ['Take in prescriptions and enter patient details', 'Serve customers and process payments and insurance',
+         'Receive orders and keep shelves stocked']),
+    'clinical_research_coordinator': (
+        'Runs the day-to-day work of medical research studies and clinical trials, from enrolling patients to keeping '
+        'study records accurate.',
+        ['Explain studies to patients and collect consent', 'Schedule study visits and collect data',
+         'Keep study documents ready for review']),
+    'drug_safety_associate': (
+        'Collects and reviews reports of side effects from medicines so companies and regulators can keep drugs safe.',
+        ['Review and enter side-effect reports', 'Code medical terms and check case details',
+         'Prepare reports for regulators']),
+    'medical_lab_assistant': (
+        'Collects and prepares blood and other samples for testing and keeps specimens moving through the lab.',
+        ['Draw blood and collect samples', 'Label, sort and prepare specimens', 'Enter data and follow safety rules']),
+    'rehab_assistant': (
+        'Helps patients carry out exercise and recovery plans under the direction of a physiotherapist or other '
+        'rehabilitation professional.',
+        ['Guide patients through exercises', 'Set up equipment and help patients move safely',
+         'Record progress for the therapist']),
+    'veterinary_assistant': (
+        'Helps veterinary teams care for animals and keep a clinic running, from handling animals to cleaning and '
+        'reception.',
+        ['Hold and care for animals during treatment', 'Clean kennels, rooms and equipment', 'Greet clients and book appointments']),
 }
 
 
