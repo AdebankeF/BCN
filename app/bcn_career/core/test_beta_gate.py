@@ -69,7 +69,7 @@ class BetaGateJourneyTest(TestCase):
         self.assertEqual(anon.get(path).status_code, 404)
 
         # 6. Delete the account: everything goes, including the file on disk
-        r = c.post('/profile/delete/', {'password': 'Plantain-Harbour-7'})
+        r = c.post('/profile/delete/', {'password': 'Plantain-Harbour-7', 'confirm_delete': '1'})
         self.assertContains(r, 'Your account is deleted')
         self.assertFalse(User.objects.filter(email='chi@x.ca').exists())
         self.assertFalse(SkillProfile.objects.exists())

@@ -548,7 +548,10 @@ def profile_view(request):
 @login_required
 @require_POST
 def delete_account_view(request):
-    """Delete the member's account and data, after they confirm with their password."""
+    """Delete the member's account and data, after they tick the confirmation and enter their password."""
+    if request.POST.get('confirm_delete') != '1':
+        return render(request, 'screens/profile.html', _profile_context(
+            request.user, delete_error="Tick the box to confirm, so nothing is deleted by accident."))
     if not request.user.check_password(request.POST.get('password', '')):
         return render(request, 'screens/profile.html', _profile_context(
             request.user, delete_error="That password isn't right, so nothing was deleted."))
