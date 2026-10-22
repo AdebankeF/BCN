@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/roast_room/sessions/**)",
+      "Write(/roast_room/sessions/**)",
+      "Bash(python .claude/skills/roast-room/scripts/check_quotes.py:*)",
+      "Bash(python3 .claude/skills/roast-room/scripts/check_quotes.py:*)"
+    ]
+  }
+}
