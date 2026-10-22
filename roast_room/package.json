@@ -1,0 +1,12 @@
+{
+  "name": "bcn-roast-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The BCN Roast Room: a council of AI advisors (three BCN seats built from BCN's own data plus business advisors built from public work) debates Banks's ideas in Claude Code, live around a table.",
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "smoke": "node app/scripts/smoke.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
