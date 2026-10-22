@@ -13,16 +13,13 @@
         {{ r.score }}%
       </span>
       {% if not public and r.previous_score is not None and r.previous_score != r.score %}
-      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}% {% if r.previous_reason == 'added' %}before you added skills{% else %}before our matching fix{% endif %}</p>
+      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}%</p>
       {% endif %}
     </div>
   </div>
 
   {% with info=r.job_id|role_info %}{% if info.summary %}
-  <p class="text-sm text-slate-700 leading-snug mb-3"><span class="font-medium text-bcn-navy">What this job is:</span> {{ info.summary }}</p>
-  {% endif %}{% endwith %}
-  {% with us=r.job_id|us_titles %}{% if us %}
-  <p class="text-xs text-slate-600 -mt-1 mb-3"><span class="font-medium text-bcn-navy">In the US, look for:</span> {{ us|join:", " }}</p>
+  <p class="text-sm text-slate-700 leading-snug mb-3">{{ info.summary }}</p>
   {% endif %}{% endwith %}
 
   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
@@ -31,21 +28,13 @@
   </div>
 
   {% if not public %}
-  <p class="text-xs text-slate-600 mb-1">
-    You showed <span class="text-bcn-navy font-medium">{{ r.core_matched|length }}</span> of the
-    <span class="text-bcn-navy font-medium">{{ r.total_core|default:"?" }}</span> core skills employers ask for in this role.
-    {% if r.core_missing %}Have one that isn't on your resume? Open the details below to add it.{% endif %}
-  </p>
   <p class="text-xs text-slate-600 mb-3">
-    {% if r.tier == 1 %}You're close. Here's the one thing to sort.{% elif r.tier == 2 %}Your skills transfer. There's a structured path and a realistic timeline.{% else %}Your skills are real. Here's how Canadian employers need to see them.{% endif %}
+    <span class="text-bcn-navy font-medium">{{ r.core_matched|length }} of {{ r.total_core|default:"?" }}</span> core skills
   </p>
 
   {% if r.cert_capped %}
   <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 mb-3">
-    <p class="text-xs text-bcn-navy">Your score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}. Employers here screen for it, so more skills alone won't take you past this. It isn't a judgment of your experience.</p>
-    {% if r.missing_certifications|length > 1 %}
-    <p class="text-xs text-slate-700 mt-1.5">You only need one of these. Pick the one that fits your budget and timing.</p>
-    {% endif %}
+    <p class="text-xs text-bcn-navy">Score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}.</p>
   </div>
   {% endif %}
 
@@ -65,8 +54,7 @@
 
   {% with options=r.job_id|bridges %}{% if options %}
   <div class="rounded-lg border border-bcn-gold/50 bg-bcn-gold/10 p-3 mb-3">
-    <p class="text-xs font-semibold text-bcn-navy mb-1">Work while you qualify</p>
-    <p class="text-xs text-slate-600 mb-2">You can start these without the licence, and they build Canadian experience while you write your exams.</p>
+    <p class="text-xs font-semibold text-bcn-navy mb-2">Work while you qualify</p>
     <ul class="space-y-1.5">
       {% for b in options %}<li class="text-xs text-slate-700"><span class="font-medium text-bcn-navy">{{ b.title }}:</span> {{ b.summary }}</li>{% endfor %}
     </ul>
@@ -76,10 +64,13 @@
   <details class="group">
     <summary class="flex items-center gap-1 text-xs text-slate-600 hover:text-bcn-navy transition-colors cursor-pointer">
       <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      Why this score, your gaps, and what to do next
+      Details
     </summary>
 
     <div class="mt-4 space-y-3 animate-fade-in">
+      {% with us=r.job_id|us_titles %}{% if us %}
+      <p class="text-xs text-slate-600"><span class="font-medium text-bcn-navy">US titles:</span> {{ us|join:", " }}</p>
+      {% endif %}{% endwith %}
       {% with info=r.job_id|role_info %}{% if info.day_to_day %}
       <div>
         <p class="text-xs font-medium text-bcn-navy mb-1.5">A typical day</p>
@@ -103,8 +94,7 @@
         <input type="hidden" name="job_id" value="{{ r.job_id }}">{% endif %}
       {% if r.core_missing %}
       <div>
-        <p class="text-xs font-medium text-red-700 mb-0.5">Not on your resume yet: matter most</p>
-        <p class="text-[11px] text-slate-600 mb-1.5">Core skills for this role we didn't find. Many people have them but left them off.</p>
+        <p class="text-xs font-medium text-red-700 mb-1.5">Missing core skills</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:":3" %}
           {% if public %}<span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
@@ -116,8 +106,7 @@
 
       {% if r.core_missing|length > 3 or r.supporting_missing %}
       <div>
-        <p class="text-xs font-medium text-amber-800 mb-0.5">Nice to have</p>
-        <p class="text-[11px] text-slate-600 mb-1.5">Helpful, but not what gets you screened out.</p>
+        <p class="text-xs font-medium text-amber-800 mb-1.5">Nice to have</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:"3:" %}
           {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
@@ -131,8 +120,7 @@
       </div>
       {% endif %}
       {% if not public %}
-        <div class="bg-white border border-bcn-line rounded-lg p-3">
-          <p class="text-[11px] text-slate-600 mb-2">Have any of these? Tick them and we'll update your score. Then add them to your resume for roles like this one, so employers see them too.</p>
+        <div>
           <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-3 py-1.5 rounded-lg">I have these: update my score</button>
         </div>
       </form>{% endif %}
@@ -154,8 +142,7 @@
         <p class="text-xs font-medium text-bcn-green mb-1">Your next step this week</p>
         <p class="text-xs text-slate-700">{{ r.recommended_actions.0 }}</p>
         {% if r.recommended_actions|length > 1 %}
-        <p class="text-[11px] text-slate-600 mt-2">After that:</p>
-        <ul class="space-y-1 mt-1">
+        <ul class="space-y-1 mt-2">
           {% for action in r.recommended_actions|slice:"1:" %}
           <li class="text-xs text-slate-600 flex items-start gap-1.5"><span class="text-bcn-green mt-0.5">→</span> {{ action }}</li>
           {% endfor %}

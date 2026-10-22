@@ -4,8 +4,7 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-lg">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-2 text-center">Where are you in your journey?</h2>
-    <p class="text-slate-600 mb-8 text-center text-sm">This helps us tailor your results and recommendations.</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Where are you now?</h2>
 
     <form method="post">
       {% csrf_token %}
@@ -16,8 +15,7 @@
             <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-bcn-navy">Pre-arrival</p>
-            <p class="text-sm text-slate-600">Still outside Canada, preparing to move</p>
+            <p class="font-semibold text-bcn-navy">Not in Canada yet</p>
           </div>
           <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green flex items-center justify-center">
             <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
@@ -30,8 +28,7 @@
             <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-bcn-navy">Just arrived</p>
-            <p class="text-sm text-slate-600">In Canada less than 6 months</p>
+            <p class="font-semibold text-bcn-navy">In Canada under 6 months</p>
           </div>
           <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green"></div>
         </label>
@@ -42,8 +39,7 @@
             <svg class="w-5 h-5 text-slate-600 peer-checked:text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
           <div class="flex-1">
-            <p class="font-semibold text-bcn-navy">Been here a while</p>
-            <p class="text-sm text-slate-600">In Canada 1+ years</p>
+            <p class="font-semibold text-bcn-navy">In Canada 6 months or more</p>
           </div>
           <div class="w-5 h-5 rounded-full border-2 border-slate-300 peer-checked:border-bcn-green peer-checked:bg-bcn-green"></div>
         </label>

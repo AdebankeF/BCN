@@ -16,7 +16,7 @@ class ResumeTemplatePageTests(TestCase):
         r = self.client.get('/careers/resume-template/')
         self.assertEqual(r.status_code, 200)
         html = r.content.decode()
-        self.assertIn('A resume that hiring software can actually read', html)
+        self.assertIn('ATS resume template', html)
         self.assertIn('Never put your SIN', html)
         for d in RESUME_DOWNLOADS:
             self.assertIn(d['file'], html)

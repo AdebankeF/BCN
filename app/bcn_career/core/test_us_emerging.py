@@ -29,7 +29,7 @@ class USTitlesTests(TestCase):
         self.client.force_login(u)
         s = self.client.session; s['gap_report_id'] = str(gr.id); s.save()
         html = self.client.get('/results/').content.decode()
-        self.assertIn('In the US, look for:', html)
+        self.assertIn('US titles:', html)
         self.assertIn('Software Engineer', html)
         self.assertIn('Explore emerging careers', html)
 

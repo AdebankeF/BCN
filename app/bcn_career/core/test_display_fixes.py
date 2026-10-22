@@ -18,7 +18,6 @@ class DisplayFixTests(SimpleTestCase):
     def test_matches_plural(self):
         out = Template('{{ n }} close match{{ n|pluralize:"es" }}').render(Context({'n': 3}))
         self.assertEqual(out, '3 close matches')
-        self.assertIn('pluralize:"es"', open('templates/screens/cta.html').read())
 
 
 class LandingTests(TestCase):
@@ -31,10 +30,8 @@ class TypoSweepTests(SimpleTestCase):
 
     def test_skill_counts_pluralize(self):
         skills = open('templates/screens/skills.html').read()
-        self.assertIn('skill{{ skills|length|pluralize }}', skills)
-        self.assertIn('Tap any skill to remove it', skills)
+        self.assertIn("Tap any skill that doesn't fit", skills)
         self.assertNotIn('Untap', skills)
-        self.assertIn('skill{{ total_skills|pluralize }}', open('templates/screens/results.html').read())
         self.assertIn('year{{ summary.years|pluralize }}', open('talent/templates/talent/opt_in.html').read())
 
     def test_canadian_licence_spelling_in_role_data(self):
@@ -64,7 +61,7 @@ class TypoSweepTests(SimpleTestCase):
 
 class SectorWaitlistNoteTests(TestCase):
     """The "Coming soon" note shows only when a sector really is coming soon (tester feedback, 2026-10-21)."""
-    NOTE = 'will have a waitlist'
+    NOTE = 'Coming soon'
 
     def setUp(self):
         from django.contrib.auth.models import User

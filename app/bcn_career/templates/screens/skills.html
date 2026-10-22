@@ -8,34 +8,18 @@
     <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
       <div class="flex items-start gap-3">
         <svg class="w-5 h-5 text-amber-800 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <div>
-          <p class="text-amber-800 font-medium">Heads up</p>
-          <p class="text-amber-800 text-sm mt-0.5">{{ resume_warning }}</p>
-        </div>
+        <p class="text-amber-800 text-sm">{{ resume_warning }}</p>
       </div>
     </div>
     {% endif %}
 
     {% if low_read %}
     <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-      <p class="text-amber-900 font-medium">We could only read part of your resume</p>
-      <p class="text-amber-900 text-sm mt-0.5">That usually means its layout (columns, tables or text boxes) blocked the software, and employer systems
-        would hit the same problem. Rebuild it in our <a href="{% url 'resume_template' %}" target="_blank" rel="noopener" class="font-semibold underline">free ATS resume template<span class="sr-only"> (opens in new tab)</span></a>
-        and upload it again for a fuller report. You can also add your skills below now.</p>
+      <p class="text-amber-900 text-sm">We could only read part of your resume. Rebuild it in the
+        <a href="{% url 'resume_template' %}" target="_blank" rel="noopener" class="font-semibold underline">resume template<span class="sr-only"> (opens in new tab)</span></a> and upload it again.</p>
     </div>
     {% endif %}
-    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-4 mb-6">
-      <div class="flex items-start gap-3">
-        <svg class="w-5 h-5 text-bcn-green mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-        <div>
-          <p class="text-bcn-green font-medium">Your experience is real.</p>
-          <p class="text-bcn-green text-sm mt-0.5">We've identified {{ skills|length }} skill{{ skills|length|pluralize }}{% if source_label %} from {{ source_label }}{% endif %}. Review and remove anything that doesn't apply.</p>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="text-2xl font-bold text-bcn-navy mb-2">Your skills profile</h2>
-    <p class="text-slate-600 mb-6 text-sm">Tap any skill to remove it before we run the match.</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-6">Tap any skill that doesn't fit</h2>
 
     <form method="post">
       {% csrf_token %}
@@ -51,7 +35,7 @@
 
       {% if not skills %}
       <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-        <p class="text-amber-800 text-sm">No skills were detected. Please go back and try again.</p>
+        <p class="text-amber-800 text-sm">No skills found. Go back and try again.</p>
       </div>
       {% endif %}
 
