@@ -191,6 +191,22 @@ EMPLOYERS = [
 
 # Canadian employers from the same scan, not shown on the page (Banks, 2026-10-23)
 CANADIAN_EMPLOYERS = [
+    ('LawZero', 'canada', True,
+     ['AI', 'Engineering', 'Data', 'Marketing & comms'],
+     'https://jobs.80000hours.org/',
+     'AI safety lab in Montreal. Roles from research and engineering to government partnerships and communications.'),
+    ('Armilla', 'canada', False,
+     ['AI', 'Data', 'Finance'],
+     'https://jobs.80000hours.org/',
+     'AI insurance and risk company in Toronto. Engineering and AI-risk science roles.'),
+    ('Mila', 'canada', True,
+     ['AI', 'Entry level'],
+     'https://jobs.80000hours.org/',
+     'AI research institute in Montreal, including AI safety research internships.'),
+    ('AIGS Canada', 'canada', True,
+     ['AI', 'Marketing & comms'],
+     'https://jobs.80000hours.org/',
+     'AI governance and safety nonprofit across Ottawa, Montreal and Toronto.'),
     ('1Password', 'remote', False,
      ['Tech', 'Finance', 'Operations', 'Entry level'],
      'https://1password.com/careers',
@@ -259,7 +275,7 @@ CANADIAN_EMPLOYERS = [
 
 # Job boards worth checking, with how to read them
 BOARDS = [
-    ('80,000 Hours job board', 'https://jobs.80000hours.org/', 'AI safety and policy roles. Only "Remote, global" or a posting that names Canada means you can apply from here; most roles are in London, the US Bay Area or Washington.'),
+    ('80,000 Hours job board', 'https://jobs.80000hours.org/?refinementList%5Btags_location_80k%5D%5B0%5D=Remote%2C%20Global&refinementList%5Btags_location_80k%5D%5B1%5D=Canada', 'AI safety, AI policy and research roles, plus paid fellowships and courses. This link filters to "Remote, Global" and "Canada", the roles you can apply for from here (including AI safety jobs in Montreal and Toronto). Any other location label means the role is restricted. Check the employer\'s own page for citizenship or visa terms.'),
     ('Bayt.com', 'https://www.bayt.com/en/international/jobs/', 'Gulf jobs. Read each ad: "Saudi Nationals Only" means not open to you, and "Own Visa" means the employer will not sponsor.'),
 ]
 
