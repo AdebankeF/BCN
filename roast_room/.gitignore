@@ -1,0 +1,11 @@
+.env
+node_modules/
+.DS_Store
+
+# /newroaster's raw sources (transcripts, essays, notes) stay local; only the brain ships
+build/
+
+# councils stay local (they can hold BCN numbers not cleared for public use); the examples ship
+sessions/*
+!sessions/.gitkeep
+!sessions/*example*/
