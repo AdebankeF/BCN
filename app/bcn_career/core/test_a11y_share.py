@@ -23,7 +23,7 @@ class A11yAndShareTests(TestCase):
 
     def test_logo_link_has_a_name(self):
         # The logo stays in the app (Banks, 2026-10-22); the main site is linked in the footer
-        self.assertIn('href="/" class="flex items-center gap-2.5" '
+        self.assertIn('href="/" class="flex items-center gap-2.5 shrink-0" '
                       'aria-label="BCN careers home"', self.html)
         self.assertIn('href="https://blackcatalystnetwork.ca" class="hover:underline"', self.html)
 
