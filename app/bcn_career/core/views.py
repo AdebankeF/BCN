@@ -69,8 +69,31 @@ def emerging_view(request):
     })
 
 
+# Free resume template page (Banks, 2026-10-23). Public, no account. Replace files at the same names to update.
+RESUME_DOWNLOADS = [
+    {'name': 'Resume template', 'note': 'For most people', 'kind': 'Word',
+     'file': 'downloads/BCN-Free-ATS-Resume-Template.docx'},
+    {'name': 'Resume template: entry level or career changer', 'note': 'Education and projects first',
+     'kind': 'Word', 'file': 'downloads/BCN-Free-ATS-Resume-Template-Entry-Level.docx'},
+    {'name': 'Resume template: senior or executive', 'note': 'For leadership roles', 'kind': 'Word',
+     'file': 'downloads/BCN-Free-ATS-Resume-Template-Senior.docx'},
+    {'name': 'How-to guide', 'note': 'Tailoring, keywords and the plain-text test', 'kind': 'PDF',
+     'file': 'downloads/BCN-Free-ATS-Resume-Guide.pdf'},
+    {'name': 'Plain-text version', 'note': 'For job portals that ask for plain text', 'kind': 'TXT',
+     'file': 'downloads/BCN-Free-ATS-Resume-Template-Plain-Text.txt'},
+]
+
+
+def resume_template_view(request):
+    return render(request, 'screens/resume_template.html', {
+        'downloads': RESUME_DOWNLOADS,
+        'share_url': settings.SITE_URL.rstrip('/') + request.path,
+        'share_text': 'A free resume template that hiring software can read, from Black Catalyst Network:',
+    })
+
+
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
-SITEMAP_PAGES = ['landing', 'emerging', 'register', 'login', 'privacy', 'terms']
+SITEMAP_PAGES = ['landing', 'emerging', 'resume_template', 'register', 'login', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/']
 
@@ -368,10 +391,13 @@ def skills_view(request):
         'skills': sp.extracted_skills,
         'source_label': 'Resume upload (beta)' if sp.source == 'resume_upload' else 'Your skills',
         'resume_warning': request.session.pop('resume_warning', None),
+        # Few skills read from an uploaded resume usually means its layout blocked the reader
+        'low_read': sp.source == 'resume_upload' and len(sp.extracted_skills) < LOW_READ_SKILLS,
     })
 
 
 MAX_SKILLS_ADDED_AT_ONCE = 10
+LOW_READ_SKILLS = 6  # a readable resume usually gives 10 or more
 
 
 @login_required

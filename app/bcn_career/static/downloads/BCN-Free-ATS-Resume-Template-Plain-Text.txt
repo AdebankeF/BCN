@@ -1,0 +1,28 @@
+YOUR FULL NAME
+City, Province | 403-555-0100 | your.email@example.com | linkedin.com/in/yourprofile
+
+PROFESSIONAL SUMMARY
+[Your job title or target role] with [number] years of experience in [your field]. Known for [your strongest strength]. [One quantified win.] Skilled in [Skill 1], [Skill 2], and [Skill 3].
+
+SKILLS
+Skill 1 | Skill 2 | Skill 3 | Software or Tool 1 | Software or Tool 2 | Method or Process 1
+
+PROFESSIONAL EXPERIENCE
+
+Your Most Recent Job Title
+Company Name, City, Province | Jan 2022 - Present
+- Achievement with a number, scale, or frequency.
+- Achievement that shows a result: time saved, errors reduced, customers helped.
+- Achievement matched to the words in the job posting, where true for you.
+
+Your Previous Job Title
+Company Name, City, Province | Jun 2019 - Dec 2021
+- Achievement with a number, scale, or frequency.
+- Achievement that shows a skill the new job asks for.
+
+EDUCATION
+Your Degree or Diploma, Your Major
+University, College, or School Name, City, Province | 2019
+
+CERTIFICATIONS
+Name of Certification, Issuing Organization | 2024
