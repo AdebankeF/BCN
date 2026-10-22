@@ -17,3 +17,10 @@ def role_info(job_id):
     """What a role is, for the match card: {'summary', 'day_to_day'}."""
     from core.role_summaries import info_for
     return info_for(job_id)
+
+
+@register.filter
+def bridges(job_id):
+    """Roles to start now while qualifying for a licensed role: [{'id', 'title', 'summary'}]."""
+    from core.bridges import bridges_for
+    return bridges_for(job_id)
