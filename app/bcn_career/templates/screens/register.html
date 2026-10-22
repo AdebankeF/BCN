@@ -56,6 +56,12 @@
       </label>
       {% if errors.consent %}<p class="text-red-700 text-xs">{{ errors.consent }}</p>{% endif %}
 
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" name="age_confirm" value="1" {% if form.age_confirm %}checked{% endif %} class="mt-1 rounded border-slate-300 bg-white text-bcn-green focus:ring-bcn-green/25">
+        <span class="text-sm text-slate-600 leading-relaxed">I confirm I am 18 or older.</span>
+      </label>
+      {% if errors.age_confirm %}<p class="text-red-700 text-xs">{{ errors.age_confirm }}</p>{% endif %}
+
       <div class="flex items-center justify-between pt-2">
         <a href="{% url 'landing' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← Back</a>
         <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200">
