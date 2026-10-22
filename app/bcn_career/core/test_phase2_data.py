@@ -56,13 +56,23 @@ class DeleteAccountTests(MediaTestCase):
         self.client.force_login(self.u)
 
     def test_wrong_password_deletes_nothing(self):
-        r = self.client.post('/profile/delete/', {'password': 'nope'})
+        r = self.client.post('/profile/delete/', {'password': 'nope', 'confirm_delete': '1'})
         self.assertContains(r, 'nothing was deleted')
         self.assertTrue(User.objects.filter(pk=self.u.pk).exists())
         self.assertTrue(os.path.exists(self.path))
 
-    def test_delete_removes_everything_and_unlinks_payments(self):
+    def test_unticked_confirmation_deletes_nothing(self):
         r = self.client.post('/profile/delete/', {'password': 'longpass123'})
+        self.assertContains(r, 'Tick the box to confirm')
+        self.assertTrue(User.objects.filter(pk=self.u.pk).exists())
+
+    def test_no_browser_popup_needed(self):
+        html = self.client.get('/profile/').content.decode()
+        self.assertIn('name="confirm_delete"', html)
+        self.assertNotIn('confirm(', html)
+
+    def test_delete_removes_everything_and_unlinks_payments(self):
+        r = self.client.post('/profile/delete/', {'password': 'longpass123', 'confirm_delete': '1'})
         self.assertContains(r, 'Your account is deleted')
         self.assertFalse(User.objects.filter(email='a@x.ca').exists())
         self.assertFalse(os.path.exists(self.path))
