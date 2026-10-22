@@ -101,7 +101,8 @@ def terms_view(request):
 
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
-    return render(request, 'screens/landing.html')
+    from .landing_samples import SAMPLE_PAIRS
+    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS)})
 
 
 SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
