@@ -46,7 +46,7 @@ class SecurityTests(TestCase):
         self.client.logout()
         r = self.client.post('/signup/', {'name': 'Ada Two', 'email': 'A@x.ca', 'city': 'Calgary',
                                           'country': 'Canada', 'password': 'longpass-123',
-                                          'consent': 'on'})
+                                          'consent': 'on', 'age_confirm': '1'})
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, 'already exists')
         self.assertEqual(User.objects.count(), 1)

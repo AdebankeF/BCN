@@ -22,7 +22,7 @@ class LoginCaseTests(TestCase):
     def test_signup_stores_email_lowercase(self):
         self.client.post(reverse('register'), {
             'name': 'Ada Obi', 'email': 'Ada@Example.com', 'city': 'Calgary', 'country': 'Canada',
-            'password': 'S3cure-pass-123', 'consent': 'on'})
+            'password': 'S3cure-pass-123', 'consent': 'on', 'age_confirm': '1'})
         self.assertTrue(User.objects.filter(username='ada@example.com').exists())
 
 
@@ -30,7 +30,7 @@ class PasswordRuleTests(TestCase):
     def test_signup_rejects_password_without_number_or_symbol(self):
         r = self.client.post(reverse('register'), {
             'name': 'Ada Obi', 'email': 'ada@example.com', 'city': 'Calgary', 'country': 'Canada',
-            'password': 'longenoughpassword', 'consent': 'on'})
+            'password': 'longenoughpassword', 'consent': 'on', 'age_confirm': '1'})
         self.assertContains(r, 'one number and one special character')
         self.assertFalse(User.objects.filter(username='ada@example.com').exists())
 
@@ -40,3 +40,17 @@ class PasswordRuleTests(TestCase):
         with self.assertRaises(ValidationError):
             validate_password('long-enough-password')
         validate_password('long-enough-pass7')
+
+
+class AgeConfirmTests(TestCase):
+    def test_signup_requires_18_plus_confirmation(self):
+        r = self.client.post(reverse('register'), {
+            'name': 'Ada Obi', 'email': 'ada@example.com', 'city': 'Calgary', 'country': 'Canada',
+            'password': 'S3cure-pass-123', 'consent': 'on'})
+        self.assertContains(r, 'You must be 18 or older')
+        self.assertFalse(User.objects.filter(username='ada@example.com').exists())
+
+    def test_signup_page_shows_age_box_and_legal_pages_say_18(self):
+        self.assertContains(self.client.get(reverse('register')), 'I confirm I am 18 or older')
+        self.assertContains(self.client.get(reverse('terms')), '18 or older')
+        self.assertContains(self.client.get(reverse('privacy')), 'under 18')

@@ -29,7 +29,7 @@ class BetaGateJourneyTest(TestCase):
         c = self.client
         # 1. Sign up
         r = c.post('/signup/', {'name': 'Chiamaka Eze', 'email': 'chi@x.ca', 'city': 'Calgary',
-                                'country': 'Canada', 'password': 'Plantain-Harbour-7', 'consent': 'on'})
+                                'country': 'Canada', 'password': 'Plantain-Harbour-7', 'consent': 'on', 'age_confirm': '1'})
         self.assertEqual(r.status_code, 302)
         c.post('/journey/', {'journey_stage': 'just_arrived'})
         c.post('/sector/', {'sectors': ['finance']})
