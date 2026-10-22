@@ -17,10 +17,15 @@ class HiringFromCanadaTests(TestCase):
         for e in EMPLOYERS:
             self.assertIn(e[4], html)
         self.assertIn('You need the right to work in Canada now', html)
+        self.assertIn('International employers hiring from Canada', html)
+        for name in ['National Bank of Canada', 'OpenText', 'CharityVillage']:
+            self.assertNotIn(name, html)
 
     def test_left_out_employers_stay_out(self):
         names = {e[0] for e in EMPLOYERS}
-        for name in ['Buffer', 'Doist', 'SafetyWing', 'Revolut', 'IRC',
+        # International only (Banks, 2026-10-23): Canadian employers are kept aside, not shown
+        from .employers import CANADIAN_EMPLOYERS
+        for name in [e[0] for e in CANADIAN_EMPLOYERS] + ['Buffer', 'Doist', 'SafetyWing', 'Revolut', 'IRC',
                      'Relief International', 'Oscar Health', 'Western Financial Group']:
             self.assertNotIn(name, names)
 
