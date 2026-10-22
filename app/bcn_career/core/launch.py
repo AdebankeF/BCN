@@ -76,6 +76,10 @@ def run_checks():
         'Allowed hosts are restricted', f'ALLOWED_HOSTS={settings.ALLOWED_HOSTS}')
     add(getattr(settings, 'SESSION_COOKIE_SECURE', False) and getattr(settings, 'CSRF_COOKIE_SECURE', False),
         'Cookies are HTTPS-only', f'SESSION_COOKIE_SECURE={getattr(settings, "SESSION_COOKIE_SECURE", False)}')
+    hsts = getattr(settings, 'SECURE_HSTS_SECONDS', 0)
+    redirect = getattr(settings, 'SECURE_SSL_REDIRECT', False)
+    add(hsts >= 31536000 and redirect, 'HTTPS is enforced (HSTS + redirect)',
+        f'SECURE_HSTS_SECONDS={hsts}; SECURE_SSL_REDIRECT={redirect}')
 
     weak = [u.username for u in User.objects.filter(is_staff=True)
             if any(u.check_password(pw) for pw in KNOWN_DEFAULT_PASSWORDS)]

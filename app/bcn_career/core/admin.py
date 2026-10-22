@@ -3,6 +3,7 @@ import csv
 from django.contrib import admin, messages
 from django.db import models
 from django.http import HttpResponse
+from .csv_safe import safe_row
 from .models import (
     VERIFICATION_VALID_DAYS, Profile, JobTitle, SkillProfile, GapReport,
     ShareToken, KitFailure, OutcomeTracking, Transaction,
@@ -137,9 +138,9 @@ def export_newsletter_csv(modeladmin, request, queryset):
     w.writerow(['email', 'first_name', 'consented_at', 'consent_text', 'source',
                 'unsubscribed', 'unsubscribed_at'])
     for s in queryset.select_related('user'):
-        w.writerow([s.email, s.user.first_name, s.consented_at.isoformat(), s.consent_text,
+        w.writerow(safe_row([s.email, s.user.first_name, s.consented_at.isoformat(), s.consent_text,
                     s.source, 'yes' if s.unsubscribed_at else 'no',
-                    s.unsubscribed_at.isoformat() if s.unsubscribed_at else ''])
+                    s.unsubscribed_at.isoformat() if s.unsubscribed_at else '']))
     return resp
 
 
