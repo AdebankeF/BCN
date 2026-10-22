@@ -1,6 +1,6 @@
 {% load bcn %}
 {# Reusable match card component. Plain words only: every term a newcomer may not know gets one line. #}
-<div class="rounded-xl border p-5 transition-all
+<div {% if not public %}id="job-{{ r.job_id }}" {% endif %}class="rounded-xl border p-5 transition-all scroll-mt-20
   {% if r.band == 'strong' %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-bcn-leaf/5 border-bcn-leaf/40{% endif %}">
 
   <div class="flex items-start justify-between mb-3">
@@ -13,7 +13,7 @@
         {{ r.score }}%
       </span>
       {% if not public and r.previous_score is not None and r.previous_score != r.score %}
-      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}% before our matching fix</p>
+      <p class="text-[10px] text-slate-600 mt-0.5">was {{ r.previous_score }}% {% if r.previous_reason == 'added' %}before you added skills{% else %}before our matching fix{% endif %}</p>
       {% endif %}
     </div>
   </div>
@@ -34,6 +34,7 @@
   <p class="text-xs text-slate-600 mb-1">
     You showed <span class="text-bcn-navy font-medium">{{ r.core_matched|length }}</span> of the
     <span class="text-bcn-navy font-medium">{{ r.total_core|default:"?" }}</span> core skills employers ask for in this role.
+    {% if r.core_missing %}Have one that isn't on your resume? Open the details below to add it.{% endif %}
   </p>
   <p class="text-xs text-slate-600 mb-3">
     {% if r.tier == 1 %}You're close. Here's the one thing to sort.{% elif r.tier == 2 %}Your skills transfer. There's a structured path and a realistic timeline.{% else %}Your skills are real. Here's how Canadian employers need to see them.{% endif %}
@@ -97,13 +98,17 @@
         </ul>
       </div>
       {% endif %}
+      {% if r.core_missing or r.supporting_missing %}
+      {% if not public %}<form method="post" action="{% url 'add_skills' %}" class="space-y-3">{% csrf_token %}
+        <input type="hidden" name="job_id" value="{{ r.job_id }}">{% endif %}
       {% if r.core_missing %}
       <div>
-        <p class="text-xs font-medium text-red-700 mb-0.5">Gaps that matter most</p>
-        <p class="text-[11px] text-slate-600 mb-1.5">Core skills for this role you haven't shown yet.</p>
+        <p class="text-xs font-medium text-red-700 mb-0.5">Not on your resume yet: matter most</p>
+        <p class="text-[11px] text-slate-600 mb-1.5">Core skills for this role we didn't find. Many people have them but left them off.</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:":3" %}
-          <span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
+          {% if public %}<span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
+          {% else %}<label class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
@@ -115,13 +120,22 @@
         <p class="text-[11px] text-slate-600 mb-1.5">Helpful, but not what gets you screened out.</p>
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing|slice:"3:" %}
-          <span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
+          {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
+          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
           {% for s in r.supporting_missing %}
-          <span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
+          {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
+          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
+      {% endif %}
+      {% if not public %}
+        <div class="bg-white border border-bcn-line rounded-lg p-3">
+          <p class="text-[11px] text-slate-600 mb-2">Have any of these? Tick them and we'll update your score. Then add them to your resume for roles like this one, so employers see them too.</p>
+          <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-3 py-1.5 rounded-lg">I have these: update my score</button>
+        </div>
+      </form>{% endif %}
       {% endif %}
 
       {% if r.missing_certifications and not r.cert_capped %}
