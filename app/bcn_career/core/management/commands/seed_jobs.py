@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from core.models import JobTitle
 from core.jobs_lanes import LANE_JOBS, QUALIFY_JOBS
+from core.jobs_audit_additions import AUDIT_NEW_JOBS, RETIRED_IDS
 from core.jobs_comms_engagement import COMMS_JOBS
 from core.jobs_risk_privacy import RISK_PRIVACY_JOBS
 from core.market_scan import apply_scan
@@ -724,7 +725,10 @@ class Command(BaseCommand):
              'max_score_without_cert': 100},
         ]
 
-        JOBS += LANE_JOBS + QUALIFY_JOBS + RISK_PRIVACY_JOBS + COMMS_JOBS
+        JOBS += LANE_JOBS + QUALIFY_JOBS + RISK_PRIVACY_JOBS + COMMS_JOBS + AUDIT_NEW_JOBS
+        # Retired roles (2026-10 audit); saved reports drop them at the next rescore_reports
+        JOBS = [j for j in JOBS if j['id'] not in RETIRED_IDS]
+        JobTitle.objects.filter(id__in=RETIRED_IDS).delete()
 
         created = 0
         for job_data in JOBS:

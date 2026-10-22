@@ -115,8 +115,12 @@ ROLE_INFO = {
 
     # Insurance & accounting
     'accounts_payable': (
-        'Makes sure a company pays its bills and collects what it is owed, accurately and on time.',
-        ['Process supplier invoices or customer payments', 'Match payments to records', 'Chase overdue amounts and fix errors']),
+        'Makes sure a company pays its suppliers correctly and on time.',
+        ['Check supplier invoices against orders and receipts', 'Code invoices and prepare payment runs',
+         'Reconcile vendor statements and answer supplier questions']),
+    'accounts_receivable': (
+        'Makes sure a company bills its customers and collects what it is owed.',
+        ['Send customer invoices', 'Apply incoming payments to accounts', 'Follow up on overdue balances']),
     'payroll_specialist': (
         'Makes sure employees are paid correctly and on time, with the right taxes and deductions.',
         ['Run payroll each pay period', 'Handle CPP, EI and tax deductions', 'Answer employee pay questions']),
@@ -167,8 +171,8 @@ ROLE_INFO = {
 
     # AI & machine learning
     'ai_llm_developer': (
-        'Builds apps and tools that use AI language models, such as chat assistants, search over company '
-        'documents and automated writing tools.',
+        'Builds apps and AI agents on top of AI language models, such as chat assistants, search over company '
+        'documents and automated workflows.',
         ['Connect apps to AI models through APIs', 'Build search over company documents (RAG)', 'Test AI answers for accuracy and safety']),
     'mlops_specialist': (
         'Puts machine learning models into real use and keeps them running reliably.',
@@ -267,7 +271,7 @@ ROLE_INFO = {
         'Organises training programs so employees learn the skills they need.',
         ['Schedule courses and trainers', 'Track attendance and completion', 'Gather feedback and update materials']),
     'teacher_educator': (
-        'Teaches students in schools or colleges, following the provincial curriculum.',
+        'Teaches children and teenagers in kindergarten to grade 12, following the provincial curriculum.',
         ['Plan and deliver lessons', 'Assess student work', 'Meet parents and support each learner']),
     'research_assistant': (
         'Supports researchers at universities, hospitals or institutes with data collection, analysis and reports.',
@@ -323,10 +327,20 @@ ROLE_INFO = {
         ['Inspect sites and fix hazards', 'Investigate incidents', 'Run safety training and keep records']),
 
     # Engineering
-    'mechanical_civil_engineer': (
-        'Designs and oversees buildings, roads, machines or systems, and must hold a provincial licence (P.Eng.) '
-        'to practise as an engineer in Canada.',
-        ['Design and check plans', 'Visit sites and solve technical problems', 'Make sure work meets codes and standards']),
+    'mechanical_engineer': (
+        'Designs heating, cooling, plumbing, piping and other mechanical systems for buildings and industry, '
+        'under a provincial engineering licence (P.Eng.).',
+        ['Design and size HVAC and piping systems', 'Prepare drawings and equipment specifications',
+         'Review installations and solve technical problems on site']),
+    'civil_engineer': (
+        'Designs roads, water, sewer and stormwater systems and land developments, under a provincial '
+        'engineering licence (P.Eng.).',
+        ['Design servicing, grading and drainage', 'Model water and stormwater flows',
+         'Prepare drawings, get approvals and review construction']),
+    'immigration_case_worker': (
+        'Prepares immigration applications under a licensed consultant or lawyer, and keeps clients informed.',
+        ['Collect and check client documents', 'Fill in forms and upload files to IRCC portals',
+         'Track deadlines and update clients']),
 
     # Government & public sector
     'policy_analyst': (

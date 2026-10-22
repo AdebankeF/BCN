@@ -100,11 +100,6 @@ class MatchingUsesNormalizationTests(TestCase):
         after = {r['job'].id: r for r in get_results_for_user(
             RO_SKILLS, ['finance'], current_title='Senior Relationship Officer')}
 
-        # Customer Success Manager is outside the chosen sector and under 50%,
-        # so only the title equivalence brings it in
-        self.assertNotIn('customer_success_manager', before)
-        self.assertIn('customer_success_manager', after)
-
         # Account Manager is in another sector and under 50% on skills alone,
         # so it shows only through the title equivalence, with a boost
         self.assertNotIn('account_manager', before)
