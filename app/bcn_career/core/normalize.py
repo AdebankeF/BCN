@@ -11,6 +11,7 @@ used in a knowledge-base job (tests check both).
 """
 
 import re
+from functools import lru_cache
 
 
 # (foreign title patterns, Canadian title(s) to show, knowledge-base job ids[, note])
@@ -791,22 +792,32 @@ def normalize_title(title):
     return None
 
 
+# Cleaned once: the matcher calls normalize_skills about 20 times per role, and
+# cleaning every phrase on each call made a full match take seconds.
+_SKILL_PHRASES = [(_clean(phrase), canonical) for phrase, canonical in SKILL_EQUIVALENTS.items()]
+
+
 def normalize_skills(skills):
     """Return the user's skills plus the knowledge-base skills they're equivalent to.
 
     The original skills are kept (in order) so nothing the user typed is lost.
     """
+    return list(_normalize_skills(tuple(skills)))
+
+
+@lru_cache(maxsize=4096)
+def _normalize_skills(skills):
     result = list(skills)
     seen = {_clean(s) for s in skills}
     for skill in skills:
         cleaned = _clean(skill)
-        for phrase, canonical in SKILL_EQUIVALENTS.items():
-            if _has_phrase(cleaned, _clean(phrase)):
+        for phrase, canonical in _SKILL_PHRASES:
+            if _has_phrase(cleaned, phrase):
                 for c in canonical:
                     if _clean(c) not in seen:
                         seen.add(_clean(c))
                         result.append(c)
-    return result
+    return tuple(result)
 
 
 def skills_in_text(text, with_positions=False):

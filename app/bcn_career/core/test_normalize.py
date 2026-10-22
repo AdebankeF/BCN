@@ -148,3 +148,11 @@ class ProtectedTitleTests(TestCase):
 
     def test_same_title_says_so(self):
         self.assertEqual(normalize_title('Photographer')['note'], '"Photographer" is the same title in Canada.')
+
+
+class NormalizeSkillsCacheTests(TestCase):
+    def test_callers_get_their_own_list(self):
+        from core.normalize import normalize_skills
+        first = normalize_skills(['Excel'])
+        first.append('Changed by caller')
+        self.assertNotIn('Changed by caller', normalize_skills(['Excel']))
