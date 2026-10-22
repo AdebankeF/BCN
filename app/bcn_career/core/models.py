@@ -1,6 +1,9 @@
 import uuid
+from datetime import timedelta
+
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth.models import User
 
 # Upper bound for SkillProfile.years_experience; resume.html's max= must match
@@ -166,14 +169,26 @@ class GapReport(models.Model):
         return f"Gap report for {self.user.username} ({self.created_at:%Y-%m-%d})"
 
 
+SHARE_LINK_DAYS = 30  # a public results link stops working after this
+
+
+class ShareTokenQuerySet(models.QuerySet):
+    def live(self):
+        """Turned on and younger than SHARE_LINK_DAYS."""
+        cutoff = timezone.now() - timedelta(days=SHARE_LINK_DAYS)
+        return self.filter(is_active=True, created_at__gte=cutoff)
+
+
 class ShareToken(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     gap_report = models.ForeignKey(GapReport, on_delete=models.CASCADE)
-    token = models.CharField(max_length=32, unique=True)
+    token = models.CharField(max_length=64, unique=True)
     is_active = models.BooleanField(default=True)
     view_count = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = ShareTokenQuerySet.as_manager()
 
     def __str__(self):
         return f"Share: {self.user.username} ({self.token})"
