@@ -11,6 +11,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from .models import NEWSLETTER_CONSENT_TEXT, NewsletterSubscriber
+from .bridges import bridges_for
 from .role_summaries import info_for
 
 UNSUBSCRIBE_SALT = 'newsletter-unsubscribe'
@@ -63,6 +64,9 @@ def _match_lines(rows):
         summary = info_for(r['job_id'])['summary'] if r.get('job_id') else ''
         if summary:
             lines.append(f"  What this job is: {summary}")
+        options = bridges_for(r['job_id']) if r.get('job_id') else []
+        if options:
+            lines.append(f"  Work while you qualify: {', '.join(b['title'] for b in options)}")
         gaps = r.get('core_missing') or []
         if gaps:
             lines.append(f"  Main gaps: {', '.join(gaps[:3])}")
