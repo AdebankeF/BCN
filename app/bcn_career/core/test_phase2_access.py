@@ -6,7 +6,7 @@ from django.test import TestCase
 
 from .models import Profile
 
-SIGNUP = {'name': 'Ada Obi', 'email': 'new@x.ca', 'city': 'Calgary', 'country': 'Canada', 'consent': 'on'}
+SIGNUP = {'name': 'Ada Obi', 'email': 'new@x.ca', 'city': 'Calgary', 'country': 'Canada', 'consent': 'on', 'age_confirm': '1'}
 
 
 class LoginThrottleTests(TestCase):

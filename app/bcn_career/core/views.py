@@ -40,7 +40,7 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
-LEGAL_UPDATED = 'October 21, 2026'
+LEGAL_UPDATED = 'October 22, 2026'
 
 
 def emerging_view(request):
@@ -126,6 +126,8 @@ def register_view(request):
             errors['password'] = ' '.join(e.messages)
         if not consent:
             errors['consent'] = 'You must agree to the Privacy Policy and Terms'
+        if not request.POST.get('age_confirm'):
+            errors['age_confirm'] = 'You must be 18 or older to use this service.'
 
         if not errors and User.objects.filter(username__iexact=email).exists():
             errors['email'] = 'An account with this email already exists. Please sign in.'
