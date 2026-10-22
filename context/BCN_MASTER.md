@@ -15,8 +15,8 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 Core thesis — the Readiness Gap.
 
 ## 2. People & language rules (LOCKED)
-- NCL co-hosts, NOT BCN co-founders: Tunde (Olatunde Ayilara, @tundebillions, Jumpship founder), Olamide (@lamziee — not Adetoun Adeleke), Joel (@datGuyJoel, joined July 2022; = Uche Ughonu, W1 speaker).
-- DO: "co-hosted by Banks, Tunde, and Olamide" / "later joined by Joel" / "Banks formally incorporated BCN November 2025".
+- NCL co-hosts, NOT BCN co-founders: Tunde (Olatunde Ayilara, @tundebillions, Jumpship founder), Olamide (@lamziee — not Adetoun Adeleke; public name "Lami", Banks 2026-10-22), Joel (@datGuyJoel, joined July 2022; = Uche Ughonu, W1 speaker).
+- DO: "co-hosted by Banks, Tunde, and Lami" / "later joined by Joel" / "Banks formally incorporated BCN November 2025".
 - NEVER: "Tunde and Olamide co-founded BCN"; "Modupe got me the job/arranged interviews" — Modupe Ogunyemi gave a reference at RBC, nothing more.
 - Uncle Jay (X user 173715944): informal advisor Feb–Nov 2025; anonymous ("a trusted friend").
 - Afolabi: sponsor-deck reviewer. Agofure/Cassandra: Pesa. Taiwo & Shu: French Circle (ended 2026-06-29). Imela: architectural mentor, blog subject. Judith (Clio), Kelvin (Google): referrer quotes for Readiness Gap. Rita Onyejiuwa: verified referrer (Beebs, July 2024). Ovo Okpubuluku: Apr 2026 AI Literacy Bootcamp. Adeoluwa: technical friend reviewing app (not hired dev). Hanna Demoz: Amii Program Specialist.
