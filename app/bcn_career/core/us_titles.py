@@ -79,6 +79,15 @@ US_TITLES = {
     'warehouse_associate': ['Fulfillment Associate', 'Warehouse Associate'],
     'security_guard': ['Security Officer'],
     'cook': ['Line Cook', 'Prep Cook'],
+    # Risk & privacy
+    'enterprise_risk_analyst': ['Enterprise Risk Analyst', 'Risk Manager', 'ERM Analyst'],
+    'it_risk_grc_analyst': ['GRC Analyst', 'IT Risk Analyst', 'IT Audit Analyst'],
+    'third_party_risk_analyst': ['Third-Party Risk Analyst', 'Vendor Risk Analyst', 'TPRM Analyst'],
+    'business_continuity_analyst': ['Business Continuity Analyst', 'Resilience Analyst'],
+    'insurance_underwriter': ['Underwriter', 'Commercial Lines Underwriter'],
+    'privacy_analyst': ['Privacy Analyst', 'Privacy Specialist', 'Data Protection Analyst'],
+    'privacy_program_manager': ['Privacy Program Manager', 'Privacy Manager'],
+    'data_governance_analyst': ['Data Governance Analyst', 'Data Steward'],
     'architect': ['Architectural Designer', 'Job Captain'],
 }
 
