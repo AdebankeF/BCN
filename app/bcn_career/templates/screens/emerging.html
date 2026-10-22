@@ -58,7 +58,10 @@
       </div>
     </section>
 
-    <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
+    <p class="mt-10 text-sm text-slate-700 text-center">Exploring a new direction? You'll need a resume that software can read.
+      <a href="{% url 'resume_template' %}" class="text-bcn-green font-semibold hover:underline">Get the free BCN ATS resume template</a>, then find your matches below.</p>
+
+    <div class="mt-4 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
       <p class="text-bcn-navy font-semibold mb-1">See which of these careers fit your experience</p>
       <p class="text-sm text-slate-600 mb-4">Upload your resume or just list your skills, and the app matches you to Canadian roles, with your gaps and next steps.</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>

@@ -23,10 +23,16 @@
     {% for step, text in how_it_works %}
     <li class="bg-white border border-bcn-line rounded-xl p-4 flex sm:flex-col items-start gap-3">
       <span class="w-8 h-8 rounded-full bg-bcn-green text-white font-bold flex items-center justify-center flex-shrink-0">{{ forloop.counter }}</span>
-      <span><span class="block text-bcn-navy font-semibold">{{ step }}</span><span class="block text-sm text-slate-600">{{ text }}</span></span>
+      <span><span class="block text-bcn-navy font-semibold">{{ step }}</span><span class="block text-sm text-slate-600">{{ text }}</span>
+        {% if forloop.first %}<a href="{% url 'resume_template' %}" class="block text-xs text-bcn-green font-medium hover:underline mt-1">No resume? Start with our free ATS-friendly template.</a>{% endif %}</span>
     </li>
     {% endfor %}
   </ol>
+
+  <div class="w-full max-w-2xl mb-10 bg-white border border-bcn-line rounded-xl px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+    <p class="text-sm text-slate-700"><span class="font-semibold text-bcn-navy">Your resume might be the problem, not your experience.</span> If software can't read it, employers never see it.</p>
+    <a href="{% url 'resume_template' %}" class="text-sm font-semibold text-bcn-green hover:underline whitespace-nowrap">Get the free template →</a>
+  </div>
 
   <div class="w-full max-w-lg space-y-4 mb-10">
     {% for r in samples %}
