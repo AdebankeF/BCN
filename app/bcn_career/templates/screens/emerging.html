@@ -43,7 +43,7 @@
 
     <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
       <p class="text-bcn-navy font-semibold mb-1">See which of these careers fit your experience</p>
-      <p class="text-sm text-slate-600 mb-4">Upload your resume and the app matches you to Canadian roles, with your gaps and next steps.</p>
+      <p class="text-sm text-slate-600 mb-4">Upload your resume or just list your skills, and the app matches you to Canadian roles, with your gaps and next steps.</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>
     </div>
 
