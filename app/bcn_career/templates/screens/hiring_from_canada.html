@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Who's Hiring from Canada | BCN{% endblock %}
+{% block og_title %}Who's hiring from Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}Employers that hire people based in Canada: remote from Canada, Canadian offices, and jobs abroad with visa sponsorship, with the catch for each.{% endblock %}
+{% block og_description %}Employers that hire people based in Canada, with the catch for each.{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-3xl mx-auto">
+    {% include "components/explore_tabs.html" %}
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Who's hiring from Canada</h1>
+    <p class="text-slate-700 mb-2">Employers where people based in Canada can actually be hired: working remotely from here, in Canadian offices, or by moving abroad with visa sponsorship. Each one shows the catch to check before you apply.</p>
+    <p class="text-xs text-slate-500 mb-6">Checked {{ checked }} from the employers' own postings and careers pages. Openings change every week, so always read the employer's current posting. BCN is not connected to these employers.</p>
+
+    <section class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-8">
+      <h2 class="text-amber-900 font-semibold mb-2">Who can apply</h2>
+      <ul class="space-y-1.5 text-sm text-amber-900 list-disc pl-5">
+        <li><strong>You need the right to work in Canada now.</strong> Citizenship, permanent residence and a valid work permit all count. Employers hiring remotely from Canada don't sponsor visas.</li>
+        <li><strong>"Canada" rarely means all of Canada.</strong> Many US companies hire only in certain provinces, and some only in Eastern time, which leaves out Alberta. Read the location line.</li>
+        <li><strong>Some Canadian employers ask for French</strong> even outside Quebec. Check the language line on each posting.</li>
+        <li><strong>Gulf jobs mean moving there.</strong> The employer sponsors the visa, but many jobs are for nationals only ("Saudi Nationals Only", "(Emiratisation)"), and "Own Visa" means no sponsorship.</li>
+        <li><strong>Never pay for a job or a visa.</strong> Real employers don't charge you to apply.</li>
+      </ul>
+    </section>
+
+    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-6">
+      <label for="field-filter" class="text-sm font-medium text-bcn-navy">Show employers hiring for</label>
+      <select id="field-filter" class="bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+        <option value="">All fields</option>
+        {% for f in fields %}<option value="{{ f }}">{{ f }}</option>{% endfor %}
+        <option value="__nonprofit">Nonprofits and the UN</option>
+      </select>
+    </div>
+
+    {% for m in models %}
+    <section class="mb-10" data-section>
+      <h2 class="text-bcn-navy font-bold text-xl mb-1 pb-2 border-b border-bcn-line">{{ m.label }}</h2>
+      <p class="text-sm text-slate-600 mt-2 mb-4">{{ m.blurb }}</p>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {% for e in m.employers %}
+        <div class="bg-white border border-bcn-line rounded-xl p-4 flex flex-col" data-employer data-fields="{{ e.fields|join:'|' }}" data-nonprofit="{{ e.nonprofit|yesno:'1,0' }}">
+          <h3 class="text-bcn-navy font-semibold">{{ e.name }}{% if e.nonprofit %} <span class="text-[10px] font-medium text-bcn-green bg-bcn-leaf/15 rounded px-1.5 py-0.5 align-middle">Nonprofit / UN</span>{% endif %}</h3>
+          <p class="text-sm text-slate-700 mt-1 mb-2">{{ e.catch }}</p>
+          <p class="text-xs text-slate-500 mb-3">Hires for: {{ e.fields|join:", " }}</p>
+          <a href="{{ e.url }}" target="_blank" rel="noopener" class="mt-auto text-sm font-semibold text-bcn-green hover:underline">Careers page →<span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="text-sm text-slate-500 mt-3 hidden" data-empty>No employers in this group for that field.</p>
+    </section>
+    {% endfor %}
+
+    <section class="mb-10">
+      <h2 class="text-bcn-navy font-bold text-xl mb-1 pb-2 border-b border-bcn-line">Job boards worth checking</h2>
+      <ul class="space-y-3 mt-4">
+        {% for name, url, note in boards %}
+        <li class="bg-white border border-bcn-line rounded-xl p-4">
+          <a href="{{ url }}" target="_blank" rel="noopener" class="text-bcn-navy font-semibold hover:text-bcn-green">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>
+          <p class="text-sm text-slate-700 mt-1">{{ note }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
+      <p class="text-bcn-navy font-semibold mb-1">Not sure which of these jobs fit you?</p>
+      <p class="text-sm text-slate-600 mb-4">Get your free career report: the Canadian and US job titles you match, and what's missing.</p>
+      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>
+    </div>
+
+    <div class="mt-8 text-center">
+      <p class="text-sm text-bcn-navy font-medium mb-3">Know someone job hunting? Share this page.</p>
+      <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/share.js' %}" defer></script>
+<script src="{% static 'js/employer_filter.js' %}" defer></script>
+{% endblock %}

@@ -47,6 +47,25 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 LEGAL_UPDATED = 'October 22, 2026'
 
 
+# One "Explore careers" link in the header opens these pages, which share tabs (Banks, 2026-10-23)
+EXPLORE_TABS = [('emerging', 'Emerging careers', 'Emerging'),
+                ('hiring_from_canada', "Who's hiring from Canada", "Who's hiring"),
+                ('resume_template', 'Free resume template', 'Resume template')]
+
+
+def hiring_from_canada_view(request):
+    """Employers that hire people based in Canada, grouped by how they hire. Public, so it can be shared."""
+    from .employers import BOARDS, CHECKED, EMPLOYERS, FIELDS, MODELS
+    models = [{'label': label, 'blurb': blurb, 'employers': [
+        {'name': n, 'nonprofit': np, 'fields': f, 'url': u, 'catch': c}
+        for n, m, np, f, u, c in EMPLOYERS if m == key]} for key, label, blurb in MODELS]
+    return render(request, 'screens/hiring_from_canada.html', {
+        'models': models, 'boards': BOARDS, 'fields': FIELDS, 'checked': CHECKED, 'explore_tabs': EXPLORE_TABS,
+        'share_url': settings.SITE_URL.rstrip('/') + request.path,
+        'share_text': 'Employers that hire people based in Canada, from Black Catalyst Network:',
+    })
+
+
 def emerging_view(request):
     """Emerging careers: newer and growing roles from published lists. Public, so it can be shared."""
     from .emerging import CAREER_US_TITLES, EMERGING, GROUPS, SHRINKING, SOURCES, STARTING_POINT
@@ -66,6 +85,7 @@ def emerging_view(request):
         'groups': groups, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'Emerging careers worth exploring, from Black Catalyst Network:',
+        'explore_tabs': EXPLORE_TABS,
     })
 
 
@@ -89,11 +109,12 @@ def resume_template_view(request):
         'downloads': RESUME_DOWNLOADS,
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'A free resume template that hiring software can read, from Black Catalyst Network:',
+        'explore_tabs': EXPLORE_TABS,
     })
 
 
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
-SITEMAP_PAGES = ['landing', 'emerging', 'resume_template', 'register', 'login', 'privacy', 'terms']
+SITEMAP_PAGES = ['landing', 'emerging', 'hiring_from_canada', 'resume_template', 'register', 'login', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/']
 

@@ -25,9 +25,9 @@ class ResumeTemplatePageTests(TestCase):
 
     def test_linked_from_header_and_footer_not_homepage_body(self):
         call_command('seed_jobs', stdout=open('/dev/null', 'w'))
-        # Header and footer on every page (Banks: beside Emerging careers, not in the homepage body)
+        # Footer on every page; a tab on the Explore careers pages (Banks: one header link, short homepage)
         home = self.client.get('/').content.decode()
-        self.assertEqual(home.count('/careers/resume-template/'), 2)
+        self.assertEqual(home.count('/careers/resume-template/'), 1)
         self.assertNotIn('Your resume might be the problem', home)
         self.assertEqual(self.client.get('/careers/emerging/').content.decode().count('/careers/resume-template/'), 3)
 
