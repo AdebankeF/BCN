@@ -48,7 +48,8 @@ def extract_text_from_pdf(file_obj):
 
 
 # Was 12, which cut a typical Business Analyst resume down to its generic skills.
-MAX_RESUME_SKILLS = 25
+# 25 cut experienced communications resumes short (Banks, 2026-10-23).
+MAX_RESUME_SKILLS = 35
 
 MAX_DOCX_XML_BYTES = 10 * 1024 * 1024  # guards against zip bombs
 
