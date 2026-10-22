@@ -158,7 +158,7 @@ EMPLOYERS = [
      'Mine and plant sites in Ontario and Quebec.'),
     ('Saudi Aramco', 'abroad', False,
      ['Engineering', 'Tech', 'Data', 'Finance', 'Marketing & comms', 'HR', 'Operations', 'Health & care', 'Supply chain'],
-     'https://americas.aramco.com/en/careers',
+     'https://www.aramco.com/en/careers',
      'Moving to Saudi Arabia with an expat package. Recruits in Calgary, Toronto, Montreal and Vancouver; for experienced professionals.'),
     ('NEOM', 'abroad', False,
      ['Engineering', 'Tech', 'AI', 'Data', 'Finance', 'Marketing & comms', 'HR', 'Admin', 'Operations', 'Supply chain', 'Health & care', 'Entry level'],
