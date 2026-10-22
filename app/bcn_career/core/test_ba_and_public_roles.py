@@ -86,7 +86,7 @@ class NewRolesTests(TestCase):
         self.assertIn('program_officer', normalize_title('M&E Officer')['job_ids'])
         job = JobTitle.objects.get(id='program_officer')
         r = score_match(['Monitoring and evaluation'], job)
-        self.assertIn('Program evaluation', r['core_matched'])
+        self.assertIn('Program evaluation', r['supporting_matched'])
 
     def test_nigerian_banker_titles_reach_banking_roles(self):
         self.assertIn('personal_banking_advisor', normalize_title('Relationship Officer')['job_ids'])
@@ -95,7 +95,8 @@ class NewRolesTests(TestCase):
         self.assertEqual(normalize_title('Internal Auditor')['job_ids'][0], 'internal_auditor')
 
     def test_llm_developer(self):
-        skills = ['Python', 'LLMs', 'RAG', 'Prompt engineering', 'REST APIs', 'LangChain', 'Pinecone', 'AWS']
+        skills = ['Python', 'LLMs', 'RAG', 'AI agents', 'Prompt engineering', 'REST APIs', 'LangChain', 'Pinecone',
+                  'LLM evaluation', 'AWS']
         results = {r['job'].id: r for r in get_results_for_user(skills, ['technology'])}
         self.assertEqual(results['ai_llm_developer']['score'], 100)
 
