@@ -37,10 +37,12 @@ class CommsRolesTests(TestCase):
         skills = skills_from_text(COMMS_RESUME)
         for role in ['community_manager', 'internal_comms_specialist', 'stakeholder_engagement_advisor']:
             self.assertGreaterEqual(score_match(skills, JobTitle.objects.get(id=role))['score'], 80, role)
+        self.assertGreaterEqual(score_match(skills, JobTitle.objects.get(id='issues_management_advisor'))['score'], 50)
 
     def test_titles_map(self):
         self.assertEqual(normalize_title('Internal Communications Specialist')['job_ids'][0],
                          'internal_comms_specialist')
+        self.assertEqual(normalize_title('Issues Management Advisor')['job_ids'][0], 'issues_management_advisor')
         self.assertEqual(normalize_title('Community Lead')['job_ids'][0], 'community_manager')
         self.assertEqual(normalize_title('Head, Corporate Affairs')['job_ids'][0], 'government_relations_advisor')
         self.assertIn('stakeholder_engagement_advisor', normalize_title('Communications Officer')['job_ids'])
