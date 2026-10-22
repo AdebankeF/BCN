@@ -49,12 +49,12 @@ LEGAL_UPDATED = 'October 22, 2026'
 
 # One "Explore careers" link in the header opens these pages, which share tabs (Banks, 2026-10-23)
 EXPLORE_TABS = [('emerging', 'Emerging careers', 'Emerging'),
-                ('hiring_from_canada', "Who's hiring from Canada", "Who's hiring"),
+                ('hiring_from_canada', 'International employers', 'International'),
                 ('resume_template', 'Free resume template', 'Resume template')]
 
 
 def hiring_from_canada_view(request):
-    """Employers that hire people based in Canada, grouped by how they hire. Public, so it can be shared."""
+    """International employers that hire people based in Canada, grouped by how they hire. Public, so it can be shared."""
     from .employers import BOARDS, CHECKED, EMPLOYERS, FIELDS, MODELS
     models = [{'label': label, 'blurb': blurb, 'employers': [
         {'name': n, 'nonprofit': np, 'fields': f, 'url': u, 'catch': c}
@@ -62,7 +62,7 @@ def hiring_from_canada_view(request):
     return render(request, 'screens/hiring_from_canada.html', {
         'models': models, 'boards': BOARDS, 'fields': FIELDS, 'checked': CHECKED, 'explore_tabs': EXPLORE_TABS,
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
-        'share_text': 'Employers that hire people based in Canada, from Black Catalyst Network:',
+        'share_text': 'International employers that hire people based in Canada, from Black Catalyst Network:',
     })
 
 
