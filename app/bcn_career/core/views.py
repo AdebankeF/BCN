@@ -49,7 +49,7 @@ LEGAL_UPDATED = 'October 22, 2026'
 
 def emerging_view(request):
     """Emerging careers: newer and growing roles from published lists. Public, so it can be shared."""
-    from .emerging import CAREER_US_TITLES, EMERGING, SHRINKING, SOURCES, STARTING_POINT
+    from .emerging import CAREER_US_TITLES, EMERGING, GROUPS, SHRINKING, SOURCES, STARTING_POINT
     from .role_summaries import info_for
     from .us_titles import us_titles_for
     titles = dict(JobTitle.objects.values_list('id', 'title'))
@@ -59,9 +59,11 @@ def emerging_view(request):
         'role': titles.get(role_id), 'starting_point': name in STARTING_POINT,
         'us_titles': CAREER_US_TITLES.get(name) or us_titles_for(role_id),
     } for name, what, srcs, suits, role_id, note in EMERGING]
+    by_name = {c['name']: c for c in careers}
+    groups = [{'name': g, 'careers': [by_name[n] for n in names]} for g, names in GROUPS]
     shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
     return render(request, 'screens/emerging.html', {
-        'careers': careers, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
+        'groups': groups, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'Emerging careers worth exploring, from Black Catalyst Network:',
     })
@@ -99,10 +101,17 @@ def terms_view(request):
     return render(request, 'screens/terms.html', {'updated': LEGAL_UPDATED})
 
 
+HOW_IT_WORKS = [
+    ('Share your experience', 'Upload a resume, or answer a few quick questions.'),
+    ('See your matches', 'Canadian job titles that fit, with what each one needs.'),
+    ('Take your next step', 'Your skill gaps and what to do next for each role.'),
+]
+
+
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
     from .landing_samples import SAMPLE_PAIRS
-    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS)})
+    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS), 'how_it_works': HOW_IT_WORKS})
 
 
 SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
