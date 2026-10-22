@@ -97,9 +97,14 @@ class Command(BaseCommand):
             {'id': 'legal_assistant', 'sector': 'legal', 'title': 'Legal Assistant / Paralegal', 'tier': 2,
              'core_skills': ['Legal research (CanLII)', 'McGill Guide citation format', 'Document preparation', 'Client intake'],
              'supporting_skills': ['Case management software', 'Billing and trust accounting', 'E-filing'],
-             'missing_certifications': ['NCA assessment (for lawyers)', 'Law Society paralegal licence'],
-             'recommended_actions': ['NCA assessment', 'Law Society of Ontario paralegal licence', 'CanLII training'],
-             'max_score_without_cert': 70},
+             'missing_certifications': ['NCA assessment, if you were a lawyer (preferred)',
+                                        'Paralegal licence, Ontario only (preferred)'],
+             'terminology_gap': 'Legal assistants don\'t need a licence. Only Ontario requires a paralegal licence; in Alberta '
+                                'and most provinces they work under a lawyer\'s supervision without one. Lawyers '
+                                'trained abroad often work here while completing the NCA assessment.',
+             'recommended_actions': ['CanLII training (free)', 'If you were a lawyer, start your NCA assessment',
+                                     'In Ontario only: Law Society of Ontario paralegal licence'],
+             'max_score_without_cert': 85},
             {'id': 'hr_generalist', 'sector': 'human_resources', 'title': 'HR Generalist', 'tier': 3,
              'core_skills': ['HRIS (Workday, BambooHR, or similar)', 'Canadian employment law', 'Recruitment/ATS systems', 'Compensation & benefits'],
              'supporting_skills': ['Employee relations', 'Performance management', 'Diversity & inclusion'],
@@ -237,9 +242,12 @@ class Command(BaseCommand):
             {'id': 'paralegal', 'sector': 'legal', 'title': 'Paralegal', 'tier': 2,
              'core_skills': ['Legal research', 'Document drafting', 'Case management', 'Court filing', 'Client communication'],
              'supporting_skills': ['CanLII research', 'Citation formatting', 'Time tracking'],
-             'missing_certifications': ['Law Society paralegal licence'],
-             'recommended_actions': ['NCA assessment (if lawyer)', 'Law Society licence pathway', 'CanLII training'],
-             'max_score_without_cert': 70},
+             'missing_certifications': ['Paralegal licence, Ontario only (preferred)'],
+             'terminology_gap': 'Only Ontario requires a paralegal licence. In Alberta and most provinces, paralegals work under a '
+                                'lawyer\'s supervision without a licence.',
+             'recommended_actions': ['CanLII training (free)', 'NCA assessment (if you were a lawyer)',
+                                     'In Ontario only: Law Society of Ontario paralegal licence'],
+             'max_score_without_cert': 85},
 
             {'id': 'data_entry_clerk', 'sector': 'technology', 'title': 'Data Entry / Administrative Assistant', 'tier': 3,
              'core_skills': ['Data entry accuracy', 'Microsoft Office', 'Filing systems', 'Attention to detail', 'Communication'],

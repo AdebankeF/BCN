@@ -69,3 +69,13 @@ class WorkWhileYouQualifyTests(TestCase):
     def test_report_email_lists_bridges(self):
         u, gr = self._member('pharmacist')
         self.assertIn('Work while you qualify: Pharmacy Assistant', report_body(u, gr))
+
+
+class LegalRolesNotLicensedTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_jobs', stdout=open('/dev/null', 'w'))
+
+    def test_legal_assistant_and_paralegal_not_capped_as_licensed(self):
+        for job_id in ('legal_assistant', 'paralegal'):
+            self.assertEqual(cert_cap(JobTitle.objects.get(id=job_id)), 85, job_id)
