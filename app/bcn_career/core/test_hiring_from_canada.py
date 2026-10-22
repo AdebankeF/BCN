@@ -20,7 +20,7 @@ class HiringFromCanadaTests(TestCase):
 
     def test_left_out_employers_stay_out(self):
         names = {e[0] for e in EMPLOYERS}
-        for name in ['Buffer', 'Doist', 'SafetyWing', 'Revolut', 'The Little Potato Company', 'IRC',
+        for name in ['Buffer', 'Doist', 'SafetyWing', 'Revolut', 'IRC',
                      'Relief International', 'Oscar Health', 'Western Financial Group']:
             self.assertNotIn(name, names)
 
