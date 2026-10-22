@@ -4,6 +4,7 @@ from . import password_reset, views
 urlpatterns = [
     path('', views.landing, name='landing'),
     path('careers/emerging/', views.emerging_view, name='emerging'),
+    path('careers/resume-template/', views.resume_template_view, name='resume_template'),
     path('robots.txt', views.robots_txt, name='robots'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap'),
     path('favicon.ico', views.favicon, name='favicon'),
