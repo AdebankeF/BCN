@@ -30,7 +30,8 @@ US_TITLES = {
     'aml_analyst': ['BSA/AML Analyst', 'AML Investigator'],
     'compliance_officer': ['Compliance Analyst', 'Compliance Specialist'],
     'financial_analyst': ['Financial Analyst', 'Staff Accountant'],
-    'accounts_payable': ['AP Specialist', 'AR Specialist'],
+    'accounts_payable': ['AP Specialist', 'Accounts Payable Clerk'],
+    'accounts_receivable': ['AR Specialist', 'Collections Specialist'],
     'bookkeeper': ['Full-Charge Bookkeeper'],
     'personal_banking_advisor': ['Personal Banker', 'Universal Banker'],
     'client_services_officer': ['Client Service Associate'],
@@ -93,6 +94,9 @@ US_TITLES = {
     'privacy_analyst': ['Privacy Analyst', 'Privacy Specialist', 'Data Protection Analyst'],
     'privacy_program_manager': ['Privacy Program Manager', 'Privacy Manager'],
     'data_governance_analyst': ['Data Governance Analyst', 'Data Steward'],
+    'mechanical_engineer': ['Mechanical Engineer', 'HVAC Engineer'],
+    'civil_engineer': ['Civil Engineer', 'Site Development Engineer'],
+    'immigration_case_worker': ['Immigration Paralegal', 'Immigration Case Manager'],
     'architect': ['Architectural Designer', 'Job Captain'],
 }
 

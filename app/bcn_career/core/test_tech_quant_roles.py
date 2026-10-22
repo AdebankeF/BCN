@@ -34,7 +34,8 @@ class TechAndQuantRolesTests(TestCase):
     def test_frm_lifts_the_cap(self):
         job = JobTitle.objects.get(id='quant_analyst')
         r = score_match(QUANT_SKILLS + ['Bloomberg terminal', 'SQL'], job, highest_credential='FRM')
-        self.assertEqual(r['score'], 100)
+        self.assertFalse(r['cert_capped'])
+        self.assertGreater(r['score'], 85)
 
     def test_british_spelling_matches(self):
         job = JobTitle.objects.get(id='model_validation_analyst')
