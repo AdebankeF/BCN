@@ -1,0 +1,6 @@
+{# Tabs shared by the Explore careers pages, so the header needs only one link (Banks, 2026-10-23) #}
+<nav aria-label="Explore careers" class="grid grid-cols-3 gap-1 bg-white border border-bcn-line rounded-xl p-1 mb-8 text-xs sm:text-sm">
+  {% for name, label, short in explore_tabs %}
+  <a href="{% url name %}" class="text-center px-2 py-2 rounded-lg font-medium leading-tight transition-colors {% if request.resolver_match.url_name == name %}bg-bcn-green text-white{% else %}text-bcn-muted hover:text-bcn-green{% endif %}"{% if request.resolver_match.url_name == name %} aria-current="page"{% endif %}><span class="sm:hidden">{{ short }}</span><span class="hidden sm:inline">{{ label }}</span></a>
+  {% endfor %}
+</nav>
