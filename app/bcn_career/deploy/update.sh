@@ -13,3 +13,5 @@ sudo -u bcn /srv/bcn/venv/bin/python manage.py rescore_reports
 sudo -u bcn /srv/bcn/venv/bin/python manage.py collectstatic --noinput
 systemctl restart bcn-career
 sudo -u bcn /srv/bcn/venv/bin/python manage.py launch_check || true
+# Lists careers and source links that have died or moved since the last deploy (never blocks the deploy)
+sudo -u bcn /srv/bcn/venv/bin/python manage.py check_links || true
