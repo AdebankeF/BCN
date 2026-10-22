@@ -272,6 +272,204 @@ ROLE_INFO = {
     'program_officer': (
         'Runs a government or non-profit program day to day, from applications and funding to reporting on results.',
         ['Review applications and eligibility', 'Manage funding agreements', 'Track and report program results']),
+
+    # Health, care & community (Banks, 2026-10-22)
+    'registered_nurse': (
+        'Provides direct nursing care to patients in hospitals, clinics and community settings, and must be '
+        'registered with the provincial nursing regulator to practise.',
+        ['Assess patients and plan their care', 'Give treatments and medicines and monitor recovery',
+         'Record care and update patients, families and the care team']),
+    'licensed_practical_nurse': (
+        'Provides nursing care to patients with more stable and predictable health needs, and must be licensed '
+        'with the provincial regulator to practise.',
+        ['Check vital signs and monitor patients', 'Give medicines and dress wounds', 'Support patients with daily care and record changes']),
+    'personal_support_worker': (
+        'Supports people who need help with daily living because of age, illness or disability, in their homes, '
+        'long-term care homes and hospitals, and is also called a health care aide in Alberta.',
+        ['Help with bathing, dressing, eating and moving safely', 'Support light household tasks and meals',
+         'Watch for changes in health or mood and report them']),
+    'medical_laboratory_technologist': (
+        'Runs laboratory tests on blood and other samples so doctors can diagnose and treat illness, a role '
+        'regulated in most provinces.',
+        ['Collect, prepare and test samples', 'Check test quality and maintain lab equipment', 'Record and release results for the care team']),
+    'pharmacy_technician': (
+        'Prepares and checks medicines in pharmacies and hospitals so pharmacists can counsel patients, and must '
+        'be registered with the provincial pharmacy regulator to practise.',
+        ['Prepare and label prescriptions', 'Check stock and manage medication orders', 'Enter patient and prescription details accurately']),
+    'physiotherapist': (
+        'Helps people restore movement and reduce pain after injury, illness or surgery, and must be registered '
+        'with the provincial regulator to practise.',
+        ['Assess movement, strength and pain', 'Build and guide treatment and exercise plans', 'Track progress and adjust treatment']),
+    'social_worker': (
+        'Helps individuals, families and communities deal with personal and social challenges and connect to '
+        'support, and is registered with the provincial regulator in most provinces.',
+        ['Meet clients and assess their needs', 'Connect people to benefits, housing and community services',
+         'Support clients through crises and keep case records']),
+    'mental_health_counsellor': (
+        'Supports people dealing with stress, grief, relationships and mental health concerns through structured '
+        'talking therapy, and is a regulated profession in some provinces.',
+        ['Listen to clients and agree goals for counselling', 'Run one-to-one or group sessions',
+         'Keep session notes and refer clients to other help when needed']),
+    'early_childhood_educator': (
+        'Cares for and teaches young children in childcare centres and preschools through play-based learning, and '
+        'must be certified or registered under provincial childcare rules.',
+        ['Plan play and learning activities', 'Supervise, feed and keep children safe', 'Share each child\'s progress with families']),
+    'medical_office_assistant': (
+        'Keeps a medical clinic running by handling patients, appointments and records at the front desk and '
+        'behind the scenes.',
+        ['Book appointments and greet patients', 'Update charts and handle referrals', 'Answer phones and manage clinic paperwork']),
+    'paramedic': (
+        'Provides emergency medical care at the scene of an illness or accident and on the way to hospital, and '
+        'must be licensed or registered under provincial rules.',
+        ['Respond to emergency calls and assess patients', 'Give emergency treatment and life support',
+         'Transport patients and hand over care at hospital']),
+    'settlement_worker': (
+        'Helps newcomers settle in Canada by connecting them to housing, schools, language classes, benefits and '
+        'community services.',
+        ['Meet newcomers and assess what they need first', 'Help with forms, referrals and appointments',
+         'Run information sessions and connect families to services']),
+    'community_support_worker': (
+        'Supports people facing barriers such as homelessness, disability or addiction to live safely and as '
+        'independently as possible in the community.',
+        ['Visit and check in on clients', 'Help with daily routines, appointments and goals', 'Record progress and work with other support services']),
+    'employment_counsellor': (
+        'Helps people find and keep work by advising on job search, training and career choices.',
+        ['Meet clients to assess skills and goals', 'Help with resumes, applications and interviews', 'Connect clients to training and employers']),
+
+    # Transport, warehousing & manufacturing
+    'truck_driver': (
+        'Drives commercial trucks to move goods between warehouses, businesses and customers, and needs the right '
+        'class of licence for the vehicle driven.',
+        ['Plan routes and check delivery papers', 'Inspect the truck before and after trips', 'Load, secure and deliver goods safely']),
+    'warehouse_associate': (
+        'Receives, stores, picks and ships goods in a warehouse or distribution centre.',
+        ['Receive and check incoming goods', 'Pick, pack and label orders', 'Keep stock organised and the work area safe']),
+    'forklift_operator': (
+        'Moves heavy goods around warehouses, yards and factories using a forklift, a role that requires forklift '
+        'training and certification.',
+        ['Load, unload and stack goods', 'Move stock to the right storage or loading area', 'Inspect the forklift and follow safety rules']),
+    'machine_operator': (
+        'Runs and monitors machines that make or package products in a factory or production plant.',
+        ['Set up and start machines', 'Watch production and fix simple faults', 'Check finished products for quality']),
+    'manufacturing_quality_inspector': (
+        'Checks products and parts during and after production to make sure they meet quality standards before '
+        'they reach customers.',
+        ['Inspect and measure products and parts', 'Record defects and report problems', 'Work with production teams to fix causes']),
+    'production_supervisor': (
+        'Leads a team on a production line or in a plant so output, quality and safety targets are met.',
+        ['Assign work and train team members', 'Monitor output, quality and downtime', 'Solve problems and report results']),
+    'dispatcher': (
+        'Coordinates drivers, vehicles or service crews so pickups, deliveries and calls happen in the right order '
+        'and on time.',
+        ['Schedule and assign routes or jobs', 'Track vehicles and update customers', 'Rework the plan when delays happen']),
+
+    # Retail, hospitality, sales & own business
+    'cook': (
+        'Prepares and cooks food in restaurants, institutions and catering kitchens to a set menu and standard.',
+        ['Prepare ingredients and cook dishes', 'Follow recipes, portions and food safety rules', 'Keep the kitchen clean and organised']),
+    'retail_sales_associate': (
+        'Helps customers in a store, sells products and keeps the shop floor running.',
+        ['Greet customers and answer questions', 'Handle payments, returns and exchanges', 'Restock shelves and keep displays tidy']),
+    'store_manager': (
+        'Runs a retail store, leading the team and taking responsibility for sales, stock, service and costs.',
+        ['Schedule and coach store staff', 'Manage stock, displays and promotions', 'Handle customer issues and store reporting']),
+    'sales_representative': (
+        'Sells a company\'s products or services to businesses or consumers and looks after those customer '
+        'relationships.',
+        ['Find and contact potential customers', 'Present products and prepare quotes', 'Follow up and close sales']),
+    'real_estate_agent': (
+        'Helps clients buy, sell and rent property, and must be licensed with the provincial real estate regulator '
+        'to trade in real estate.',
+        ['Show properties and advise clients on the market', 'Prepare offers, listings and contracts', 'Negotiate between buyers and sellers']),
+    'food_service_supervisor': (
+        'Supervises staff in restaurants, cafes and food outlets so food, service and cleanliness standards are met.',
+        ['Assign shifts and train staff', 'Check food quality and safety', 'Handle customer concerns and closing tasks']),
+    'hotel_front_desk_agent': (
+        'Welcomes hotel guests and handles check-ins, bookings and questions during their stay.',
+        ['Check guests in and out', 'Handle bookings, payments and requests', 'Answer questions and resolve problems during a stay']),
+    'security_guard': (
+        'Protects people, buildings and property by monitoring sites and responding to incidents, and must be '
+        'licensed under provincial rules.',
+        ['Patrol sites and monitor cameras and alarms', 'Control access and check identification', 'Write incident reports and respond to emergencies']),
+    'property_manager': (
+        'Looks after residential or commercial properties for owners, dealing with tenants, maintenance and rent, '
+        'and in Alberta must be licensed by the Real Estate Council of Alberta (RECA) to do so.',
+        ['Show units and handle leases', 'Arrange repairs and inspections', 'Collect rent and handle tenant concerns']),
+    'small_business_owner': (
+        'Runs your own business, taking responsibility for customers, money, marketing and the work itself.',
+        ['Serve customers and deliver the product or service', 'Manage money, pricing and records', 'Promote the business and plan growth']),
+
+    # Science, environment & agriculture
+    'laboratory_technician': (
+        'Supports scientists and engineers by preparing samples, running routine tests and recording results in a '
+        'laboratory.',
+        ['Prepare samples and set up equipment', 'Run tests and record results carefully', 'Clean and maintain lab equipment']),
+    'environmental_technician': (
+        'Collects and tests samples from air, water and land and supports projects that protect the environment.',
+        ['Collect samples on site', 'Test samples and record field data', 'Help prepare environmental reports']),
+    'veterinary_technician': (
+        'Supports veterinarians in caring for animals in clinics, shelters and farms by handling, testing and '
+        'treating animals.',
+        ['Handle and monitor animals during care', 'Run lab tests and take images', 'Help with treatment and explain care to owners']),
+    'farm_supervisor': (
+        'Supervises workers and daily work on a farm so crops or livestock are cared for and harvested on time.',
+        ['Assign and supervise farm tasks', 'Check crops, livestock and equipment', 'Keep records and follow food safety rules']),
+    'food_safety_specialist': (
+        'Makes sure food is produced, stored and served safely by setting checks and training staff in food '
+        'handling rules.',
+        ['Inspect processes and records for food safety', 'Train staff in safe handling', 'Investigate problems and agree fixes']),
+
+    # Creative, language & media
+    'graphic_designer': (
+        'Creates visual designs for brands, websites, publications and marketing materials.',
+        ['Design layouts, logos and graphics', 'Prepare files for print and digital use', 'Revise designs based on feedback']),
+    'videographer_video_editor': (
+        'Films and edits video for organisations, events, marketing and online platforms.',
+        ['Plan and film shoots', 'Edit footage, sound and captions', 'Deliver videos in the formats each platform needs']),
+    'photographer': (
+        'Takes and edits photographs for people, businesses, events and publications.',
+        ['Plan and run photo shoots', 'Choose and edit the best images', 'Deliver galleries and manage bookings']),
+    'translator_interpreter': (
+        'Converts written documents or spoken conversation between languages so people and organisations can '
+        'understand each other accurately.',
+        ['Translate documents while keeping meaning and tone', 'Interpret in meetings, appointments or calls',
+         'Check work carefully for accuracy']),
+    'technical_writer': (
+        'Writes clear instructions, manuals and help content that explain how to use a product, system or process.',
+        ['Interview experts and test the product', 'Write and organise guides and help pages', 'Update content when products change']),
+
+    # Business, admin, sales and built environment in existing sectors
+    'bookkeeper': (
+        'Keeps a business\'s day-to-day financial records accurate and up to date so accountants and owners can '
+        'rely on them.',
+        ['Record sales, expenses and payments', 'Reconcile bank accounts', 'Prepare simple reports and support tax filing']),
+    'insurance_broker': (
+        'Advises clients on insurance and arranges coverage with different insurers on their behalf, and must be '
+        'licensed under provincial insurance rules.',
+        ['Assess what cover a client needs', 'Compare policies and prepare quotes', 'Support clients when they claim or change cover']),
+    'mortgage_agent': (
+        'Helps clients find and arrange a home loan with lenders, and must be licensed under provincial mortgage '
+        'rules to do this work.',
+        ['Review a client\'s finances and goals', 'Compare lenders and prepare applications', 'Guide clients through approval and closing']),
+    'recruiter': (
+        'Finds, screens and presents candidates for jobs on behalf of an employer or staffing agency.',
+        ['Write and post job openings', 'Screen applications and interview candidates', 'Coordinate offers and follow up with hiring managers']),
+    'receptionist': (
+        'Welcomes visitors and handles calls, messages and basic administration for an office, clinic or business.',
+        ['Greet visitors and answer phones', 'Book appointments and manage messages', 'Handle mail, filing and data entry']),
+    'facilities_manager': (
+        'Looks after a building\'s services, maintenance and safety so the people who use it can work without '
+        'disruption.',
+        ['Plan maintenance and repairs', 'Manage cleaners, contractors and building services', 'Check safety, budgets and building systems']),
+    'architect': (
+        'Designs buildings and prepares the drawings to build them at architecture firms, and becoming a licensed '
+        'architect needs registration with the provincial association (the AAA in Alberta).',
+        ['Meet clients and develop designs', 'Produce drawings and check them against building codes',
+         'Visit sites and work with engineers and builders']),
+    'urban_planner': (
+        'Plans how land, housing, transport and public spaces in towns and cities should develop and be used.',
+        ['Study data, maps and community input', 'Review development proposals against plans and rules',
+         'Write reports and present recommendations']),
 }
 
 

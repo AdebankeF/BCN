@@ -32,7 +32,7 @@ class NormalizeTitleTests(SimpleTestCase):
     def test_whole_words_only(self):
         # "pa" inside "Paralegal" must not read as "personal assistant"
         self.assertIsNone(normalize_title('Paralegal'))
-        self.assertIsNone(normalize_title('Pharmacist'))
+        self.assertIsNone(normalize_title('Pastor'))
 
     def test_unknown_or_empty(self):
         self.assertIsNone(normalize_title('Astronaut'))
@@ -136,3 +136,15 @@ class SameTitleNoteTests(TestCase):
 
     def test_default_note_unchanged_for_other_titles(self):
         self.assertIn('is usually called', normalize_title('Relationship Officer')['note'])
+
+
+class ProtectedTitleTests(TestCase):
+    def test_protected_titles_get_respectful_notes(self):
+        for title in ('Pharmacist', 'Architect', 'Veterinary Doctor'):
+            note = normalize_title(title)['note']
+            self.assertIn('protected title', note)
+            self.assertNotIn('usually called', note)
+        self.assertIn('protected', normalize_title('Physiotherapist')['note'])
+
+    def test_same_title_says_so(self):
+        self.assertEqual(normalize_title('Photographer')['note'], '"Photographer" is the same title in Canada.')
