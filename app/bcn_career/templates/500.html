@@ -1,0 +1,26 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Something went wrong | BCN</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}" sizes="any">
+  <style>
+    body { margin: 0; background: #f5f7f6; color: #032742; font-family: system-ui, sans-serif; }
+    main { max-width: 28rem; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+    img { height: 48px; } h1 { font-size: 1.75rem; margin: 1.5rem 0 0.75rem; }
+    p { color: #4a5d6c; line-height: 1.5; } a.btn { display: inline-block; margin-top: 1.5rem; background: #1f7b44;
+    color: #fff; font-weight: 600; padding: 0.75rem 1.5rem; border-radius: 0.75rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="{% static 'images/bcn-logo.png' %}" alt="Black Catalyst Network">
+    <h1>Something went wrong on our side</h1>
+    <p>Please try again in a few minutes. If it keeps happening, email
+      <a href="mailto:info@blackcatalystnetwork.ca" style="color:#1f7b44">info@blackcatalystnetwork.ca</a>.</p>
+    <a class="btn" href="/">Go to the home page</a>
+  </main>
+</body>
+</html>

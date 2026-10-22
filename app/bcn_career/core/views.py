@@ -10,7 +10,9 @@ from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from django.core import signing
 from django.core.exceptions import ValidationError
-from django.http import FileResponse, Http404, JsonResponse
+from django.http import FileResponse, Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
+from django.templatetags.static import static
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
@@ -42,19 +44,42 @@ LEGAL_UPDATED = 'October 21, 2026'
 
 def emerging_view(request):
     """Emerging careers: newer and growing roles from published lists. Public, so it can be shared."""
-    from .emerging import EMERGING, SHRINKING, SOURCES
+    from .emerging import CAREER_US_TITLES, EMERGING, SHRINKING, SOURCES, STARTING_POINT
     from .role_summaries import info_for
     from .us_titles import us_titles_for
     titles = dict(JobTitle.objects.values_list('id', 'title'))
     careers = [{
         'name': name, 'what': what, 'suits': suits, 'note': note,
         'sources': [SOURCES[s] for s in srcs],
-        'role': titles.get(role_id), 'us_titles': us_titles_for(role_id),
+        'role': titles.get(role_id), 'starting_point': name in STARTING_POINT,
+        'us_titles': CAREER_US_TITLES.get(name) or us_titles_for(role_id),
     } for name, what, srcs, suits, role_id, note in EMERGING]
     shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
     return render(request, 'screens/emerging.html', {
         'careers': careers, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
     })
+
+
+# Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
+SITEMAP_PAGES = ['landing', 'emerging', 'register', 'login', 'privacy', 'terms']
+ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
+                   '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/']
+
+
+def robots_txt(request):
+    lines = ['User-agent: *'] + [f'Disallow: {p}' for p in ROBOTS_DISALLOW]
+    lines += ['', f"Sitemap: {settings.SITE_URL.rstrip('/')}{reverse('sitemap')}", '']
+    return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
+
+
+def sitemap_xml(request):
+    return render(request, 'sitemap.xml', {
+        'urls': [settings.SITE_URL.rstrip('/') + reverse(name) for name in SITEMAP_PAGES],
+    }, content_type='application/xml; charset=utf-8')
+
+
+def favicon(request):
+    return HttpResponsePermanentRedirect(static('favicon.ico'))
 
 
 def privacy_view(request):
