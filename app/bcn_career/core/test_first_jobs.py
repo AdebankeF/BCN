@@ -30,7 +30,7 @@ class FirstJobsTests(TestCase):
 
     def test_resume_screen_offers_a_no_resume_path(self):
         r = self.client.get(reverse('resume'))
-        self.assertContains(r, 'No resume? Answer a few quick questions')
+        self.assertContains(r, 'No resume? Answer a few questions')
         self.assertContains(r, "I don't have work experience yet")
 
     def test_no_experience_box_records_zero_years(self):

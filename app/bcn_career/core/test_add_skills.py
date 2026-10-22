@@ -43,7 +43,7 @@ class AddSkillsFromResultsTests(TestCase):
         self.sp.refresh_from_db()
         self.assertIn('Media relations', self.sp.extracted_skills)
         page = self.client.get('/results/').content.decode()
-        self.assertIn('before you added skills', page)
+        self.assertIn(f"was {before}%", page)
 
     def test_only_that_roles_skills_are_accepted(self, _jb):
         self.client.post('/results/add-skills/', {'job_id': 'issues_management_advisor',
@@ -54,7 +54,7 @@ class AddSkillsFromResultsTests(TestCase):
     def test_results_card_offers_the_tick_boxes(self, _jb):
         html = self.client.get('/results/').content.decode()
         self.assertIn('I have these: update my score', html)
-        self.assertIn('Not on your resume yet', html)
+        self.assertIn('Missing core skills', html)
 
     def test_needs_login_and_post(self, _jb):
         self.assertEqual(self.client.get('/results/add-skills/').status_code, 405)

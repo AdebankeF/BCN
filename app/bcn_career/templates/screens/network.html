@@ -5,15 +5,8 @@
 <div class="min-h-screen flex flex-col px-6 py-10 animate-fade-in">
   <div class="w-full max-w-4xl mx-auto flex-1">
 
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-      <div>
-        <div class="inline-flex items-center gap-2 bg-bcn-leaf/10 border border-bcn-leaf/40 rounded-full px-4 py-1.5 mb-4">
-          <span class="w-2 h-2 bg-bcn-gold rounded-full animate-pulse-gold"></span>
-          <span class="text-bcn-green text-xs font-medium tracking-wide uppercase">Community</span>
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-2 leading-tight">Connect with <span class="text-bcn-green">members</span></h1>
-        <p class="text-slate-600 text-sm">Members who've opted in to be found. Reach out for advice, referrals, or a shared journey.</p>
-      </div>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy leading-tight">Members</h1>
       <a href="{% url 'profile' %}" class="inline-flex items-center justify-center gap-2 bg-white border border-bcn-line hover:border-bcn-green/40 text-bcn-navy font-medium px-4 py-2.5 rounded-xl text-sm transition-all shrink-0">
         <svg class="w-4 h-4 text-bcn-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
         Edit my profile
@@ -21,8 +14,7 @@
     </div>
 
     <form method="get" class="mb-8">
-      <label class="block text-xs font-medium text-slate-600 mb-2 uppercase tracking-wide">Filter by sector</label>
-      <div class="flex flex-wrap gap-2">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by sector">
         <button type="submit" name="sector" value=""
           class="px-3 py-1.5 rounded-full text-xs font-medium border transition-colors {% if not selected_sector %}bg-bcn-green text-white border-bcn-green font-semibold{% else %}bg-white border-bcn-line text-slate-700 hover:border-bcn-green/40 hover:text-bcn-green-dark{% endif %}">
           All

@@ -9,13 +9,7 @@
 <div class="px-6 py-10 animate-fade-in">
   <div class="w-full max-w-3xl mx-auto">
     {% include "components/explore_tabs.html" %}
-    <div class="inline-flex items-center gap-2 bg-bcn-leaf/15 border border-bcn-leaf/40 rounded-full px-4 py-1.5 mb-5">
-      <span class="w-2 h-2 bg-bcn-gold rounded-full"></span>
-      <span class="text-bcn-green text-xs font-medium tracking-wide uppercase">Explore</span>
-    </div>
-    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Growing careers your skills already point to</h1>
-    <p class="text-slate-600 mb-2">Emerging careers: newer and growing careers named on recent published lists of fast-growing jobs in Canada, the US and worldwide. Many use skills you already have.</p>
-    <p class="text-xs text-slate-500 mb-5">We show where each career is named, not figures: follow the source links for the details. Lists change every year, so treat this as a starting point to explore.</p>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-5">Emerging careers</h1>
     <div class="mb-8">{% include "components/share_page.html" %}</div>
 
     {% for g in groups %}
@@ -36,40 +30,28 @@
         </div>
         {% endfor %}
       </div>
-      {% if not forloop.last %}
-      <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-bcn-green/5 border border-bcn-green/20 rounded-xl px-5 py-3">
-        <p class="text-sm text-bcn-navy">See which of these fit your experience.</p>
-        <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="text-sm font-semibold text-bcn-green hover:underline whitespace-nowrap">Find my matches →</a>
-      </div>
-      {% endif %}
     </section>
     {% endfor %}
 
     <section class="mt-10">
-      <h2 class="text-bcn-navy font-bold text-xl mb-1 pb-2 border-b border-bcn-line">Roles expected to shrink</h2>
-      <p class="text-sm text-slate-600 mt-3 mb-4">The World Economic Forum's Future of Jobs Report 2025 expects these to decline. If this is your work, your skills transfer to:</p>
+      <h2 class="text-bcn-navy font-bold text-xl mb-4 pb-2 border-b border-bcn-line">Roles expected to shrink <span class="text-sm font-normal text-slate-500">(WEF Future of Jobs 2025)</span></h2>
       <div class="grid gap-4 sm:grid-cols-3">
         {% for s in shrinking %}
         <div class="bg-white border border-bcn-line rounded-xl p-5">
           <h3 class="text-bcn-navy font-semibold mb-2">{{ s.name }}</h3>
-          <p class="text-xs text-slate-500 mb-1">Your skills transfer to</p>
           <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">→ {{ m }}</li>{% endfor %}</ul>
         </div>
         {% endfor %}
       </div>
     </section>
 
-    <p class="mt-10 text-sm text-slate-700 text-center">Exploring a new direction? You'll need a resume that software can read.
-      <a href="{% url 'resume_template' %}" class="text-bcn-green font-semibold hover:underline">Get the free BCN ATS resume template</a>, then find your matches below.</p>
-
-    <div class="mt-4 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
-      <p class="text-bcn-navy font-semibold mb-1">See which of these careers fit your experience</p>
-      <p class="text-sm text-slate-600 mb-4">Upload your resume or just list your skills, and the app matches you to Canadian roles, with your gaps and next steps.</p>
+    <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
+      <p class="text-bcn-navy font-semibold mb-4">Which of these fit you?</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>
+      <p class="mt-3"><a href="{% url 'resume_template' %}" class="text-sm text-bcn-green font-medium hover:underline">Resume template</a></p>
     </div>
 
     <div class="mt-8 text-center">
-      <p class="text-sm text-bcn-navy font-medium mb-3">Know someone planning their next career move? Share this page.</p>
       <div class="flex justify-center">{% include "components/share_page.html" %}</div>
     </div>
 

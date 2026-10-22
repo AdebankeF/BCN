@@ -4,8 +4,7 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 py-10 animate-fade-in">
   <div class="w-full max-w-md bg-white border border-bcn-line rounded-xl p-8 text-center">
-    <h1 class="text-xl font-bold text-bcn-navy mb-3">Unsubscribe from the BCN newsletter?</h1>
-    <p class="text-slate-600 text-sm mb-5">You'll still get emails about your account, like password resets.</p>
+    <h1 class="text-xl font-bold text-bcn-navy mb-5">Unsubscribe from the BCN newsletter?</h1>
     <form method="post">{% csrf_token %}
       <button type="submit" class="bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl">Unsubscribe</button>
     </form>

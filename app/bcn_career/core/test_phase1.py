@@ -79,7 +79,7 @@ class RescoreTests(TestCase):
         self.client.force_login(u)
         with patch('core.views.jb_search', return_value=[]):
             html = self.client.get('/results/').content.decode()
-        self.assertIn('Your scores changed because we fixed how we match', html)
+        self.assertIn('Matching got stricter on', html)
 
     def test_new_reports_are_stamped(self):
         u = User.objects.create_user('b@x.ca', 'b@x.ca', 'longpass123', first_name='Bo')

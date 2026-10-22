@@ -43,7 +43,6 @@ class RoleSummaryTests(TestCase):
         self.client.force_login(u)
         s = self.client.session; s['gap_report_id'] = str(gr.id); s.save()
         html = self.client.get('/results/').content.decode()
-        self.assertIn('What this job is:', html)
         self.assertIn('Protects the users of apps and online platforms', html)
         self.assertIn('A typical day', html)
 

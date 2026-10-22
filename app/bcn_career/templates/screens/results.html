@@ -4,20 +4,17 @@
 {% block content %}
 <div class="min-h-screen flex flex-col px-6 py-10 animate-fade-in">
   <div class="w-full max-w-2xl mx-auto flex-1">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-2">Your career match results</h2>
-    <p class="text-bcn-muted mb-8 text-sm">Based on {{ total_skills }} skill{{ total_skills|pluralize }} from your profile</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-8">Your matches</h2>
 
     {% if rescored_at %}
     <div class="bg-white border border-bcn-leaf/50 rounded-xl p-4 mb-8">
-      <p class="text-sm text-bcn-navy font-medium mb-1">Your scores changed because we fixed how we match</p>
-      <p class="text-xs text-slate-600">On {{ rescored_at|date:"F j" }} we made matching stricter. A skill now counts only when something you told us really covers it. Before, one shared word like "management" could count. Some scores went down, but the ones you see now are what a Canadian employer is likely to see. Each card shows your old score next to the new one.</p>
+      <p class="text-sm text-bcn-navy">Matching got stricter on {{ rescored_at|date:"F j" }}, so some scores changed. Each card shows your old score.</p>
     </div>
     {% endif %}
 
     {% if first_jobs %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-1">Good first roles</h3>
-      <p class="text-xs text-slate-600 mb-4">You told us you don't have work experience yet. These roles need no licence and often hire people who are starting out. Your skills, studies and volunteering count.</p>
+      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Good first roles</h3>
       <div class="grid gap-3">
         {% for j in first_jobs %}
         <div class="rounded-xl border border-bcn-line bg-white p-4">
@@ -59,14 +56,13 @@
 
     {% if not strong and not close and not first_jobs %}
     <div class="bg-white border border-bcn-line rounded-xl p-8 text-center mb-8">
-      <p class="text-slate-600">No matches found above 50%. Try adding more skills or adjusting your sector selections.</p>
+      <p class="text-slate-600">No matches above 50%. Add more skills or pick other sectors.</p>
     </div>
     {% endif %}
 
     {% if near_miss %}
     <section class="mb-8">
       <h3 class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-4">Worth exploring</h3>
-      <p class="text-xs text-slate-600 mb-4">Below 50% today, but with a short path to close the gap. These show up when your target title or sector points here.</p>
       <div class="space-y-3">
         {% for r in near_miss %}
         {% include "components/match_card.html" with r=r %}
@@ -77,11 +73,7 @@
 
     {% if live_jobs %}
     <section class="mb-8">
-      <div class="flex items-center gap-2 mb-4">
-        <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider">Jobs from Canada Job Bank</h3>
-        <span class="text-[10px] bg-bcn-leaf/10 text-bcn-green px-2 py-0.5 rounded-full">Employer verified by BCN</span>
-      </div>
-      <p class="text-xs text-slate-600 mb-2">Postings from the last 30 days that match your top skills{% if user_city %} near {{ user_city }}{% endif %}. We only show a few, and only from employers we've checked.</p>
+      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Jobs from Canada Job Bank</h3>
       <details class="mb-4">
         <summary class="text-xs text-bcn-green cursor-pointer">What "Employer verified by BCN" means</summary>
         <p class="text-xs text-slate-600 mt-2">A person at BCN checked that the employer has its own real website, publishes a company email address on that website's domain (not Gmail or Yahoo), and also appears in a business directory such as a Chamber of Commerce, and wrote down that check. We re-check every employer every 6 months and stop showing their postings if we haven't. We match postings to employers by name. We don't check each posting, so apply through the employer's own website when you can, and check that you're allowed to work in the role.</p>
@@ -97,11 +89,7 @@
     <div class="mt-10 space-y-4">
       <form method="post" action="{% url 'email_report' %}" class="bg-white border border-bcn-line rounded-xl p-5" id="email-report">
         {% csrf_token %}
-        <h3 class="text-sm font-semibold text-bcn-navy mb-1">Email me my report</h3>
-        <p class="text-xs text-slate-600 mb-3">We'll send your matches, scores, main gaps and next steps to {{ user.email }}. Your resume is never attached.</p>
-        {% if newsletter_subscribed %}
-        <p class="text-xs text-slate-600 mb-3">You get the BCN newsletter. You can unsubscribe on your <a href="{% url 'profile' %}#newsletter" class="text-bcn-green hover:underline">profile page</a>.</p>
-        {% else %}
+        {% if not newsletter_subscribed %}
         <label class="flex items-start gap-2.5 mb-3 cursor-pointer">
           <input type="checkbox" name="newsletter" class="mt-0.5 w-4 h-4 accent-[#1f7b44] flex-shrink-0">
           <span class="text-xs text-slate-600">{{ newsletter_text }}</span>
@@ -112,7 +100,6 @@
 
       <a href="{% url 'emerging' %}" class="block bg-white border border-bcn-line hover:border-bcn-green/40 rounded-xl p-4 mb-4 transition-colors">
         <p class="text-sm font-semibold text-bcn-navy">Explore emerging careers →</p>
-        <p class="text-xs text-slate-600">Newer and growing roles in Canada, the US and worldwide, and who they suit.</p>
       </a>
 
       <div>
@@ -123,16 +110,12 @@
           </button>
           <button onclick="shareOff()" id="share-off" class="text-xs text-slate-600 hover:text-bcn-navy underline {% if not share_token %}hidden{% endif %}">Turn off link</button>
         </div>
-        <p class="text-xs text-slate-600 mt-1.5">Anyone with the link sees your first name and top match titles and scores. Your gaps, skills and contact details stay private. The link stops working after 30 days.</p>
+        <p class="text-xs text-slate-600 mt-1.5">The link shows your first name and top matches, and expires after 30 days.</p>
       </div>
 
       {% if directory_members %}
       <div class="bg-white border border-bcn-line rounded-xl p-5">
-        <div class="flex items-center gap-2 mb-3">
-          <h3 class="text-sm font-semibold text-bcn-navy">Connect with members in your sectors</h3>
-          <span class="text-[10px] bg-bcn-leaf/10 text-bcn-green px-2 py-0.5 rounded-full">Community</span>
-        </div>
-        <p class="text-xs text-slate-600 mb-4">People in your sectors who've opted in to be found.</p>
+        <h3 class="text-sm font-semibold text-bcn-navy mb-3">Members in your sectors</h3>
         <div class="grid gap-2.5 sm:grid-cols-3">
           {% for m in directory_members %}
           <a href="{% url 'member' m.user.id %}" class="group bg-white border border-bcn-line hover:border-bcn-green/40 rounded-lg p-3 transition-colors">
@@ -153,20 +136,12 @@
       {% endif %}
 
       {% if not user.talent_profile.opted_in %}
-      <div class="bg-white border border-bcn-line rounded-xl p-5">
-        <div class="flex items-center gap-2 mb-2">
-          <h3 class="text-sm font-semibold text-bcn-navy">Join the BCN Talent Pool</h3>
-          <span class="text-[10px] bg-bcn-leaf/10 text-bcn-green px-2 py-0.5 rounded-full">Optional</span>
-        </div>
-        <p class="text-xs text-slate-600 mb-3">Let BCN match you with employers hiring for roles that fit your skills. Never shared without your permission for each role.</p>
-        <a href="{% url 'talent_opt_in' %}" class="inline-flex items-center gap-1.5 text-xs text-bcn-green hover:text-bcn-green-dark transition-colors">
-          Join the Talent Pool →
-        </a>
-      </div>
+      <a href="{% url 'talent_opt_in' %}" class="block bg-white border border-bcn-line hover:border-bcn-green/40 rounded-xl p-4 transition-colors">
+        <p class="text-sm font-semibold text-bcn-navy">Join the BCN Talent Pool →</p>
+      </a>
       {% endif %}
 
-      <div class="bg-bcn-leaf/10 border border-bcn-leaf/40 rounded-xl p-5">
-        <p class="text-slate-700 text-sm mb-3">Want a personalized plan to close these gaps?</p>
+      <div>
         <a href="{% url 'cta' %}" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm">
           Explore the Employment Accelerator
           <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
