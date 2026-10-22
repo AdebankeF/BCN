@@ -64,6 +64,7 @@
         <span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
       </a>
       <div class="flex items-center gap-4">
+        <a href="{% url 'emerging' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Emerging careers</a>
         {% if user.is_authenticated %}
           <a href="{% url 'network' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Community</a>
           <a href="{% url 'profile' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap" title="My profile">{{ user.first_name|default:"My profile" }}</a>
