@@ -30,7 +30,7 @@
 
 ## Data
 - `data/member_survey.tsv` holds 565 intake-survey responses from **newer members only**. It's a sample, not the whole community. It contains no names or emails.
-- **Career app:** `app/bcn_career/` (Django, rebuilt from the OpenCode session; live copy is on Banks's Mac). The Talent Pool opt-in is in `app/bcn_career/talent/`. See `app/README.md`. Roles: `core/management/commands/seed_jobs.py` plus `core/jobs_lanes.py`, summaries in `core/role_summaries.py`. **Skilled trades stay out of the app** (Banks, 2026-10-22). US job titles per role: `core/us_titles.py`. Emerging careers page (`/careers/emerging/`): `core/emerging.py`, sourced from LinkedIn Jobs on the Rise, the WEF Future of Jobs Report and BLS; names the source, never figures; review it each year.
+- **Career app:** `app/bcn_career/` (Django, rebuilt from the OpenCode session; live copy is on Banks's Mac). The Talent Pool opt-in is in `app/bcn_career/talent/`. See `app/README.md`. Roles: `core/management/commands/seed_jobs.py` plus `core/jobs_lanes.py`, summaries in `core/role_summaries.py`. **Skilled trades stay out of the app** (Banks, 2026-10-22). Risk & Privacy roles: `core/jobs_risk_privacy.py`. Hiring there is person by person (lawyers move into privacy without exams), so certificates never cap those scores (Banks, 2026-10-22). US job titles per role: `core/us_titles.py`. Emerging careers page (`/careers/emerging/`): `core/emerging.py`, sourced from LinkedIn Jobs on the Rise, the WEF Future of Jobs Report and BLS; names the source, never figures; review it each year.
 - `analysis/analyze_members.py` maps members to career tracks plus 2026 demand signals. Its output is in `analysis/output/`, and the findings are in `README.md`.
 
 ## Decisions so far

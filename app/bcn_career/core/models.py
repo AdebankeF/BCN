@@ -36,6 +36,7 @@ SECTOR_CHOICES = [
     ('retail_hospitality', 'Retail, Hospitality, Sales & Own Business'),
     ('science_agriculture', 'Science, Environment & Agriculture'),
     ('creative_language', 'Creative, Language & Media'),
+    ('risk_privacy', 'Risk & Privacy'),
 ]
 
 SECTOR_STATUS = {
@@ -58,6 +59,7 @@ SECTOR_STATUS = {
     'retail_hospitality': 'complete',
     'science_agriculture': 'complete',
     'creative_language': 'complete',
+    'risk_privacy': 'complete',
 }
 
 
