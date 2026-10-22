@@ -15,19 +15,15 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center px-6 py-10 animate-fade-in">
   <div class="w-full max-w-lg">
-    <h1 class="text-2xl font-bold text-bcn-navy mb-2">Join the BCN Talent Pool <span class="text-sm font-normal text-bcn-muted">(optional)</span></h1>
-    <p class="text-slate-600 text-sm mb-6">
-      Let BCN match you with employers hiring for roles that fit your skills. It's free: candidates never pay.
-      Your profile is <strong class="text-bcn-navy">never shared without your permission for each specific role</strong>.
-      You can leave anytime from your profile settings.
-    </p>
+    <h1 class="text-2xl font-bold text-bcn-navy mb-2">Join the BCN Talent Pool</h1>
+    <p class="text-slate-600 text-sm mb-6">Free. We ask before sharing your profile for each role.</p>
 
     {% if summary %}
     <div class="bg-white border border-bcn-line rounded-xl p-5 mb-6 text-sm space-y-1.5">
       <p><span class="text-slate-600">Profession:</span> <span class="text-bcn-navy">{{ summary.profession }}</span></p>
       <p><span class="text-slate-600">Top skills:</span> <span class="text-bcn-navy">{{ summary.skills|join:", " }}</span></p>
       {% if summary.years is not None %}<p><span class="text-slate-600">Experience:</span> <span class="text-bcn-navy">{{ summary.years }} year{{ summary.years|pluralize }}</span></p>{% endif %}
-      <a href="{% url 'resume' %}" class="inline-block text-xs text-bcn-green hover:text-bcn-green-dark pt-1">Something wrong? Edit</a>
+      <a href="{% url 'resume' %}" class="inline-block text-xs text-bcn-green hover:text-bcn-green-dark pt-1">Edit</a>
     </div>
     {% endif %}
 

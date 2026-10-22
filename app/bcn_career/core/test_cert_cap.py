@@ -75,7 +75,4 @@ class CertCapTests(TestCase):
         r = {'job_title': 'Compliance Officer', 'sector': 'finance', 'band': 'close', 'score': 70, 'cert_capped': True, 'cert_cap': 70,
              'missing_certifications': ['CAMS', 'CRCM'], 'core_matched': [], 'total_core': 4}
         html = render_to_string('components/match_card.html', {'r': r})
-        self.assertIn('CAMS or CRCM', html)
-        self.assertIn('You only need one of these', html)
-        r['missing_certifications'] = ['CAMS']
-        self.assertNotIn('You only need one of these', render_to_string('components/match_card.html', {'r': r}))
+        self.assertIn('until you hold CAMS or CRCM', html)

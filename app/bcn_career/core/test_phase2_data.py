@@ -73,7 +73,7 @@ class DeleteAccountTests(MediaTestCase):
 
     def test_delete_removes_everything_and_unlinks_payments(self):
         r = self.client.post('/profile/delete/', {'password': 'longpass123', 'confirm_delete': '1'})
-        self.assertContains(r, 'Your account is deleted')
+        self.assertContains(r, 'Your account and data are deleted')
         self.assertFalse(User.objects.filter(email='a@x.ca').exists())
         self.assertFalse(os.path.exists(self.path))
         for model in (Profile, SkillProfile, GapReport, ShareToken, TalentProfile, MemberConnection, KitFailure):
@@ -136,8 +136,8 @@ class UploadValidationTests(MediaTestCase):
 
     def test_trust_screen_shown_before_upload(self):
         r = self.client.get('/resume/')
-        self.assertContains(r, 'Before you upload')
-        self.assertContains(r, 'We never charge you for a job')
+        self.assertContains(r, 'What happens to your resume')
+        self.assertContains(r, 'never charge you for a job')  # footer, on every page
 
 
 class IntroductionConsentTests(TestCase):

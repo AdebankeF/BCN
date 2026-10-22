@@ -4,8 +4,7 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-2xl">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-2 text-center">What sectors interest you?</h2>
-    <p class="text-slate-600 mb-8 text-center text-sm">Select one or more. We'll match your skills to roles in these areas.</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Which sectors interest you?</h2>
 
     {% if error %}
     <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
@@ -30,19 +29,11 @@
             <p class="text-sm font-medium leading-tight text-bcn-navy">{{ sector.name }}</p>
             {% if sector.status == 'coming_soon' %}
               <span class="text-[10px] text-slate-600">Coming soon</span>
-            {% elif sector.status == 'partial' %}
-              <span class="text-[10px] text-slate-600">Partial</span>
             {% endif %}
           </div>
         </label>
         {% endfor %}
       </div>
-
-      {% if has_coming_soon %}
-      <p class="text-xs text-slate-600 text-center mt-4">
-        Sectors marked "Coming soon" will have a waitlist. Available sectors provide full results now.
-      </p>
-      {% endif %}
 
       <div class="flex items-center justify-between mt-8">
         <a href="{% url 'journey' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← Back</a>

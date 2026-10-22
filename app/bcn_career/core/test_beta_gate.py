@@ -35,7 +35,7 @@ class BetaGateJourneyTest(TestCase):
         c.post('/sector/', {'sectors': ['finance']})
 
         # 2. The trust screen comes before the upload, then a Word resume is read
-        self.assertContains(c.get('/resume/'), 'Before you upload')
+        self.assertContains(c.get('/resume/'), 'What happens to your resume')
         data = docx_bytes(['Compliance Officer, Lagos', 'Transaction monitoring, KYC, risk assessment',
                            'Case management and report writing in Excel'])
         r = c.post('/resume/', {'mode': 'upload', 'current_title': 'Compliance Officer',
@@ -61,7 +61,7 @@ class BetaGateJourneyTest(TestCase):
         anon = self.client_class()
         public = anon.get(path)
         self.assertContains(public, "Chiamaka's career matches")
-        for private in ['Not on your resume yet', 'I have these', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
+        for private in ['Missing core skills', 'I have these', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
             self.assertNotContains(public, private)
 
         # 5. Turn the link off
@@ -70,7 +70,7 @@ class BetaGateJourneyTest(TestCase):
 
         # 6. Delete the account: everything goes, including the file on disk
         r = c.post('/profile/delete/', {'password': 'Plantain-Harbour-7', 'confirm_delete': '1'})
-        self.assertContains(r, 'Your account is deleted')
+        self.assertContains(r, 'Your account and data are deleted')
         self.assertFalse(User.objects.filter(email='chi@x.ca').exists())
         self.assertFalse(SkillProfile.objects.exists())
         self.assertFalse(GapReport.objects.exists())
