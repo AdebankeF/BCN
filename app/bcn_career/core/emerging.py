@@ -106,3 +106,16 @@ SHRINKING = [
     ('Bank Teller', ['personal_banking_advisor', 'client_services_officer', 'fraud_analyst']),
     ('Cashier', ['retail_sales_associate', 'customer_success_manager', 'store_manager']),
 ]
+
+# Section headings on the page, in order, and which careers sit under each (critique, 2026-10-22).
+GROUPS = [
+    ('AI', ['AI Engineer', 'AI Consultant / AI Strategist', 'Data Annotator / AI Trainer',
+            'AI / Machine Learning Researcher', 'AI and Machine Learning Specialist']),
+    ('Technology and data', ['Big Data Specialist / Data Engineer', 'FinTech Engineer',
+                             'Security Management Specialist / Information Security Analyst',
+                             'Database Analyst', 'IT Support Specialist', 'Data Center Technician']),
+    ('Health and care', ['Psychotherapist', 'Psychiatric Nurse Practitioner',
+                         'Health Care Aide / Home Health Aide', 'Healthcare Reimbursement Specialist']),
+    ('Finance, business and community', ['Fraud Investigator', 'Fundraising Officer',
+                                         'Public Affairs Specialist', 'Founder']),
+]

@@ -12,11 +12,21 @@
       See where your skills<br>
       <span class="text-bcn-green">stand in Canada</span>
     </h1>
+    <p class="text-bcn-green font-semibold mb-3">Built for Black Professionals &amp; Skilled Newcomers</p>
     <p class="text-lg text-slate-600 max-w-xl mx-auto">
-      Upload your resume, or just list your skills, and discover how they map to Canadian job
-      titles — plus exactly what's missing. No resume or work experience yet? You can still start.
+      Upload your resume or list your skills. See which Canadian job titles you match, what's missing,
+      and your next step — free. No resume or work experience yet? You can still start.
     </p>
   </div>
+
+  <ol class="w-full max-w-2xl grid gap-3 sm:grid-cols-3 mb-10">
+    {% for step, text in how_it_works %}
+    <li class="bg-white border border-bcn-line rounded-xl p-4 flex sm:flex-col items-start gap-3">
+      <span class="w-8 h-8 rounded-full bg-bcn-green text-white font-bold flex items-center justify-center flex-shrink-0">{{ forloop.counter }}</span>
+      <span><span class="block text-bcn-navy font-semibold">{{ step }}</span><span class="block text-sm text-slate-600">{{ text }}</span></span>
+    </li>
+    {% endfor %}
+  </ol>
 
   <div class="w-full max-w-lg space-y-4 mb-10">
     {% for r in samples %}
@@ -42,5 +52,9 @@
     Get my free report
     <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
   </a>
+  <p class="text-xs text-slate-600 mt-4 text-center max-w-sm">
+    Your resume is never public and never sent to employers without your yes. Only you can download it,
+    and the file is deleted after 6 months without use. <a href="{% url 'privacy' %}" class="text-bcn-green hover:underline">Privacy Policy</a>
+  </p>
 </div>
 {% endblock %}
