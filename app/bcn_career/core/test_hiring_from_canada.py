@@ -52,5 +52,10 @@ class HiringFromCanadaTests(TestCase):
             self.assertIn('aria-label="Explore careers"', html, url)
             self.assertIn('aria-current="page"', html, url)
 
+    def test_share_buttons_near_the_top_and_bottom(self):
+        # Banks, 2026-10-23: the bottom row alone was easy to miss on long pages
+        for url in ['/careers/hiring-from-canada/', '/careers/resume-template/']:
+            self.assertEqual(self.client.get(url).content.decode().count('data-share-url='), 2, url)
+
     def test_in_sitemap(self):
         self.assertContains(self.client.get('/sitemap.xml'), '/careers/hiring-from-canada/')
