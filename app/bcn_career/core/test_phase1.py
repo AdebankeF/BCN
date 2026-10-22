@@ -44,7 +44,7 @@ class Phase1MatchingTests(TestCase):
     def test_preferred_certs_cap_at_85(self):
         self.assertEqual(cert_cap(JobTitle.objects.get(id='research_analyst')), 85)
         self.assertEqual(cert_cap(JobTitle.objects.get(id='safety_coordinator')), 85)
-        self.assertEqual(cert_cap(JobTitle.objects.get(id='mechanical_civil_engineer')), 70)
+        self.assertEqual(cert_cap(JobTitle.objects.get(id='mechanical_engineer')), 70)
         job = JobTitle.objects.get(id='safety_coordinator')
         r = score_match(job.core_skills + job.supporting_skills, job)
         self.assertEqual(r['score'], 85)

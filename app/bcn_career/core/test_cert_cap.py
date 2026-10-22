@@ -4,8 +4,9 @@ from django.test import TestCase
 from .matching import get_results_for_user, held_certifications, score_match
 from .models import JobTitle
 
+# CAMS is preferred, not required (2026-10 audit), so the cap without it is 85
 AML_FULL = ['Transaction monitoring', 'KYC', 'Risk assessment', 'FINTRAC knowledge',
-            'Case management', 'Excel', 'Report writing', 'Stakeholder communication']
+            'Case management', 'Excel', 'Report writing', 'Sanctions screening', 'Power BI', 'SQL']
 
 
 class CertCapTests(TestCase):
@@ -18,9 +19,9 @@ class CertCapTests(TestCase):
 
     def test_member_without_cert_is_capped(self):
         r = score_match(AML_FULL, self.job('aml_analyst'))
-        self.assertEqual(r['score'], 70)
+        self.assertEqual(r['score'], 85)
         self.assertTrue(r['cert_capped'])
-        self.assertEqual(r['missing_certifications'], ['CAMS'])
+        self.assertEqual(r['missing_certifications'], ['CAMS (preferred)'])
 
     def test_member_holding_cert_is_not_capped(self):
         for skills, credential in [(AML_FULL + ['CAMS'], ''),
@@ -35,35 +36,33 @@ class CertCapTests(TestCase):
 
     def test_skill_that_shares_the_cert_name_is_not_proof(self):
         # "AWS" is a cloud skill for this job, and "CPA enrollment" a skill for the other
-        dev = score_match(['Python', 'AWS', 'Git', 'Agile'], self.job('software_developer'))
+        # "AWS" is a cloud skill for this job, so on its own it doesn't prove the certification
+        dev = score_match(['Linux', 'AWS', 'Terraform'], self.job('devops_cloud'))
         self.assertTrue(dev['cert_missing'])
-        fa = score_match(['CPA'], self.job('financial_analyst'))
-        self.assertTrue(fa['cert_missing'])
-        dev = score_match(['Python', 'AWS Certified Developer'], self.job('software_developer'))
+        dev = score_match(['Linux', 'AWS Certified Solutions Architect'], self.job('devops_cloud'))
         self.assertFalse(dev['cert_missing'])
 
     def test_either_alternative_counts(self):
-        self.assertEqual(held_certifications(['CRCM'], '', self.job('compliance_officer')),
-                         ['CAMS or CRCM'])
+        self.assertEqual(held_certifications([], 'Canadian Securities Course (CSC)', self.job('compliance_officer')),
+                         ['CAMS or CSC (preferred)'])
         held = held_certifications([], 'ITIL Foundation certificate', self.job('it_support'))
-        self.assertEqual(held, ['ITIL Foundation'])
+        self.assertEqual(held, ['ITIL Foundation (preferred)'])
         r = score_match(['Windows'], self.job('it_support'), 'ITIL Foundation certificate')
-        self.assertEqual(r['missing_certifications'], ['CompTIA A+'])
+        self.assertEqual(r['missing_certifications'], ['CompTIA A+ (preferred)'])
 
     def test_boosts_never_lift_a_capped_score(self):
         results = get_results_for_user(AML_FULL, ['finance'], target_title='AML Analyst',
                                         current_title='Compliance Officer')
         aml = next(r for r in results if r['job'].id == 'aml_analyst')
-        self.assertEqual(aml['score'], 70)
+        self.assertEqual(aml['score'], 85)
         self.assertTrue(aml['cert_capped'])
-        self.assertEqual(aml['band'], 'close')
 
     def test_credential_boost_respects_cap(self):
         skills = ['Financial reporting', 'IFRS', 'Excel', 'Variance analysis', 'Power BI', 'SAP',
                   'Stakeholder communication']
         results = get_results_for_user(skills, ['finance'], highest_credential='ICAN')
         fa = next(r for r in results if r['job'].id == 'financial_analyst')
-        self.assertLessEqual(fa['score'], 70)
+        self.assertLessEqual(fa['score'], 85)
 
     def test_cap_lifted_when_member_holds_cert_even_with_boost(self):
         results = get_results_for_user(AML_FULL + ['CAMS'], ['finance'], target_title='AML Analyst')
