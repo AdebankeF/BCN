@@ -2,8 +2,9 @@
 ones with evidence that a Canada-based member can be hired. Source: data/global_employer_list_2026-10.csv.
 
 Left out: employers with no Canada evidence (Buffer, Doist, SafetyWing, Chainlink Labs), verified exclusions (IRC,
-Relief International, Oscar Health, US government), thin or unconfirmed ones (Revolut, The Little Potato Company,
-UNOPS, Save the Children International), funding calls that are not jobs, and duplicates. No salaries or
+Relief International, Oscar Health, US government), thin or unconfirmed ones (Revolut, UNOPS,
+Save the Children International), funding calls that are not jobs, and duplicates. The Little Potato Company
+was added on 2026-10-23, once its live postings were confirmed on Indeed Canada. No salaries or
 percentages on the page. Re-check every few months: postings, province lists and labels change.
 """
 
@@ -201,6 +202,10 @@ EMPLOYERS = [
      ['Engineering', 'Tech', 'Operations', 'Finance', 'Entry level'],
      'https://aecom.com/en-ca/',
      'Offices across Canada, hybrid. Engineering roles need a provincial licence; graduate roles exist.'),
+    ('The Little Potato Company', 'canada', False,
+     ['Operations', 'Supply chain', 'Finance', 'Engineering'],
+     'https://ca.indeed.com/cmp/The-Little-Potato-Company',
+     'Food plant in Nisku, near Edmonton. Its jobs show on its Indeed company page; searching its name on Indeed may show nothing.'),
     ('Glencore Canada', 'canada', False,
      ['Operations', 'Engineering', 'Finance', 'Entry level'],
      'https://www.glencore.ca',
