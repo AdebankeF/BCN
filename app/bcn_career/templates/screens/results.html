@@ -14,6 +14,27 @@
     </div>
     {% endif %}
 
+    {% if first_jobs %}
+    <section class="mb-8">
+      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-1">Good first roles</h3>
+      <p class="text-xs text-slate-600 mb-4">You told us you don't have work experience yet. These roles need no licence and often hire people who are starting out. Your skills, studies and volunteering count.</p>
+      <div class="grid gap-3">
+        {% for j in first_jobs %}
+        <div class="rounded-xl border border-bcn-line bg-white p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="font-semibold text-bcn-navy">{{ j.title }}</p>
+              <p class="text-xs text-slate-500">{{ j.sector }}</p>
+            </div>
+            {% if j.score %}<span class="text-sm font-semibold text-bcn-green whitespace-nowrap">{{ j.score }}% match</span>{% endif %}
+          </div>
+          {% if j.summary %}<p class="text-sm text-slate-700 mt-2">{{ j.summary }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
     {% if strong %}
     <section class="mb-8">
       <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Strong matches</h3>
@@ -36,7 +57,7 @@
     </section>
     {% endif %}
 
-    {% if not strong and not close %}
+    {% if not strong and not close and not first_jobs %}
     <div class="bg-white border border-bcn-line rounded-xl p-8 text-center mb-8">
       <p class="text-slate-600">No matches found above 50%. Try adding more skills or adjusting your sector selections.</p>
     </div>

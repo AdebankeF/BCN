@@ -103,6 +103,19 @@ def extract_skills(file_obj, kind='pdf'):
             "No skills were pre-filled — please add your skills below."
         )
 
+    cleaned = skills_from_text(text)
+
+    if not cleaned:
+        return [], True, (
+            "We scanned your resume but didn't recognize known skill keywords. "
+            "Please add your skills below so we can still match you."
+        )
+
+    return cleaned[:MAX_RESUME_SKILLS], True, None
+
+
+def skills_from_text(text):
+    """Known skills mentioned in free text, in the order they appear, without near-duplicates."""
     text_lower = ' '.join(text.lower().split())
     lexicon = _skill_lexicon()
 
@@ -135,10 +148,4 @@ def extract_skills(file_obj, kind='pdf'):
             seen.add(base)
             cleaned.append(skill)
 
-    if not cleaned:
-        return [], True, (
-            "We scanned your resume but didn't recognize known skill keywords. "
-            "Please add your skills below so we can still match you."
-        )
-
-    return cleaned[:MAX_RESUME_SKILLS], True, None
+    return cleaned
