@@ -1,5 +1,6 @@
 from django.core.management.base import BaseCommand
 from core.models import JobTitle
+from core.jobs_lanes import LANE_JOBS
 from core.role_summaries import ROLE_INFO
 
 
@@ -710,6 +711,8 @@ class Command(BaseCommand):
                                      'Contribute to an open-source ML project'],
              'max_score_without_cert': 100},
         ]
+
+        JOBS += LANE_JOBS
 
         created = 0
         for job_data in JOBS:
