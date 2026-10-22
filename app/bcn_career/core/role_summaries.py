@@ -6,6 +6,46 @@ no figures (Banks, 2026-10-22).
 """
 
 ROLE_INFO = {
+    # Risk & privacy
+    'enterprise_risk_analyst': (
+        'Helps an organisation see its biggest risks across the whole business, and checks they are managed '
+        'within the limits leaders have set.',
+        ['Keep the risk register up to date with each team', 'Assess new and changing risks',
+         'Report the risk picture to senior managers and the board']),
+    'it_risk_grc_analyst': (
+        'Checks that technology and information security risks are controlled and that the company meets the '
+        'rules and standards that apply to it.',
+        ['Test IT and security controls', 'Track risks, issues and fixes in a GRC tool',
+         'Prepare evidence for auditors and regulators']),
+    'third_party_risk_analyst': (
+        'Checks the suppliers and partners a company relies on, so their problems don\'t become the company\'s '
+        'problems.',
+        ['Review new suppliers before contracts are signed', 'Send and assess risk questionnaires',
+         'Monitor key suppliers and flag concerns']),
+    'business_continuity_analyst': (
+        'Plans how a business keeps running, or recovers quickly, when something goes wrong, such as an outage, '
+        'fire or cyber attack.',
+        ['Work out which services matter most and how fast they must recover', 'Write and update continuity plans',
+         'Run tests and exercises, then fix the gaps']),
+    'insurance_underwriter': (
+        'Decides whether an insurer should cover a person or business, on what terms and at what price.',
+        ['Review applications and risk information', 'Set terms and pricing within guidelines',
+         'Work with brokers to answer questions and close deals']),
+    'privacy_analyst': (
+        'Helps an organisation collect, use and protect personal information lawfully, and handles privacy '
+        'questions and incidents.',
+        ['Review new projects for privacy risks (privacy impact assessments)',
+         'Answer requests from people who want to see or correct their data', 'Help respond to privacy breaches']),
+    'privacy_program_manager': (
+        'Leads an organisation\'s privacy program: the policies, training and checks that keep personal '
+        'information safe and lawful.',
+        ['Set privacy policies and standards', 'Train staff and advise leaders on privacy',
+         'Oversee assessments, breaches and reports to regulators']),
+    'data_governance_analyst': (
+        'Sets up the rules and records that keep an organisation\'s data accurate, well described and used '
+        'properly.',
+        ['Document where data lives and who owns it', 'Check and improve data quality',
+         'Help teams follow data and privacy rules']),
     # Finance & banking
     'aml_analyst': (
         'Helps banks and payment companies spot and report money laundering and terrorist financing by '

@@ -1,6 +1,7 @@
 from django.core.management.base import BaseCommand
 from core.models import JobTitle
 from core.jobs_lanes import LANE_JOBS, QUALIFY_JOBS
+from core.jobs_risk_privacy import RISK_PRIVACY_JOBS
 from core.role_summaries import ROLE_INFO
 
 
@@ -720,7 +721,7 @@ class Command(BaseCommand):
              'max_score_without_cert': 100},
         ]
 
-        JOBS += LANE_JOBS + QUALIFY_JOBS
+        JOBS += LANE_JOBS + QUALIFY_JOBS + RISK_PRIVACY_JOBS
 
         created = 0
         for job_data in JOBS:
