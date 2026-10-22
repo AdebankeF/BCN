@@ -28,6 +28,7 @@ urlpatterns = [
     path('network/', views.network_view, name='network'),
     path('network/<int:user_id>/', views.member_view, name='member'),
     path('network/connect/<int:user_id>/', views.connect_view, name='connect'),
+    path('results/add-skills/', views.add_skills_view, name='add_skills'),
     path('results/email/', views.email_report_view, name='email_report'),
     path('newsletter/unsubscribe/<str:token>/', views.newsletter_unsubscribe_view, name='newsletter_unsubscribe'),
     path('results/share-link/', views.share_link_view, name='share_link'),

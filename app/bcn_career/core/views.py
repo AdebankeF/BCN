@@ -371,6 +371,48 @@ def skills_view(request):
     })
 
 
+MAX_SKILLS_ADDED_AT_ONCE = 10
+
+
+@login_required
+@require_POST
+def add_skills_view(request):
+    """'I have these' on a match card (Banks, 2026-10-23): a skill missing from the resume isn't a skill the
+    member lacks, since people tailor resumes to each role. Adds the ticked skills and re-runs the match.
+    Only that role's own skill names are accepted, so nothing else can be written into the profile."""
+    gr = None
+    gr_id = request.session.get('gap_report_id')
+    if gr_id:
+        gr = GapReport.objects.filter(id=gr_id, user=request.user).first()
+    if gr is None:
+        gr = GapReport.objects.filter(user=request.user).order_by('-created_at').first()
+    if gr is None:
+        return redirect('resume')
+    job = JobTitle.objects.filter(id=request.POST.get('job_id', '')).first()
+    if job is None:
+        return redirect('results')
+    allowed = set(job.core_skills) | set(job.supporting_skills)
+    added = [s for s in request.POST.getlist('skills') if s in allowed][:MAX_SKILLS_ADDED_AT_ONCE]
+    sp = gr.skill_profile
+    new = [s for s in added if s not in sp.extracted_skills]
+    if not new:
+        return redirect(reverse('results') + f'#job-{job.id}')
+    sp.extracted_skills = list(sp.extracted_skills) + new
+    sp.save()
+    old = {r['job_id']: r['score'] for r in gr.results}
+    rows = match_skill_profile(sp, request.user.profile.target_sectors)
+    for row in rows:
+        if old.get(row['job_id']) is not None and old[row['job_id']] != row['score']:
+            row['previous_score'] = old[row['job_id']]
+            row['previous_reason'] = 'added'
+    new_gr = GapReport.objects.create(user=request.user, skill_profile=sp, results=rows,
+                                      matcher_version=MATCHER_VERSION)
+    request.session['gap_report_id'] = str(new_gr.id)
+    messages.success(request, f'Added {len(new)} skill{"s" if len(new) != 1 else ""}: {", ".join(new)}. '
+                              'Your scores are updated. Add them to your resume too, so employers see them.')
+    return redirect(reverse('results') + f'#job-{job.id}')
+
+
 @login_required
 def results_view(request):
     """Screen 6: Results with match scores and gaps."""
