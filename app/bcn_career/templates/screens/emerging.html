@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Emerging Careers | BCN{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-3xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-bcn-leaf/15 border border-bcn-leaf/40 rounded-full px-4 py-1.5 mb-5">
+      <span class="w-2 h-2 bg-bcn-gold rounded-full"></span>
+      <span class="text-bcn-green text-xs font-medium tracking-wide uppercase">Explore</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Emerging careers</h1>
+    <p class="text-slate-600 mb-2">Newer and growing careers named on recent published lists of fast-growing jobs in Canada, the US and worldwide. Many use skills you already have.</p>
+    <p class="text-xs text-slate-500 mb-8">We show where each career is named, not figures: follow the source links for the details. Lists change every year, so treat this as a starting point to explore.</p>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      {% for c in careers %}
+      <div class="bg-white border border-bcn-line rounded-xl p-5 flex flex-col">
+        <h2 class="text-bcn-navy font-semibold text-lg leading-snug mb-1">{{ c.name }}</h2>
+        <p class="text-sm text-slate-700 mb-3">{{ c.what }}</p>
+        <p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">Suits:</span> {{ c.suits }}</p>
+        {% if c.us_titles %}<p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">US job titles:</span> {{ c.us_titles|join:", " }}</p>{% endif %}
+        {% if c.note %}<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 my-2">{{ c.note }}</p>{% endif %}
+        <p class="text-[11px] text-slate-500 mt-auto pt-2">Named in:
+          {% for name, url in c.sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline hover:text-bcn-green">{{ name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+        </p>
+        {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">In the BCN app: {{ c.role }}</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+
+    <section class="mt-10 bg-white border border-bcn-line rounded-xl p-6">
+      <h2 class="text-bcn-navy font-semibold text-lg mb-1">Roles expected to shrink</h2>
+      <p class="text-sm text-slate-600 mb-4">The World Economic Forum's Future of Jobs Report 2025 expects these to decline. If this is your work, your skills transfer to:</p>
+      <ul class="space-y-2">
+        {% for s in shrinking %}<li class="text-sm text-slate-700"><span class="font-medium text-bcn-navy">{{ s.name }}</span> → {{ s.moves|join:", " }}</li>{% endfor %}
+      </ul>
+    </section>
+
+    <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
+      <p class="text-bcn-navy font-semibold mb-1">See which of these careers fit your experience</p>
+      <p class="text-sm text-slate-600 mb-4">Upload your resume and the app matches you to Canadian roles, with your gaps and next steps.</p>
+      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>
+    </div>
+
+    <p class="text-[11px] text-slate-500 mt-8">Sources:
+      {% for name, url in sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline">{{ name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}.
+      LinkedIn lists are linked through news coverage of LinkedIn's report.</p>
+  </div>
+</div>
+{% endblock %}

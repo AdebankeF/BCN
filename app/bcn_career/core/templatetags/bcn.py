@@ -24,3 +24,10 @@ def bridges(job_id):
     """Roles to start now while qualifying for a licensed role: [{'id', 'title', 'summary'}]."""
     from core.bridges import bridges_for
     return bridges_for(job_id)
+
+
+@register.filter
+def us_titles(job_id):
+    """What US job boards usually call this role."""
+    from core.us_titles import us_titles_for
+    return us_titles_for(job_id)
