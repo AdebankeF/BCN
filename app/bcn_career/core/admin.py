@@ -119,7 +119,10 @@ def mark_rechecked(modeladmin, request, queryset):
 
 @admin.register(VerifiedEmployer)
 class VerifiedEmployerAdmin(admin.ModelAdmin):
-    list_display = ['name', 'status', 'website', 'email_domain', 'verified_at', 'expires']
+    # The "to check" queue comes first in practice: employers members keep
+    # hitting (times_seen, most first) are the ones worth Banks's time.
+    list_display = ['name', 'status', 'times_seen', 'last_seen', 'website', 'email_domain', 'verified_at', 'expires']
+    ordering = ['-times_seen', '-last_seen', 'name']
     list_filter = ['status', VerificationStateFilter, 'verified_at']
     search_fields = ['name', 'website', 'email_domain', 'notes']
     actions = [mark_rechecked]

@@ -216,23 +216,74 @@ def posting_age_days(date_posted, today=None):
     return ((today or date.today()) - posted).days
 
 
+def _record_unchecked(jobs, today):
+    """Record the employers behind fresh but unverified postings as "Not checked
+    yet", with a times-seen count, so Banks's admin queue shows only the employers
+    members actually hit. One bump per employer per day keeps the count meaningful
+    (the results page runs several searches per load) and the writes cheap.
+    An existing employer's status is never changed, and verified or suspect
+    employers are left completely alone."""
+    from .models import VerifiedEmployer
+    seen = {}
+    for j in jobs:
+        key = normalize_company(j.get('company'))
+        if key and key not in seen:
+            seen[key] = j
+    if not seen:
+        return
+    known = {normalize_company(e.name): e for e in VerifiedEmployer.objects.all()}
+    creates, bumps = [], []
+    for key, j in seen.items():
+        employer = known.get(key)
+        if employer is None:
+            creates.append(VerifiedEmployer(
+                name=_clean(j.get('company')), website='', status='pending',
+                times_seen=1, last_seen=today,
+                example_posting_url=j.get('url') or ''))
+        elif employer.status == 'pending' and employer.last_seen != today:
+            employer.times_seen += 1
+            employer.last_seen = today
+            if j.get('url'):
+                employer.example_posting_url = j['url']
+            bumps.append(employer)
+    if creates:
+        VerifiedEmployer.objects.bulk_create(creates)
+    if bumps:
+        VerifiedEmployer.objects.bulk_update(
+            bumps, ['times_seen', 'last_seen', 'example_posting_url'])
+
+
 def verified_only(jobs, today=None):
     """Keep only fresh postings from employers BCN has verified, and mark them.
     Unverified Job Bank postings are never shown (Banks, 2026-10-10). An employer
     counts as verified only with a logged check (notes), a confirmed company email
     domain and a check from the last 6 months (VerifiedEmployer.is_currently_verified).
-    Postings older than MAX_POSTING_AGE_DAYS are dropped: fresh and few beats stale."""
+    Postings older than MAX_POSTING_AGE_DAYS are dropped: fresh and few beats stale.
+    Fresh postings blocked only because the employer is unverified are recorded
+    in the "to check" queue (_record_unchecked) — recording never shows them."""
+    from django.utils import timezone
     from .models import VerifiedEmployer
+    today = today or timezone.localdate()
     verified = {normalize_company(e.name): e
                 for e in VerifiedEmployer.objects.filter(status='verified', verified_at__isnull=False)
                 .exclude(notes='').exclude(email_domain='')
                 if e.is_currently_verified(today)}
     out = []
+    blocked = []
     for j in jobs:
         employer = verified.get(normalize_company(j.get('company')))
         age = posting_age_days(j.get('date_posted'), today)
-        if employer and (age is None or age <= MAX_POSTING_AGE_DAYS):
+        if age is not None and age > MAX_POSTING_AGE_DAYS:
+            continue
+        if employer:
             out.append(dict(j, verified_by_bcn=True, employer_website=employer.website))
+        else:
+            blocked.append(j)
+    if blocked:
+        try:
+            _record_unchecked(blocked, today)
+        except Exception:
+            logger.exception("Could not record unchecked Job Bank employers")
     return out
 
 
