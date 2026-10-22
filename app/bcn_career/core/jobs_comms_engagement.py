@@ -19,6 +19,19 @@ COMMS_JOBS = [
                              'Optional: join IABC for events and the CMP certification later'],
      'max_score_without_cert': 100},
 
+    {'id': 'issues_management_advisor', 'sector': 'marketing',
+     'title': 'Issues Management Advisor', 'tier': 3,
+     'core_skills': ['Issues management', 'Crisis communication', 'Media relations', 'Briefing notes',
+                     'Stakeholder communication'],
+     'supporting_skills': ['Media monitoring', 'Writing and editing', 'Communications planning'],
+     'missing_certifications': [],
+     'terminology_gap': 'Governments, health systems, utilities, energy companies and large employers hire for '
+                        'this. Postings also say "Issues and Crisis Communications Advisor" or "Issues Manager".',
+     'recommended_actions': ['Show an issue or crisis you handled: what happened, what you did, the result',
+                             'Write a sample briefing note and holding statement on a current issue',
+                             'Learn media monitoring tools, such as Meltwater or Cision'],
+     'max_score_without_cert': 100},
+
     {'id': 'community_manager', 'sector': 'marketing',
      'title': 'Community Manager / Community Engagement Specialist', 'tier': 3,
      'core_skills': ['Community management', 'Community engagement', 'Event coordination', 'Content creation',
