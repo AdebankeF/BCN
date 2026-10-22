@@ -26,10 +26,11 @@ from .models import (
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
-from .resume_parser import extract_skills, sniff_type
+from .resume_parser import extract_skills, skills_from_text, sniff_type
 from . import throttle
 from .accounts import delete_member
 from . import newsletter
+from .first_jobs import first_job_cards, is_new_to_work
 
 
 SECTOR_NAMES = {k: v for k, v in SECTOR_CHOICES}
@@ -265,6 +266,15 @@ def resume_view(request):
             skills_raw = request.POST.get('top_skills', '')
             skills = [s.strip() for s in skills_raw.split(',') if s.strip()]
             years = request.POST.get('years_experience', '').strip()
+            if request.POST.get('no_experience') == 'on':
+                years = '0'
+            # Volunteering, school projects and the like: pick out skills we recognise
+            other = request.POST.get('other_experience', '')[:2000]
+            seen = {s.lower() for s in skills}
+            for s in skills_from_text(other) if other.strip() else []:
+                if s.lower() not in seen:
+                    seen.add(s.lower())
+                    skills.append(s)
             if years and not (re.fullmatch(r'[0-9]{1,2}', years) and int(years) <= MAX_YEARS_EXPERIENCE):
                 return render(request, 'screens/resume.html', {
                     'error': f'Years of experience must be a whole number from 0 to {MAX_YEARS_EXPERIENCE}.',
@@ -394,7 +404,12 @@ def results_view(request):
     ]
     directory_members = random.sample(directory_members, min(3, len(directory_members)))
 
+    new_to_work = is_new_to_work(gr.skill_profile)
+    first_jobs = first_job_cards(results, my_sectors) if new_to_work else []
+
     return render(request, 'screens/results.html', {
+        'new_to_work': new_to_work,
+        'first_jobs': first_jobs,
         'strong': strong,
         'close': close,
         'near_miss': near_miss,
