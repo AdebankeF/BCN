@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Who's Hiring from Canada | BCN{% endblock %}
-{% block og_title %}Who's hiring from Canada | Black Catalyst Network{% endblock %}
-{% block meta_description %}Employers that hire people based in Canada: remote from Canada, Canadian offices, and jobs abroad with visa sponsorship, with the catch for each.{% endblock %}
-{% block og_description %}Employers that hire people based in Canada, with the catch for each.{% endblock %}
+{% block title %}International Employers Hiring from Canada | BCN{% endblock %}
+{% block og_title %}International employers hiring from Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}International employers that hire people based in Canada: remote from Canada, in their Canadian offices, or abroad with visa sponsorship, with the catch for each.{% endblock %}
+{% block og_description %}International employers that hire people based in Canada, with the catch for each.{% endblock %}
 
 {% block content %}
 <div class="px-6 py-10 animate-fade-in">
   <div class="w-full max-w-3xl mx-auto">
     {% include "components/explore_tabs.html" %}
-    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Who's hiring from Canada</h1>
-    <p class="text-slate-700 mb-2">Employers where people based in Canada can actually be hired: working remotely from here, in Canadian offices, or by moving abroad with visa sponsorship. Each one shows the catch to check before you apply.</p>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">International employers hiring from Canada</h1>
+    <p class="text-slate-700 mb-2">Companies and organisations based outside Canada where people living here can actually be hired: working remotely from Canada, in their Canadian offices, or by moving abroad with visa sponsorship. Each one shows the catch to check before you apply.</p>
     <p class="text-xs text-slate-500 mb-6">Checked {{ checked }} from the employers' own postings and careers pages. Openings change every week, so always read the employer's current posting. BCN is not connected to these employers.</p>
 
     <section class="bg-amber-50 border border-amber-200 rounded-xl p-5 mb-8">
@@ -18,7 +18,6 @@
       <ul class="space-y-1.5 text-sm text-amber-900 list-disc pl-5">
         <li><strong>You need the right to work in Canada now.</strong> Citizenship, permanent residence and a valid work permit all count. Employers hiring remotely from Canada don't sponsor visas.</li>
         <li><strong>"Canada" rarely means all of Canada.</strong> Many US companies hire only in certain provinces, and some only in Eastern time, which leaves out Alberta. Read the location line.</li>
-        <li><strong>Some Canadian employers ask for French</strong> even outside Quebec. Check the language line on each posting.</li>
         <li><strong>Gulf jobs mean moving there.</strong> The employer sponsors the visa, but many jobs are for nationals only ("Saudi Nationals Only", "(Emiratisation)"), and "Own Visa" means no sponsorship.</li>
         <li><strong>Never pay for a job or a visa.</strong> Real employers don't charge you to apply.</li>
       </ul>
@@ -65,7 +64,7 @@
 
     <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
       <p class="text-bcn-navy font-semibold mb-1">Not sure which of these jobs fit you?</p>
-      <p class="text-sm text-slate-600 mb-4">Get your free career report: the Canadian and US job titles you match, and what's missing.</p>
+      <p class="text-sm text-slate-600 mb-4">Get your free career report: the Canadian job titles you match, the US titles to search for, and what's missing.</p>
       <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Find my matches →</a>
     </div>
 
