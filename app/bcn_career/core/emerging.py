@@ -55,7 +55,8 @@ EMERGING = [
      ['li_ca'], 'Anyone with hands-on IT or help desk experience', 'it_support', ''),
     ('Data Center Technician',
      'Installs and maintains the servers and equipment inside data centres that run cloud and AI services.',
-     ['li_us'], 'IT support and network technicians', 'it_support', ''),
+     ['li_us'], 'IT support and network technicians', 'it_support',
+     'The BCN app has no data centre role yet. IT Support is the usual way in.'),
     ('Psychotherapist',
      'Helps people with mental health concerns through talking therapy.',
      ['li_ca'], 'Counsellors, psychologists and social workers', 'mental_health_counsellor',
@@ -82,6 +83,22 @@ EMERGING = [
      'Starts and runs a new business.',
      ['li_ca'], 'Anyone who has run a business, at home or abroad', 'small_business_owner', ''),
 ]
+
+# US job titles for the career itself. The card falls back to the app role's US titles (us_titles.py)
+# only when the career is posted under the same name as that role.
+CAREER_US_TITLES = {
+    'Database Analyst': ['Database Analyst', 'Data Analyst', 'Business Intelligence (BI) Analyst'],
+    'Data Center Technician': ['Data Center Technician', 'Data Center Operations Technician',
+                               'Critical Facilities Technician'],
+    'Psychiatric Nurse Practitioner': ['Psychiatric-Mental Health Nurse Practitioner (PMHNP)',
+                                       'Psychiatric Nurse Practitioner'],
+    'Healthcare Reimbursement Specialist': ['Reimbursement Specialist', 'Medical Billing Specialist',
+                                            'Revenue Cycle Specialist'],
+    'Founder': ['Founder', 'Co-Founder', 'Entrepreneur', 'Small Business Owner'],
+}
+
+# Careers whose app role is a first step towards them, not the same job.
+STARTING_POINT = {'Data Center Technician', 'Psychiatric Nurse Practitioner'}
 
 # Roles the WEF Future of Jobs Report 2025 expects to shrink, with where the same skills can go.
 SHRINKING = [
