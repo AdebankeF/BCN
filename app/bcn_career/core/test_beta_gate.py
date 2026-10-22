@@ -61,7 +61,7 @@ class BetaGateJourneyTest(TestCase):
         anon = self.client_class()
         public = anon.get(path)
         self.assertContains(public, "Chiamaka's career matches")
-        for private in ['Gaps that matter most', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
+        for private in ['Not on your resume yet', 'I have these', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
             self.assertNotContains(public, private)
 
         # 5. Turn the link off
