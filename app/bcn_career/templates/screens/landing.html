@@ -19,29 +19,19 @@
   </div>
 
   <div class="w-full max-w-lg space-y-4 mb-10">
-    <div class="rounded-xl border p-5 bg-bcn-green/10 border-bcn-green/30">
+    {% for r in samples %}
+    <div class="rounded-xl border p-5 {% if r.score >= 80 %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-amber-50 border-amber-200{% endif %}">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-bcn-navy font-semibold">AML Analyst</h3>
-        <span class="text-2xl font-bold text-bcn-green">82%</span>
+        <h3 class="text-bcn-navy font-semibold">{{ r.title }}</h3>
+        <span class="text-2xl font-bold {% if r.score >= 80 %}text-bcn-green{% else %}text-amber-800{% endif %}">{{ r.score }}%</span>
       </div>
       <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
-        <div class="h-full rounded-full score-bar-strong" style="width: 82%"></div>
+        <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% else %}score-bar-close{% endif %}" style="width: {{ r.score }}%"></div>
       </div>
-      <span class="text-sm text-slate-600">Based on <span class="text-bcn-navy font-medium">4 of 5</span> required skills matched</span>
-      <p class="text-xs text-slate-600 mt-2">Missing: CAMS certification</p>
+      <span class="text-sm text-slate-600">Based on <span class="text-bcn-navy font-medium">{{ r.matched }} of {{ r.total }}</span> required skills matched</span>
+      <p class="text-xs text-slate-600 mt-2">{{ r.note }}</p>
     </div>
-
-    <div class="rounded-xl border p-5 bg-amber-50 border-amber-200">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-bcn-navy font-semibold">Business Analyst</h3>
-        <span class="text-2xl font-bold text-amber-800">64%</span>
-      </div>
-      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
-        <div class="h-full rounded-full score-bar-close" style="width: 64%"></div>
-      </div>
-      <span class="text-sm text-slate-600">Based on <span class="text-bcn-navy font-medium">3 of 5</span> required skills matched</span>
-      <p class="text-xs text-slate-600 mt-2">Missing: Jira, Agile/Scrum</p>
-    </div>
+    {% endfor %}
   </div>
 
   <p class="text-sm text-slate-600 mb-6 text-center max-w-md">
