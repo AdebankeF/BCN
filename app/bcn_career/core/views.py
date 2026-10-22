@@ -40,6 +40,23 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 LEGAL_UPDATED = 'October 21, 2026'
 
 
+def emerging_view(request):
+    """Emerging careers: newer and growing roles from published lists. Public, so it can be shared."""
+    from .emerging import EMERGING, SHRINKING, SOURCES
+    from .role_summaries import info_for
+    from .us_titles import us_titles_for
+    titles = dict(JobTitle.objects.values_list('id', 'title'))
+    careers = [{
+        'name': name, 'what': what, 'suits': suits, 'note': note,
+        'sources': [SOURCES[s] for s in srcs],
+        'role': titles.get(role_id), 'us_titles': us_titles_for(role_id),
+    } for name, what, srcs, suits, role_id, note in EMERGING]
+    shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
+    return render(request, 'screens/emerging.html', {
+        'careers': careers, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
+    })
+
+
 def privacy_view(request):
     """Privacy Policy. Public: people read it before they sign up."""
     return render(request, 'screens/privacy.html', {'updated': LEGAL_UPDATED})
