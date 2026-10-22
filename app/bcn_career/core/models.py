@@ -28,6 +28,11 @@ SECTOR_CHOICES = [
     ('product_marketing', 'Product Marketing & Management'),
     ('public_sector', 'Government & Public Sector'),
     ('ai', 'AI & Machine Learning'),
+    ('health_community', 'Health, Care & Community'),
+    ('transport_manufacturing', 'Transport, Warehousing & Manufacturing'),
+    ('retail_hospitality', 'Retail, Hospitality, Sales & Own Business'),
+    ('science_agriculture', 'Science, Environment & Agriculture'),
+    ('creative_language', 'Creative, Language & Media'),
 ]
 
 SECTOR_STATUS = {
@@ -45,6 +50,11 @@ SECTOR_STATUS = {
     'product_marketing': 'complete',
     'public_sector': 'complete',
     'ai': 'complete',
+    'health_community': 'complete',
+    'transport_manufacturing': 'complete',
+    'retail_hospitality': 'complete',
+    'science_agriculture': 'complete',
+    'creative_language': 'complete',
 }
 
 
