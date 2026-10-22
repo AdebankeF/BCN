@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "bcn-roast-room", "runtimeExecutable": "node", "runtimeArgs": ["roast_room/app/server.mjs"], "port": 4730 }
+  ]
+}
