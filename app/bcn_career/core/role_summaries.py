@@ -231,6 +231,24 @@ ROLE_INFO = {
     'social_media_manager': (
         'Runs an organisation\'s social media accounts, growing its audience and engagement.',
         ['Plan and post content', 'Reply to comments and messages', 'Track growth and engagement']),
+    'internal_comms_specialist': (
+        'Keeps staff informed and connected, so people understand what is changing and why.',
+        ['Write staff news, leader messages and intranet pages', 'Run employee surveys and listening sessions',
+         'Plan communications for changes and issues']),
+    'community_manager': (
+        'Builds and runs a community of members, customers or users, keeping people engaged and connected.',
+        ['Plan events and conversations', 'Welcome members and answer questions',
+         'Track engagement and report what members need']),
+    'stakeholder_engagement_advisor': (
+        'Builds relationships with the people and groups a project or organisation affects, and makes sure their '
+        'views are heard.',
+        ['Plan and run consultations and town halls', 'Meet partners, residents and community groups',
+         'Write "what we heard" reports for decision makers']),
+    'government_relations_advisor': (
+        'Builds an organisation\'s relationships with government and helps it take part in decisions that '
+        'affect it.',
+        ['Track bills, regulations and government priorities', 'Write briefing notes and position papers',
+         'Arrange and prepare meetings with officials']),
     'communications_advisor': (
         'Plans and writes how an organisation communicates with the public, media and staff.',
         ['Write news releases, web content and speeches', 'Handle media questions', 'Plan communications for projects and issues']),
