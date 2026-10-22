@@ -235,6 +235,11 @@ ROLE_INFO = {
         'Keeps staff informed and connected, so people understand what is changing and why.',
         ['Write staff news, leader messages and intranet pages', 'Run employee surveys and listening sessions',
          'Plan communications for changes and issues']),
+    'issues_management_advisor': (
+        'Spots problems that could hurt an organisation\'s reputation and plans how to respond before and '
+        'during a crisis.',
+        ['Monitor news and social media for emerging issues', 'Write briefing notes, key messages and holding statements',
+         'Coordinate responses with leaders, legal and operations']),
     'community_manager': (
         'Builds and runs a community of members, customers or users, keeping people engaged and connected.',
         ['Plan events and conversations', 'Welcome members and answer questions',

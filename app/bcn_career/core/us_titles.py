@@ -75,6 +75,7 @@ US_TITLES = {
     'grant_writer': ['Development Officer', 'Fundraising Officer'],
     'communications_advisor': ['Communications Specialist', 'Public Affairs Specialist'],
     'internal_comms_specialist': ['Internal Communications Manager', 'Employee Communications Specialist'],
+    'issues_management_advisor': ['Issues Management Specialist', 'Crisis Communications Manager'],
     'community_manager': ['Community Manager', 'Community Engagement Manager'],
     'stakeholder_engagement_advisor': ['Stakeholder Engagement Manager', 'Community Relations Specialist'],
     'government_relations_advisor': ['Government Affairs Manager', 'Public Affairs Specialist'],
