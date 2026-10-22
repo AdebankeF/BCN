@@ -12,33 +12,50 @@
       <span class="w-2 h-2 bg-bcn-gold rounded-full"></span>
       <span class="text-bcn-green text-xs font-medium tracking-wide uppercase">Explore</span>
     </div>
-    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Emerging careers</h1>
-    <p class="text-slate-600 mb-2">Newer and growing careers named on recent published lists of fast-growing jobs in Canada, the US and worldwide. Many use skills you already have.</p>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-3">Growing careers your skills already point to</h1>
+    <p class="text-slate-600 mb-2">Emerging careers: newer and growing careers named on recent published lists of fast-growing jobs in Canada, the US and worldwide. Many use skills you already have.</p>
     <p class="text-xs text-slate-500 mb-5">We show where each career is named, not figures: follow the source links for the details. Lists change every year, so treat this as a starting point to explore.</p>
     <div class="mb-8">{% include "components/share_page.html" %}</div>
 
-    <div class="grid gap-4 sm:grid-cols-2">
-      {% for c in careers %}
-      <div class="bg-white border border-bcn-line rounded-xl p-5 flex flex-col">
-        <h2 class="text-bcn-navy font-semibold text-lg leading-snug mb-1">{{ c.name }}</h2>
-        <p class="text-sm text-slate-700 mb-3">{{ c.what }}</p>
-        <p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">Suits:</span> {{ c.suits }}</p>
-        {% if c.us_titles %}<p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">US job titles:</span> {{ c.us_titles|join:", " }}</p>{% endif %}
-        {% if c.note %}<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 my-2">{{ c.note }}</p>{% endif %}
-        <p class="text-[11px] text-slate-500 mt-auto pt-2">Named in:
-          {% for name, url in c.sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline hover:text-bcn-green">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>{% if not forloop.last %} · {% endif %}{% endfor %}
-        </p>
-        {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">{% if c.starting_point %}Starting point in the BCN app{% else %}In the BCN app{% endif %}: {{ c.role }}</p>{% endif %}
+    {% for g in groups %}
+    <section class="mb-8">
+      <h2 class="text-bcn-navy font-bold text-xl mb-3 pb-2 border-b border-bcn-line">{{ g.name }}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% for c in g.careers %}
+        <div class="bg-white border border-bcn-line rounded-xl p-5 flex flex-col">
+          <h3 class="text-bcn-navy font-semibold text-lg leading-snug mb-1">{{ c.name }}</h3>
+          <p class="text-sm text-slate-700 mb-3">{{ c.what }}</p>
+          <p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">Suits:</span> {{ c.suits }}</p>
+          {% if c.us_titles %}<p class="text-xs text-slate-600 mb-1"><span class="font-medium text-bcn-navy">US job titles:</span> {{ c.us_titles|join:", " }}</p>{% endif %}
+          {% if c.note %}<p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 my-2">{{ c.note }}</p>{% endif %}
+          <p class="text-[11px] text-slate-500 mt-auto pt-2">Named in:
+            {% for name, url in c.sources %}<a href="{{ url }}" target="_blank" rel="noopener" class="underline hover:text-bcn-green">{{ name }}<span class="sr-only"> (opens in new tab)</span></a>{% if not forloop.last %} · {% endif %}{% endfor %}
+          </p>
+          {% if c.role %}<p class="text-xs text-bcn-green font-medium mt-2">{% if c.starting_point %}Starting point in the BCN app{% else %}In the BCN app{% endif %}: {{ c.role }}</p>{% endif %}
+        </div>
+        {% endfor %}
       </div>
-      {% endfor %}
-    </div>
+      {% if not forloop.last %}
+      <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 bg-bcn-green/5 border border-bcn-green/20 rounded-xl px-5 py-3">
+        <p class="text-sm text-bcn-navy">See which of these fit your experience.</p>
+        <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="text-sm font-semibold text-bcn-green hover:underline whitespace-nowrap">Find my matches →</a>
+      </div>
+      {% endif %}
+    </section>
+    {% endfor %}
 
-    <section class="mt-10 bg-white border border-bcn-line rounded-xl p-6">
-      <h2 class="text-bcn-navy font-semibold text-lg mb-1">Roles expected to shrink</h2>
-      <p class="text-sm text-slate-600 mb-4">The World Economic Forum's Future of Jobs Report 2025 expects these to decline. If this is your work, your skills transfer to:</p>
-      <ul class="space-y-2">
-        {% for s in shrinking %}<li class="text-sm text-slate-700"><span class="font-medium text-bcn-navy">{{ s.name }}</span> → {{ s.moves|join:", " }}</li>{% endfor %}
-      </ul>
+    <section class="mt-10">
+      <h2 class="text-bcn-navy font-bold text-xl mb-1 pb-2 border-b border-bcn-line">Roles expected to shrink</h2>
+      <p class="text-sm text-slate-600 mt-3 mb-4">The World Economic Forum's Future of Jobs Report 2025 expects these to decline. If this is your work, your skills transfer to:</p>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {% for s in shrinking %}
+        <div class="bg-white border border-bcn-line rounded-xl p-5">
+          <h3 class="text-bcn-navy font-semibold mb-2">{{ s.name }}</h3>
+          <p class="text-xs text-slate-500 mb-1">Your skills transfer to</p>
+          <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">→ {{ m }}</li>{% endfor %}</ul>
+        </div>
+        {% endfor %}
+      </div>
     </section>
 
     <div class="mt-10 bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">

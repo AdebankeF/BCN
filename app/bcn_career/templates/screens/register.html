@@ -4,8 +4,9 @@
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-md">
-    <h2 class="text-2xl font-bold text-bcn-navy mb-2">Create your account</h2>
-    <p class="text-slate-600 mb-8 text-sm">Your results will be saved so you can come back anytime.</p>
+    <p class="text-bcn-green text-sm font-semibold mb-2">Built for Black Professionals &amp; Skilled Newcomers</p>
+    <h2 class="text-2xl font-bold text-bcn-navy mb-2">Get your free career report</h2>
+    <p class="text-slate-600 mb-8 text-sm">Create an account so your results are saved and you can come back anytime.</p>
 
     <form method="post" class="space-y-5">
       {% csrf_token %}
@@ -69,6 +70,7 @@
           <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </button>
       </div>
+      <p class="text-xs text-slate-600 text-right">Free. We never sell your data or share your resume without your yes.</p>
     </form>
 
     <p class="text-center text-sm text-slate-600 mt-6">

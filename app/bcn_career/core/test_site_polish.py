@@ -13,8 +13,8 @@ class EmergingCardFixesTests(TestCase):
         call_command('seed_jobs', stdout=open('/dev/null', 'w'))
 
     def card(self, html, name):
-        start = html.index(f'>{name}</h2>')
-        return html[start:html.index('</h2>', html.index('</div>', start))]
+        start = html.index(f'>{name}</h3>')
+        return html[start:html.index('</h3>', html.index('</div>', start))]
 
     def test_every_card_has_us_titles(self):
         html = self.client.get('/careers/emerging/').content.decode()
@@ -111,3 +111,34 @@ class SitePolishTests(TestCase):
         from django.template import loader
         html = loader.get_template('500.html').render()
         self.assertIn('Something went wrong on our side', html)
+
+
+class CritiqueCopyTests(TestCase):
+    """Copy and design critique (2026-10-22): audience line, privacy notes, steps, emerging layout."""
+
+    def setUp(self):
+        call_command('seed_jobs', verbosity=0)
+
+    def test_landing_says_who_it_is_for_and_how_it_works(self):
+        html = self.client.get('/').content.decode()
+        self.assertIn('Built for Black Professionals &amp; Skilled Newcomers', html)
+        self.assertIn('Share your experience', html)
+        self.assertIn('Your resume is never public', html)
+        self.assertNotIn('3,000', html)
+
+    def test_register_keeps_city_and_country(self):
+        html = self.client.get('/signup/').content.decode()
+        self.assertIn('Get your free career report', html)
+        self.assertIn('name="city"', html)
+        self.assertIn('name="country"', html)
+        self.assertNotIn('3,000', html)
+
+    def test_emerging_grouped_with_repeated_cta(self):
+        from .emerging import EMERGING, GROUPS
+        grouped = [n for _, names in GROUPS for n in names]
+        self.assertEqual(sorted(grouped), sorted(e[0] for e in EMERGING))
+        html = self.client.get('/careers/emerging/').content.decode()
+        self.assertIn('Growing careers your skills already point to', html)
+        for g, _ in GROUPS:
+            self.assertIn(g, html)
+        self.assertGreaterEqual(html.count('Find my matches'), len(GROUPS))
