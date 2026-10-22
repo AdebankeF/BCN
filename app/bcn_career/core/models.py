@@ -313,6 +313,12 @@ class VerifiedEmployer(models.Model):
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
     notes = models.TextField(blank=True, help_text="Log the check: website, where the company email was published, directory, red flags looked for (posting repeated for years, Gmail/Yahoo-only contact, no web presence beyond job postings)")
     verified_at = models.DateField(null=True, blank=True, help_text="Date of the last check that marked this employer verified. Postings stop showing 6 months after it until someone re-checks.")
+    # The "to check" queue: unverified employers behind fresh Job Bank postings are
+    # recorded automatically (core/jobbank.py), and website-checked outreach leads
+    # are imported into the same queue, so Banks checks only the ones that matter.
+    times_seen = models.PositiveIntegerField(default=0, help_text="On how many days this employer has appeared in members' Job Bank results. 0 for employers imported from the outreach leads.")
+    last_seen = models.DateField(null=True, blank=True, help_text="The last day a fresh posting from this employer appeared in a member's Job Bank results")
+    example_posting_url = models.URLField(max_length=500, blank=True, help_text="One example Job Bank posting from this employer, so the check can start from a real posting")
 
     class Meta:
         ordering = ['name']
