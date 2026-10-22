@@ -3,6 +3,7 @@ from . import password_reset, views
 
 urlpatterns = [
     path('', views.landing, name='landing'),
+    path('careers/emerging/', views.emerging_view, name='emerging'),
     path('privacy/', views.privacy_view, name='privacy'),
     path('terms/', views.terms_view, name='terms'),
     path('signup/', views.register_view, name='register'),

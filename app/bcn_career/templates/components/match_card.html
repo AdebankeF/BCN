@@ -21,6 +21,9 @@
   {% with info=r.job_id|role_info %}{% if info.summary %}
   <p class="text-sm text-slate-700 leading-snug mb-3"><span class="font-medium text-bcn-navy">What this job is:</span> {{ info.summary }}</p>
   {% endif %}{% endwith %}
+  {% with us=r.job_id|us_titles %}{% if us %}
+  <p class="text-xs text-slate-600 -mt-1 mb-3"><span class="font-medium text-bcn-navy">In the US, look for:</span> {{ us|join:", " }}</p>
+  {% endif %}{% endwith %}
 
   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
     <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% elif r.score >= 60 %}score-bar-close{% else %}bg-orange-500{% endif %}"
