@@ -23,12 +23,13 @@ class ResumeTemplatePageTests(TestCase):
             self.assertTrue((Path(settings.BASE_DIR) / 'static' / d['file']).is_file(), d['file'])
         self.assertNotIn('PureParse', html)
 
-    def test_linked_from_home_emerging_and_footer_but_not_signup(self):
+    def test_linked_from_header_and_footer_not_homepage_body(self):
         call_command('seed_jobs', stdout=open('/dev/null', 'w'))
-        for url in ['/', '/careers/emerging/']:
-            self.assertGreaterEqual(self.client.get(url).content.decode().count('/careers/resume-template/'), 2, url)
-        signup = self.client.get('/signup/').content.decode()
-        self.assertEqual(signup.count('/careers/resume-template/'), 1)  # the site-wide footer only
+        # Header and footer on every page (Banks: beside Emerging careers, not in the homepage body)
+        home = self.client.get('/').content.decode()
+        self.assertEqual(home.count('/careers/resume-template/'), 2)
+        self.assertNotIn('Your resume might be the problem', home)
+        self.assertEqual(self.client.get('/careers/emerging/').content.decode().count('/careers/resume-template/'), 3)
 
     def test_in_sitemap(self):
         self.assertContains(self.client.get('/sitemap.xml'), '/careers/resume-template/')
