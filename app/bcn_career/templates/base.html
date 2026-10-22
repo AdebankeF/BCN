@@ -73,9 +73,10 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="min-h-full antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-bcn-navy focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-bcn-green">Skip to main content</a>
   <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-bcn-line">
     <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="https://blackcatalystnetwork.ca" class="flex items-center gap-2.5">
+      <a href="https://blackcatalystnetwork.ca" class="flex items-center gap-2.5" aria-label="Black Catalyst Network home">
         <img src="{% static 'images/bcn-logo.png' %}" alt="" class="h-8 w-auto">
         <span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
       </a>
@@ -92,7 +93,7 @@
     </div>
   </header>
 
-  <main class="pt-14">
+  <main id="main" tabindex="-1" class="pt-14 focus:outline-none">
     {% if messages %}
     <div class="max-w-lg mx-auto px-6 pt-6">
       {% for message in messages %}

@@ -57,6 +57,8 @@ def emerging_view(request):
     shrinking = [{'name': name, 'moves': [titles[r] for r in moves if r in titles]} for name, moves in SHRINKING]
     return render(request, 'screens/emerging.html', {
         'careers': careers, 'shrinking': shrinking, 'sources': list(SOURCES.values()),
+        'share_url': settings.SITE_URL.rstrip('/') + request.path,
+        'share_text': 'Emerging careers worth exploring, from Black Catalyst Network:',
     })
 
 

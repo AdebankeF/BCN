@@ -12,7 +12,7 @@ SOURCES = {
               'https://www.beckershospitalreview.com/workforce/25-fastest-growing-jobs-in-the-us-linkedin'),
     'wef': ('World Economic Forum, Future of Jobs Report 2025',
             'https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/'),
-    'bls': ('US Bureau of Labor Statistics, Employment Projections 2024-34',
+    'bls': ('US Bureau of Labor Statistics, Employment Projections 2025-35',
             'https://www.bls.gov/news.release/ecopro.nr0.htm'),
 }
 
