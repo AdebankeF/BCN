@@ -22,8 +22,10 @@ class A11yAndShareTests(TestCase):
         self.assertNotIn('2024-34', self.html)
 
     def test_logo_link_has_a_name(self):
-        self.assertIn('href="https://blackcatalystnetwork.ca" class="flex items-center gap-2.5" '
-                      'aria-label="Black Catalyst Network home"', self.html)
+        # The logo stays in the app (Banks, 2026-10-22); the main site is linked in the footer
+        self.assertIn('href="/" class="flex items-center gap-2.5" '
+                      'aria-label="BCN careers home"', self.html)
+        self.assertIn('href="https://blackcatalystnetwork.ca" class="hover:underline"', self.html)
 
     def test_skip_link_goes_to_main(self):
         self.assertIn('<a href="#main"', self.html)

@@ -76,7 +76,7 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-bcn-navy focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-bcn-green">Skip to main content</a>
   <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-bcn-line">
     <div class="max-w-4xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="https://blackcatalystnetwork.ca" class="flex items-center gap-2.5" aria-label="Black Catalyst Network home">
+      <a href="{% if user.is_authenticated %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="flex items-center gap-2.5" aria-label="BCN careers home">
         <img src="{% static 'images/bcn-logo.png' %}" alt="" class="h-8 w-auto">
         <span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
       </a>
@@ -109,7 +109,8 @@
     <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green underline">info@blackcatalystnetwork.ca</a>.
     <div class="mt-2">
       <a href="{% url 'privacy' %}" class="hover:underline">Privacy Policy</a> ·
-      <a href="{% url 'terms' %}" class="hover:underline">Terms of Use</a>
+      <a href="{% url 'terms' %}" class="hover:underline">Terms of Use</a> ·
+      <a href="https://blackcatalystnetwork.ca" class="hover:underline">blackcatalystnetwork.ca</a>
     </div>
   </footer>
 
