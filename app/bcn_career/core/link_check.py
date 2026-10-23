@@ -2,7 +2,7 @@
 
 Careers pages move often and some 404 pages still answer 200, so a link counts as working only when it loads
 and its title and headings don't read like a "page not found" page. Sites that turn away scripts (403, 429)
-are reported as BLOCKED: open those by hand in a browser. Run with `python3 manage.py check_links`.
+or don't answer in time are reported as BLOCKED: open those by hand in a browser. Run with `python3 manage.py check_links`.
 """
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -53,6 +53,9 @@ def check_url(url, get=None):
     """(result, detail) for one link: OK, DEAD, MOVED (redirects to a homepage) or BLOCKED (check by hand)."""
     try:
         r = (get or requests.get)(url, headers=HEADERS, timeout=20, allow_redirects=True)
+    except requests.Timeout:
+        # Big sites often stall scripted requests from servers; a slow answer isn't a dead page
+        return BLOCKED, 'no answer in 20 s, open it in a browser'
     except requests.RequestException as e:
         return DEAD, f'unreachable ({type(e).__name__})'
     if r.status_code in BLOCKED_CODES:
