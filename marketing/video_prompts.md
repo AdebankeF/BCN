@@ -97,6 +97,27 @@ Sound: the usual clicks, whooshes and pops, plus a soft heartbeat pulse. No pric
 
 ---
 
+## 9. "Who joins BCN" (about 55 seconds)
+
+Add this after the style prompt:
+
+```
+Build a data story from data/member_survey.tsv (565 newer members) and the topic summary in context/community_groups_insights_2026-10.md. Each data scene has a text side and a mint panel; panels fold into a green dot and grow into the next panel. Show the source line under every data scene.
+
+1. "Who joins BCN?" / "What 565 newer members told us when they signed up."
+2. "Meet a typical new member." (a composite, not a real person): 67% mid-career (3 to 10 years), 78% in Ontario or Alberta, 55% in tech, finance or healthcare, 61% working but underemployed.
+3. "Different careers. Same wall.": careers before Canada (from analysis/output/members_classified.csv, grouped into 9 fields) with each field's share and how many aren't yet working at their level (69 to 81%). Sub: "In every field, 7 to 8 in 10 aren't working at their level yet."
+4. "Getting the interview.": barrier bars (getting interviews 27%, Canadian experience 21%, offers 18%, network 15%, switching careers 11%).
+5. "Every kind of foot in the door.": wants bars, all the same colour (referrals 84%, events 61%, mentorship 56%, job board 47%, interview prep 46%, resumes 45%).
+6. "What they ask each other." (sector groups, topics only, no counts): introductions and referrals; "Does anyone work at…?"; interview prep and online assessments; certifications worth getting; which roles fit their background.
+7. "Where they're headed.": data, cybersecurity, project management, product management, cloud, IT service desk, business analyst.
+8. End: "More than one way in. We'll help find yours." / "Join free, or tell us if you're hiring." / blackcatalystnetwork.ca
+```
+
+Banks's framing rule: never suggest a referral is the only way to get a job. Show referrals as one route among several, and don't use the asks-versus-offers ratio.
+
+---
+
 ## Upgrades from the Opus 5.5 video collection
 
 Techniques from the strongest motion prompts in github.com/yihui-dev/awesome-opus5-5-videos (MIT licence), reworded for BCN. Add any of these lines to the style prompt for a more polished cut.
