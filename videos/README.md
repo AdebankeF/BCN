@@ -12,6 +12,6 @@ Finished videos Banks approved, each in a horizontal (1920x1080) and a vertical 
 
 Left out on purpose: the BCN Tee lookbook (Banks, 2026-10-23: some shirts in the PDF are no longer in the line). Remake it from an updated lookbook.
 
-Who joins BCN: the survey percentages are from the confirmed 565-member export but are not yet cleared for public posting; the group-chat scene is a list of topics with no figures.
+Who joins BCN: the survey percentages are from the confirmed 565-member export and were cleared for public posting by Banks on 2026-10-23; the group-chat scene is a list of topics with no figures.
 
 To update a video, replace the file at the same name.

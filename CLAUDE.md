@@ -10,7 +10,7 @@
 ## Full history from Claude chat
 - **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
 - Brand files are in `brand/` (logos, palette). Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
-- **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506.
+- **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506. **Banks cleared the survey percentages for public use (2026-10-23)**, e.g. in the "Who joins BCN" video. The WhatsApp/community-group figures stay internal.
 - Rules from the master that apply everywhere:
   - No stat goes public until Banks confirms it, and never invent figures.
   - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
@@ -60,7 +60,7 @@
 - Style Banks approved: white background, kinetic text, real app screenshots in a browser frame, GSAP with spring easing and morphing transitions (one shape reshapes from scene to scene), click sounds plus a quiet pad, no voiceover. No figures, salaries or names beyond what she has cleared.
 - **Referrals framing (Banks, 2026-10-23):** in videos and posts, never suggest people can't get a job without a referral. Present referrals as one route among several (events, mentors, interview prep, resumes, the career app).
 - Finished approved videos (both cuts) are saved in `videos/` (README there). Save every new approved video there too, because session files are temporary.
-- Saved prompts for the approved videos (style, 3 features, Our story, BCN Tee lookbook), reusable prompts (infographic explainer, chart animation, whiteboard), upgrade techniques and reference toolkits (incl. video-short for talking-head shorts, BCN style in `marketing/video-short-style.json`): `marketing/video_prompts.md`.
+- Saved prompts for the approved videos (style, 3 features, Our story, BCN Tee lookbook), reusable prompts (infographic explainer, chart animation, whiteboard, a cartoon ad series with recurring characters), upgrade techniques and reference toolkits (incl. video-short for talking-head shorts, BCN style in `marketing/video-short-style.json`): `marketing/video_prompts.md`.
 
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
