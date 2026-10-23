@@ -1,6 +1,6 @@
 # BCN video prompts
 
-Prompts for the videos Banks approved on 2026-10-22. Paste one into Claude (Claude Code with this repo works best, because it can take real app screenshots). Each prompt works on its own.
+Prompts for the videos Banks approved on 2026-10-22 and 2026-10-23. Paste one into Claude (Claude Code with this repo works best, because it can take real app screenshots). Each prompt works on its own.
 
 ---
 
@@ -76,7 +76,51 @@ Left out on purpose until Banks confirms: the placement count and X follower and
 
 ---
 
-## 4. Short prompt for AI video tools (Veo, Sora, Runway, Kling)
+## 4. "The BCN Tee" lookbook (about 40 seconds)
+
+Add this after the style prompt, and attach the lookbook PDF (Models_BCN_Tees.pdf):
+
+```
+Turn the attached BCN Tee lookbook PDF into a lookbook film. Pull each page's photos at full quality and keep each spread whole; don't slice the panels.
+- Horizontal: the colourway name on the left, the photo spread in a rounded card on the right with a slow push-in.
+- Vertical: the name on top, the spread filling the frame and panning across, so each model gets the frame in turn.
+
+Script:
+1. "Black Catalyst Network × Native Nature Goods", then "The BCN Tee."
+2. Colourways, one scene each: White, Black, Green, Navy (close-up + back print), Cream (back print). Each scene starts as a dot in the tee's colour that grows into the photo card. A row of swatch dots shows which colour you're on.
+3. The cream card swells to fill the screen behind "Not new to this. New to here."
+4. "The collection": the group shot. "The back print": the big BCN backs.
+5. End: the last card folds into the logo. "The BCN Tee", "Black Catalyst Network × Native Nature Goods", blackcatalystnetwork.ca.
+
+Sound: the usual clicks, whooshes and pops, plus a soft heartbeat pulse. No price, "shop now" or store link until Banks confirms them.
+```
+
+---
+
+## Upgrades from the Opus 5.5 video collection
+
+Techniques from the strongest motion prompts in github.com/yihui-dev/awesome-opus5-5-videos (MIT licence), reworded for BCN. Add any of these lines to the style prompt for a more polished cut.
+
+**Structure the prompt in labelled blocks:** `<inputs>` (what to ask Banks for first: brand colours, screens, real data, formats, a song), `<direction>` (look and feel plus a banned list), `<structure>` (the scene order), `<build>` (how to code it) and `<export>` (render and checks).
+
+```
+- Every frame is a pure function of time inside seek(t): no CSS transitions, no timers, nothing carried between frames.
+- Springs are closed-form, with a tiny overshoot at most. When a value changes target several times, add one spring per change.
+- Content enters after its container starts morphing and leaves before the next morph, so text never overlaps.
+- Put the two edges of a sliding indicator on different springs, so the leading edge stretches ahead.
+- Zoom the camera so each moment fills the frame, and scale the cursor with it.
+- Music: a royalty-free track around 120 BPM (for example from Mixkit). Measure the beat grid, start on a downbeat, make something happen on every beat, and place each click and pop on a beat.
+- Before the full render, make a contact sheet with one frame per beat, then fix anything cramped or broken.
+- Render at 60fps and blend 4 to 6 subframes per frame for real motion blur, then encode H.264, yuv420p.
+- Make the last frame match the first, so the video loops cleanly on Instagram and TikTok.
+- Banned: bouncy easing, particle bursts, glows, holds longer than 1 second, anything that looks like a template.
+```
+
+Note: our approved videos use short blur-ins and crossfades when a card hands over to a window. Keep them unless Banks wants the stricter "no crossfades" look.
+
+---
+
+## 5. Short prompt for AI video tools (Veo, Sora, Runway, Kling)
 
 These tools garble on-screen text, so generate the visuals with this prompt and add the exact words afterwards in CapCut.
 
