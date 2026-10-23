@@ -44,6 +44,11 @@ class LinkCheckTests(SimpleTestCase):
             raise requests.ConnectionError('no route')
         self.assertEqual(check_url('https://example.com/careers', get)[0], DEAD)
 
+    def test_slow_site_is_blocked_not_dead(self):
+        def get(url, **kwargs):
+            raise requests.ReadTimeout('slow')
+        self.assertEqual(check_url('https://example.com/careers', get)[0], BLOCKED)
+
     def test_sends_browser_headers(self):
         get = mock.Mock(side_effect=fake_get())
         check_url('https://example.com/careers', get)
