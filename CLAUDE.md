@@ -58,6 +58,7 @@
 ## Videos (Banks, 2026-10-22)
 - Always make two cuts: horizontal (1920x1080) and vertical (1080x1920).
 - Style Banks approved: white background, kinetic text, real app screenshots in a browser frame, GSAP with spring easing and morphing transitions (one shape reshapes from scene to scene), click sounds plus a quiet pad, no voiceover. No figures, salaries or names beyond what she has cleared.
+- **Referrals framing (Banks, 2026-10-23):** in videos and posts, never suggest people can't get a job without a referral. Present referrals as one route among several (events, mentors, interview prep, resumes, the career app).
 - Finished approved videos (both cuts) are saved in `videos/` (README there). Save every new approved video there too, because session files are temporary.
 - Saved prompts for the approved videos (style, 3 features, Our story, BCN Tee lookbook), reusable prompts (infographic explainer, chart animation, whiteboard), upgrade techniques and reference toolkits (incl. video-short for talking-head shorts, BCN style in `marketing/video-short-style.json`): `marketing/video_prompts.md`.
 

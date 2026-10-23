@@ -8,7 +8,10 @@ Finished videos Banks approved, each in a horizontal (1920x1080) and a vertical 
 | Our story (2022 to today) | `BCN_Our_Story_*.mp4` | 48 s |
 | Resume template + Emerging careers | `BCN_Resume_and_Emerging_*.mp4` | 35 s |
 | What's new in the BCN Career App | `BCN_New_Features_*.mp4` | 44 s |
+| Who joins BCN (intake survey + sector group chats) | `BCN_Who_Joins_*.mp4` | 55 s |
 
 Left out on purpose: the BCN Tee lookbook (Banks, 2026-10-23: some shirts in the PDF are no longer in the line). Remake it from an updated lookbook.
+
+Who joins BCN: the survey percentages are from the confirmed 565-member export but are not yet cleared for public posting; the group-chat scene is a list of topics with no figures.
 
 To update a video, replace the file at the same name.
