@@ -130,42 +130,63 @@ Banks's framing rule: never suggest a referral is the only way to get a job. Sho
 
 ### Recurring characters (paste this at the top of every AI video prompt)
 
-```
-Character sheet, keep identical in every shot: "Tayo", a Black Nigerian-Canadian professional in his early 30s, warm brown skin, short black hair, big expressive eyes, wearing a BCN-green (#1f7b44) crew-neck t-shirt with a small white square logo, navy trousers, black shoes. Optional second character: "Uncle Femi", his skeptical uncle in his 60s, grey hair, glasses, patterned shirt. Setting: a clean, warm office hallway with cream walls, a framed picture and a potted plant.
-Style: Pixar-quality 3D animated short, soft cinematic lighting, shallow depth of field, exaggerated cartoon expressions and physical comedy, no dialogue, no on-screen text, no logos except the ones described.
-```
-
-### Episode 1: "The door" (AI video prompt, about 15-20 seconds)
+Keep "back home" generic (Banks, 2026-10-23): no country, city, flag or national passport colour, so the series speaks to every newcomer, not one nationality.
 
 ```
-[Character sheet above]
-Shot 1: Tayo stands hopefully in front of a closed wooden office door with a gold "HIRING" sign, holding a stack of resumes, smiling.
-Shot 2: He tosses one resume at the door. It hits the door and boomerangs straight back into his face with a comic thwack; little cartoon stars circle his head.
-Shot 3: Determined, he throws four more in quick succession. Every one bounces back and lands in a messy pile on his head. He slumps, deflated, a single sweat drop rolling down.
-Shot 4: His phone buzzes in his pocket. His eyes go wide. Close-up of the phone: a clean green-and-white career app scans his resume and shows a large circular match score filling up, with three green check marks appearing.
-Shot 5: The resume in his hand starts to glow with a soft gold outline and a green check badge. Big grin. He walks to the door; the sign flips from "HIRING" to "COME IN" and the door swings open, warm golden light pouring out. He does a small happy hop and steps into the light.
-Ending: the light fills the frame to white (leave 3 seconds of clean white for the logo and text, added in editing).
+CHARACTERS (keep identical in every clip):
+- THE NEWCOMER: a Black man in his early 30s, warm brown skin, short black hair, big expressive eyes, friendly face. Wears a plain BCN-green (#1f7b44) crew-neck t-shirt with a small white square on the chest, navy trousers, black shoes. In winter scenes he adds a red knitted scarf.
+- THE BCN MEMBER: a Black woman in her early 30s, deep brown skin, hair in a high bun, small gold earrings, the same BCN-green t-shirt, dark trousers. Calm, kind, confident.
+STYLE: Pixar-quality 3D animated short, soft cinematic lighting, shallow depth of field, exaggerated cartoon expressions and physical comedy. No dialogue, no spoken words, no subtitles, no on-screen text except the door signs described. No real company names or logos. Keep the characters' faces, clothes and proportions the same in every clip.
 ```
 
-Add the end card in CapCut afterwards: BCN logo, "BCN Career App", "See where your experience fits in Canada.", "Free. Candidates never pay.", careers.blackcatalystnetwork.ca.
+### Episode 1: "Every door" (Gemini / Veo script, five 8-second clips, about 40 seconds)
+
+Generate each clip separately, pasting the character block above first, then join them in CapCut.
+
+```
+CLIP 1 - "Leaving back home" (8 s)
+A sunny office somewhere warm, palm tree and blue sky through the window. The newcomer, beaming, places a signed resignation letter on his manager's desk with a little flourish, then pulls a passport and plane ticket from his pocket and does a joyful happy dance as confetti falls. Upbeat, bright, warm colours. Sound: cheerful plucked guitar, confetti pop.
+```
+
+```
+CLIP 2 - "The flight" (8 s)
+A clean animated travel map: a dotted line draws itself from a pin labelled "Home" across the ocean to a pin labelled "Canada" as a small cartoon plane flies along it. Then cut to a cold Canadian office hallway in winter: snow falling past the windows, the newcomer in his red scarf shivering, teeth chattering, then smiling hopefully at a row of three office doors with gold "HIRING" signs. Sound: plane whoosh, winter wind.
+```
+
+```
+CLIP 3 - "Winter and spring" (8 s)
+Winter: the newcomer knocks on the first door. A small hatch opens and a yellow sticky note slaps onto his forehead; he peels it off, deflated. The windows change to spring: rain on fresh green grass, scarf off. He slides his resume under the second door; it shoots straight back out and smacks him in the face, little cartoon stars circling his head. Sound: knock, slap, boing, light rain.
+```
+
+```
+CLIP 4 - "Summer and fall" (8 s)
+Summer: bright sun and birds outside the windows. Hopeful again, he reaches for the third door's handle; its sign flips from "HIRING" to "CLOSED" and a lock clicks. He slumps, a tiny grey rain cloud appearing over his head. The windows change to fall: orange leaves drifting down. The BCN member walks up, taps his shoulder and shows him a career app on her phone, smiling. His eyes go wide. Sound: birdsong, lock click, sad trombone, rustling leaves.
+```
+
+```
+CLIP 5 - "The door opens" (8 s)
+Close-up of the phone: a clean green-and-white career app scans his resume and a large circular match score fills up, then three green check marks appear. Back in the hallway his resume glows with a soft gold outline. The third door's sign flips to "COME IN" and the door swings open, warm golden light pouring out. He does a small happy hop with his arms up while the BCN member cheers. The light fills the frame to clean white (leave 2 seconds of white for the logo). Sound: rising chime, door creak, happy plucked guitar.
+```
+
+End card (add in CapCut over the white): BCN logo, "BCN Career App", "See where your experience fits in Canada.", "Free. Candidates never pay.", careers.blackcatalystnetwork.ca
 
 ### Episode 2: "The puzzle piece" (AI video prompt)
 
 ```
 [Character sheet above]
-Tayo holds a big jigsaw piece labelled with a job title from back home and tries to push it into slots on a giant job board on the wall. It won't fit any slot: he twists it, sits on it, tries a hammer; the board wobbles. He checks his phone; the career app glows and hands him a new piece in a different shape (the Canadian title for the same job). He slots it in with a satisfying click and the board lights up green. He dusts his hands off, proud. End on white for the logo.
+The newcomer holds a big jigsaw piece labelled with his job title from back home and tries to push it into slots on a giant job board on the wall. It won't fit any slot: he twists it, sits on it, tries a hammer; the board wobbles. He checks his phone; the career app glows and hands him a new piece in a different shape (the Canadian title for the same job). He slots it in with a satisfying click and the board lights up green. He dusts his hands off, proud. End on white for the logo.
 ```
 
-### Episode 3: "Uncle Femi tries it" (the "hairless cat" twist)
+### Episode 3: "The skeptical uncle tries it" (the "hairless cat" twist)
 
 ```
-[Character sheet above, with Uncle Femi]
-Uncle Femi laughs at Tayo for using a phone app to find work and waves it away. That night, alone in the dim living room, Femi looks left and right, then secretly opens the same app on his phone with reading glasses on his nose. The match score fills up and his face lights up in disbelief, then pure joy; he does a little victory dance in his slippers and freezes when Tayo switches on the light, catching him. Both burst out laughing. End on white for the logo.
+[Character sheet above, plus THE UNCLE: a Black man in his 60s, grey hair, glasses, patterned shirt]
+The uncle laughs at the newcomer for using a phone app to find work and waves it away. That night, alone in the dim living room, the uncle looks left and right, then secretly opens the same app on his phone with reading glasses on his nose. The match score fills up and his face lights up in disbelief, then pure joy; he does a little victory dance in his slippers and freezes when the newcomer switches on the light, catching him. Both burst out laughing. End on white for the logo.
 ```
 
 ### Making them in code instead (2D)
 
-Episode 1 also exists as a 2D cartoon built in code: flat vector characters in BCN colours, spring motion, cartoon sound effects (boing, thwack, phone buzz, door creak, footsteps) and a quiet plucked tune; both cuts, 23 seconds. Ask Claude to "make Episode 2 of the BCN cartoon series in the same 2D style as Episode 1" to continue the series.
+Episode 1 also exists as a 2D cartoon built in code (same story: back home, the flight, four seasons of closed doors, the BCN member, the app, the door opens): flat vector characters in BCN colours, spring motion, cartoon sound effects and a plucked tune that turns minor during the search; both cuts, 34 seconds. Ask Claude to "make Episode 2 of the BCN cartoon series in the same 2D style as Episode 1" to continue the series.
 
 ---
 
