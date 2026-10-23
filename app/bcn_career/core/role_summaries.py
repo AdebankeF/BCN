@@ -349,6 +349,11 @@ ROLE_INFO = {
     'program_officer': (
         'Runs a government or non-profit program day to day, from applications and funding to reporting on results.',
         ['Review applications and eligibility', 'Manage funding agreements', 'Track and report program results']),
+    'monitoring_and_evaluation_officer': (
+        'Checks whether a program is achieving what it set out to do, by collecting evidence on results and '
+        'helping teams learn from it, sometimes called a monitoring, evaluation and learning role.',
+        ['Set indicators and collect program data', 'Analyse results and write evaluation reports',
+         'Share lessons with program teams and funders']),
 
     # Health, care & community (Banks, 2026-10-22)
     'registered_nurse': (
