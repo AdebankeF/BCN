@@ -58,7 +58,7 @@
 ## Videos (Banks, 2026-10-22)
 - Always make two cuts: horizontal (1920x1080) and vertical (1080x1920).
 - Style Banks approved: white background, kinetic text, real app screenshots in a browser frame, GSAP with spring easing and morphing transitions (one shape reshapes from scene to scene), click sounds plus a quiet pad, no voiceover. No figures, salaries or names beyond what she has cleared.
-- Saved prompts for the approved videos (style, 3 features, Our story): `marketing/video_prompts.md`.
+- Saved prompts for the approved videos (style, 3 features, Our story, BCN Tee lookbook) plus upgrade techniques from the Opus 5.5 video collection: `marketing/video_prompts.md`.
 
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
