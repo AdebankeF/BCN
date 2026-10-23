@@ -170,3 +170,7 @@ Tip from the creator: name the whiteboard/storyboard style outright, or the mode
   claude plugin marketplace add lemomo-ai/lemo-opuscar
   claude plugin install lemo-opuscar@lemolab
   ```
+- **github.com/petergyang/video-short** (MIT): a skill that turns a raw talking-head recording into a vertical short. It transcribes the recording on your computer, cuts retakes and dead air, and adds word-for-word captions, motion-graphic cards, B-roll and optional music. It gives you a review page where you pause on any frame and leave notes for the next version. Good for Banks speaking to camera: community updates, webinar highlights, career tips.
+  - Install: paste `Install the /video-short skill globally from https://github.com/petergyang/video-short` into Claude Code, then run `/video-short edit my video at [path/to/video.mp4]`. It needs about 1 GB of disk (ffmpeg, Python, Node and a local speech model).
+  - BCN look: copy `marketing/video-short-style.json` to `~/.config/video-short/style.json`. It has a white background, navy caption boxes, green emphasis and light-green cards, and keeps the bundled Inter font. For Outfit, add `"font"`, `"title_font"` and `"body_font"` paths to an Outfit .woff2 file.
+  - BCN rules: use our own footage, app screens and photos for B-roll. Only pull clips from the web when we have the rights, and never show member messages or employer names from the groups. The AI video and music step needs a paid Gemini key and is optional.

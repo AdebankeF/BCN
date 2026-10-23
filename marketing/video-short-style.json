@@ -1,0 +1,28 @@
+{
+  "background": "#FFFFFF",
+  "punch_zoom": 1.1,
+  "caption": {
+    "weight": 600,
+    "size": 56,
+    "color": "#FFFFFF",
+    "box": "#032742D9",
+    "border": "#00000000",
+    "radius": 12,
+    "pad": [22, 12],
+    "uppercase": false,
+    "max_words": 4,
+    "max_chars": 26,
+    "emphasis": "#1F7B44"
+  },
+  "card": {
+    "background": "#FFFFFF",
+    "panel": "#EEF6F0",
+    "border": "#03274224",
+    "text": "#032742",
+    "accent": "#1F7B44",
+    "title_weight": 800,
+    "body_weight": 600,
+    "number_weight": 800
+  },
+  "sound_effects": "subtle"
+}
