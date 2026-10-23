@@ -127,3 +127,46 @@ These tools garble on-screen text, so generate the visuals with this prompt and 
 ```
 Minimalist product launch film, pure white background, Apple-style motion graphics, soft shadows, spring physics with slight overshoot, morphing transitions where one rounded shape reshapes into the next element (dot to ring to logo, card to browser window). Green and blue accents (#1f7b44, #0579ac, #65bc46). Clean browser windows showing a career app with match scores and skill tags. No people, no faces, no stock footage, no dark theme, no clutter, no watermark.
 ```
+
+---
+
+## 6. Infographic to animated explainer
+
+Attach the infographic (for example a "How to use the BCN Career App" step-by-step), then add:
+
+```
+Turn this infographic into a polished motion-graphics video. Animate each section one at a time in a clear, logical order: headings, icons, numbers, pictures and descriptions arrive with smooth movement and clean transitions. Use subtle zooms and carefully timed reveals to guide the eye. Keep the original design, colours and information exactly as they are, and make the whole thing feel lively and professional. Make a horizontal and a vertical cut.
+```
+
+---
+
+## 7. Chart to animated data visualisation
+
+Attach the chart, then add:
+
+```
+Bring this chart to life with clean, professional data animation. Bars rise smoothly, lines draw themselves, data points appear in order, and numbers count up to their final values. Highlight the key insight with subtle emphasis, gentle camera moves and smooth transitions. Keep every value, label and source exactly as in the original. It should feel like a premium business presentation or a documentary data graphic. Make a horizontal and a vertical cut.
+```
+
+BCN rule: only use figures Banks has confirmed (for example "3,000+"), always show the source, and never invent or round up numbers.
+
+---
+
+## 8. Whiteboard explainer
+
+```
+Make a storyboard-style whiteboard animation that explains [topic]. Handwritten text and simple line drawings appear as a drawn hand writes them, one idea at a time, on a clean white board. Use BCN green (#1f7b44) for highlights. Make a horizontal and a vertical cut.
+```
+
+Tip from the creator: name the whiteboard/storyboard style outright, or the model guesses and you end up re-prompting. The Lemo-Opuscar toolkit below also has a ready-made `whiteboard` style.
+
+---
+
+## Reference toolkits
+
+- **github.com/yihui-dev/awesome-opus5-5-videos** (MIT): 703 prompts for videos made with Claude Opus 5.5. The techniques worth borrowing are summarised in "Upgrades" above.
+- **github.com/lemomo-ai/lemo-opuscar** (code MIT, demo films CC BY 4.0): a Claude Code toolkit with 59 film styles, original music scoring and optional narration. It can also save a custom style ("make a style your own"). The best fits for BCN are Living Screencast (app walkthroughs), Swiss Motion Graphics (closest to our approved look), Whiteboard, Data Storytelling, Silkscreen Poster (merch) and Constructivist Montage (history). To install it on a Mac:
+  ```
+  claude plugin marketplace add lemomo-ai/lemo-opuscar
+  claude plugin install lemo-opuscar@lemolab
+  ```
