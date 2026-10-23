@@ -462,9 +462,9 @@ AUDIT_2026_10 = {
                 'clearance is required.'},
     'monitoring_and_evaluation_officer': {
         'core': ['Monitoring and evaluation', 'Program evaluation', 'Indicator design',
-                 'Data collection', 'Data analysis'],
+                 'Data collection', 'Data analysis', 'Report writing'],
         'supporting': ['Results-based management', 'Logic models', 'Survey design',
-                       'Report writing', 'Microsoft Excel', 'Power BI'],
+                       'Microsoft Excel', 'Power BI'],
         'note': 'Funders usually require monitoring and evaluation on grant-funded programs, so '
                 'nonprofits, agencies and all levels of government post this role; the titles vary '
                 'more than the work.'},
