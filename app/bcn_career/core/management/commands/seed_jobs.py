@@ -577,11 +577,35 @@ class Command(BaseCommand):
                              'Stakeholder communication', 'Documentation'],
              'supporting_skills': ['Budget tracking', 'Report writing', 'Microsoft Office'],
              'missing_certifications': [],
-             'terminology_gap': 'NGO "Programme Officer" or "M&E Officer" work maps to "Program Officer" (federal PM '
-                                'group), "Program Coordinator" (provinces and cities) or "Grants Officer".',
+             'terminology_gap': 'NGO "Programme Officer" or "Grants Officer" work maps to "Program Officer" (federal PM '
+                                'group) or "Program Coordinator" (provinces and cities). Dedicated monitoring and '
+                                'evaluation work maps to Monitoring and Evaluation Officer.',
              'recommended_actions': ['Describe past programs with numbers (budget, people served, results)',
                                      'Learn results-based management and logic models',
                                      'Watch federal, provincial and city job sites weekly'],
+             'special_warning': PUBLIC_SECTOR_NOTE,
+             'max_score_without_cert': 100},
+
+            # No certification gate: M&E has no licence in Canada and the CES Credentialed
+            # Evaluator designation is voluntary (Banks, 2026-10-23).
+            {'id': 'monitoring_and_evaluation_officer', 'sector': 'public_sector',
+             'title': 'Monitoring and Evaluation Officer / MEL Officer',
+             'tier': 3,
+             'core_skills': ['Monitoring and evaluation', 'Program evaluation', 'Indicator design',
+                             'Data collection', 'Data analysis', 'Report writing'],
+             'supporting_skills': ['Results-based management', 'Logic models', 'Survey design',
+                                   'Microsoft Excel', 'Power BI', 'Funder reporting'],
+             'missing_certifications': [],
+             'terminology_gap': 'NGO titles "M&E Officer", "MEL Officer" and "Monitoring, Evaluation and '
+                                'Learning Advisor" map to this role in Canada; government postings also use '
+                                '"Evaluation Officer" and "Performance Measurement Analyst".',
+             'recommended_actions': ['Describe past programs with numbers (people reached, outcomes measured, '
+                                     'reports delivered)',
+                                     'Learn results-based management, logic models and theory of change',
+                                     'Get comfortable with data collection tools such as Kobo Toolbox and '
+                                     'dashboards in Excel or Power BI',
+                                     'The Canadian Evaluation Society Credentialed Evaluator designation is an '
+                                     'asset, not a requirement'],
              'special_warning': PUBLIC_SECTOR_NOTE,
              'max_score_without_cert': 100},
 
