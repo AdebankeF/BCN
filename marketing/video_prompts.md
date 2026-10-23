@@ -118,6 +118,57 @@ Banks's framing rule: never suggest a referral is the only way to get a job. Sho
 
 ---
 
+## 10. Cartoon ad series ("product benefit as physical comedy")
+
+**The formula** (from the viral Hillary Cosmetics hairless-cat ad, 9.7M views):
+1. Turn one product benefit into a short animated scene.
+2. Tell it with exaggerated expressions and physical comedy, with no dialogue.
+3. Finish with the product reveal.
+4. Keep the same characters, and give them a new situation each episode.
+
+**BCN rules for the series:** never suggest a referral is the only way in; never promise a job (the door opening means "come in and talk", not a hire); no real employer names or logos; any score shown in the app is a demo.
+
+### Recurring characters (paste this at the top of every AI video prompt)
+
+```
+Character sheet, keep identical in every shot: "Tayo", a Black Nigerian-Canadian professional in his early 30s, warm brown skin, short black hair, big expressive eyes, wearing a BCN-green (#1f7b44) crew-neck t-shirt with a small white square logo, navy trousers, black shoes. Optional second character: "Uncle Femi", his skeptical uncle in his 60s, grey hair, glasses, patterned shirt. Setting: a clean, warm office hallway with cream walls, a framed picture and a potted plant.
+Style: Pixar-quality 3D animated short, soft cinematic lighting, shallow depth of field, exaggerated cartoon expressions and physical comedy, no dialogue, no on-screen text, no logos except the ones described.
+```
+
+### Episode 1: "The door" (AI video prompt, about 15-20 seconds)
+
+```
+[Character sheet above]
+Shot 1: Tayo stands hopefully in front of a closed wooden office door with a gold "HIRING" sign, holding a stack of resumes, smiling.
+Shot 2: He tosses one resume at the door. It hits the door and boomerangs straight back into his face with a comic thwack; little cartoon stars circle his head.
+Shot 3: Determined, he throws four more in quick succession. Every one bounces back and lands in a messy pile on his head. He slumps, deflated, a single sweat drop rolling down.
+Shot 4: His phone buzzes in his pocket. His eyes go wide. Close-up of the phone: a clean green-and-white career app scans his resume and shows a large circular match score filling up, with three green check marks appearing.
+Shot 5: The resume in his hand starts to glow with a soft gold outline and a green check badge. Big grin. He walks to the door; the sign flips from "HIRING" to "COME IN" and the door swings open, warm golden light pouring out. He does a small happy hop and steps into the light.
+Ending: the light fills the frame to white (leave 3 seconds of clean white for the logo and text, added in editing).
+```
+
+Add the end card in CapCut afterwards: BCN logo, "BCN Career App", "See where your experience fits in Canada.", "Free. Candidates never pay.", careers.blackcatalystnetwork.ca.
+
+### Episode 2: "The puzzle piece" (AI video prompt)
+
+```
+[Character sheet above]
+Tayo holds a big jigsaw piece labelled with a job title from back home and tries to push it into slots on a giant job board on the wall. It won't fit any slot: he twists it, sits on it, tries a hammer; the board wobbles. He checks his phone; the career app glows and hands him a new piece in a different shape (the Canadian title for the same job). He slots it in with a satisfying click and the board lights up green. He dusts his hands off, proud. End on white for the logo.
+```
+
+### Episode 3: "Uncle Femi tries it" (the "hairless cat" twist)
+
+```
+[Character sheet above, with Uncle Femi]
+Uncle Femi laughs at Tayo for using a phone app to find work and waves it away. That night, alone in the dim living room, Femi looks left and right, then secretly opens the same app on his phone with reading glasses on his nose. The match score fills up and his face lights up in disbelief, then pure joy; he does a little victory dance in his slippers and freezes when Tayo switches on the light, catching him. Both burst out laughing. End on white for the logo.
+```
+
+### Making them in code instead (2D)
+
+Episode 1 also exists as a 2D cartoon built in code: flat vector characters in BCN colours, spring motion, cartoon sound effects (boing, thwack, phone buzz, door creak, footsteps) and a quiet plucked tune; both cuts, 23 seconds. Ask Claude to "make Episode 2 of the BCN cartoon series in the same 2D style as Episode 1" to continue the series.
+
+---
+
 ## Upgrades from the Opus 5.5 video collection
 
 Techniques from the strongest motion prompts in github.com/yihui-dev/awesome-opus5-5-videos (MIT licence), reworded for BCN. Add any of these lines to the style prompt for a more polished cut.
