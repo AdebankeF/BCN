@@ -147,6 +147,7 @@ class SharedFooterTests(TestCase):
         self.assertIn('images/bebc-emblem.png', html)
         self.assertIn('#B8001', html)
         self.assertIn('BCN will never charge you for a job', html)
+        self.assertIn('Siksika, Piikani, and Kainai First Nations', html)  # land acknowledgement (Banks, 2026-10-24)
         self.assertNotIn('Accelerator', html)
 
     def test_website_pages_only_once_new_site_is_live(self):
