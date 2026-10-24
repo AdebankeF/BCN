@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, mailto } from '../site.config';
+// BCN Talent and community referrals are two different promises. Keep them in
+// separate sections and never mix the guarantee wording (CLAUDE.md, locked 2026-10-07).
+---
+<Base title="For Employers" description="BCN Talent places pre-screened Black professionals into hard-to-fill roles, with a 90-day replacement guarantee.">
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>For Employers</h1>
+      <p class="lead">Hire from a community of 3,000+ Black professionals across Canada.</p>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>BCN Talent</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="bar"></div>
+          <h3>Pre-screened candidates</h3>
+          <p>An in-house HR professional screens every candidate before you see them.</p>
+        </div>
+        <div class="card">
+          <div class="bar"></div>
+          <h3>Flat fee on hire</h3>
+          <p>You pay one flat fee when you hire. Candidates never pay.</p>
+        </div>
+        <div class="card">
+          <div class="bar"></div>
+          <h3>90-day guarantee</h3>
+          <p>Placed candidates come with a 90-day replacement guarantee.</p>
+        </div>
+      </div>
+      <h3 class="roles-title">Roles we fill</h3>
+      <ul class="roles">
+        <li>Bookkeepers and accounting technicians</li>
+        <li>Office administrators and office managers</li>
+        <li>Architecture and engineering project managers and coordinators</li>
+        <li>Architectural designers and technologists</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href={mailto('BCN Talent: hiring')}>Contact us for pricing</a>
+        {site.bookingUrl && <a class="btn ghost" href={site.bookingUrl}>Book a call</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Community referrals</h2>
+      <p>Share an open role with the BCN community and members can refer people they know. Community referrals, no vouching, no guarantees.</p>
+      <div class="actions"><a class="btn ghost" href={mailto('Share a role with the BCN community')}>Share a role</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .roles-title { margin-top: 40px; }
+  .roles { columns: 2 280px; padding-left: 1.2em; margin: 0; }
+  .roles li { margin-bottom: 6px; break-inside: avoid; }
+</style>
