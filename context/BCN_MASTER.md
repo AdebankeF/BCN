@@ -5,7 +5,7 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 - Black Catalyst Network Inc. (BCN): for-profit employment accelerator (NOT non-profit). Incorporated Nov 23 2025, Calgary, AB. Sole founder/incorporator: Banks (Adebanke Falade).
 - Scope: national (all of Canada). Calgary = incorporation only, not the market.
 - Origin: Nigerian Canadian Life (NCL), X/Twitter Spaces community.
-- Timeline: X Spaces May 2022 → 8 WhatsApp groups Mar 10 2024 → Zoom sessions Mar 2025 → BCN Inc. Nov 23 2025.
+- Timeline: X Spaces May 2022 → 8 WhatsApp groups Mar 10 2024 → live webinars on career, corporate and sector topics Mar 2025 (on Zoom; public wording, Banks 2026-10-24) → BCN Inc. Nov 23 2025.
 - Launch quote (Joel, Tech Careers WhatsApp, Mar 10 2024): group set up from the NCL Twitter Space to build a strong community and do better.
 - Two-person operation. WhatsApp-first architecture (engineered around, not migrated away from). Trust infrastructure before tooling.
 - Work: community building, AI literacy programming, career support (resume coaching, bootcamps, ApplyFlow), AI-adoption comms/change management.
