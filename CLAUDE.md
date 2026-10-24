@@ -47,6 +47,8 @@
 
 ## Decisions so far
 - **How to choose (Banks, 2026-10-22):** always pick the option that improves all three: the member's experience (UX), the developer's (DX) and the next agent's (AX). Never break anything: run the full test suite before every merge. In practice: clear screens with no taglines, helper text or secondary labels (fix the layout instead); small, well-named code with tests; decisions written down here or in project memory.
+- **Employment Accelerator is off (Banks, 2026-10-24):** removed from the website and the career app because most newcomers can't put money down yet or don't see the value in paying. `/cta/` now redirects to results, and `npm test` fails if "Accelerator" appears on the website. Don't promote it until Banks brings it back.
+- **One look across the website and the app (Banks, 2026-10-24):** same header, fonts (Outfit/Archivo) and navy footer. Every footer shows the BEBC emblem with #B8001. The app footer links to the website's pages only when `NEW_WEBSITE_LIVE=True` in the app's `.env`; set it once the new site replaces WordPress. Until then it links to the homepage only.
 - **Model:** Option A, direct placement. Employers pay a **flat fee** on hire, **candidates never pay**, with a **90-day replacement guarantee**.
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.

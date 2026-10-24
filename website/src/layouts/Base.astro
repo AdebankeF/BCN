@@ -22,6 +22,10 @@ const canonical = new URL(Astro.url.pathname, site.url);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Same free stand-ins for the brand fonts as the career app (Outfit headings, Archivo body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet" />
     <link rel="alternate" type="application/rss+xml" title="BCN Resources" href="/resources/rss.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

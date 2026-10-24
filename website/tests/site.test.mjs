@@ -46,6 +46,7 @@ const banned = [
   [/licen[cs]e (no|number|#)/i, 'no licence number is held yet'],
   [/sponsorship|immigration help/i, 'never claim immigration or sponsorship help'],
   [/\$\s?\d[\d,]*\s*(CAD|fee)/i, 'BCN Talent fee amount is not set'],
+  [/accelerator/i, 'the Employment Accelerator is off the site (Banks, 2026-10-24)'],
 ];
 
 test('no page breaks a locked rule', () => {
@@ -83,4 +84,12 @@ test('internal links point at pages that exist', () => {
 test('the blog editor is published', () => {
   assert.ok(existsSync(join(dist, 'admin/index.html')));
   assert.match(readFileSync(join(dist, 'admin/config.yml'), 'utf8'), /folder: website\/src\/content\/posts/);
+});
+
+test('every footer shows the BEBC emblem and #B8001 (Banks, 2026-10-24)', () => {
+  for (const { path, html } of pages) {
+    const footer = html.slice(html.indexOf('<footer'));
+    assert.match(footer, /images\/bebc-emblem\.png/, `${path}: no BEBC emblem in the footer`);
+    assert.match(footer, /#B8001/, `${path}: no #B8001 in the footer`);
+  }
 });
