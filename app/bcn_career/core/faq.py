@@ -69,8 +69,9 @@ def organization_schema(site_url):
                             'to see the Canadian roles you fit, your skill gaps and next steps. Built for Black '
                             'professionals and skilled newcomers in Canada.',
              'email': 'info@blackcatalystnetwork.ca',
-             # Add BCN's social profiles here once Banks confirms them; never guess
-             'sameAs': ['https://blackcatalystnetwork.ca']},
+             # BCN's profiles as Banks confirms them; never guess (Banks, 2026-10-24)
+             'sameAs': ['https://blackcatalystnetwork.ca', 'https://www.linkedin.com/company/black-catalyst-network/', 'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
+                        'https://www.instagram.com/blackcatalystnetwork']},
             {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'BCN Career App',
              'publisher': {'@id': base + '#organization'}},
         ],

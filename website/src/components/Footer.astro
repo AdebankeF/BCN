@@ -2,7 +2,7 @@
 // Same footer as the career app (app/bcn_career/templates/base.html), minus the app's legal links.
 import { nav, site } from '../site.config';
 const socials = Object.entries(site.social).filter(([, url]) => url);
-const names: Record<string, string> = { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
+const names: Record<string, string> = { linkedin: 'LinkedIn', facebook: 'Facebook', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
 ---
 <footer class="footer">
   <div class="wrap cols">
