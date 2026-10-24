@@ -44,3 +44,9 @@ class FaqAndSchemaTests(TestCase):
 
     def test_homepage_has_its_own_description(self):
         self.assertIn('<meta name="description" content="See where your skills stand in Canada.', self.page)
+
+    def test_organization_lists_confirmed_profiles_only(self):
+        org = ld_blocks(self.page)[0]['@graph'][0]
+        self.assertEqual(org['sameAs'], ['https://blackcatalystnetwork.ca', 'https://www.linkedin.com/company/black-catalyst-network/',
+                                         'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
+                                         'https://www.instagram.com/blackcatalystnetwork'])
