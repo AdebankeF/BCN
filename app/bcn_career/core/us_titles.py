@@ -13,6 +13,8 @@ US_TITLES = {
     'data_scientist': ['Machine Learning Engineer', 'Data Scientist'],
     'data_analyst': ['Data Analyst', 'Business Intelligence (BI) Analyst'],
     'cybersecurity_analyst': ['Information Security Analyst', 'SOC Analyst'],
+    'security_engineer': ['Security Engineer', 'Cloud Security Engineer', 'Security Architect'],
+    'network_infrastructure': ['Network Engineer', 'Systems Administrator', 'Infrastructure Engineer'],
     'quality_analyst': ['QA Engineer', 'Software Development Engineer in Test (SDET)'],
     'it_support': ['IT Support Specialist', 'Help Desk Technician'],
     'ux_designer': ['Product Designer', 'UX Designer'],
