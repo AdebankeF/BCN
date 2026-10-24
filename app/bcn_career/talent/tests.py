@@ -58,12 +58,12 @@ class OptInFlowTests(TestCase):
     def test_submit_without_join_saves_nothing(self):
         data = dict(JOIN); data.pop('join')
         r = self.client.post(self.url, data)
-        self.assertRedirects(r, reverse('cta'))
+        self.assertRedirects(r, reverse('results'), fetch_redirect_response=False)
         self.assertFalse(TalentProfile.objects.filter(user=self.user).exists())
 
     def test_skip_redirects_and_creates_no_consent(self):
         r = self.client.post(self.url, {'skip': '1'})
-        self.assertRedirects(r, reverse('cta'))
+        self.assertRedirects(r, reverse('results'), fetch_redirect_response=False)
         self.assertFalse(TalentProfile.objects.filter(user=self.user).exists())
 
     def test_join_requires_follow_up_answers(self):
@@ -75,7 +75,7 @@ class OptInFlowTests(TestCase):
 
     def test_join_opts_in_with_consent_record(self):
         r = self.client.post(self.url, JOIN)
-        self.assertRedirects(r, reverse('cta'), fetch_redirect_response=False)
+        self.assertRedirects(r, reverse('results'), fetch_redirect_response=False)
         p = TalentProfile.objects.get(user=self.user)
         self.assertTrue(p.opted_in)
         self.assertEqual(p.consent_version, CONSENT_VERSION)

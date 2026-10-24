@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+// Wording locked by Banks (context/BCN_MASTER.md §1, §1A, §2). Change only with her say-so.
+const timeline = [
+  { when: 'May 2022', what: 'Nigerian Canadian Life (NCL) starts on X Spaces, co-hosted by Banks, Tunde, and Lami, later joined by Joel in July 2022.' },
+  { when: 'March 2024', what: 'Sector community groups launch, so members can support each other by field.' },
+  { when: 'March 2025', what: 'Live Zoom sessions begin.' },
+  { when: 'November 2025', what: 'Banks formally incorporated BCN in Calgary.' },
+];
+---
+<Base title="Our Story" description="How Black Catalyst Network grew from Nigerian Canadian Life on X Spaces into a community of 3,000+ Black professionals across Canada.">
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>Our Story</h1>
+      <p class="lead">Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada faster. The job market wasn't built for newcomers, and referrals only work when candidates are ready. We close that gap — through pre-arrival preparation, post-arrival training, and a community of insiders willing to refer.</p>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap narrow">
+      <h2>The Readiness Gap</h2>
+      <p>Talented people arrive with years of experience, then struggle to get interviews. 61% of the newer members we surveyed in 2026 are underemployed. BCN works on both sides of that gap: getting candidates ready, and connecting them with people and employers who can open doors.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>How we got here</h2>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li><span class="when">{t.when}</span><p>{t.what}</p></li>
+        ))}
+      </ol>
+      <p>Today BCN is a community of 3,000+ Black professionals across Canada, founded and led by Adebanke “Banks” Falade.</p>
+      <p>BCN is a certified Black business (Black Entrepreneurs and Businesses of Canada Society, certificate #{site.bebc}).</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0 0 32px; border-left: 3px solid var(--green); }
+  .timeline li { padding: 0 0 24px 24px; position: relative; }
+  .timeline li::before {
+    content: ''; position: absolute; left: -9px; top: 4px; width: 15px; height: 15px;
+    border-radius: 50%; background: var(--gold); border: 3px solid #fff;
+  }
+  .when { font-weight: 700; color: var(--green-dark); }
+  .timeline p { margin: 4px 0 0; }
+</style>
