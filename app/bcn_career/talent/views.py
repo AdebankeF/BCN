@@ -12,7 +12,7 @@ from .emails import RECONFIRM_SALT
 from .forms import TalentOptInForm
 from .models import Introduction, TalentProfile
 
-NEXT_STEP_URL = 'cta'  # Screen 7: Employment Accelerator
+NEXT_STEP_URL = 'results'
 RECONFIRM_MAX_AGE = 60 * 60 * 24 * 30  # reconfirm links work for 30 days
 
 ALBERTA_CITIES = {

@@ -74,29 +74,52 @@
 </head>
 <body class="min-h-full antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-bcn-navy focus:font-semibold focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-bcn-green">Skip to main content</a>
-  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-bcn-line">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <a href="{% if user.is_authenticated %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="flex items-center gap-2.5 shrink-0" aria-label="BCN careers home">
-        <img src="{% static 'images/bcn-logo.png' %}" alt="" class="h-8 w-auto">
-        {# Signed in, the menu has four links, so the name only fits from tablet width up #}
-        {% if user.is_authenticated %}<span class="hidden md:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>
-        {% else %}<span class="hidden min-[420px]:inline font-heading text-bcn-navy font-medium text-[15px] leading-none whitespace-nowrap">Black Catalyst Network</span>{% endif %}
+  {# Matches the main website's header (website/src/components/Header.astro): same logo, height and green pill #}
+  {% with here=request.resolver_match.url_name %}
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-bcn-line">
+    <div class="max-w-[1120px] mx-auto px-4 sm:px-5 h-[72px] flex items-center justify-between gap-3">
+      <a href="{% if user.is_authenticated %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="shrink-0" aria-label="BCN careers home">
+        <img src="{% static 'images/bcn-logo-full.png' %}" alt="Black Catalyst Network" class="h-10 sm:h-11 w-auto">
       </a>
-      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-        {# One link; Emerging careers, Who's hiring and the resume template are tabs on that page #}
-        <a href="{% url 'emerging' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Explore<span class="hidden min-[400px]:inline"> careers</span></a>
-        {% if user.is_authenticated %}
-          <a href="{% url 'network' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Community</a>
-          <a href="{% url 'profile' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap truncate max-w-[7rem]" title="My profile">{{ user.first_name|default:"My profile" }}</a>
-          <a href="{% url 'logout' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Sign out</a>
-        {% else %}
-          <a href="{% url 'login' %}" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap">Sign in</a>
-        {% endif %}
-      </div>
+      {% if user.is_authenticated %}
+      <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
+        <a href="{% url 'results' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'results' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'results' %} aria-current="page"{% endif %}>My results</a>
+        <a href="{% url 'emerging' %}" class="text-bcn-navy hover:text-bcn-green {% if here in explore_pages %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
+        <a href="{% url 'network' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'network' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'network' %} aria-current="page"{% endif %}>Community</a>
+        <details class="relative">
+          <summary class="list-none cursor-pointer flex items-center gap-2 text-bcn-navy hover:text-bcn-green [&::-webkit-details-marker]:hidden">
+            <span class="w-8 h-8 rounded-full bg-bcn-leaf text-white font-bold text-sm flex items-center justify-center" aria-hidden="true">{{ user.first_name|default:"M"|first|upper }}</span>
+            <span class="max-w-[8rem] truncate">{{ user.first_name|default:"My profile" }}</span><span aria-hidden="true">▾</span>
+          </summary>
+          <div class="absolute right-0 mt-3 w-44 bg-white border border-bcn-line rounded-xl shadow-lg py-2">
+            <a href="{% url 'profile' %}" class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">My profile</a>
+            <a href="{% url 'logout' %}" class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">Sign out</a>
+          </div>
+        </details>
+      </nav>
+      <details class="md:hidden">
+        <summary class="list-none cursor-pointer p-2.5 grid gap-[5px] [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span>
+        </summary>
+        <nav class="absolute left-0 right-0 top-[72px] bg-white border-b border-bcn-line px-5 pt-2 pb-5 flex flex-col text-[16px] font-medium" aria-label="Mobile">
+          <a href="{% url 'results' %}" class="py-2.5 {% if here == 'results' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My results</a>
+          <a href="{% url 'emerging' %}" class="py-2.5 {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Explore careers</a>
+          <a href="{% url 'network' %}" class="py-2.5 {% if here == 'network' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Community</a>
+          <a href="{% url 'profile' %}" class="py-2.5 {% if here == 'profile' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My profile</a>
+          <a href="{% url 'logout' %}" class="py-2.5 text-bcn-navy">Sign out</a>
+        </nav>
+      </details>
+      {% else %}
+      <nav class="flex items-center gap-4 sm:gap-6 text-[15px] font-medium" aria-label="Main">
+        <a href="{% url 'emerging' %}" class="whitespace-nowrap hover:text-bcn-green {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
+        <a href="{% url 'login' %}" class="whitespace-nowrap bg-bcn-green hover:bg-bcn-navy text-white font-semibold rounded-full px-4 sm:px-5 py-2 transition-colors">Sign in</a>
+      </nav>
+      {% endif %}
     </div>
   </header>
+  {% endwith %}
 
-  <main id="main" tabindex="-1" class="pt-14 focus:outline-none">
+  <main id="main" tabindex="-1" class="pt-[72px] focus:outline-none">
     {% if messages %}
     <div class="max-w-lg mx-auto px-6 pt-6">
       {% for message in messages %}
@@ -107,14 +130,39 @@
     {% block progress %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="px-6 py-6 text-center text-[11px] text-slate-600 bg-white border-t border-bcn-line">
-    BCN will never charge you for a job. If anyone asks you for money using BCN's name, it's a scam. Report it to
-    <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green underline">info@blackcatalystnetwork.ca</a>.
-    <div class="mt-2">
-      <a href="{% url 'privacy' %}" class="hover:underline">Privacy Policy</a> ·
-      <a href="{% url 'terms' %}" class="hover:underline">Terms of Use</a> ·
-      <a href="{% url 'resume_template' %}" class="hover:underline">Free Resume Template</a> ·
-      <a href="https://blackcatalystnetwork.ca" class="hover:underline">blackcatalystnetwork.ca</a>
+  {# One footer with the main website (website/src/components/Footer.astro), plus the app's legal links and scam warning #}
+  <footer class="bg-bcn-navy text-[#d4e2ec] text-[15px]">
+    <div class="max-w-[1120px] mx-auto px-5 pt-12 pb-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex flex-col gap-4">
+          <img src="{% static 'images/bcn-logo-white.png' %}" alt="Black Catalyst Network" class="h-12 w-auto self-start">
+          <div class="flex items-center gap-3 text-[13px] leading-snug">
+            <img src="{% static 'images/bebc-emblem.png' %}" alt="BEBC certified Black-owned business emblem" class="w-[76px] h-[76px] rounded-full bg-white p-[3px]">
+            <span>Certified Black Business<br><b class="text-bcn-gold">#B8001</b></span>
+          </div>
+        </div>
+        <nav class="flex flex-col gap-2" aria-label="BCN">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">BCN</span>
+          {% for href, label in website_links %}<a href="{{ href }}" class="text-white hover:underline">{{ label }}</a>{% endfor %}
+        </nav>
+        <nav class="flex flex-col gap-2" aria-label="Career app">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Career app</span>
+          <a href="{% url 'emerging' %}" class="text-white hover:underline">Explore careers</a>
+          <a href="{% url 'resume_template' %}" class="text-white hover:underline">Free resume template</a>
+          <a href="{% url 'privacy' %}" class="text-white hover:underline">Privacy Policy</a>
+          <a href="{% url 'terms' %}" class="text-white hover:underline">Terms of Use</a>
+        </nav>
+        <div class="flex flex-col gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Contact</span>
+          <a href="mailto:info@blackcatalystnetwork.ca" class="text-white hover:underline">info@blackcatalystnetwork.ca</a>
+          <span>Calgary, Alberta</span>
+        </div>
+      </div>
+      <div class="border-t border-white/15 mt-10 pt-5 text-[13px]">
+        BCN will never charge you for a job. If anyone asks you for money using BCN's name, it's a scam. Report it to
+        <a href="mailto:info@blackcatalystnetwork.ca" class="text-white underline">info@blackcatalystnetwork.ca</a>.
+        <p class="mt-2 text-[#8fb0c4]">© {% now "Y" %} Black Catalyst Network Inc.</p>
+      </div>
     </div>
   </footer>
 

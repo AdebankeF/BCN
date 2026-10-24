@@ -15,7 +15,10 @@ class MyProfileTests(TestCase):
         self.client.force_login(self.u)
 
     def test_name_in_header_links_to_profile(self):
-        self.assertContains(self.client.get('/profile/'), 'href="/profile/" class="text-xs font-medium text-bcn-muted hover:text-bcn-green transition-colors whitespace-nowrap truncate max-w-[7rem]" title="My profile">Ada</a>', html=False)
+        html = self.client.get('/profile/').content.decode()
+        header = html[html.index('<header'):html.index('</header>')]
+        self.assertIn('<span class="max-w-[8rem] truncate">Ada</span>', header)
+        self.assertIn('href="/profile/"', header)
 
     def test_edit_account_details_keeps_directory_settings(self):
         r = self.client.post('/profile/', {'section': 'account', 'first_name': 'Adebanke',

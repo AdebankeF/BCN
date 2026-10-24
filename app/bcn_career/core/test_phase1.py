@@ -128,23 +128,35 @@ class UploadAsksForTitlesTests(TestCase):
                          ('CAMS', 'Relationship Officer', 'AML Analyst'))
 
 
-class BookingLinkTests(TestCase):
+class AcceleratorRemovedTests(TestCase):
+    """The Employment Accelerator is off the app (Banks, 2026-10-24)."""
     def setUp(self):
         from django.contrib.auth.models import User
         self.user = User.objects.create_user('b@example.com', 'b@example.com', 'a-long-pass-123')
         self.client.force_login(self.user)
 
-    def test_placeholder_shows_coming_soon(self):
-        from django.test import override_settings
-        for url in ['#', '', 'https://calendar.app.google/your-link-here']:
-            with override_settings(BOOKING_URL=url):
-                html = self.client.get(reverse('cta')).content.decode()
-            self.assertIn('Coming soon', html)
-            self.assertNotIn('your-link-here', html)
+    def test_old_cta_link_goes_to_results(self):
+        r = self.client.get(reverse('cta'))
+        self.assertRedirects(r, reverse('results'), fetch_redirect_response=False)
 
-    def test_real_link_is_used(self):
+
+class SharedFooterTests(TestCase):
+    """The app footer matches the main website's (Banks, 2026-10-24)."""
+    def test_footer_has_emblem_and_scam_warning(self):
+        html = self.client.get(reverse('landing')).content.decode()
+        self.assertIn('images/bebc-emblem.png', html)
+        self.assertIn('#B8001', html)
+        self.assertIn('BCN will never charge you for a job', html)
+        self.assertNotIn('Accelerator', html)
+
+    def test_website_pages_only_once_new_site_is_live(self):
         from django.test import override_settings
-        with override_settings(BOOKING_URL='https://calendar.app.google/abc123'):
-            html = self.client.get(reverse('cta')).content.decode()
-        self.assertIn('https://calendar.app.google/abc123', html)
-        self.assertNotIn('Coming soon', html)
+        with override_settings(NEW_WEBSITE_LIVE=False):
+            html = self.client.get(reverse('landing')).content.decode()
+        self.assertNotIn('/our-story/', html)
+        with override_settings(NEW_WEBSITE_LIVE=True, WEBSITE_URL='https://blackcatalystnetwork.ca'):
+            html = self.client.get(reverse('landing')).content.decode()
+        self.assertIn('https://blackcatalystnetwork.ca/our-story/', html)
+
+    def test_terms_no_longer_mention_the_accelerator(self):
+        self.assertNotContains(self.client.get(reverse('terms')), 'Accelerator')
