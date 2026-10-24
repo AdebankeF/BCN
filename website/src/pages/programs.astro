@@ -12,23 +12,21 @@ const buttonUrl = (p: (typeof programs)[number]) => p.data.buttonUrl || mailto(p
   <section class="section">
     <div class="wrap">
       <h1>Programs & Pricing</h1>
-      <div class="grid">
-        {rendered.map(({ p, Content }) => (
-          <div class="card">
-            <div class="bar"></div>
-            <h2>{p.data.name}</h2>
-            <p class="price">{p.data.price}</p>
-            <Content />
-            <a class="btn" href={buttonUrl(p)}>{p.data.buttonLabel}</a>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section soft">
-    <div class="wrap">
-      <h2>Free</h2>
+      {/* Paid programs are parked (context/parked_offers.md); this grid shows any added in /admin. */}
+      {rendered.length > 0 && (
+        <div class="grid paid">
+          {rendered.map(({ p, Content }) => (
+            <div class="card">
+              <div class="bar"></div>
+              <h2>{p.data.name}</h2>
+              <p class="price">{p.data.price}</p>
+              <Content />
+              <a class="btn" href={buttonUrl(p)}>{p.data.buttonLabel}</a>
+            </div>
+          ))}
+        </div>
+      )}
+      <h2 class="free">Free</h2>
       <div class="grid">
         <div class="card">
           <h3>Career app</h3>
@@ -52,4 +50,6 @@ const buttonUrl = (p: (typeof programs)[number]) => p.data.buttonUrl || mailto(p
 
 <style>
   .card h2 { font-size: 1.5rem; }
+  .paid { margin-bottom: 56px; }
+  .free { font-size: 1.5rem; }
 </style>
