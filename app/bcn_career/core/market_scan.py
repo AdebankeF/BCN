@@ -339,6 +339,9 @@ AUDIT_2026_10 = {
     'product_owner': {
         'certs': ['Certified Scrum Product Owner (preferred)'], 'cap': 85,
         'note': 'Few jobs use this title; many employers hire the same work as "Product Manager".'},
+    'product_manager': {
+        'core': ['Product roadmap', 'User research', 'Product metrics', 'Stakeholder alignment', 'Agile/Scrum'],
+        'supporting': ['Data analysis', 'Market research', 'Competitive analysis', 'Jira']},
     'project_coordinator': {
         'supporting': ['Budget tracking', 'Meeting facilitation', 'Documentation', 'SharePoint', 'Procore'],
         'note': 'Two kinds: IT and business projects, and construction (RFIs, submittals, change orders). Neither '

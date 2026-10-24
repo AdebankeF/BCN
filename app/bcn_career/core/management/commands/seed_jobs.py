@@ -194,6 +194,18 @@ class Command(BaseCommand):
              'recommended_actions': ['CSPO certification', 'Learn Jira backlog management', 'Build product case studies'],
              'max_score_without_cert': 70},
 
+            # Job digest check (2026-10-24): generic Product Manager was the biggest repeatable gap.
+            {'id': 'product_manager', 'sector': 'technology', 'title': 'Product Manager', 'tier': 2,
+             'core_skills': ['Product roadmap', 'User research', 'Product metrics', 'Stakeholder alignment', 'Agile/Scrum'],
+             'supporting_skills': ['Data analysis', 'Market research', 'Competitive analysis', 'Jira'],
+             'missing_certifications': [],
+             'terminology_gap': '"Product Manager" abroad is often matched to "Product Owner" in Canada, but they are '
+                                'different jobs: the Product Manager owns the roadmap and business case, the Product '
+                                'Owner owns the backlog.',
+             'recommended_actions': ['Build one product case study with success metrics', 'Learn a roadmap tool',
+                                     'Practise interview stories about trading off stakeholder priorities'],
+             'max_score_without_cert': 100},
+
             {'id': 'training_coordinator', 'sector': 'education', 'title': 'Training Coordinator', 'tier': 3,
              'core_skills': ['Training needs assessment', 'Program development', 'Facilitation', 'Evaluation', 'LMS platforms'],
              'supporting_skills': ['Presentation skills', 'Documentation', 'Scheduling'],
