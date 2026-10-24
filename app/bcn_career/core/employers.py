@@ -1,5 +1,5 @@
 """International employers hiring from Canada (Banks, 2026-10-23: international only). From the global scan of
-81 (data/global_employer_list_2026-10.csv), kept to employers based outside Canada with evidence that a
+91 (data/global_employer_list_2026-10.csv), kept to employers based outside Canada with evidence that a
 Canada-based member can be hired: remotely, in their Canadian offices, or by relocating with visa sponsorship.
 
 Left out: employers with no Canada evidence (Buffer, Doist, SafetyWing, Chainlink Labs), verified exclusions (IRC,
@@ -272,6 +272,48 @@ CANADIAN_EMPLOYERS = [
      ['Finance', 'Tech', 'AI', 'Data', 'Marketing & comms', 'HR', 'Admin', 'Operations', 'Entry level'],
      'https://emplois.bnc.ca/en_CA/careers/searchjobs/',
      'Hiring across Canada, including Calgary and Edmonton. Many client roles ask for English and French; check each posting.'),
+    # Alberta oil & gas (Banks, 2026-10-23): added so members in energy are not boxed out of the list;
+    # all are Canadian (Calgary head offices), so they stay on this not-shown side with the other Canadians.
+    ('Suncor Energy', 'canada', False,
+     ['Engineering', 'Operations', 'Finance', 'Admin', 'Supply chain', 'Entry level'],
+     'https://www.suncor.com/en-ca/careers/how-to-apply',
+     'Calgary head office and Alberta oil sands sites; applications run through Workday. Its careers pages warn about recruitment fraud: Suncor never asks job seekers for money.'),
+    ('Cenovus Energy', 'canada', False,
+     ['Engineering', 'Operations', 'Finance', 'HR', 'Supply chain', 'Entry level'],
+     'https://www.cenovus.com/Careers/Current-opportunities',
+     'Head office in Calgary, oil sands in northern Alberta and conventional oil and gas across Western Canada. Separate portals for employee, contract and student roles.'),
+    ('Imperial Oil', 'canada', False,
+     ['Engineering', 'Operations', 'Finance', 'Admin', 'HR', 'Entry level'],
+     'https://imperialoil.ca/careers',
+     'Calgary offices, the Strathcona refinery in Edmonton and the Kearl site. Applications run through ExxonMobil\'s careers system, so the branding changes as you apply.'),
+    ('Enbridge', 'canada', False,
+     ['Engineering', 'Operations', 'Finance', 'Admin', 'Tech', 'Entry level'],
+     'https://careers.enbridge.com/',
+     'Head office in Calgary, pipeline and gas operations across Canada. Final candidates may need a security screening, including a criminal records check.'),
+    ('TC Energy', 'canada', False,
+     ['Engineering', 'Operations', 'Finance', 'Admin', 'Entry level'],
+     'https://www.tcenergy.com/about/careers/',
+     'Head office in Calgary, energy infrastructure across Canada, the US and Mexico. Postings say you must already have legal authorization to work in the country the job is based in, without restrictions.'),
+    ('Pembina Pipeline', 'canada', False,
+     ['Operations', 'Finance', 'Supply chain', 'Tech', 'Admin', 'Entry level'],
+     'https://www.pembina.com/careers/positions-we-hire/',
+     'Midstream and pipeline company based in Calgary, with facilities across Alberta and BC. Calgary roles span supply chain, finance, IT and safety, plus operator roles at its terminals.'),
+    ('ARC Resources', 'canada', False,
+     ['Engineering', 'Operations', 'Data', 'Admin', 'Entry level'],
+     'https://www.arcresources.com/join-our-team/',
+     'Calgary oil and gas producer. Now owned by Shell, but still hiring through its own careers portal for the time being.'),
+    ('Tourmaline Oil', 'canada', False,
+     ['Operations', 'Data', 'Finance', 'Supply chain', 'Admin'],
+     'https://www.jobs.ca/tourmaline-oil-corp',
+     'Canada\'s largest natural gas producer, based in Calgary. It has no application portal: postings are PDFs on its site and you apply by email, which is normal for this company, not a scam sign.'),
+    ('MEG Energy', 'canada', False,
+     ['Operations', 'Engineering', 'Supply chain', 'Admin'],
+     'https://megenergy.com',
+     'Oil sands producer based in Calgary, with its Christina Lake site south of Fort McMurray. Its postings warn that it only emails from megenergy.com addresses and never asks applicants for payment or personal documents.'),
+    ('Keyera', 'canada', False,
+     ['Operations', 'Engineering', 'Finance', 'Admin', 'HR', 'Entry level'],
+     'https://www.keyera.com/careers/',
+     'Midstream company based in Calgary, with facilities across Alberta including Fort Saskatchewan. Calgary office roles plus facility operator roles.'),
 ]
 
 # Job boards worth checking, with how to read them
