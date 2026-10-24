@@ -164,6 +164,15 @@ ROLE_INFO = {
     'cybersecurity_analyst': (
         'Protects a company\'s systems and data from hackers by watching for threats and responding to attacks.',
         ['Monitor security alerts', 'Investigate and respond to incidents', 'Check systems for weaknesses']),
+    'security_engineer': (
+        'Designs and builds the security of a company\'s cloud, networks and applications, including its AI '
+        'systems, so attacks are stopped before they start.',
+        ['Review designs for security risks', 'Set up access controls and cloud security tools',
+         'Test systems and fix weaknesses']),
+    'network_infrastructure': (
+        'Builds and runs the networks, servers and systems that keep a company\'s staff and services connected.',
+        ['Set up and fix network equipment', 'Manage servers and user accounts', 'Monitor systems and restore '
+         'service after outages']),
     'business_systems_analyst': (
         'Connects business needs with technology, by working out how systems should change and making sure '
         'they do.',
