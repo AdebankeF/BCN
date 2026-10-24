@@ -47,6 +47,8 @@ const banned = [
   [/sponsorship|immigration help/i, 'never claim immigration or sponsorship help'],
   [/\$\s?\d[\d,]*\s*(CAD|fee)/i, 'BCN Talent fee amount is not set'],
   [/accelerator/i, 'the Employment Accelerator is off the site (Banks, 2026-10-24)'],
+  [/mentor conversations/i, 'the mentors did not agree to Mentor Conversations (Banks, 2026-10-24)'],
+  [/pre-arrival track/i, 'Pre-Arrival is parked with the Accelerator (context/parked_offers.md)'],
 ];
 
 test('no page breaks a locked rule', () => {
