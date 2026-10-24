@@ -1,0 +1,12 @@
+{% autoescape off %}Hi{% if user.first_name %} {{ user.first_name }}{% endif %},
+
+Please confirm the email address for your BCN Careers account by opening this link:
+
+{{ link }}
+
+The link works for 7 days. If you didn't create a BCN Careers account, you can ignore this email.
+
+Black Catalyst Network
+info@blackcatalystnetwork.ca
+142-25 Belvedere Pk SE, Calgary, AB T2A 0M3
+{% endautoescape %}

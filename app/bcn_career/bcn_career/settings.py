@@ -55,7 +55,13 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'core.middleware.PermissionsPolicyMiddleware',
+    'core.email_confirm.EmailConfirmationMiddleware',
 ]
+
+# Members must confirm their email before using the app (core/email_confirm.py).
+# Off only inside the test run, so older tests can sign members in directly;
+# core/test_email_confirm.py turns it back on. launch_check fails if it is ever off live.
+EMAIL_CONFIRMATION_REQUIRED = 'test' not in sys.argv[1:2]
 
 ROOT_URLCONF = 'bcn_career.urls'
 

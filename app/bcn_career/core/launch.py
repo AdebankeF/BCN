@@ -81,6 +81,9 @@ def run_checks():
     add(hsts >= 31536000 and redirect, 'HTTPS is enforced (HSTS + redirect)',
         f'SECURE_HSTS_SECONDS={hsts}; SECURE_SSL_REDIRECT={redirect}')
 
+    add(getattr(settings, 'EMAIL_CONFIRMATION_REQUIRED', False), 'Members must confirm their email',
+        f'EMAIL_CONFIRMATION_REQUIRED={getattr(settings, "EMAIL_CONFIRMATION_REQUIRED", False)}')
+
     weak = [u.username for u in User.objects.filter(is_staff=True)
             if any(u.check_password(pw) for pw in KNOWN_DEFAULT_PASSWORDS)]
     add(not weak, 'No admin uses a default password',

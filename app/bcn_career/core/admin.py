@@ -13,7 +13,8 @@ from .models import (
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ['user', 'city', 'country', 'journey_stage', 'show_in_directory', 'open_to_referrals', 'created_at']
+    list_display = ['user', 'city', 'country', 'journey_stage', 'show_in_directory', 'open_to_referrals',
+                    'email_confirmed_at', 'resume_upload_limit', 'created_at']
     list_filter = ['journey_stage', 'country', 'show_in_directory', 'open_to_referrals']
     search_fields = ['user__first_name', 'user__last_name', 'user__email', 'city', 'professional_headline']
 
