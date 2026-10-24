@@ -57,7 +57,7 @@
 - **Trade name:** "BCN Talent", Alberta trade name registration via a registry agent.
 - **Out of scope:** mining as a field. Engineering and construction roles are out because engineers need licensing, **except** project managers.
 - **Architecture:** target **architecture project managers and coordinators, architectural designers and technologists**. Don't pitch "architect" (requires AAA registration). See `resources/architects_nigeria_to_canada.md`.
-- **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators.
+- **Alberta target roles:** bookkeeper/accounting technician (shortage in the Grande Prairie–Peace River region), office administrator/manager, architecture and engineering project managers/coordinators. These are the test run's outreach focus, not a public limit: the website names broad fields instead of a role list so BCN Talent isn't boxed in (Banks, 2026-10-24).
 - **Alberta target towns:** Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, Red Deer, plus Calgary and Edmonton. **Added by Banks 2026-10-07:** towns near Calgary: Airdrie, Strathmore, Cochrane, Chestermere, Okotoks, High River.
 
 ## Videos (Banks, 2026-10-22)
