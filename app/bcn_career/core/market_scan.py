@@ -464,7 +464,7 @@ AUDIT_2026_10 = {
         'core': ['Monitoring and evaluation', 'Program evaluation', 'Indicator design',
                  'Data collection', 'Data analysis', 'Report writing'],
         'supporting': ['Results-based management', 'Logic models', 'Survey design',
-                       'Microsoft Excel', 'Power BI'],
+                       'Microsoft Excel', 'Power BI', 'Funder reporting'],
         'note': 'Funders usually require monitoring and evaluation on grant-funded programs, so '
                 'nonprofits, agencies and all levels of government post this role; the titles vary '
                 'more than the work.'},
