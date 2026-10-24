@@ -71,7 +71,8 @@ def organization_schema(site_url):
              'email': 'info@blackcatalystnetwork.ca',
              # BCN's profiles as Banks confirms them; never guess (Banks, 2026-10-24)
              'sameAs': ['https://blackcatalystnetwork.ca', 'https://www.linkedin.com/company/black-catalyst-network/', 'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
-                        'https://www.instagram.com/blackcatalystnetwork']},
+                        'https://www.instagram.com/blackcatalystnetwork', 'https://www.youtube.com/@BlackCatalystNetwork',
+                        'https://www.youtube.com/channel/UC8gldfwmjSV3zVTc_AdBaRA']},
             {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'BCN Career App',
              'publisher': {'@id': base + '#organization'}},
         ],
