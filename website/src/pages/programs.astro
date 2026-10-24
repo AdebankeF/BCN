@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { site, mailto } from '../site.config';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(programs.map(async (p) => ({ p, Content: (await render(p)).Content })));
+
+// The Accelerator button uses the Stripe link from site.config.ts once it's set.
+const buttonUrl = (p: (typeof programs)[number]) =>
+  p.data.buttonUrl ||
+  (p.id === 'employment-accelerator' && site.acceleratorCheckoutUrl) ||
+  mailto(p.data.name);
+---
+<Base title="Programs & Pricing" description="BCN programs for Black professionals and skilled newcomers in Canada, plus free tools: the career app, resume template and webinars.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Programs & Pricing</h1>
+      <div class="grid">
+        {rendered.map(({ p, Content }) => (
+          <div class="card">
+            <div class="bar"></div>
+            <h2>{p.data.name}</h2>
+            <p class="price">{p.data.price}</p>
+            <Content />
+            <a class="btn" href={buttonUrl(p)}>{p.data.buttonLabel}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <h2>Free</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Career app</h3>
+          <p>Match your experience to Canadian roles.</p>
+          <a class="more" href={site.careerApp}>Open the app →</a>
+        </div>
+        <div class="card">
+          <h3>Resume template</h3>
+          <p>ATS-friendly template and guide.</p>
+          <a class="more" href={site.resumeTemplate}>Download →</a>
+        </div>
+        <div class="card">
+          <h3>Webinars</h3>
+          <p>Live sessions with professionals working in your field.</p>
+          <a class="more" href={site.newsletterUrl || mailto('Webinars')}>Get invites →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card h2 { font-size: 1.5rem; }
+</style>
