@@ -1,5 +1,5 @@
 """International employers hiring from Canada (Banks, 2026-10-23: international only). From the global scan of
-91 (data/global_employer_list_2026-10.csv), kept to employers based outside Canada with evidence that a
+278 (data/global_employer_list_2026-10.csv), kept to employers based outside Canada with evidence that a
 Canada-based member can be hired: remotely, in their Canadian offices, or by relocating with visa sponsorship.
 
 Left out: employers with no Canada evidence (Buffer, Doist, SafetyWing, Chainlink Labs), verified exclusions (IRC,
