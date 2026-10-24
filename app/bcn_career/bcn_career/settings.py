@@ -138,7 +138,7 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 # API keys (set in .env or environment)
 
-# Main BCN website. Footer links to its pages only once the new site (website/ in the repo) is live;
+# Main BCN website. Footer links to its pages only once the new site (AdebankeF/BCN-website) is live;
 # until then the footer links to the homepage alone, so nothing points at a WordPress 404.
 WEBSITE_URL = config('WEBSITE_URL', default='https://blackcatalystnetwork.ca')
 NEW_WEBSITE_LIVE = config('NEW_WEBSITE_LIVE', default=False, cast=bool)

@@ -20,4 +20,4 @@ The doc also uses Calendly, "5,000+", Buy Social Canada and "Olamide". All of th
 
 ## Restoring
 - **Career app:** the Accelerator screen was `templates/screens/cta.html` and `cta_view` in `core/views.py`, removed in commit `ae98761`. `/cta/` now redirects to results. The results button and the Talent Pool's next step pointed to it, and so did the Terms section "Employment Accelerator". `git show ae98761` has all of it.
-- **Website:** add a Markdown file to `website/src/content/programs/` (or use `/admin` → Programs & Pricing). Then remove the `accelerator` rule from `website/tests/site.test.mjs`, or the build fails on purpose.
+- **Website:** in `AdebankeF/BCN-website`, add a Markdown file to `src/content/programs/` (or use `/admin` → Programs & Pricing). Then remove the `accelerator` rule from `tests/site.test.mjs`, or the build fails on purpose.

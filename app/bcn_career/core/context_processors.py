@@ -7,7 +7,7 @@ DEFAULT_DESCRIPTION = ('Free career tool from Black Catalyst Network. Upload you
                        'newcomers in Canada.')
 
 
-# Pages on the main website (website/src/site.config.ts), shown in the app footer.
+# Pages on the main website (AdebankeF/BCN-website: src/site.config.ts), shown in the app footer.
 WEBSITE_PAGES = [
     ('/our-story/', 'Our Story'),
     ('/programs/', 'Programs & Pricing'),
