@@ -56,16 +56,10 @@
     }
   </script>
   <style>
-    @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .animate-fade-in { animation: fade-in 0.4s ease-out forwards; }
-    @keyframes scale-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
-    .animate-scale-in { animation: scale-in 0.2s ease-out forwards; }
-    @keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 rgba(242,175,50,0.45); } 50% { box-shadow: 0 0 0 8px rgba(242,175,50,0); } }
-    .animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
-    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
-    .shimmer { background: linear-gradient(90deg, transparent 25%, rgba(101,188,70,0.12) 50%, transparent 75%); background-size: 200% 100%; animation: shimmer 2s ease-in-out infinite; }
-    .score-bar-strong { background: linear-gradient(90deg, #1f7b44, #65bc46); }
-    .score-bar-close { background: linear-gradient(90deg, #e09a1c, #f2af32); }
+    /* One quiet fade between screens: no rise, no scale, no looping effects. Off for people who ask for less motion. */
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+    @media (prefers-reduced-motion: reduce) { .animate-fade-in { animation: none; } }
     body { background: #f5f7f6; color: #032742; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 105%; }
     h1, h2, h3 { font-family: 'Outfit', 'Archivo', sans-serif; letter-spacing: -0.01em; }
     ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c5d1cb; border-radius: 3px; }

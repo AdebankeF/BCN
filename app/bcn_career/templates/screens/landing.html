@@ -2,11 +2,10 @@
 {% block title %}See Where Your Skills Stand in Canada | BCN{% endblock %}
 
 {% block content %}
-<div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
+<div class="min-h-screen flex flex-col items-center justify-center px-6">
   <div class="text-center max-w-2xl mb-10">
-    <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy leading-tight">
-      See where your skills<br>
-      <span class="text-bcn-green">stand in Canada</span>
+    <h1 class="text-4xl sm:text-5xl font-bold text-bcn-navy leading-tight text-balance">
+      See where your skills stand in&nbsp;Canada
     </h1>
   </div>
 
@@ -20,23 +19,23 @@
   </ol>
 
   <div class="w-full max-w-lg space-y-4 mb-10">
-    <h2 class="text-sm font-semibold text-bcn-navy uppercase tracking-wide">Sample results</h2>
+    <h2 class="text-lg font-semibold text-bcn-navy">Sample results</h2>
     {% for r in samples %}
-    <div class="rounded-xl border p-5 {% if r.score >= 80 %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-amber-50 border-amber-200{% endif %}">
+    <div class="rounded-xl border p-5 {% if r.score >= 80 %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-bcn-gold/10 border-bcn-gold/40{% endif %}">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-bcn-navy font-semibold">{{ r.title }}</h3>
-        <span class="text-2xl font-bold {% if r.score >= 80 %}text-bcn-green{% else %}text-amber-800{% endif %}">{{ r.score }}%</span>
+        <span class="text-2xl font-bold {% if r.score >= 80 %}text-bcn-green{% else %}text-bcn-navy{% endif %}">{{ r.score }}%</span>
       </div>
       <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-        <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% else %}score-bar-close{% endif %}" style="width: {{ r.score }}%"></div>
+        <div class="h-full rounded-full {% if r.score >= 80 %}bg-bcn-green{% else %}bg-bcn-gold{% endif %}" style="width: {{ r.score }}%"></div>
       </div>
     </div>
     {% endfor %}
   </div>
 
-  <a href="{% url 'register' %}" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-bcn-green/20">
+  <a href="{% url 'register' %}" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-8 py-3.5 rounded-xl transition-colors">
     Get my free report
-    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
   </a>
 </div>
 {% endblock %}

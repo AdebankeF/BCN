@@ -14,7 +14,7 @@
 
     {% if first_jobs %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Good first roles</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Good first roles</h2>
       <div class="grid gap-3">
         {% for j in first_jobs %}
         <div class="rounded-xl border border-bcn-line bg-white p-4">
@@ -34,7 +34,7 @@
 
     {% if strong %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Strong matches</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Strong matches</h2>
       <div class="space-y-3">
         {% for r in strong %}
         {% include "components/match_card.html" with r=r %}
@@ -45,7 +45,7 @@
 
     {% if close %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-amber-800 uppercase tracking-wider mb-4">Close — with gaps</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Close, with gaps</h2>
       <div class="space-y-3">
         {% for r in close %}
         {% include "components/match_card.html" with r=r %}
@@ -62,7 +62,7 @@
 
     {% if near_miss %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-4">Worth exploring</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Worth exploring</h2>
       <div class="space-y-3">
         {% for r in near_miss %}
         {% include "components/match_card.html" with r=r %}
@@ -73,7 +73,7 @@
 
     {% if live_jobs %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Jobs from Canada Job Bank</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Jobs from Canada Job Bank</h2>
       <details class="mb-4">
         <summary class="text-xs text-bcn-green cursor-pointer">What "Employer verified by BCN" means</summary>
         <p class="text-xs text-slate-600 mt-2">A person at BCN checked that the employer has its own real website, publishes a company email address on that website's domain (not Gmail or Yahoo), and also appears in a business directory such as a Chamber of Commerce, and wrote down that check. We re-check every employer every 6 months and stop showing their postings if we haven't. We match postings to employers by name. We don't check each posting, so apply through the employer's own website when you can, and check that you're allowed to work in the role.</p>
@@ -95,7 +95,7 @@
           <span class="text-xs text-slate-600">{{ newsletter_text }}</span>
         </label>
         {% endif %}
-        <button type="submit" class="bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 text-sm">Email me my report</button>
+        <button type="submit" class="bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-lg transition-colors text-sm">Email me my report</button>
       </form>
 
       <a href="{% url 'emerging' %}" class="block bg-white border border-bcn-line hover:border-bcn-green/40 rounded-xl p-4 mb-4 transition-colors">

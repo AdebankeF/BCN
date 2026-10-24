@@ -39,7 +39,7 @@
 
     <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center">
       <p class="text-bcn-navy font-semibold mb-4">Resume ready?</p>
-      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all">Get my free report →</a>
+      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Get my free report →</a>
     </div>
 
     <div class="mt-8 text-center">
