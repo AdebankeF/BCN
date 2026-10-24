@@ -18,7 +18,7 @@ export const site = {
     facebook: 'https://www.facebook.com/Blackcatalystnetwork', // Banks, 2026-10-24
     x: 'https://x.com/blackcatalystIn', // Banks, 2026-10-24
     instagram: 'https://www.instagram.com/blackcatalystnetwork', // Banks, 2026-10-24
-    youtube: '',
+    youtube: 'https://www.youtube.com/@BlackCatalystNetwork', // Banks, 2026-10-24 (channel UC8gldfwmjSV3zVTc_AdBaRA)
   },
 };
 
