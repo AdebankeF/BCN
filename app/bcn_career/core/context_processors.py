@@ -1,5 +1,7 @@
 from django.conf import settings
 
+from .faq import organization_schema
+
 DEFAULT_DESCRIPTION = ('Free career tool from Black Catalyst Network. Upload your resume or list your skills to see the Canadian '
                        'roles you fit, your skill gaps and next steps. Built for Black professionals and skilled '
                        'newcomers in Canada.')
@@ -34,4 +36,5 @@ def site_meta(request):
         'default_og_title': 'BCN Career Assessment | Black Catalyst Network',
         'website_links': website_links(),
         'explore_pages': EXPLORE_PAGES,
+        'organization_schema': organization_schema(settings.SITE_URL),
     }

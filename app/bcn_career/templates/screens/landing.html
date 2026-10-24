@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block title %}See Where Your Skills Stand in Canada | BCN{% endblock %}
+{% block meta_description %}See where your skills stand in Canada. Upload your resume or list your skills to get matched Canadian job titles, skill gaps and next steps — free, from Black Catalyst Network.{% endblock %}
+{% block og_description %}See where your skills stand in Canada. Matched Canadian job titles, skill gaps and next steps — free.{% endblock %}
 
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6">
@@ -38,4 +40,21 @@
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
   </a>
 </div>
+
+{# Questions and the FAQPage schema both come from core/faq.py, so they always match #}
+<section aria-labelledby="faq-heading" class="max-w-2xl mx-auto px-6 pb-16">
+  <h2 id="faq-heading" class="text-2xl font-bold text-bcn-navy mb-4">Frequently asked questions</h2>
+  <div class="bg-white border border-bcn-line rounded-xl divide-y divide-bcn-line">
+    {% for question, answer in faq %}
+    <details class="group px-5 py-4">
+      <summary class="list-none cursor-pointer flex items-start justify-between gap-4 font-semibold text-bcn-navy hover:text-bcn-green transition-colors [&::-webkit-details-marker]:hidden">
+        <h3 class="text-base">{{ question }}</h3>
+        <span class="text-bcn-green text-xl leading-none group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p class="mt-3 text-bcn-muted leading-relaxed">{{ answer }}</p>
+    </details>
+    {% endfor %}
+  </div>
+  <script type="application/ld+json">{{ faq_schema }}</script>
+</section>
 {% endblock %}

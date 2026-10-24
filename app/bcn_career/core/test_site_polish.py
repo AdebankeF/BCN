@@ -67,7 +67,8 @@ class SitePolishTests(TestCase):
     def test_canonical_ignores_the_host_header(self):
         html = self.client.get('/', HTTP_HOST='localhost').content.decode()
         self.assertIn('<link rel="canonical" href="https://careers.example.ca/">', html)
-        self.assertIn('name="description" content="Free career tool from Black Catalyst Network.', html)
+        # The homepage has its own description since the AEO/SEO handover (2026-10-24)
+        self.assertIn('name="description" content="See where your skills stand in Canada.', html)
 
     def test_robots_txt(self):
         r = self.client.get('/robots.txt')
@@ -85,9 +86,10 @@ class SitePolishTests(TestCase):
         self.assertTrue(r['Content-Type'].startswith('application/xml'))
         body = r.content.decode()
         self.assertTrue(body.startswith('<?xml'))
-        for path in ('/', '/careers/emerging/', '/signup/', '/login/', '/privacy/', '/terms/'):
+        for path in ('/', '/careers/emerging/', '/privacy/', '/terms/'):
             self.assertIn(f'<loc>https://careers.example.ca{path}</loc>', body)
-        for path in ('/profile/', '/results/', '/network/', '/admin/'):
+        # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
+        for path in ('/signup/', '/login/', '/profile/', '/results/', '/network/', '/admin/'):
             self.assertNotIn(path, body)
         for path in ('/', '/careers/emerging/', '/privacy/', '/terms/', '/signup/', '/login/'):
             self.assertEqual(self.client.get(path).status_code, 200, path)
