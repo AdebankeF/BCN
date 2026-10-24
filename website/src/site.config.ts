@@ -14,9 +14,10 @@ export const site = {
   bookingUrl: '', // Google Calendar Appointment Schedule link
   newsletterUrl: '', // Kit sign-up form link
   social: {
-    linkedin: '',
-    x: '',
-    instagram: '',
+    linkedin: 'https://www.linkedin.com/company/black-catalyst-network/', // Banks, 2026-10-24
+    facebook: 'https://www.facebook.com/Blackcatalystnetwork', // Banks, 2026-10-24
+    x: 'https://x.com/blackcatalystIn', // Banks, 2026-10-24
+    instagram: 'https://www.instagram.com/blackcatalystnetwork', // Banks, 2026-10-24
     youtube: '',
   },
 };
