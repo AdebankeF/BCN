@@ -20,4 +20,4 @@ The doc also uses Calendly, "5,000+", Buy Social Canada and "Olamide". All of th
 
 ## Restoring
 - **Career app:** the Accelerator screen was `templates/screens/cta.html` and `cta_view` in `core/views.py`, removed in commit `ae98761`. `/cta/` now redirects to results. The results button and the Talent Pool's next step pointed to it, and so did the Terms section "Employment Accelerator". `git show ae98761` has all of it.
-- **Website:** in `AdebankeF/BCN-website`, add a Markdown file to `src/content/programs/` (or use `/admin` → Programs & Pricing). Then remove the `accelerator` rule from `tests/site.test.mjs`, or the build fails on purpose.
+- **Website:** the Programs & Pricing page was removed on 2026-10-24 (the site is aimed at employers). To bring an offer back, restore it in `AdebankeF/BCN-website` from that repo's history (`src/pages/programs.astro` and the `programs` collection, removed in PR #2) or add it to the For job seekers page, then remove the matching rule from `tests/site.test.mjs`, or the build fails on purpose.
