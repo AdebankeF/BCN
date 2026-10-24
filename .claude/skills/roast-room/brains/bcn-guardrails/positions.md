@@ -12,6 +12,8 @@
 - **Job Bank:** verified only, "Verified by BCN" (S002).
 - **Western Financial Group:** never contact (S002).
 - **Skilled trades in the app:** out (S002).
+- **Accelerator pricing:** "LOCKED dual-currency: Stripe $200 CAD; website $200 USD. Never unify." (S001)
+- **WooCommerce:** keep it (S001).
 - **Charging candidates for placement:** never; "Candidates never pay." (S002)
 - **Moving members off WhatsApp:** parked; conflicts with the master's WhatsApp-first rule; Banks decides (S007).
 - **Paid tiers, premium membership:** no recorded rule; Banks decides (S007).
