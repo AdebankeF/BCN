@@ -19,3 +19,5 @@
 - **Paid tiers, premium membership:** no recorded rule; Banks decides (S007).
 - **Selling or sharing member data with sponsors:** no recorded rule; treat as a breach of trust until Banks rules (inferred from S001, S007).
 - **Employment Accelerator, Pre-Arrival and Mentor Conversations:** parked (Banks, 2026-10-24); Mentor Conversations because the mentors didn't agree. Don't promote any of them publicly until she brings them back (S002, context/parked_offers.md).
+- **Home page figures:** "No community figure on the homepage (Banks, 2026-10-22)" (S002) applies to the career app's homepage; the website may use the locked 3,000+.
+- **DEI wording on the website (Roast Room, 2026-10-24):** describe what BCN is (a certified Black business, BEBC #B8001), never what hiring through BCN does for an employer's diversity targets, employment equity or the 50–30 Challenge (S002).
