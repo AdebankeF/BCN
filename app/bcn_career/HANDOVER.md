@@ -61,7 +61,6 @@ Location: `/Users/banks/Documents/Default Project/bcn_career/.env`
 ```
 DJANGO_SECRET_KEY=change-me-in-production-use-a-real-secret
 DJANGO_DEBUG=True
-BOOKING_URL=https://calendar.app.google/your-link-here
 ```
 
 ---
@@ -77,7 +76,7 @@ BOOKING_URL=https://calendar.app.google/your-link-here
 | 4 — Resume Upload | `/resume/` | Two equal options: Upload (PDF/Word, max 5MB) OR answer 5 quick questions. |
 | 5 — Skills Profile | `/skills/` | Displays extracted skills as toggleable chips. User reviews before proceeding. |
 | 6 — Results | `/results/` | Strong matches (80%+) shown in green, close matches (50–79%) in gold. Expandable gap cards. Share button generates public link. |
-| 7 — CTA | `/cta/` | Employment Accelerator pitch, $200 CAD pricing, Google Calendar booking link. |
+| 7 — CTA | `/cta/` | Retired 2026-10-24: the Accelerator is off the app (Banks), so `/cta/` redirects to results. |
 
 ### Additional Routes
 | URL | What It Does |
@@ -275,8 +274,7 @@ This was created for the earlier Node.js version but the schema translates direc
 | Feature | Status | Notes |
 |---------|--------|-------|
 | Real resume parsing (Anthropic API) | Mock only | Currently simulates extraction. Add `ANTHROPIC_API_KEY` to `.env` and implement in `views.py` |
-| Stripe checkout | Placeholder | Button shows alert. Need Stripe account + keys |
-| Google Calendar booking | URL needed | Add your booking link to `BOOKING_URL` in `.env` |
+| Stripe checkout and booking link | Removed | Went with the Accelerator screen (retired 2026-10-24) |
 | Kit email integration | Not built | 6 trigger emails needed (see product brief) |
 | Kit failsafe logging | Model exists | `KitFailure` model ready, webhook not wired |
 | 90-day outcome flow | Model exists | `OutcomeTracking` model ready, email not wired |
@@ -292,9 +290,8 @@ This was created for the earlier Node.js version but the schema translates direc
 
 ### Immediate (this week)
 1. **Change admin password** — `python3 manage.py changepassword admin`
-2. **Set up Google Calendar booking** — Create appointment schedule, paste link into `.env`
-3. **Test the full flow** — Create account, upload resume, see results
-4. **Add more job titles** — Edit via admin panel or run `python3 manage.py seed_jobs`
+2. **Test the full flow** — Create account, upload resume, see results
+3. **Add more job titles** — Edit via admin panel or run `python3 manage.py seed_jobs`
 
 ### Before launch
 5. **Set up Supabase** (optional) — Replace SQLite with cloud database for production

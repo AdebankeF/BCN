@@ -6,11 +6,7 @@ import { site, mailto } from '../site.config';
 const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
 const rendered = await Promise.all(programs.map(async (p) => ({ p, Content: (await render(p)).Content })));
 
-// The Accelerator button uses the Stripe link from site.config.ts once it's set.
-const buttonUrl = (p: (typeof programs)[number]) =>
-  p.data.buttonUrl ||
-  (p.id === 'employment-accelerator' && site.acceleratorCheckoutUrl) ||
-  mailto(p.data.name);
+const buttonUrl = (p: (typeof programs)[number]) => p.data.buttonUrl || mailto(p.data.name);
 ---
 <Base title="Programs & Pricing" description="BCN programs for Black professionals and skilled newcomers in Canada, plus free tools: the career app, resume template and webinars.">
   <section class="section">

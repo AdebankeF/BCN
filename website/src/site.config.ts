@@ -13,7 +13,6 @@ export const site = {
   // TODO(Banks): paste these in when ready.
   bookingUrl: '', // Google Calendar Appointment Schedule link
   newsletterUrl: '', // Kit sign-up form link
-  acceleratorCheckoutUrl: '', // Stripe Payment Link for the $200 USD Accelerator
   social: {
     linkedin: '',
     x: '',

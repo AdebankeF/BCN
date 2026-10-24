@@ -14,7 +14,7 @@ Pages: Home · Our Story · Programs & Pricing · For Employers · Resources (bl
 You can also ask Claude Code: "write a Resources post about…", "fix the typo in…", "add a page for…".
 
 ## Links to fill in
-`src/site.config.ts` holds the booking link (Google Calendar Appointment Schedule), the Kit newsletter form, the Stripe Payment Link for the $200 USD Accelerator and social links. An empty link hides its button or falls back to an email to info@.
+`src/site.config.ts` holds the booking link (Google Calendar Appointment Schedule), the Kit newsletter form and social links. An empty link hides its button or falls back to an email to info@.
 
 ## Run it
 Needs Node 22.23.4 or newer (Node 24 works). Versions are pinned exactly (`.npmrc` has `save-exact`). To upgrade: `npm install astro@<version>`, run `npm test`, then merge.
@@ -34,4 +34,4 @@ To try the editor locally, run `npx decap-server` next to `npm run dev` and open
 3. Check the Netlify preview address. When you're happy, point the domain at Netlify in Namecheap DNS. Leave `careers.` pointing at the career app server.
 4. Recreate any WordPress pages or posts worth keeping. Export them via WordPress → Tools → Export and give the file to Claude Code.
 
-WooCommerce goes away. Accelerator payments move to the Stripe Payment Link in `site.config.ts`.
+WooCommerce goes away. The Employment Accelerator is off the site for now (Banks, 2026-10-24).
