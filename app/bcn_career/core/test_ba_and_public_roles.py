@@ -82,17 +82,54 @@ class NewRolesTests(TestCase):
         self.assertEqual(results['policy_analyst']['band'], 'strong')
         self.assertIn('Canadian citizens', results['policy_analyst']['special_warning'])
 
-    def test_ngo_monitoring_and_evaluation_maps_to_program_officer(self):
-        self.assertIn('program_officer', normalize_title('M&E Officer')['job_ids'])
+    def test_monitoring_and_evaluation_titles_map_to_their_own_role(self):
+        for title in ('M&E Officer', 'Monitoring and Evaluation Officer', 'MEL Specialist',
+                      'Monitoring & Evaluation Advisor'):
+            job_ids = normalize_title(title)['job_ids']
+            self.assertEqual(job_ids[0], 'monitoring_and_evaluation_officer', title)
+            self.assertIn('program_officer', job_ids, title)
+
+    def test_monitoring_and_evaluation_profile_finds_the_role(self):
+        skills = ['Monitoring and evaluation', 'Program evaluation', 'Data collection', 'Data analysis',
+                  'Report writing']
+        results = {r['job'].id for r in get_results_for_user(skills, ['public_sector'])}
+        self.assertIn('monitoring_and_evaluation_officer', results)
+
+    def test_monitoring_and_evaluation_has_no_certification_gate(self):
+        job = JobTitle.objects.get(id='monitoring_and_evaluation_officer')
+        self.assertEqual(job.missing_certifications, [])
+        self.assertEqual(job.max_score_without_cert, 100)
+        self.assertTrue(job.summary)
+        self.assertTrue(job.day_to_day)
+
+    def test_monitoring_and_evaluation_resume_wording_is_recognised(self):
+        # International M&E wording matched only Excel before (6%)
+        skills = ['Logframe', 'Baseline survey', 'Impact evaluation', 'Kobo Toolbox', 'Microsoft Excel']
+        results = {r['job'].id for r in get_results_for_user(skills, ['public_sector'])}
+        self.assertIn('monitoring_and_evaluation_officer', results)
+
+    def test_monitoring_and_evaluation_report_writing_is_core(self):
+        job = JobTitle.objects.get(id='monitoring_and_evaluation_officer')
+        self.assertIn('Report writing', job.core_skills)
+        self.assertNotIn('Report writing', job.supporting_skills)
+
+    def test_programme_officer_still_maps_to_program_officer(self):
+        self.assertEqual(normalize_title('Programme Officer')['job_ids'][0], 'program_officer')
         job = JobTitle.objects.get(id='program_officer')
-        r = score_match(['Monitoring and evaluation'], job)
-        self.assertIn('Program evaluation', r['supporting_matched'])
+        self.assertTrue(job.summary)
+        self.assertNotIn('M&E Officer', job.terminology_gap)
 
     def test_nigerian_banker_titles_reach_banking_roles(self):
         self.assertIn('personal_banking_advisor', normalize_title('Relationship Officer')['job_ids'])
         self.assertEqual(normalize_title('Credit Officer')['job_ids'][0], 'credit_analyst')
         self.assertEqual(normalize_title('Risk Officer')['job_ids'][0], 'operational_risk_analyst')
         self.assertEqual(normalize_title('Internal Auditor')['job_ids'][0], 'internal_auditor')
+        # "Evaluation Officer" belongs to M&E, but not when it's a credit title
+        self.assertEqual(normalize_title('Credit Evaluation Officer')['job_ids'][0], 'credit_analyst')
+        self.assertEqual(normalize_title('Credit Evaluation and Monitoring Officer')['job_ids'][0],
+                         'credit_analyst')
+        for title in ('M&E Officer', 'Evaluation Officer'):
+            self.assertEqual(normalize_title(title)['job_ids'][0], 'monitoring_and_evaluation_officer', title)
 
     def test_llm_developer(self):
         skills = ['Python', 'LLMs', 'RAG', 'AI agents', 'Prompt engineering', 'REST APIs', 'LangChain', 'Pinecone',

@@ -1,0 +1,58 @@
+# Blog editor (Decap CMS) at /admin. Fields mirror src/content.config.ts.
+# Log in with GitHub; Publish commits to main and the site rebuilds itself.
+backend:
+  name: github
+  repo: AdebankeF/BCN
+  branch: main
+  commit_messages:
+    create: 'Website: add "{{slug}}"'
+    update: 'Website: update "{{slug}}"'
+    delete: 'Website: delete "{{slug}}"'
+    uploadMedia: 'Website: upload "{{path}}"'
+    deleteMedia: 'Website: delete "{{path}}"'
+
+# Save drafts and review before publishing.
+publish_mode: editorial_workflow
+# Edit locally with `npx decap-server` while `npm run dev` runs.
+local_backend: true
+
+site_url: https://blackcatalystnetwork.ca
+logo_url: /images/logo.png
+media_folder: website/public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Resources
+    label_singular: Post
+    folder: website/src/content/posts
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: [date, title]
+    summary: '{{title}} ({{date}})'
+    preview_path: 'resources/{{slug}}/'
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text, hint: 'One or two sentences. Shown on the Resources page and in Google.' }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: 'YYYY-MM-DD', format: 'YYYY-MM-DD' }
+      - { name: author, label: Author, widget: string, default: Black Catalyst Network }
+      - { name: image, label: Cover image, widget: image, required: false }
+      - { name: imageAlt, label: Cover image description, widget: string, required: false }
+      - { name: draft, label: Hide from the site, widget: boolean, default: false }
+      - { name: body, label: Post, widget: markdown }
+
+  - name: programs
+    label: Programs & Pricing
+    label_singular: Program
+    folder: website/src/content/programs
+    create: true
+    slug: '{{slug}}'
+    identifier_field: name
+    summary: '{{name}} ({{price}})'
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: price, label: Price, widget: string }
+      - { name: order, label: Position on the page, widget: number, value_type: int, default: 10 }
+      - { name: buttonLabel, label: Button text, widget: string, default: Ask us about it }
+      - { name: buttonUrl, label: Button link, widget: string, required: false, hint: 'Leave empty to open an email to info@.' }
+      - { name: body, label: Description, widget: markdown }

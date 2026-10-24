@@ -14,7 +14,6 @@ BANNED = {
     'linear-gradient': 'gradient fill: use one solid brand colour',
     'bg-gradient-': 'gradient fill: use one solid brand colour',
     'backdrop-blur': 'frosted glass: use a solid surface',
-    'uppercase tracking': 'tracked all-caps label: use a sentence-case heading',
     'group-hover:translate': 'sliding hover arrow: change colour only',
     'hover:shadow': 'glow on hover: change colour only',
     'transition-all': 'animates layout: use transition-colors',
@@ -24,6 +23,10 @@ BANNED = {
 
 def template_files():
     return [p for p in TEMPLATES.rglob('templates/**/*.html')]
+
+
+# Tracked caps stay allowed for the footer's column labels, which match the main website's footer
+HEADING_CAPS = re.compile(r'<h[1-6][^>]*uppercase tracking')
 
 
 class DesignRulesTests(SimpleTestCase):
@@ -37,6 +40,8 @@ class DesignRulesTests(SimpleTestCase):
                 for pattern, why in BANNED.items():
                     if pattern in line:
                         problems.append(f'{path.relative_to(TEMPLATES)}:{n}: {why}')
+                if HEADING_CAPS.search(line):
+                    problems.append(f'{path.relative_to(TEMPLATES)}:{n}: all-caps heading: use sentence case')
         self.assertEqual(problems, [])
 
     def test_entrance_animation_is_a_plain_fade_and_respects_reduced_motion(self):

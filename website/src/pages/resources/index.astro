@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { publishedPosts } from '../../posts';
+const posts = await publishedPosts();
+---
+<Base title="Resources" description="Guides for Black professionals and skilled newcomers building a career in Canada.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Resources</h1>
+      <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div>
+    </div>
+  </section>
+</Base>

@@ -460,6 +460,14 @@ AUDIT_2026_10 = {
         'supporting': ['Program evaluation', 'Report writing', 'Budget tracking', 'Microsoft Office'],
         'note': 'In the federal government this means delivering grant and contribution programs. Reliability '
                 'clearance is required.'},
+    'monitoring_and_evaluation_officer': {
+        'core': ['Monitoring and evaluation', 'Program evaluation', 'Indicator design',
+                 'Data collection', 'Data analysis', 'Report writing'],
+        'supporting': ['Results-based management', 'Logic models', 'Survey design',
+                       'Microsoft Excel', 'Power BI'],
+        'note': 'Funders usually require monitoring and evaluation on grant-funded programs, so '
+                'nonprofits, agencies and all levels of government post this role; the titles vary '
+                'more than the work.'},
 
     # Projects, operations & supply chain
     'supply_chain_coordinator': {

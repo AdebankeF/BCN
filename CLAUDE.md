@@ -9,7 +9,7 @@
 
 ## Full history from Claude chat
 - **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
-- Brand files are in `brand/` (logos, palette). Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
+- Brand files are in `brand/` (logos, palette). On navy or dark backgrounds use `BCN_logo_white.png` / `BCN_mark_white.png` (accent cut out; Banks, 2026-10-24). `BEBC_certification_emblem.png` is the official BEBC certified emblem (from her BEBC Drive folder); show it with #B8001. Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
 - **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506. **Banks cleared the survey percentages for public use (2026-10-23)**, e.g. in the "Who joins BCN" video. The WhatsApp/community-group figures stay internal.
 - Rules from the master that apply everywhere:
   - No stat goes public until Banks confirms it, and never invent figures.
@@ -27,6 +27,7 @@
   - **Buy Social Canada (Banks, 2026-10-07):** removed. Never claim it. The only certification is BEBC #B8001.
   - **"Pre-screened" (Banks, 2026-10-07):** OK for BCN Talent candidates, because an in-house HR person screens them. Never use it for community referrals, which stay "no vouching, no guarantees."
   - **Website CMS (Banks, 2026-10-07):** WordPress fully replaces the old "Strapi paste pack."
+    - **Under review (Banks, 2026-10-24):** Banks isn't sure about WordPress. A static Astro site with a browser blog editor (Decap CMS at `/admin`) is in `website/` (README there) as a candidate replacement. WordPress stays live until Banks decides. `cd website && npm test` checks the locked rules on every page. **Framework: Astro** (Banks with Adeoluwa, 2026-10-24: Python for Markdown is too much work, Next.js too heavy). Versions are pinned exactly; upgrade Astro on purpose, run `npm test`, then merge. Never deploy the website either: Banks connects Netlify herself.
   - Still open from §16: website nav.
 
 ## Data
@@ -46,7 +47,9 @@
 
 ## Decisions so far
 - **How to choose (Banks, 2026-10-22):** always pick the option that improves all three: the member's experience (UX), the developer's (DX) and the next agent's (AX). Never break anything: run the full test suite before every merge. In practice: clear screens with no taglines, helper text or secondary labels (fix the layout instead); small, well-named code with tests; decisions written down here or in project memory.
-- **UI design rules (UI audit, 2026-10-24):** no gradients, frosted glass, tracked all-caps labels, sliding hover arrows, hover glows, looping animations or `transition-all`; section labels are sentence-case headings; headlines are one colour; score bars are solid (green strong, gold close, grey below); the only entrance motion is a plain fade that respects reduced motion. `core/test_design_rules.py` enforces this on every template; change a rule there and say why here.
+- **UI design rules (UI audit, 2026-10-24):** no gradients, frosted glass, all-caps headings, sliding hover arrows, hover glows, looping animations or `transition-all`; section labels are sentence-case headings; headlines are one colour; score bars are solid (green strong, gold close, grey below); the only entrance motion is a plain fade that respects reduced motion. `core/test_design_rules.py` enforces this on every template; change a rule there and say why here.
+- **Employment Accelerator is off (Banks, 2026-10-24):** removed from the website and the career app because most newcomers can't put money down yet or don't see the value in paying. `/cta/` now redirects to results, and `npm test` fails if "Accelerator" appears on the website. Don't promote it until Banks brings it back.
+- **One look across the website and the app (Banks, 2026-10-24):** same header, fonts (Outfit/Archivo) and navy footer. Every footer shows the BEBC emblem with #B8001. The app footer links to the website's pages only when `NEW_WEBSITE_LIVE=True` in the app's `.env`; set it once the new site replaces WordPress. Until then it links to the homepage only.
 - **Model:** Option A, direct placement. Employers pay a **flat fee** on hire, **candidates never pay**, with a **90-day replacement guarantee**.
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
