@@ -27,7 +27,7 @@
   - **Buy Social Canada (Banks, 2026-10-07):** removed. Never claim it. The only certification is BEBC #B8001.
   - **"Pre-screened" (Banks, 2026-10-07):** OK for BCN Talent candidates, because an in-house HR person screens them. Never use it for community referrals, which stay "no vouching, no guarantees."
   - **Website CMS (Banks, 2026-10-07):** WordPress fully replaces the old "Strapi paste pack."
-    - **Under review (Banks, 2026-10-24):** Banks isn't sure about WordPress. A static Astro site with a browser blog editor (Decap CMS at `/admin`) is in `website/` (README there) as a candidate replacement. WordPress stays live until Banks decides. `cd website && npm test` checks the locked rules on every page.
+    - **Under review (Banks, 2026-10-24):** Banks isn't sure about WordPress. A static Astro site with a browser blog editor (Decap CMS at `/admin`) is in `website/` (README there) as a candidate replacement. WordPress stays live until Banks decides. `cd website && npm test` checks the locked rules on every page. **Framework: Astro** (Banks with Adeoluwa, 2026-10-24: Python for Markdown is too much work, Next.js too heavy). Versions are pinned exactly; upgrade Astro on purpose, run `npm test`, then merge. Never deploy the website either: Banks connects Netlify herself.
   - Still open from §16: website nav.
 
 ## Data
