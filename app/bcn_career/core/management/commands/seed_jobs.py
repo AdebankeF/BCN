@@ -449,6 +449,41 @@ class Command(BaseCommand):
                                 'checks of years spent abroad can take several months.',
              'max_score_without_cert': 85},
 
+            # Security and infrastructure (added 2026-10-24, from "where the new jobs will be")
+            {'id': 'security_engineer', 'sector': 'technology', 'title': 'Security Engineer / Security Architect',
+             'tier': 2,
+             'core_skills': ['Security architecture', 'Cloud security', 'Identity and access management (IAM)',
+                             'Network security', 'Threat modeling'],
+             'supporting_skills': ['Scripting (Bash or Python)', 'Vulnerability management',
+                                   'Infrastructure as code (Terraform)', 'Incident response', 'AI security'],
+             'missing_certifications': ['CISSP, CCSP or a cloud security certification (preferred)'],
+             'terminology_gap': '"Security Engineer" and "Security Architect" are used in Canada too; some '
+                                'employers post the same work as "Cloud Security Specialist" or "Information '
+                                'Security Architect". ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['A cloud security certification (e.g. AWS Security Specialty or Azure '
+                                     'Security Engineer AZ-500)',
+                                     'Write up one security design you led: the threats, the controls and the '
+                                     'trade-offs',
+                                     'For AI security roles, learn the OWASP Top 10 for LLM applications'],
+             'special_warning': 'Many government and bank security roles need a security clearance, and '
+                                'checks of years spent abroad can take several months.',
+             'max_score_without_cert': 85},
+
+            {'id': 'network_infrastructure', 'sector': 'technology',
+             'title': 'Network / Infrastructure Specialist', 'tier': 1,
+             'core_skills': ['Networking (routing and switching)', 'Windows Server or Active Directory', 'Linux',
+                             'Network security', 'Virtualization (VMware or Hyper-V)'],
+             'supporting_skills': ['Cloud platform (AWS/Azure/GCP)', 'Scripting (Bash or Python)',
+                                   'Backup and disaster recovery', 'Monitoring and logging'],
+             'missing_certifications': ['CCNA or CompTIA Network+ (preferred)'],
+             'terminology_gap': '"Network Engineer" and "Infrastructure Engineer" abroad are often posted as '
+                                '"Network Administrator", "Network Analyst", "Systems Administrator" or '
+                                '"Infrastructure Specialist" in Canada. ' + ENGINEER_TITLE_NOTE,
+             'recommended_actions': ['CompTIA Network+ or Cisco CCNA',
+                                     'Home lab with Cisco Packet Tracer (free) and a Windows Server trial',
+                                     'Azure Administrator (AZ-104) for employers that run Microsoft 365'],
+             'max_score_without_cert': 85},
+
             # AI roles (added 2026-10-21). Data Scientist / Machine Learning Developer is above.
             {'id': 'ai_llm_developer', 'sector': 'ai', 'title': 'AI / LLM Application Developer', 'tier': 3,
              'core_skills': ['Python', 'Large language models (LLMs)', 'Retrieval-augmented generation (RAG)',
