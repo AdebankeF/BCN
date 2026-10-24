@@ -32,6 +32,7 @@ from .resume_parser import extract_skills, skills_from_text, sniff_type
 from . import throttle
 from .accounts import delete_member
 from . import newsletter
+from . import email_confirm
 from .first_jobs import first_job_cards, is_new_to_work
 
 security_log = logging.getLogger('bcn.security')
@@ -210,7 +211,8 @@ def register_view(request):
         Profile.objects.create(user=user, city=city, country=country)
         throttle.hit('signup-ip', ip, 60 * 60)
         login(request, user)
-        return redirect('journey')
+        email_confirm.send_confirmation(user)
+        return redirect('email_confirm_pending')
 
     return render(request, 'screens/register.html')
 
@@ -232,6 +234,10 @@ def login_view(request):
         if user:
             throttle.reset('login-email', email)
             login(request, user)
+            if not email_confirm.is_confirmed(user):
+                # Members who joined before confirmation existed get their link now
+                email_confirm.send_confirmation(user)
+                return redirect('email_confirm_pending')
             return redirect('resume')
         email_count = throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
         ip_count = throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
@@ -239,6 +245,47 @@ def login_view(request):
             security_log.warning('Member login locked: email=%r ip=%s', email, ip)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
     return render(request, 'screens/login.html')
+
+
+def directory_profiles():
+    """Members shown in the directory: opted in, and their email is confirmed."""
+    qs = Profile.objects.filter(show_in_directory=True)
+    if settings.EMAIL_CONFIRMATION_REQUIRED:
+        qs = qs.filter(email_confirmed_at__isnull=False)
+    return qs
+
+
+def email_confirm_pending_view(request):
+    """"Check your email": where unconfirmed members land until they click their link."""
+    if not request.user.is_authenticated:
+        return redirect('login')
+    if email_confirm.is_confirmed(request.user):
+        return redirect('resume')
+    return render(request, 'screens/email_confirm_pending.html', {'email': request.user.email})
+
+
+@require_POST
+def email_confirm_resend_view(request):
+    if not request.user.is_authenticated:
+        return redirect('login')
+    result = email_confirm.send_confirmation(request.user)
+    if result == 'sent':
+        messages.success(request, f"We've sent a new link to {request.user.email}.")
+    elif result == 'limited':
+        messages.info(request, "We've sent a few links this hour. Please check your inbox and spam folder, or try again later.")
+    else:
+        messages.info(request, "Sorry, we couldn't send the email just now. Please try again in a few minutes.")
+    return redirect('email_confirm_pending')
+
+
+def email_confirm_view(request, token):
+    """The link in the confirmation email. It doesn't sign anyone in."""
+    user = email_confirm.user_for_token(token)
+    if not user or not hasattr(user, 'profile'):
+        return render(request, 'screens/email_confirmed.html', {'ok': False}, status=400)
+    email_confirm.confirm(user)
+    signed_in = request.user.is_authenticated and request.user.pk == user.pk
+    return render(request, 'screens/email_confirmed.html', {'ok': True, 'signed_in': signed_in})
 
 
 def logout_view(request):
@@ -302,6 +349,10 @@ def resume_view(request):
                 return render(request, 'screens/resume.html', {'error': 'Please select a file'})
             if file.size > 5 * 1024 * 1024:
                 return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
+            if resume_uploads_left(request.user) <= 0:
+                return render(request, 'screens/resume.html', {'uploads_left': 0, 'error': (
+                    "You've used both of your resume uploads. Answer 5 quick questions instead, or email "
+                    "info@blackcatalystnetwork.ca if you need to upload a new resume.")}, status=403)
             if throttle.hit('upload', request.user.pk, 60 * 60) > UPLOADS_PER_HOUR:
                 return render(request, 'screens/resume.html', {
                     'error': 'You have uploaded a lot of files this hour. Please try again later.'}, status=429)
@@ -375,7 +426,13 @@ def resume_view(request):
             request.session['skill_profile_id'] = str(sp.id)
             return redirect('skills')
 
-    return render(request, 'screens/resume.html')
+    return render(request, 'screens/resume.html', {'uploads_left': resume_uploads_left(request.user)})
+
+
+def resume_uploads_left(user):
+    """Uploads this member has left. Every upload counts, even if its file was later purged."""
+    used = SkillProfile.objects.filter(user=user, source='resume_upload').count()
+    return max(user.profile.resume_upload_limit - used, 0)
 
 
 @login_required
@@ -519,7 +576,7 @@ def results_view(request):
     # Directory of opted-in members who share at least one of the user's sectors
     my_sectors = set(request.user.profile.target_sectors or [])
     directory_members = [
-        p for p in Profile.objects.filter(show_in_directory=True)
+        p for p in directory_profiles()
         .exclude(user=request.user).select_related('user')
         if my_sectors & set(p.target_sectors or [])
     ]
@@ -691,7 +748,7 @@ DIRECTORY_PAGE_SIZE = 24
 def network_view(request):
     """Community directory — opt-in members, filterable by sector."""
     selected_sector = request.GET.get('sector', '')
-    qs = Profile.objects.filter(show_in_directory=True).exclude(user=request.user).select_related('user')
+    qs = directory_profiles().exclude(user=request.user).select_related('user')
     sector_ok = selected_sector in dict(SECTOR_CHOICES)
 
     members = []
@@ -736,7 +793,7 @@ def network_view(request):
 def member_view(request, user_id):
     """Individual member profile."""
     user = get_object_or_404(User, id=user_id)
-    profile = get_object_or_404(Profile, user=user, show_in_directory=True)
+    profile = get_object_or_404(directory_profiles(), user=user)
 
     sectors = [SECTOR_MAP.get(s, s) for s in profile.target_sectors] if profile.target_sectors else ['—']
     connected = MemberConnection.objects.filter(requester=request.user, target=user).exists()
@@ -761,7 +818,7 @@ def connect_view(request, user_id):
     if request.method != 'POST':
         return redirect('network')
     target = get_object_or_404(User, id=user_id)
-    get_object_or_404(Profile, user=target, show_in_directory=True)
+    get_object_or_404(directory_profiles(), user=target)
     if target == request.user:
         return redirect('network')
 
