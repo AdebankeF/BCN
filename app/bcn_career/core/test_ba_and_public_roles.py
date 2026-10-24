@@ -7,7 +7,7 @@ from django.test import TestCase
 from . import resume_parser
 from .matching import get_results_for_user, score_match
 from .models import JobTitle
-from .normalize import normalize_title
+from .normalize import normalize_skills, normalize_title
 
 # A typical Business Analyst resume, in the phrasing members actually use
 BA_RESUME = """Business Analyst. Elicited business requirements from stakeholders and wrote BRDs.
@@ -112,6 +112,8 @@ class NewRolesTests(TestCase):
         job = JobTitle.objects.get(id='monitoring_and_evaluation_officer')
         self.assertIn('Report writing', job.core_skills)
         self.assertNotIn('Report writing', job.supporting_skills)
+        self.assertIn('Funder reporting', job.supporting_skills)
+        self.assertIn('Funder reporting', normalize_skills(['Donor reporting']))
 
     def test_programme_officer_still_maps_to_program_officer(self):
         self.assertEqual(normalize_title('Programme Officer')['job_ids'][0], 'program_officer')

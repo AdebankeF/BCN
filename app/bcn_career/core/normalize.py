@@ -1171,6 +1171,7 @@ SKILL_EQUIVALENTS = {
     'kobo toolbox': ['Data collection'],
     'odk': ['Data collection'],
     'data quality assessment': ['Data analysis'],
+    'donor reporting': ['Funder reporting'],
     'programme management': ['Program delivery'],
     'program management': ['Program delivery'],
     'programme implementation': ['Program delivery'],
