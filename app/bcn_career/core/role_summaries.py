@@ -231,6 +231,11 @@ ROLE_INFO = {
     'product_owner': (
         'Decides what a software team builds next and makes sure each feature meets the business need.',
         ['Prioritise the team\'s backlog', 'Write and clarify user stories', 'Accept finished work and gather feedback']),
+    'product_manager': (
+        'Decides what a product should do, why it matters and what gets built first, based on user needs and '
+        'business goals.',
+        ['Talk to users and study the market', 'Set the roadmap and priorities',
+         'Define success measures and work with engineering and design']),
     'product_marketing_manager': (
         'Explains a product to the market: who it\'s for, why it matters and how to sell it.',
         ['Research customers and competitors', 'Write product messaging and launch plans', 'Equip sales teams with materials']),

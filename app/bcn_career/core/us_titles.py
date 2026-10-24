@@ -70,6 +70,7 @@ US_TITLES = {
     'receptionist': ['Front Desk Coordinator', 'Receptionist'],
     'project_manager': ['Project Manager', 'Program Manager'],
     'product_owner': ['Product Owner', 'Product Manager'],
+    'product_manager': ['Product Manager', 'Senior Product Manager'],
     'operations_analyst': ['Business Operations Analyst'],
     'account_manager': ['Account Manager', 'Account Executive'],
     'sales_representative': ['Account Executive', 'Sales Development Representative (SDR)'],
