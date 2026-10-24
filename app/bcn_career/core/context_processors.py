@@ -9,10 +9,9 @@ DEFAULT_DESCRIPTION = ('Free career tool from Black Catalyst Network. Upload you
 
 # Pages on the main website (AdebankeF/BCN-website: src/site.config.ts), shown in the app footer.
 WEBSITE_PAGES = [
-    ('/our-story/', 'Our Story'),
-    ('/programs/', 'Programs & Pricing'),
-    ('/employers/', 'For Employers'),
-    ('/resources/', 'Resources'),
+    ('/employers/', 'For employers'),
+    ('/resources/', 'For job seekers'),
+    ('/our-story/', 'Our story'),
     ('/contact/', 'Contact'),
 ]
 
