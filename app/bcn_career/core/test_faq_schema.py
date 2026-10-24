@@ -25,6 +25,11 @@ class FaqAndSchemaTests(TestCase):
             self.assertIn(html.escape(question), self.page)
             self.assertIn(html.escape(answer), self.page)
 
+    def test_footer_links_to_the_faq_on_every_page(self):
+        self.assertIn('<section id="faq"', self.page)
+        for path in ('/', '/careers/emerging/', '/privacy/'):
+            self.assertIn('href="/#faq"', self.client.get(path).content.decode())
+
     def test_faq_follows_the_locked_rules(self):
         text = ' '.join(q + ' ' + a for q, a in LANDING_FAQ)
         self.assertNotIn('3,000', text)  # no community figure on the homepage (Banks, 2026-10-22)
