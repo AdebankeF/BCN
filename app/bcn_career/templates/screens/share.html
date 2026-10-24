@@ -13,7 +13,7 @@
 
     {% if strong %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-bcn-green uppercase tracking-wider mb-4">Strong matches</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Strong matches</h2>
       <div class="space-y-3">
         {% for r in strong %}
         {% include "components/match_card.html" with r=r public=True %}
@@ -24,7 +24,7 @@
 
     {% if close %}
     <section class="mb-8">
-      <h3 class="text-sm font-semibold text-amber-800 uppercase tracking-wider mb-4">Close — with gaps</h3>
+      <h2 class="text-lg font-semibold text-bcn-navy mb-3">Close, with gaps</h2>
       <div class="space-y-3">
         {% for r in close %}
         {% include "components/match_card.html" with r=r public=True %}
@@ -34,9 +34,9 @@
     {% endif %}
 
     <div class="mt-10 bg-white border border-bcn-line rounded-xl p-6 text-center">
-      <a href="/" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 text-sm">
+      <a href="/" class="group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors text-sm">
         Get my own free report
-        <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
       </a>
     </div>
 

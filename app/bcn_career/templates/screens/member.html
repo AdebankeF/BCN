@@ -50,7 +50,7 @@
           Connection requested
         </span>
         {% elif safe_linkedin %}
-        <a href="{{ safe_linkedin }}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-all">
+        <a href="{{ safe_linkedin }}" target="_blank" rel="noopener noreferrer" class="ml-auto inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors">
           Request on LinkedIn →<span class="sr-only"> (opens in new tab)</span>
         </a>
         {% else %}
@@ -59,7 +59,7 @@
           <input type="hidden" name="next" value="{% url 'member' member_user.id %}">
           <input type="text" name="message" placeholder="Message (optional)"
             class="w-full sm:w-56 bg-white border border-bcn-line rounded-xl px-3 py-2.5 text-sm text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 mb-2 sm:mr-2 sm:mb-0">
-          <button type="submit" class="inline-flex items-center justify-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-all w-full sm:w-auto">
+          <button type="submit" class="inline-flex items-center justify-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors w-full sm:w-auto">
             Send connect request →
           </button>
         </form>

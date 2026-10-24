@@ -46,6 +46,7 @@
 
 ## Decisions so far
 - **How to choose (Banks, 2026-10-22):** always pick the option that improves all three: the member's experience (UX), the developer's (DX) and the next agent's (AX). Never break anything: run the full test suite before every merge. In practice: clear screens with no taglines, helper text or secondary labels (fix the layout instead); small, well-named code with tests; decisions written down here or in project memory.
+- **UI design rules (UI audit, 2026-10-24):** no gradients, frosted glass, tracked all-caps labels, sliding hover arrows, hover glows, looping animations or `transition-all`; section labels are sentence-case headings; headlines are one colour; score bars are solid (green strong, gold close, grey below); the only entrance motion is a plain fade that respects reduced motion. `core/test_design_rules.py` enforces this on every template; change a rule there and say why here.
 - **Model:** Option A, direct placement. Employers pay a **flat fee** on hire, **candidates never pay**, with a **90-day replacement guarantee**.
 - **Test run starts in Alberta** (159 surveyed members). Ontario comes later.
 - **Licensing:** Banks will not get the Alberta employment agency licence until the first client signs (test run, no budget yet). Don't keep raising it, but don't claim a licence number in materials either.
