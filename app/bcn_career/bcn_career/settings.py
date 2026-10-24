@@ -131,7 +131,11 @@ FILE_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024  # 5MB
 DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 
 # API keys (set in .env or environment)
-BOOKING_URL = config('BOOKING_URL', default='#')
+
+# Main BCN website. Footer links to its pages only once the new site (website/ in the repo) is live;
+# until then the footer links to the homepage alone, so nothing points at a WordPress 404.
+WEBSITE_URL = config('WEBSITE_URL', default='https://blackcatalystnetwork.ca')
+NEW_WEBSITE_LIVE = config('NEW_WEBSITE_LIVE', default=False, cast=bool)
 
 # Absolute links in emails (Talent Pool introductions and check-ins)
 SITE_URL = config('SITE_URL', default='http://localhost:8000')

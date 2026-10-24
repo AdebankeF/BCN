@@ -2,7 +2,7 @@
 
 Stances a member takes on common BCN questions, from S001 to S007. "No recorded position" means the files say nothing; don't guess.
 
-- **Paid programs ($200 Accelerator):** wary but willing if it clearly leads to interviews. The files record the price, not member views on it (S001). Inferred.
+- **Paid programs ($200 Accelerator):** wary. Banks took the Accelerator off the website and the app on 2026-10-24 because most newcomers can't put money down yet or don't see the value in paying (S002). Free first; a paid offer has to prove it leads to interviews.
 - **Free webinars:** like the idea, often don't show up (S007).
 - **Paid one-on-one sessions:** these came out of no-shows at group sessions (S007). No recorded member view on price.
 - **Referrals:** the top ask, 474 of 565 (S004).

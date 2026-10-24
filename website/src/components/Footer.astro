@@ -1,37 +1,50 @@
 ---
+// Same footer as the career app (app/bcn_career/templates/base.html), minus the app's legal links.
 import { nav, site } from '../site.config';
 const socials = Object.entries(site.social).filter(([, url]) => url);
 const names: Record<string, string> = { linkedin: 'LinkedIn', x: 'X', instagram: 'Instagram', youtube: 'YouTube' };
 ---
 <footer class="footer">
   <div class="wrap cols">
-    <div>
-      <img src="/images/logo.png" alt="Black Catalyst Network" width="162" height="80" class="logo" />
-      <p>Certified Black Business, BEBC #{site.bebc}</p>
+    <div class="brand">
+      <img src="/images/logo-white.png" alt="Black Catalyst Network" width="162" height="80" class="logo" />
+      <div class="badge">
+        <img src="/images/bebc-emblem.png" alt="BEBC certified Black-owned business emblem" width="76" height="76" />
+        <span>Certified Black Business<br /><b>#{site.bebc}</b></span>
+      </div>
     </div>
-    <nav aria-label="Footer">
+    <nav aria-label="BCN">
+      <span class="head">BCN</span>
       {nav.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
-    <div class="links">
+    <nav aria-label="Career app">
+      <span class="head">Career app</span>
       <a href={site.careerApp}>Career app</a>
+      <a href={`${site.careerApp}/careers/emerging/`}>Explore careers</a>
       <a href={site.resumeTemplate}>Free resume template</a>
+    </nav>
+    <div>
+      <span class="head">Contact</span>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span>{site.city}</span>
       {site.newsletterUrl && <a href={site.newsletterUrl}>Newsletter</a>}
       {socials.map(([k, url]) => <a href={url}>{names[k]}</a>)}
-    </div>
-    <div>
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <p>{site.city}</p>
     </div>
   </div>
   <div class="wrap legal">© {new Date().getFullYear()} Black Catalyst Network Inc.</div>
 </footer>
 
 <style>
-  .footer { background: var(--navy); color: #d4e2ec; padding: 56px 0 24px; margin-top: 0; font-size: 0.95rem; }
+  .footer { background: var(--navy); color: #d4e2ec; padding: 48px 0 24px; font-size: 0.95rem; }
   .footer a { color: #fff; text-decoration: none; }
   .footer a:hover { text-decoration: underline; color: #fff; }
-  .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .cols nav, .links { display: flex; flex-direction: column; gap: 8px; }
-  .logo { height: 44px; width: auto; background: #fff; border-radius: 8px; padding: 6px 10px; margin-bottom: 12px; }
-  .legal { border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: 40px; padding-top: 20px; }
+  .cols { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .cols > nav, .cols > div { display: flex; flex-direction: column; gap: 8px; }
+  .head { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #8fb0c4; }
+  .brand { gap: 16px !important; }
+  .logo { height: 48px; width: auto; align-self: flex-start; }
+  .badge { display: flex; align-items: center; gap: 12px; font-size: 0.8125rem; line-height: 1.35; }
+  .badge img { width: 76px; height: 76px; border-radius: 50%; background: #fff; padding: 3px; }
+  .badge b { color: var(--gold); }
+  .legal { border-top: 1px solid rgba(255, 255, 255, 0.15); margin-top: 40px; padding-top: 20px; color: #8fb0c4; font-size: 0.8125rem; }
 </style>

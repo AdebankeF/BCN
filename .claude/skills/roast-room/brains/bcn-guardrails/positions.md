@@ -16,3 +16,4 @@
 - **Moving members off WhatsApp:** parked; conflicts with the master's WhatsApp-first rule; Banks decides (S007).
 - **Paid tiers, premium membership:** no recorded rule; Banks decides (S007).
 - **Selling or sharing member data with sponsors:** no recorded rule; treat as a breach of trust until Banks rules (inferred from S001, S007).
+- **Employment Accelerator:** off the website and the career app (Banks, 2026-10-24). Don't promote it publicly until she brings it back (S002).

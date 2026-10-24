@@ -574,33 +574,11 @@ def email_report_view(request):
     return redirect('results')
 
 
-def booking_link():
-    # Until a real booking page is set in .env, the page shows "Coming soon"
-    url = settings.BOOKING_URL or ''
-    if not url.startswith('https://') or 'your-link-here' in url:
-        return ''
-    return url
-
-
 @login_required
 def cta_view(request):
-    """Screen 7: CTA — Employment Accelerator pitch + Stripe checkout."""
-    gr_id = request.session.get('gap_report_id')
-    strong_count = 0
-    close_count = 0
-    if gr_id:
-        try:
-            gr = GapReport.objects.get(id=gr_id, user=request.user)
-            strong_count = sum(1 for r in gr.results if r['band'] == 'strong')
-            close_count = sum(1 for r in gr.results if r['band'] == 'close')
-        except GapReport.DoesNotExist:
-            pass
-
-    return render(request, 'screens/cta.html', {
-        'strong_count': strong_count,
-        'close_count': close_count,
-        'booking_url': booking_link(),
-    })
+    """Old Employment Accelerator screen. The Accelerator is off the app (Banks, 2026-10-24),
+    so old links and bookmarks land on results."""
+    return redirect('results')
 
 
 def _profile_context(user, **extra):

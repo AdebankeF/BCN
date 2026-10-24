@@ -1,6 +1,6 @@
 # BCN career app (`bcn_career`)
 
-Django app: skills matching → results → Employment Accelerator CTA, plus the opt-in **BCN Talent Pool** (`talent/`).
+Django app: skills matching → results, plus the opt-in **BCN Talent Pool** (`talent/`). The Employment Accelerator screen was retired on 2026-10-24 (`/cta/` redirects to results).
 
 ## Where this copy came from
 Rebuilt on 2026-10-18 from the OpenCode session export (every file write/edit replayed in order). The live copy is on Banks's Mac at `~/Documents/Default Project/bcn_career/` (also `~/Desktop/bcn_career_full/`). Differences from that copy:
