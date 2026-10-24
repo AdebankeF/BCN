@@ -74,6 +74,11 @@ class Profile(models.Model):
     bio = models.TextField(blank=True)
     linkedin_url = models.CharField(max_length=300, blank=True)
     open_to_referrals = models.BooleanField(default=False, help_text="Open to peer referrals / introductions")
+    # Set when the member clicks the link in their confirmation email (core/email_confirm.py)
+    email_confirmed_at = models.DateTimeField(null=True, blank=True)
+    # Resume uploads allowed for this member, ever (Banks, 2026-10-24). Raise it in Admin on request.
+    resume_upload_limit = models.PositiveSmallIntegerField(
+        default=2, help_text="How many resumes this member may upload in total. Raise it to allow more.")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
