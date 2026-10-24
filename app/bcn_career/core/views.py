@@ -115,7 +115,8 @@ def resume_template_view(request):
 
 
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
-SITEMAP_PAGES = ['landing', 'emerging', 'hiring_from_canada', 'resume_template', 'register', 'login', 'privacy', 'terms']
+# Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
+SITEMAP_PAGES = ['landing', 'emerging', 'hiring_from_canada', 'resume_template', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/']
 
@@ -156,7 +157,9 @@ HOW_IT_WORKS = [
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
     from .landing_samples import SAMPLE_PAIRS
-    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS), 'how_it_works': HOW_IT_WORKS})
+    from .faq import LANDING_FAQ, faq_schema
+    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS), 'how_it_works': HOW_IT_WORKS,
+                                                    'faq': LANDING_FAQ, 'faq_schema': faq_schema()})
 
 
 SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
