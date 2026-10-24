@@ -27,7 +27,7 @@ EXPECTED = {
     'Infrastructure Engineer': ['network_infrastructure'],
     'Systems Administrator': ['network_infrastructure'],
     'Penetration Tester': ['cybersecurity_analyst'],
-    'Product Manager': ['product_owner', 'ai_product_manager'],
+    'Product Manager': ['product_manager', 'product_owner'],  # own role since 2026-10-24
     'Marketing Manager': ['digital_marketing'],
     'Growth Marketer': ['digital_marketing'],
     'UI Designer': ['ux_designer'],
