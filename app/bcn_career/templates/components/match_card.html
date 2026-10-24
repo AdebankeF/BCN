@@ -1,15 +1,15 @@
 {% load bcn %}
 {# Reusable match card component. Plain words only: every term a newcomer may not know gets one line. #}
-<div {% if not public %}id="job-{{ r.job_id }}" {% endif %}class="rounded-xl border p-5 transition-all scroll-mt-20
+<div {% if not public %}id="job-{{ r.job_id }}" {% endif %}class="rounded-xl border p-5 transition-colors scroll-mt-20
   {% if r.band == 'strong' %}bg-bcn-green/10 border-bcn-green/30{% else %}bg-bcn-leaf/5 border-bcn-leaf/40{% endif %}">
 
   <div class="flex items-start justify-between mb-3">
     <div>
-      <h4 class="text-bcn-navy font-semibold">{{ r.job_title }}</h4>
+      <h3 class="text-bcn-navy font-semibold">{{ r.job_title }}</h3>
       <p class="text-xs text-bcn-muted mt-0.5">{{ r.sector|sector_label }}</p>
     </div>
     <div class="text-right">
-      <span class="text-2xl font-bold {% if r.band == 'strong' %}text-bcn-green{% else %}text-bcn-green{% endif %}">
+      <span class="text-2xl font-bold {% if r.band == 'strong' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">
         {{ r.score }}%
       </span>
       {% if not public and r.previous_score is not None and r.previous_score != r.score %}
@@ -23,7 +23,7 @@
   {% endif %}{% endwith %}
 
   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
-    <div class="h-full rounded-full {% if r.score >= 80 %}score-bar-strong{% elif r.score >= 60 %}score-bar-close{% else %}bg-orange-500{% endif %}"
+    <div class="h-full rounded-full {% if r.band == 'strong' %}bg-bcn-green{% elif r.band == 'close' %}bg-bcn-gold{% else %}bg-slate-400{% endif %}"
          style="width: {{ r.score }}%"></div>
   </div>
 

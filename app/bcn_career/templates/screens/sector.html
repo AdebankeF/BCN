@@ -16,12 +16,12 @@
       {% csrf_token %}
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         {% for sector in sectors %}
-        <label class="relative flex items-center gap-2.5 p-3.5 rounded-xl border text-left transition-all duration-200 animate-scale-in cursor-pointer
+        <label class="relative flex items-center gap-2.5 p-3.5 rounded-xl border text-left transition-colors cursor-pointer
           {% if sector.status == 'coming_soon' %}bg-white border-bcn-line opacity-50 cursor-not-allowed{% else %}bg-white border-bcn-line hover:border-slate-400{% endif %}">
           <input type="checkbox" name="sectors" value="{{ sector.id }}"
             {% if sector.status == 'coming_soon' %}disabled{% endif %}
             class="sr-only peer">
-          <div class="w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center flex-shrink-0 transition-all
+          <div class="w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center flex-shrink-0 transition-colors
             peer-checked:border-bcn-green peer-checked:bg-bcn-green">
             <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
           </div>
@@ -37,9 +37,9 @@
 
       <div class="flex items-center justify-between mt-8">
         <a href="{% url 'journey' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← Back</a>
-        <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200">
+        <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">
           Continue
-          <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </button>
       </div>
     </form>
