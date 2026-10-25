@@ -53,7 +53,7 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | Tool | What BCN uses it for | Where | Status |
 |---|---|---|---|
 | Google Drive | Brand files, BEBC folder, documents | drive.google.com (Banks's account) | Live |
-| Google Forms + Sheets | Job Testimonial Form → "Job Testimonial Form (Responses)" sheet (member stories) | Drive | Live; form link still to add to the sites |
+| Google Forms + Sheets | Job Testimonial Form → "Job Testimonial Form (Responses)" sheet (member stories) | Form: https://forms.gle/svaFpCjj4Ar6eRz27 · sheet in Drive | Live; linked from both sites and the app's experience email |
 | Intake survey | 565 newer-member responses; anonymised copy in `data/member_survey.tsv` | Drive + this repo | Live |
 | Claude Docs | Shared plans, e.g. "Free job listings and Indeed outreach" | https://claude.ai/artifact/FCoSD3p4HKH14nJnAwfH71 | Live |
 
