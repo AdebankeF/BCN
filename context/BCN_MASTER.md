@@ -10,11 +10,11 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 - Two-person operation. WhatsApp-first architecture (engineered around, not migrated away from). Trust infrastructure before tooling.
 - Work: community building, AI literacy programming, career support (resume coaching, bootcamps, ApplyFlow), AI-adoption comms/change management.
 
-## 1A. Canonical mission (LOCKED 2026-05-03)
-"Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada faster. The job market wasn't built for newcomers, and referrals only work when candidates are ready. We close that gap — through pre-arrival preparation, post-arrival training, and a community of insiders willing to refer."
-Core thesis — the Readiness Gap.
-- Long-term goal (Banks, 2026-10-25): 1 million people gainfully employed in their chosen sector by 2050. A target, not a result: never present it as an achievement. Public use only once Banks clears it.
-- Mission under review (2026-10-25): the locked wording still names "pre-arrival preparation" (parked with the Accelerator) and doesn't mention employers or BCN Talent. Banks is choosing new wording; keep the locked mission until she does.
+## 1A. Mission and goal (Banks, 2026-10-25)
+- Mission: "Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada faster, and helps employers hire them."
+- Goal: "1 million Black professionals and skilled newcomers working in their chosen field by 2050." A target, never a result; cleared for public use.
+- Core thesis — the Readiness Gap.
+- Replaced (2026-05-03 wording, kept for history only): "Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada faster. The job market wasn't built for newcomers, and referrals only work when candidates are ready. We close that gap — through pre-arrival preparation, post-arrival training, and a community of insiders willing to refer." Retired because pre-arrival preparation is parked and it didn't mention employers.
 
 ## 2. People & language rules (LOCKED)
 - NCL co-hosts, NOT BCN co-founders: Tunde (Olatunde Ayilara, @tundebillions, Jumpship founder), Olamide (@lamziee — not Adetoun Adeleke; public name "Lami", Banks 2026-10-22), Joel (@datGuyJoel, joined July 2022; = Uche Ughonu, W1 speaker).
@@ -113,4 +113,4 @@ ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
 - Nav: 5 flat items vs Home · About Us ▾ · For Employers · For Government · Contact.
 - Missing master: "flag, don't rebuild" vs "rebuild and flag".
 - WhatsApp-first (§1) vs Banks 2026-10-11 wish to move members to one platform eventually. Parked; plan in `context/community_groups_insights_2026-10.md`.
-- Business plan vs locked facts: mission wording; vacancy scraping; Alberta employment-agency licensing check.
+- Business plan vs locked facts: mission wording (now §1A, 2026-10-25); vacancy scraping; Alberta employment-agency licensing check.
