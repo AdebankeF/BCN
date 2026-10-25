@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Stop these emails | BCN{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-md bg-white border border-bcn-line rounded-xl p-8 text-center">
+    <h1 class="text-xl font-bold text-bcn-navy mb-5">Stop emails asking about your experience?</h1>
+    <form method="post">{% csrf_token %}
+      <button type="submit" class="bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl">Stop these emails</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

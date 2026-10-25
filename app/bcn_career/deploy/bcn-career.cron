@@ -1,4 +1,5 @@
-# Installed to /etc/cron.d/bcn-career by setup.sh. Times are server time (UTC).
+# Installed to /etc/cron.d/bcn-career by setup.sh and refreshed by update.sh. Times are server time (UTC).
 30 8 * * * bcn /srv/bcn/app/deploy/backup.sh
 0 9 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py purge_old_resumes
 0 15 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py talent_reconfirm
+0 16 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py send_experience_emails
