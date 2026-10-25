@@ -1,6 +1,7 @@
 # BCN tools and sites
 
 Every app, service and site Black Catalyst Network uses, in one place. Updated 2026-10-25.
+A copy for Banks lives in Drive: **BCN Apps and all → Apps** (sheet "Apps and sites"). Change both together.
 **Keep it current:** when BCN adds, drops or switches a tool, change this file in the same PR.
 No passwords, API keys or private links here (build hooks, tokens); those live in each service or the server's `.env`.
 
@@ -53,7 +54,9 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | Tool | What BCN uses it for | Where | Status |
 |---|---|---|---|
 | Google Drive | Brand files, BEBC folder, documents | drive.google.com (Banks's account) | Live |
-| Google Forms + Sheets | Job Testimonial Form → "Job Testimonial Form (Responses)" sheet (member stories) | Form: https://forms.gle/svaFpCjj4Ar6eRz27 · sheet in Drive | Live; linked from both sites and the app's experience email |
+| Success Story Testimonial (Google Form) | New member stories; linked from both sites and the app's experience email | https://forms.gle/svaFpCjj4Ar6eRz27 · Testimonial folder, Banks@blackcatalystnetwork.ca Drive | Live; link it to a responses sheet |
+| Job Testimonial Form (Responses) | The older stories (rows 2–53) now on the website | Gmail Drive | Old form; keep the sheet |
+| BCN Funding Tracker | Funding applications | Banks@blackcatalystnetwork.ca Drive | Live |
 | Intake survey | 565 newer-member responses; anonymised copy in `data/member_survey.tsv` | Drive + this repo | Live |
 | Claude Docs | Shared plans, e.g. "Free job listings and Indeed outreach" | https://claude.ai/artifact/FCoSD3p4HKH14nJnAwfH71 | Live |
 
