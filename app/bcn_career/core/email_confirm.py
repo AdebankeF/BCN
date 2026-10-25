@@ -32,7 +32,7 @@ OPEN_URL_NAMES = {
     'landing', 'emerging', 'resume_template', 'hiring_from_canada',
     'robots', 'sitemap', 'favicon', 'privacy', 'terms', 'share',
     'password_reset', 'password_reset_sent', 'password_reset_confirm', 'password_reset_complete',
-    'delete_account', 'newsletter_unsubscribe', 'talent_intro_respond', 'talent_reconfirm',
+    'delete_account', 'newsletter_unsubscribe', 'feedback_emails_off', 'talent_intro_respond', 'talent_reconfirm',
 }
 
 

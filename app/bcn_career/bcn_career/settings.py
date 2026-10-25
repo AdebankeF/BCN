@@ -143,6 +143,11 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 WEBSITE_URL = config('WEBSITE_URL', default='https://blackcatalystnetwork.ca')
 NEW_WEBSITE_LIVE = config('NEW_WEBSITE_LIVE', default=False, cast=bool)
 
+# "Share your experience" links (Banks, 2026-10-25): the Job Testimonial Google Form and BCN's
+# Google review link. Empty = the footer links and the follow-up email stay off.
+STORY_FORM_URL = config('STORY_FORM_URL', default='')
+GOOGLE_REVIEW_URL = config('GOOGLE_REVIEW_URL', default='')
+
 # Absolute links in emails (Talent Pool introductions and check-ins)
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
 
