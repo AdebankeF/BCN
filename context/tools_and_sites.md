@@ -32,7 +32,8 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | Zoho Mail | Business email info@blackcatalystnetwork.ca; Claude creates employer drafts there, Banks sends | Zoho Mail (web or app) | Live |
 | Gmail | Banks's personal address; tests to herself only | adebankefalade@gmail.com | Live (tests only) |
 | Kit (free plan) | Newsletter sign-up and emails | black-catalyst-network.kit.com/95470e8d03 | Live; Banks finds it hard to use |
-| Zoho Campaigns or Brevo | Candidates to replace Kit (the app's newsletter export already targets Zoho Campaigns) | — | Not chosen yet. Brevo was tried in April 2026 |
+| Zoho Campaigns | Candidate if Banks ever replaces Kit (the app's newsletter export already targets it) | — | Not chosen; Kit is the only newsletter tool |
+| Brevo | Tried in April 2026 | — | Old (Banks, 2026-10-25: only Kit) |
 | Google Calendar Appointment Schedules | Employer booking page (never Calendly) | https://calendar.app.google/YTeGdb58SaM6V5qJ6 | Live |
 
 ## Community, events and social
@@ -46,6 +47,7 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | Instagram | Profile | https://www.instagram.com/blackcatalystnetwork | Live |
 | YouTube | Channel; the latest videos show on the website automatically | https://www.youtube.com/@BlackCatalystNetwork (ID UC8gldfwmjSV3zVTc_AdBaRA) | Live |
 | Google Business Profile | Verified listing and reviews | https://maps.app.goo.gl/wp2SWk2LcFS8ABYY7 | Live; in both footers and the experience email |
+| Linktree | One link in the social bios to BCN's main links | linktr.ee | Live |
 
 ## Forms, files and data
 | Tool | What BCN uses it for | Where | Status |
@@ -80,7 +82,7 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 ## Payments
 | Tool | What BCN uses it for | Where | Status |
 |---|---|---|---|
-| Stripe | Payments for the Employment Accelerator | stripe.com | Parked with the Accelerator |
+| Stripe | Payments for the Employment Accelerator | stripe.com | Parked with the Accelerator (Banks confirmed 2026-10-25) |
 
 ## Building and AI
 | Tool | What BCN uses it for | Where | Status |
