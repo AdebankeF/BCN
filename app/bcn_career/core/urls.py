@@ -36,6 +36,7 @@ urlpatterns = [
     path('results/add-skills/', views.add_skills_view, name='add_skills'),
     path('results/email/', views.email_report_view, name='email_report'),
     path('newsletter/unsubscribe/<str:token>/', views.newsletter_unsubscribe_view, name='newsletter_unsubscribe'),
+    path('feedback/stop/<str:token>/', views.feedback_emails_off_view, name='feedback_emails_off'),
     path('results/share-link/', views.share_link_view, name='share_link'),
     path('results/<str:token>/', views.share_view, name='share'),
     path('api/jobs/', views.api_search_jobs, name='api_jobs'),

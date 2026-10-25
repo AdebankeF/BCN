@@ -79,6 +79,9 @@ class Profile(models.Model):
     # Resume uploads allowed for this member, ever (Banks, 2026-10-24). Raise it in Admin on request.
     resume_upload_limit = models.PositiveSmallIntegerField(
         default=2, help_text="How many resumes this member may upload in total. Raise it to allow more.")
+    # One "share your experience" email after results (core/feedback.py); off if they ask
+    experience_email_sent_at = models.DateTimeField(null=True, blank=True)
+    feedback_emails_off = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

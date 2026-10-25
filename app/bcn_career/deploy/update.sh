@@ -20,6 +20,8 @@ for leads in ./alberta_leads.csv ./outreach/alberta_leads.csv; do
   fi
 done
 sudo -u bcn /srv/bcn/venv/bin/python manage.py collectstatic --noinput
+# Scheduled jobs: reinstall so new ones (e.g. send_experience_emails) start without a fresh setup
+cp deploy/bcn-career.cron /etc/cron.d/bcn-career && chmod 644 /etc/cron.d/bcn-career
 systemctl restart bcn-career
 sudo -u bcn /srv/bcn/venv/bin/python manage.py launch_check || true
 # Lists careers and source links that have died or moved since the last deploy (never blocks the deploy)
