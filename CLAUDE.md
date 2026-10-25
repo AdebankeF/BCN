@@ -9,7 +9,7 @@
 
 ## Full history from Claude chat
 - **`context/BCN_MASTER.md`** is the single source of truth carried over from the claude.ai BCN project (updated 2026-10-07). Read it before any BCN work that isn't purely BCN Talent outreach. `context/BCN_MASTER_2026-07-27_original.pdf` is the older PDF version it was built from.
-- **Every app, service and site BCN uses** (what it's for, where, status): `context/tools_and_sites.md`. Update it in the same PR whenever a tool is added, dropped or switched.
+- **Every app, service and site BCN uses** (what it's for, where, status): `context/tools_and_sites.md`, mirrored in Banks's Drive sheet "BCN Apps and all → Apps". Update both whenever a tool is added, dropped or switched.
 - Brand files are in `brand/` (logos, palette). On navy or dark backgrounds use `BCN_logo_white.png` / `BCN_mark_white.png` (accent cut out; Banks, 2026-10-24). `BEBC_certification_emblem.png` is the official BEBC certified emblem (from her BEBC Drive folder); show it with #B8001. Palette: #0579ac blue · #032742 navy · #65bc46 light green · #1f7b44 dark green · #75441b brown · #f2af32 gold.
 - **Intake survey: 565 is the latest figure** (Banks, 2026-10-07). It replaces the older 506. **Banks cleared the survey percentages for public use (2026-10-23)**, e.g. in the "Who joins BCN" video. The WhatsApp/community-group figures stay internal.
 - Rules from the master that apply everywhere:
