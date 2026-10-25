@@ -733,6 +733,21 @@ def newsletter_unsubscribe_view(request, token):
     return render(request, 'screens/newsletter_unsubscribe.html')
 
 
+def feedback_emails_off_view(request, token):
+    """Opt-out link in the "share your experience" email (core/feedback.py). Like the newsletter
+    unsubscribe: never expires, no sign-in, GET asks and POST turns it off."""
+    from . import feedback
+    try:
+        user_id = signing.loads(token, salt=feedback.FEEDBACK_OFF_SALT)
+    except signing.BadSignature:
+        raise Http404
+    user = get_object_or_404(User, pk=user_id)
+    if request.method == 'POST':
+        feedback.turn_off(user)
+        return render(request, 'screens/feedback_emails_off_done.html')
+    return render(request, 'screens/feedback_emails_off.html')
+
+
 @login_required
 def my_resume_view(request):
     """A member downloads their own latest resume. No one else can: there is no public URL."""

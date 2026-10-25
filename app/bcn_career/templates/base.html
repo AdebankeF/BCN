@@ -152,6 +152,8 @@
           <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Contact</span>
           <a href="mailto:info@blackcatalystnetwork.ca" class="text-white hover:underline">info@blackcatalystnetwork.ca</a>
           <span>Calgary, Alberta</span>
+          {% if story_form_url %}<a href="{{ story_form_url }}" class="text-white hover:underline">Share your story</a>{% endif %}
+          {% if google_review_url %}<a href="{{ google_review_url }}" class="text-white hover:underline">Review us on Google</a>{% endif %}
         </div>
       </div>
       {# Land acknowledgement, Banks's words (2026-10-24); same text as landAcknowledgement in the website's src/site.config.ts #}
