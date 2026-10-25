@@ -13,6 +13,8 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 ## 1A. Canonical mission (LOCKED 2026-05-03)
 "Black Catalyst Network helps Black professionals and skilled newcomers land meaningful work in Canada faster. The job market wasn't built for newcomers, and referrals only work when candidates are ready. We close that gap — through pre-arrival preparation, post-arrival training, and a community of insiders willing to refer."
 Core thesis — the Readiness Gap.
+- Long-term goal (Banks, 2026-10-25): 1 million people gainfully employed in their chosen sector by 2050. A target, not a result: never present it as an achievement. Public use only once Banks clears it.
+- Mission under review (2026-10-25): the locked wording still names "pre-arrival preparation" (parked with the Accelerator) and doesn't mention employers or BCN Talent. Banks is choosing new wording; keep the locked mission until she does.
 
 ## 2. People & language rules (LOCKED)
 - NCL co-hosts, NOT BCN co-founders: Tunde (Olatunde Ayilara, @tundebillions, Jumpship founder), Olamide (@lamziee — not Adetoun Adeleke; public name "Lami", Banks 2026-10-22), Joel (@datGuyJoel, joined July 2022; = Uche Ughonu, W1 speaker).
