@@ -145,7 +145,7 @@ NEW_WEBSITE_LIVE = config('NEW_WEBSITE_LIVE', default=False, cast=bool)
 
 # "Share your experience" links (Banks, 2026-10-25): the Job Testimonial Google Form and BCN's
 # Google review link. Empty = the footer links and the follow-up email stay off.
-STORY_FORM_URL = config('STORY_FORM_URL', default='')
+STORY_FORM_URL = config('STORY_FORM_URL', default='https://forms.gle/svaFpCjj4Ar6eRz27')  # Banks, 2026-10-25
 GOOGLE_REVIEW_URL = config('GOOGLE_REVIEW_URL', default='https://maps.app.goo.gl/wp2SWk2LcFS8ABYY7')  # Banks, 2026-10-25
 
 # Absolute links in emails (Talent Pool introductions and check-ins)
