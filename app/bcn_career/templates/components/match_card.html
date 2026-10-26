@@ -24,8 +24,7 @@
   {% endif %}{% endwith %}
 
   <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-3">
-    <div class="h-full rounded-full {% if r.band == 'strong' %}bg-bcn-green{% elif r.band == 'close' %}bg-bcn-gold{% else %}bg-slate-400{% endif %}"
-         style="width: {{ r.score }}%"></div>
+    <div class="h-full rounded-full {% if r.band == 'strong' %}bg-bcn-green{% elif r.band == 'close' %}bg-bcn-gold{% else %}bg-slate-400{% endif %} w-p{{ r.score|floatformat:0 }}"></div>
   </div>
 
   {% if not public %}

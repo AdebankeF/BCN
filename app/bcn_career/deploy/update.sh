@@ -2,11 +2,14 @@
 # Run as root after copying new code into /srv/bcn/app.
 set -euo pipefail
 cd /srv/bcn/app
-chown -R bcn:bcn /srv/bcn/app
 chmod +x deploy/*.sh
+# The code is root's and read-only to the app; only the database and resumes are the app's (lock_code.sh)
+bash deploy/lock_code.sh /srv/bcn/app
 # Build the site's CSS first, so a failed build stops the deploy before anything changes.
-# The Tailwind CLI is kept in /srv/bcn/cache, so it downloads only once.
-sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind bash deploy/build_css.sh
+# The Tailwind CLI is kept in /srv/bcn/cache, so it downloads only once. The app user builds it
+# into the cache, and root copies it in, because the app user can't write to the code.
+sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind CSS_OUT=/srv/bcn/cache/app.css bash deploy/build_css.sh
+install -o root -g bcn -m 640 /srv/bcn/cache/app.css static/css/app.css
 sudo -u bcn /srv/bcn/venv/bin/pip install -q -r requirements.txt
 sudo -u bcn /srv/bcn/venv/bin/python manage.py migrate --noinput
 # Reload the role list (seed_jobs is the source of truth; it overwrites admin edits to seeded roles),
@@ -26,6 +29,8 @@ sudo -u bcn /srv/bcn/venv/bin/python manage.py collectstatic --noinput
 # Scheduled jobs: reinstall so new ones (e.g. send_experience_emails) start without a fresh setup
 cp deploy/bcn-career.cron /etc/cron.d/bcn-career && chmod 644 /etc/cron.d/bcn-career
 systemctl restart bcn-career
-sudo -u bcn /srv/bcn/venv/bin/python manage.py launch_check || true
+# Dated proof of what the live server passed, kept beside the backups
+mkdir -p /srv/bcn/evidence && chmod 700 /srv/bcn/evidence
+sudo -u bcn /srv/bcn/venv/bin/python manage.py launch_check 2>&1 | tee "/srv/bcn/evidence/launch_check-$(date -u +%Y%m%d-%H%M).txt" || true
 # Lists careers and source links that have died or moved since the last deploy (never blocks the deploy)
 sudo -u bcn /srv/bcn/venv/bin/python manage.py check_links || true

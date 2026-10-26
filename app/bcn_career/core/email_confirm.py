@@ -73,6 +73,9 @@ def send_confirmation(user):
     Returns 'sent', 'limited' or 'failed'."""
     if throttle.is_limited('email-confirm', user.pk, SENDS_PER_HOUR):
         return 'limited'
+    from .signup_guard import email_budget_left
+    if not email_budget_left():
+        return 'limited'
     throttle.hit('email-confirm', user.pk, 60 * 60)
     link = settings.SITE_URL + reverse('email_confirm', args=[make_token(user)])
     body = render_to_string('emails/confirm_email.txt', {'user': user, 'link': link})

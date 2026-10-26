@@ -16,8 +16,16 @@ log = logging.getLogger(__name__)
 
 
 def _addresses(values):
-    return [{'email_address': {'address': addr, 'name': name or addr}}
-            for name, addr in getaddresses(values) if addr]
+    """One recipient per list entry. An entry holding several addresses ("a@x.com,b@y.com")
+    is refused, so a member's email field can never fan one message out to strangers."""
+    out = []
+    for value in values:
+        parsed = [(name, addr) for name, addr in getaddresses([value]) if addr]
+        if len(parsed) != 1:
+            raise ValueError(f'Not one email address: {value!r}')
+        name, addr = parsed[0]
+        out.append({'email_address': {'address': addr, 'name': name or addr}})
+    return out
 
 
 class ZeptoMailBackend(BaseEmailBackend):

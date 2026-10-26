@@ -32,7 +32,7 @@
         <span class="text-3xl font-bold {% if r.score >= 80 %}text-bcn-green{% else %}text-bcn-navy{% endif %}">{{ r.score }}%</span>
       </div>
       <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-4">
-        <div class="h-full rounded-full {% if r.score >= 80 %}bg-bcn-green{% else %}bg-bcn-gold{% endif %}" style="width: {{ r.score }}%"></div>
+        <div class="h-full rounded-full {% if r.score >= 80 %}bg-bcn-green{% else %}bg-bcn-gold{% endif %} w-p{{ r.score|floatformat:0 }}"></div>
       </div>
       <p class="text-sm text-slate-700"><span class="text-bcn-navy font-semibold">{{ r.matched }} of {{ r.total }}</span> core skills</p>
       <p class="text-sm text-slate-700 mt-1">{{ r.note }}</p>
