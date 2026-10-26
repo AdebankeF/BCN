@@ -27,7 +27,7 @@ Write it as the person receiving it: their problem first, one line about us, one
 - Subject: 7 words or fewer, sentence case or lowercase. Never "partnership", "solution", "quick question", "touching base".
 - Name the full range of fields we have, not just the one role, and ask for a referral in a P.S.
 - Use only confirmed facts: "a community of 3,000+ Black professionals", "2–3 anonymized profiles within 48 hours", "no fee unless you hire", "90-day replacement guarantee", in-house HR pre-screening.
-- **Never claim:** a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
+- **Never claim:** supplier-diversity, equity, DEI or 50–30 benefits, retention ("stay longer"), a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
 - Fields we can name: bookkeeping and accounting, office administration and operations, banking and finance, project management, IT support, HR, supply chain and logistics; for architecture firms, designers, technologists and project managers (and "internationally trained architects" where Banks has approved it).
 
 ---
@@ -122,6 +122,6 @@ All the best with [Company].
 
 Optional, after the "about us" line:
 
-> BCN Talent is a certified Black-owned business (BEBC), so working with us can also count toward your supplier-diversity and equity hiring commitments.
+> BCN is a certified Black business (BEBC #B8001).
 
-Leave it out for small businesses.
+Leave it out for small businesses. Say what BCN is, never what hiring through BCN does for the employer: no supplier-diversity, equity, DEI or 50–30 claims, and no retention claims (Roast Room + Banks, 2026-10-24).
