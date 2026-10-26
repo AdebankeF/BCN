@@ -106,6 +106,15 @@ def run_checks():
     add('.bg-bcn-green' in css_text, 'Site CSS is built and collected (deploy/build_css.sh)',
         f'{css}: {len(css_text):,} characters' if css_text else f'{css}: missing')
 
+    sender = getattr(settings, 'SERVER_EMAIL', '')
+    add(settings.ADMINS and not sender.endswith('@localhost'),
+        'Server errors and failed nightly jobs are emailed (core/ops.py)',
+        f'to: {[a for _, a in settings.ADMINS] or "nobody"}; from: {sender}')
+    with connection.cursor() as cursor:
+        cursor.execute('PRAGMA journal_mode')
+        journal = cursor.fetchone()[0]
+    add(journal == 'wal', 'Database is in WAL mode (no "database is locked")', f'journal_mode={journal}')
+
     tokens = legacy_share_tokens()
     add(not tokens, 'No share links from before the fix are active', f'{len(tokens)} active')
     links = unsafe_profile_links()

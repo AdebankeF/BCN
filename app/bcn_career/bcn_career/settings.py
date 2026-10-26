@@ -10,6 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Safe by default: debug pages and the placeholder key only when DJANGO_DEBUG=True in .env
 DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
+_TESTING = 'test' in sys.argv[1:2]
 _LOCAL = DEBUG or 'test' in sys.argv[1:2] or 'makemigrations' in sys.argv[1:2]
 SECRET_KEY = config('DJANGO_SECRET_KEY', default='django-insecure-change-me-in-production' if _LOCAL else '')
 if not SECRET_KEY or (not _LOCAL and SECRET_KEY.startswith('django-insecure')):
@@ -88,6 +89,15 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+        # WAL lets pages read while someone saves or the nightly backup runs; a save
+        # that meets another waits up to 20s instead of failing with "database is locked".
+        # WAL keeps db.sqlite3-wal and -shm files beside the database: copy or move
+        # all three together, and never rsync over them (deploy/README.md).
+        'OPTIONS': {
+            'init_command': 'PRAGMA journal_mode=WAL;',
+            'transaction_mode': 'IMMEDIATE',
+            'timeout': 20,
+        },
     }
 }
 
@@ -165,3 +175,39 @@ EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='BCN Talent <info@blackcatalystnetwork.ca>')
 # Who hears about admin login lockouts (core/admin_login.py)
 SECURITY_ALERT_EMAIL = config('SECURITY_ALERT_EMAIL', default='info@blackcatalystnetwork.ca')
+
+# Server errors and failed nightly jobs are emailed here (core/ops.py). Empty = off.
+ERROR_ALERT_EMAIL = config('ERROR_ALERT_EMAIL', default=SECURITY_ALERT_EMAIL)
+ADMINS = [('BCN', ERROR_ALERT_EMAIL)] if ERROR_ALERT_EMAIL else []
+SERVER_EMAIL = DEFAULT_FROM_EMAIL  # ZeptoMail only sends from the verified domain
+EMAIL_SUBJECT_PREFIX = 'BCN careers: '
+DEFAULT_EXCEPTION_REPORTER_FILTER = 'core.ops.HideAllFormValues'
+_ALERTS = ['mail_admins'] if ADMINS and not _TESTING else []
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'filters': {
+        'require_debug_false': {'()': 'django.utils.log.RequireDebugFalse'},
+        'one_alert_per_gap': {'()': 'django.utils.log.CallbackFilter', 'callback': 'core.ops.one_alert_per_gap'},
+    },
+    'handlers': {
+        # Goes to the system journal on the live server: journalctl -u bcn-career
+        'console': {'class': 'logging.StreamHandler'},
+        'mail_admins': {
+            'class': 'django.utils.log.AdminEmailHandler',
+            'level': 'ERROR',
+            'filters': ['require_debug_false', 'one_alert_per_gap'],
+        },
+    },
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+    'loggers': {
+        'django': {'handlers': ['console'] + _ALERTS, 'level': 'WARNING', 'propagate': False},
+        'core': {'handlers': ['console'] + _ALERTS, 'level': 'WARNING', 'propagate': False},
+        'talent': {'handlers': ['console'] + _ALERTS, 'level': 'WARNING', 'propagate': False},
+        # Bots sending a wrong Host header aren't worth an email
+        'django.security.DisallowedHost': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+        # A failed send must never try to email about itself
+        'core.email_backend': {'handlers': ['console'], 'level': 'WARNING', 'propagate': False},
+    },
+}
