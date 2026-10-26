@@ -29,6 +29,11 @@ def template_files():
 HEADING_CAPS = re.compile(r'<h[1-6][^>]*uppercase tracking')
 
 
+ARROW_PATH = 'M5 12h14m-7-7 7 7-7 7'
+FORWARD_BUTTON = 'bg-bcn-green hover:bg-bcn-green-dark'
+TEXT_FIELD = re.compile(r'placeholder-slate|focus:border-bcn-green')
+
+
 class DesignRulesTests(SimpleTestCase):
     def test_templates_found(self):
         self.assertGreater(len(template_files()), 20)
@@ -45,12 +50,43 @@ class DesignRulesTests(SimpleTestCase):
         self.assertEqual(problems, [])
 
     def test_entrance_animation_is_a_plain_fade_and_respects_reduced_motion(self):
-        base = (TEMPLATES / 'templates' / 'base.html').read_text()
-        keyframes = re.search(r'@keyframes fade-in \{(.*?)\}\s*\}', base, re.S).group(1)
+        css = (TEMPLATES / 'static' / 'css' / 'input.css').read_text()
+        keyframes = re.search(r'@keyframes fade-in \{(.*?)\}\s*\}', css, re.S).group(1)
         self.assertNotIn('transform', keyframes)
-        self.assertIn('prefers-reduced-motion', base)
+        self.assertIn('prefers-reduced-motion', css)
+
+    def test_css_is_built_not_compiled_in_the_browser(self):
+        # Tailwind's CDN compiler is for prototypes; pages load the CSS that deploy/build_css.sh builds
+        base = (TEMPLATES / 'templates' / 'base.html').read_text()
+        self.assertNotIn('cdn.tailwindcss.com', base)
+        self.assertIn("{% static 'css/app.css' %}", base)
+        update = (TEMPLATES / 'deploy' / 'update.sh').read_text()
+        self.assertLess(update.index('build_css.sh'), update.index('migrate'))
+        self.assertLess(update.index('build_css.sh'), update.index('collectstatic'))
 
     def test_landing_headline_is_one_colour(self):
         landing = (TEMPLATES / 'templates' / 'screens' / 'landing.html').read_text()
         h1 = landing[landing.index('<h1'):landing.index('</h1>')]
         self.assertNotIn('<span', h1)
+
+    def test_arrows_only_on_forward_buttons(self):
+        # Banks, 2026-10-26: an arrow means "go on to the next step", so it sits only on a filled green button
+        problems = []
+        for path in template_files():
+            lines = path.read_text().splitlines()
+            for n, line in enumerate(lines):
+                if '←' in line:
+                    problems.append(f'{path.relative_to(TEMPLATES)}:{n + 1}: back arrow')
+                if '→' in line or ARROW_PATH in line:
+                    if not any(FORWARD_BUTTON in prev for prev in lines[max(0, n - 3):n + 1]):
+                        problems.append(f'{path.relative_to(TEMPLATES)}:{n + 1}: arrow outside a forward button')
+        self.assertEqual(problems, [])
+
+    def test_text_fields_use_the_small_radius(self):
+        # Banks, 2026-10-26: smaller rounding on input boxes only; buttons keep theirs
+        problems = []
+        for path in template_files():
+            for n, line in enumerate(path.read_text().splitlines(), 1):
+                if TEXT_FIELD.search(line) and re.search(r'rounded-(xl|2xl|3xl|full)\b', line):
+                    problems.append(f'{path.relative_to(TEMPLATES)}:{n}')
+        self.assertEqual(problems, [])

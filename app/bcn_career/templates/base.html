@@ -24,46 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {# Free stand-ins for the brand fonts (Grift headings, Aktiv Grotesk Extended body) until BCN has a web licence. To switch, change this link and fontFamily below. #}
+  {# Free stand-ins for the brand fonts (Grift headings, Aktiv Grotesk Extended body) until BCN has a web licence. To switch, change this link and fontFamily in tailwind.config.js. #}
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    // Brand guide: green-led on white. Navy text, dark green primary, light green secondary,
-    // gold only for small accents, blue and brown sparingly.
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bcn: {
-              navy: '#032742',
-              green: '#1f7b44',
-              'green-dark': '#17613a',
-              leaf: '#65bc46',
-              gold: '#f2af32',
-              blue: '#0579ac',
-              brown: '#75441b',
-              bg: '#f5f7f6',
-              line: '#d9e2dd',
-              muted: '#4a5d6c',
-            }
-          },
-          fontFamily: {
-            sans: ['Archivo', 'system-ui', 'sans-serif'],
-            heading: ['Outfit', 'Archivo', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    /* One quiet fade between screens: no rise, no scale, no looping effects. Off for people who ask for less motion. */
-    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-    .animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
-    @media (prefers-reduced-motion: reduce) { .animate-fade-in { animation: none; } }
-    body { background: #f5f7f6; color: #032742; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 105%; }
-    h1, h2, h3 { font-family: 'Outfit', 'Archivo', sans-serif; letter-spacing: -0.01em; }
-    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c5d1cb; border-radius: 3px; }
-  </style>
+  {# Built from static/css/input.css and tailwind.config.js by deploy/build_css.sh (deploys run it; run it locally after cloning) #}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script type="application/ld+json">{{ organization_schema }}</script>
   {% block extra_head %}{% endblock %}
 </head>

@@ -156,9 +156,9 @@ HOW_IT_WORKS = [
 
 def landing(request):
     """Screen 0: Value Preview — shows sample results before account."""
-    from .landing_samples import SAMPLE_PAIRS
+    from .landing_samples import SAMPLES
     from .faq import LANDING_FAQ, faq_schema
-    return render(request, 'screens/landing.html', {'samples': random.choice(SAMPLE_PAIRS), 'how_it_works': HOW_IT_WORKS,
+    return render(request, 'screens/landing.html', {'sample': random.choice(SAMPLES), 'how_it_works': HOW_IT_WORKS,
                                                     'faq': LANDING_FAQ, 'faq_schema': faq_schema()})
 
 

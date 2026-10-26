@@ -44,6 +44,7 @@ fi
 cd "$APP"
 sudo -u bcn /srv/bcn/venv/bin/python manage.py migrate --noinput
 sudo -u bcn /srv/bcn/venv/bin/python manage.py seed_jobs
+sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind bash deploy/build_css.sh
 sudo -u bcn /srv/bcn/venv/bin/python manage.py collectstatic --noinput
 
 cp deploy/bcn-career.service /etc/systemd/system/bcn-career.service

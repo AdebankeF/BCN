@@ -18,7 +18,7 @@ How it runs:
 2. **Copy the app.** Run this from the folder that holds `bcn_career`, using the version from the GitHub repo, not the Mac's working copy:
    ```
    ssh root@IP mkdir -p /srv/bcn
-   rsync -a --exclude .env --exclude db.sqlite3 --exclude media --exclude __pycache__ bcn_career/ root@IP:/srv/bcn/app/
+   rsync -a --exclude .env --exclude db.sqlite3 --exclude media --exclude __pycache__ --exclude .tailwind bcn_career/ root@IP:/srv/bcn/app/
    ```
    The server starts with a fresh, empty database. No member data or test accounts are copied from the Mac.
 3. **Set up the server:**
@@ -49,4 +49,4 @@ Copy the new code with the same `rsync` command, then run:
 ```
 ssh root@IP bash /srv/bcn/app/deploy/update.sh
 ```
-That installs packages, runs migrations, reloads the role list from `seed_jobs` (this overwrites any admin edits to those roles), re-scores saved reports against it, collects static files, restarts the app and runs the launch check.
+That builds the site's CSS (`deploy/build_css.sh`, which stops the update if it fails), installs packages, runs migrations, reloads the role list from `seed_jobs` (this overwrites any admin edits to those roles), re-scores saved reports against it, collects static files, restarts the app and runs the launch check.

@@ -6,3 +6,7 @@ __pycache__/
 .DS_Store
 HANDOVER.pdf
 staticfiles/
+
+# Built by deploy/build_css.sh (never edit by hand)
+static/css/app.css
+.tailwind/

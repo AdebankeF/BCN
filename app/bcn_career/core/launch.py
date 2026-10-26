@@ -101,6 +101,11 @@ def run_checks():
         f'/results/share-link/ exists: {_resolves("/results/share-link/")}; '
         f'/media/ served: {_resolves("/media/resumes/x.pdf")}')
 
+    css = os.path.join(settings.STATIC_ROOT, 'css', 'app.css')
+    css_text = open(css, encoding='utf-8').read() if os.path.isfile(css) else ''
+    add('.bg-bcn-green' in css_text, 'Site CSS is built and collected (deploy/build_css.sh)',
+        f'{css}: {len(css_text):,} characters' if css_text else f'{css}: missing')
+
     tokens = legacy_share_tokens()
     add(not tokens, 'No share links from before the fix are active', f'{len(tokens)} active')
     links = unsafe_profile_links()
