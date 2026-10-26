@@ -48,8 +48,8 @@
       <label class="flex items-start gap-3 cursor-pointer">
         <input type="checkbox" name="consent" value="1" class="mt-1 rounded border-slate-300 bg-white text-bcn-green focus:ring-bcn-green/25">
         <span class="text-sm text-slate-600 leading-relaxed">
-          I agree to the <a href="{% url 'privacy' %}" target="_blank" rel="noopener" class="text-bcn-green hover:underline">Privacy Policy<span class="sr-only"> (opens in new tab)</span></a> and
-          <a href="{% url 'terms' %}" target="_blank" rel="noopener" class="text-bcn-green hover:underline">Terms of Use<span class="sr-only"> (opens in new tab)</span></a>.
+          I agree to the <a href="{% url 'privacy' %}" target="_blank" rel="noopener" class="text-bcn-green hover:underline">privacy policy<span class="sr-only"> (opens in new tab)</span></a> and
+          <a href="{% url 'terms' %}" target="_blank" rel="noopener" class="text-bcn-green hover:underline">terms of use<span class="sr-only"> (opens in new tab)</span></a>.
         </span>
       </label>
       {% if errors.consent %}<p class="text-red-700 text-xs">{{ errors.consent }}</p>{% endif %}
