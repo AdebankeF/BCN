@@ -11,14 +11,19 @@ How it runs:
   - `backup.sh`: a copy of the database and resumes, kept 14 days in `/srv/bcn/backups`.
   - `purge_old_resumes`: the 6-month resume retention rule.
   - `talent_reconfirm`: the 90-day check-ins.
-- **Logs:** access logs go to the system journal. Read them with `journalctl -u bcn-career`.
+  - `send_experience_emails`: the one-time "share your experience" email.
+  - Each runs through `run_job.sh`, which emails `ERROR_ALERT_EMAIL` (default: `SECURITY_ALERT_EMAIL`, info@) when a job fails. A job's output is in `journalctl -t bcn-<job name>`.
+- **Logs:** access logs and errors go to the system journal. Read them with `journalctl -u bcn-career`.
+- **Error emails:** a server error emails `ERROR_ALERT_EMAIL` through ZeptoMail, at most once per kind of error every 15 minutes. The email names the form fields that were sent but never what was typed in them.
+- **Database:** SQLite in WAL mode, so pages keep loading while someone saves or the backup runs. WAL keeps two extra files, `db.sqlite3-wal` and `db.sqlite3-shm`, beside the database. Never copy over them or delete them while the app runs, and open the live database as the `bcn` user only (`sudo -u bcn sqlite3 ...`); a file left owned by root stops the site saving.
+- **Uptime monitor:** `https://careers.blackcatalystnetwork.ca/healthz/` answers `ok` when the app and its database are working. Point a free monitor at it (for example UptimeRobot, a 5-minute HTTP check with email alerts to info@).
 
 ## First setup
 1. **DNS.** Where the blackcatalystnetwork.ca domain is managed, add an **A record**: name `careers` (or your chosen name), value the Droplet's IP address.
 2. **Copy the app.** Run this from the folder that holds `bcn_career`, using the version from the GitHub repo, not the Mac's working copy:
    ```
    ssh root@IP mkdir -p /srv/bcn
-   rsync -a --exclude .env --exclude db.sqlite3 --exclude media --exclude __pycache__ --exclude .tailwind bcn_career/ root@IP:/srv/bcn/app/
+   rsync -a --exclude .env --exclude 'db.sqlite3*' --exclude media --exclude __pycache__ --exclude .tailwind bcn_career/ root@IP:/srv/bcn/app/
    ```
    The server starts with a fresh, empty database. No member data or test accounts are copied from the Mac.
 3. **Set up the server:**

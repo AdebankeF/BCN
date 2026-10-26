@@ -1,5 +1,6 @@
 # Installed to /etc/cron.d/bcn-career by setup.sh and refreshed by update.sh. Times are server time (UTC).
-30 8 * * * bcn /srv/bcn/app/deploy/backup.sh
-0 9 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py purge_old_resumes
-0 15 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py talent_reconfirm
-0 16 * * * bcn cd /srv/bcn/app && /srv/bcn/venv/bin/python manage.py send_experience_emails
+# run_job.sh emails ERROR_ALERT_EMAIL when a job fails; output is in journalctl -t bcn-<name>.
+30 8 * * * bcn /srv/bcn/app/deploy/run_job.sh backup /srv/bcn/app/deploy/backup.sh
+0 9 * * * bcn /srv/bcn/app/deploy/run_job.sh purge_old_resumes /srv/bcn/venv/bin/python manage.py purge_old_resumes
+0 15 * * * bcn /srv/bcn/app/deploy/run_job.sh talent_reconfirm /srv/bcn/venv/bin/python manage.py talent_reconfirm
+0 16 * * * bcn /srv/bcn/app/deploy/run_job.sh send_experience_emails /srv/bcn/venv/bin/python manage.py send_experience_emails
