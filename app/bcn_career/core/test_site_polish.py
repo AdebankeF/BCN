@@ -124,7 +124,7 @@ class CritiqueCopyTests(TestCase):
     def test_landing_says_who_it_is_for_and_how_it_works(self):
         html = self.client.get('/').content.decode()
         self.assertIn('Share your experience', html)
-        self.assertIn('Sample results', html)
+        self.assertIn('Sample result', html)
         self.assertNotIn('3,000', html)
 
     def test_register_keeps_city_and_country(self):

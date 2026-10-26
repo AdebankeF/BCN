@@ -4,6 +4,9 @@ set -euo pipefail
 cd /srv/bcn/app
 chown -R bcn:bcn /srv/bcn/app
 chmod +x deploy/*.sh
+# Build the site's CSS first, so a failed build stops the deploy before anything changes.
+# The Tailwind CLI is kept in /srv/bcn/cache, so it downloads only once.
+sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind bash deploy/build_css.sh
 sudo -u bcn /srv/bcn/venv/bin/pip install -q -r requirements.txt
 sudo -u bcn /srv/bcn/venv/bin/python manage.py migrate --noinput
 # Reload the role list (seed_jobs is the source of truth; it overwrites admin edits to seeded roles),
