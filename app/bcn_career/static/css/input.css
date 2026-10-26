@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One quiet fade between screens: no rise, no scale, no looping effects. Off for people who ask for less motion. */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .animate-fade-in { animation: none; } }
+body { background: #f5f7f6; color: #032742; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 105%; }
+h1, h2, h3 { font-family: 'Outfit', 'Archivo', sans-serif; letter-spacing: -0.01em; }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c5d1cb; border-radius: 3px; }

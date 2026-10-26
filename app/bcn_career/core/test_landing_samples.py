@@ -3,23 +3,25 @@ from unittest import mock
 from django.core.management import call_command
 from django.test import TestCase
 
-from .landing_samples import SAMPLE_PAIRS
+from .landing_samples import SAMPLES
 from .models import JobTitle
 
 
 class LandingSamplesTests(TestCase):
-    def test_every_pair_renders_and_none_is_aml(self):
-        for pair in SAMPLE_PAIRS:
-            with mock.patch('core.views.random.choice', return_value=pair):
+    def test_every_sample_renders_as_one_labelled_card(self):
+        for sample in SAMPLES:
+            with mock.patch('core.views.random.choice', return_value=sample):
                 html = self.client.get('/').content.decode()
-            for r in pair:
-                self.assertIn(r['title'], html)
+            self.assertIn(sample['title'], html)
+            self.assertIn(f"{sample['score']}%", html)
+            self.assertIn(sample['note'], html)
+            self.assertEqual(html.count('data-sample-card'), 1)
+            self.assertIn('Sample result', html)
             self.assertNotIn('AML', html)
-            self.assertIn('Sample results', html)
 
-    def test_samples_are_real_roles_from_different_sectors(self):
+    def test_samples_are_real_roles_from_several_fields(self):
         call_command('seed_jobs', stdout=open('/dev/null', 'w'))
-        titles = dict(JobTitle.objects.values_list('title', 'sector'))
-        for pair in SAMPLE_PAIRS:
-            sectors = [titles[r['title']] for r in pair]
-            self.assertEqual(len(set(sectors)), 2, pair)
+        sectors = dict(JobTitle.objects.values_list('title', 'sector'))
+        for sample in SAMPLES:
+            self.assertEqual(sectors[sample['title']], sample['sector'], sample['title'])
+        self.assertGreaterEqual(len({s['sector'] for s in SAMPLES}), 4)

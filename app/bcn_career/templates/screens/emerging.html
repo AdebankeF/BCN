@@ -39,7 +39,7 @@
         {% for s in shrinking %}
         <div class="bg-white border border-bcn-line rounded-xl p-5">
           <h3 class="text-bcn-navy font-semibold mb-2">{{ s.name }}</h3>
-          <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">→ {{ m }}</li>{% endfor %}</ul>
+          <ul class="space-y-1">{% for m in s.moves %}<li class="text-sm text-bcn-green font-medium">{{ m }}</li>{% endfor %}</ul>
         </div>
         {% endfor %}
       </div>

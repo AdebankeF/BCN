@@ -24,6 +24,7 @@ Needs Python 3.10 or newer (Django 5.2 LTS). Check with `python3 --version`.
 pip3 install -r requirements.txt
 cp .env.example .env
 python3 manage.py migrate && python3 manage.py seed_jobs
+bash deploy/build_css.sh        # builds static/css/app.css; add --watch while editing templates
 python3 manage.py runserver
 ```
 

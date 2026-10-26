@@ -79,7 +79,7 @@
         <p class="text-xs font-medium text-bcn-green mb-1.5">What matched</p>
         <ul class="space-y-1">
           {% for pair in r.matched_from %}
-          <li class="text-xs text-slate-600">{{ pair.0 }} <span class="text-slate-600">← your skill “{{ pair.1 }}”</span></li>
+          <li class="text-xs text-slate-600">{{ pair.0 }} <span class="text-slate-600">(from your skill “{{ pair.1 }}”)</span></li>
           {% endfor %}
         </ul>
       </div>
