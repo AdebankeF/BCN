@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_otp',
+    'django_otp.plugins.otp_totp',
     'core',
     'talent',
 ]
@@ -53,9 +55,10 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django_otp.middleware.OTPMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'core.middleware.PermissionsPolicyMiddleware',
+    'core.middleware.PermissionsPolicyMiddleware',  # also sends the Content-Security-Policy
     'core.email_confirm.EmailConfirmationMiddleware',
 ]
 
@@ -63,6 +66,12 @@ MIDDLEWARE = [
 # Off only inside the test run, so older tests can sign members in directly;
 # core/test_email_confirm.py turns it back on. launch_check fails if it is ever off live.
 EMAIL_CONFIRMATION_REQUIRED = 'test' not in sys.argv[1:2]
+
+# Admins type a 6-digit code from an authenticator app as well as their password
+# (core/admin_login.py; set one up with `manage.py setup_admin_2fa <username>`).
+# Off only inside the test run, like email confirmation; launch_check fails if it is ever off live.
+ADMIN_2FA_REQUIRED = 'test' not in sys.argv[1:2]
+OTP_TOTP_ISSUER = 'BCN careers'
 
 ROOT_URLCONF = 'bcn_career.urls'
 
@@ -195,7 +204,7 @@ LOGGING = {
         # Goes to the system journal on the live server: journalctl -u bcn-career
         'console': {'class': 'logging.StreamHandler'},
         'mail_admins': {
-            'class': 'django.utils.log.AdminEmailHandler',
+            'class': 'core.ops.TokenSafeAdminEmailHandler',
             'level': 'ERROR',
             'filters': ['require_debug_false', 'one_alert_per_gap'],
         },

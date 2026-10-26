@@ -1,16 +1,5 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}Join the BCN Talent Pool | BCN{% endblock %}
-
-{% block extra_head %}
-<style>
-  .talent-form select, .talent-form input[type=text], .talent-form input[type=date] {
-    width: 100%; background: #fff; border: 1px solid #d9e2dd; border-radius: 0.75rem;
-    padding: 0.65rem 1rem; color: #032742; font-size: 0.875rem;
-  }
-  .talent-form .errorlist { color: #b91c1c; font-size: 0.75rem; margin-top: 0.25rem; }
-  .talent-form select:focus, .talent-form input:focus { outline: none; border-color: rgba(31,123,68,0.6); box-shadow: 0 0 0 2px rgba(31,123,68,0.25); }
-</style>
-{% endblock %}
 
 {% block content %}
 <div class="min-h-screen flex flex-col items-center px-6 py-10 animate-fade-in">
@@ -53,11 +42,4 @@
 </div>
 {% endblock %}
 
-{% block extra_js %}
-<script>
-  const cb = document.getElementById('id_join');
-  const box = document.getElementById('pool-questions');
-  const sync = () => box.hidden = !cb.checked;
-  cb.addEventListener('change', sync); sync();
-</script>
-{% endblock %}
+{% block extra_js %}<script src="{% static 'js/talent_opt_in.js' %}" defer></script>{% endblock %}

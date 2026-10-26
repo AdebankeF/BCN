@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% load static %}
 {% block title %}Your Results | BCN Career Assessment{% endblock %}
 
 {% block content %}
@@ -112,10 +112,10 @@
         </li>
         <li class="py-4">
           <div class="flex items-center gap-4">
-            <button onclick="copyShare()" class="text-sm font-semibold text-bcn-green hover:text-bcn-green-dark hover:underline" id="share-btn">
+            <button type="button" data-share-url="{% url 'share_link' %}" class="text-sm font-semibold text-bcn-green hover:text-bcn-green-dark hover:underline" id="share-btn">
               <span id="share-text">{% if share_token %}Copy your share link{% else %}Share your results{% endif %}</span>
             </button>
-            <button onclick="shareOff()" id="share-off" class="text-xs text-slate-600 hover:text-bcn-navy underline {% if not share_token %}hidden{% endif %}">Turn off link</button>
+            <button type="button" id="share-off" class="text-xs text-slate-600 hover:text-bcn-navy underline {% if not share_token %}hidden{% endif %}">Turn off link</button>
           </div>
           <p class="text-xs text-slate-600 mt-1.5">The link shows your first name and top matches, and expires after 30 days.</p>
         </li>
@@ -147,30 +147,6 @@
   </div>
 </div>
 
-<script>
-function postShare(action) {
-  const body = new URLSearchParams({action: action});
-  return fetch('{% url "share_link" %}', {
-    method: 'POST', body: body,
-    headers: {'X-CSRFToken': '{{ csrf_token }}'},
-  }).then(r => r.json());
-}
-function copyShare() {
-  // The public link is created only when the member asks for it
-  postShare('on').then(data => {
-    if (!data.url) return;
-    navigator.clipboard.writeText(data.url);
-    document.getElementById('share-off').classList.remove('hidden');
-    document.getElementById('share-text').textContent = 'Link copied!';
-    setTimeout(() => { document.getElementById('share-text').textContent = 'Copy your share link'; }, 2000);
-  });
-}
-function shareOff() {
-  postShare('off').then(() => {
-    document.getElementById('share-off').classList.add('hidden');
-    document.getElementById('share-text').textContent = 'Link turned off';
-    setTimeout(() => { document.getElementById('share-text').textContent = 'Share your results'; }, 2000);
-  });
-}
-</script>
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share_link.js' %}" defer></script>{% endblock %}

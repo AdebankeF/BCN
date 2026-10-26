@@ -1,9 +1,10 @@
 from django.contrib import admin
 from django.urls import path, include
 
-from core.admin_login import throttled
+from core.admin_login import require_2fa, throttled
 
-# Wrong-password limit on /admin/login/ (must be set before admin.site.urls is read)
+# The 6-digit code and the wrong-password limit on /admin/login/ (set before admin.site.urls is read)
+require_2fa(admin.site)
 admin.site.login = throttled(admin.site.login)
 
 urlpatterns = [

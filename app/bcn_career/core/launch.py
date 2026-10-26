@@ -49,6 +49,29 @@ def stray_resume_files():
     return [f for f in sorted(os.listdir(folder)) if f'resumes/{f}' not in known]
 
 
+def admins_without_2fa():
+    from django_otp.plugins.otp_totp.models import TOTPDevice
+    with_code = set(TOTPDevice.objects.filter(confirmed=True).values_list('user_id', flat=True))
+    return [u.username for u in User.objects.filter(is_staff=True, is_active=True) if u.pk not in with_code]
+
+
+# Root runs these on every deploy, so the app's own user must never be able to change them
+LOCKED_CODE = ['manage.py', 'deploy/update.sh', 'deploy/bcn-career.cron', 'deploy/run_job.sh',
+               'deploy', 'core', 'bcn_career/settings.py', '.env']
+
+
+def writable_code_paths():
+    base = str(settings.BASE_DIR)
+    return [p for p in LOCKED_CODE
+            if os.path.exists(os.path.join(base, p)) and os.access(os.path.join(base, p), os.W_OK)]
+
+
+def shared_email_accounts():
+    """Accounts whose email holds more than one address (possible before the 2026-10-26 sign-up fix)."""
+    from .signup_guard import email_problem
+    return [u.pk for u in User.objects.exclude(email='') if email_problem(u.email.lower())]
+
+
 def _resolves(path):
     try:
         resolve(path)
@@ -88,6 +111,17 @@ def run_checks():
             if any(u.check_password(pw) for pw in KNOWN_DEFAULT_PASSWORDS)]
     add(not weak, 'No admin uses a default password',
         f'admins with a default password: {weak or "none"}')
+
+    add(getattr(settings, 'ADMIN_2FA_REQUIRED', False), 'Admins must type a 6-digit code (2FA)',
+        f'ADMIN_2FA_REQUIRED={getattr(settings, "ADMIN_2FA_REQUIRED", False)}')
+    no_code = admins_without_2fa()
+    add(not no_code, 'Every admin has an authenticator app set up (manage.py setup_admin_2fa)',
+        f'admins without one: {no_code or "none"}')
+    writable = writable_code_paths()
+    add(not writable, 'The app cannot change its own code or deploy scripts (deploy/lock_code.sh)',
+        f'writable by the app: {writable or "none"}')
+    shared = shared_email_accounts()
+    add(not shared, 'Every member email is one valid address', f'{len(shared)} accounts do not (user ids {shared[:10]})')
 
     executor = MigrationExecutor(connection)
     pending = executor.migration_plan(executor.loader.graph.leaf_nodes())
