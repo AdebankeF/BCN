@@ -10,15 +10,15 @@ Adebanke "Banks" Falade, Founder
 ---
 
 ## Who we are
-BCN Talent connects Canadian employers with experienced, pre-screened professionals from the Black Catalyst Network, a community of 3,000+ skilled professionals across Canada. Most have 3–10+ years of professional experience and are ready to relocate for the right role.
+BCN Talent connects Canadian employers with experienced, pre-screened professionals from the Black Catalyst Network, a community of 3,000+ skilled professionals across Canada. 82% of the newer members we surveyed have 3 or more years of experience, and many are ready to relocate for the right role.
 
 ## The problem we solve
-Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who will move and stay. We give you a short list of vetted candidates who want to work in your community.
+Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who are ready to move. We give you a short list of vetted candidates who want to work in your community.
 
 ## Services
 - **Permanent placement**: we source, screen and present 2–3 qualified candidates. You pay only if you hire.
 - **Shortlists for hard-to-fill roles**: fast, anonymized profiles for roles that have been open for a long time.
-- **Relocation support**: we help candidates plan their move to smaller and northern communities, which improves retention.
+- **Relocation support**: we help candidates plan their move to smaller and northern communities.
 
 ## Talent we supply (Alberta-based professionals)
 | Field | Typical roles |
@@ -31,9 +31,9 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 
 ## Why BCN Talent
 - **Pre-screened**: Every candidate is screened by our in-house HR specialist before you see them. We check experience, references and interest in relocating before you see a profile.
-- **Relocation-ready**: candidates who *choose* your community stay longer.
-- **No fee unless you hire**, and a **90-day replacement guarantee**.
-- **Certified Black-owned supplier (BEBC)**: counts towards supplier-diversity and equity commitments for corporate and public-sector buyers.
+- **Relocation-ready**: candidates who have chosen to move to your community.
+- **One flat fee, paid only when you hire.** Candidates never pay. Placed candidates come with a 90-day replacement guarantee.
+- **Certified Black business**: BEBC #B8001.
 
 ## Areas served
 Alberta first: Grande Prairie, Peace River, Fort McMurray, Lloydminster, Cold Lake, Whitecourt, Medicine Hat, Lethbridge, Brooks, plus Calgary and Edmonton.

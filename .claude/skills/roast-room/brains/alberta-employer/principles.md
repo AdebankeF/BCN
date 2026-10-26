@@ -9,4 +9,4 @@ Confidence: high = 3+ sources, medium = 2, low = 1.
 5. **Pre-screened means a real person checked them.** "Every candidate is screened by our in-house HR specialist before you see them." (S005) Sources: S001, S002, S005. Confidence: high.
 6. **No licensed roles.** "Engineering and construction roles are out because engineers need licensing" (S002), except project managers. Sources: S002, S006. Confidence: medium.
 7. **No immigration promises.** BCN never claims immigration or sponsorship help: "only licensed consultants or lawyers can give paid immigration advice" (S006). Sources: S006. Confidence: low.
-8. **Supplier diversity is a bonus, not the reason.** BEBC certification "counts towards supplier-diversity and equity commitments for corporate and public-sector buyers." (S005) A small-town owner hires for the role first. Inferred. Confidence: low.
+8. **Supplier diversity is a bonus, not the reason.** BCN now says only that it is "a certified Black business (BEBC #B8001)" (S005) and makes no supplier-diversity or equity claim (Banks, 2026-10-24). A small-town owner hires for the role first. Inferred. Confidence: low.
