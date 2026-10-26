@@ -4,10 +4,10 @@ from .views import LEGAL_UPDATED
 
 
 class LegalPagesTests(TestCase):
-    """Privacy Policy and Terms of Use: public, linked from sign-up and the footer."""
+    """Privacy policy and Terms of use: public, linked from sign-up and the footer."""
 
     def test_pages_open_without_login(self):
-        for url, heading in (('/privacy/', 'Privacy Policy'), ('/terms/', 'Terms of Use')):
+        for url, heading in (('/privacy/', 'Privacy policy'), ('/terms/', 'Terms of use')):
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, f'<h1>{heading}</h1>', html=False)
