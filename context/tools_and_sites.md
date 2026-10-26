@@ -16,6 +16,7 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | New website (Astro) | Employer-first public site, built with Claude Code | repo `AdebankeF/BCN-website` | Live on Netlify's address; domain switch pending |
 | Netlify (free plan) | Hosts and builds the new website; weekly Monday rebuild for YouTube videos | app.netlify.com, project teal-frangipane-c37332 | Live. 300 credits a month, 15 per deploy |
 | Decap CMS | Blog editor for the new site | blackcatalystnetwork.ca/admin | Live once GitHub sign-in is set up in Netlify |
+| Cloudflare Web Analytics (free) | Private visit counts for the new website, no cookies; only Banks sees them | dash.cloudflare.com → Web Analytics | Being set up (Banks, 2026-10-26) |
 | Envato | Where the WordPress designer's theme came from | envato.com | Old |
 
 ## Career app
