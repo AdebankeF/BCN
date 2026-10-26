@@ -138,12 +138,12 @@ def favicon(request):
 
 
 def privacy_view(request):
-    """Privacy Policy. Public: people read it before they sign up."""
+    """Privacy policy. Public: people read it before they sign up."""
     return render(request, 'screens/privacy.html', {'updated': LEGAL_UPDATED})
 
 
 def terms_view(request):
-    """Terms of Use. Public: people read it before they sign up."""
+    """Terms of use. Public: people read it before they sign up."""
     return render(request, 'screens/terms.html', {'updated': LEGAL_UPDATED})
 
 
@@ -190,7 +190,7 @@ def register_view(request):
         except ValidationError as e:
             errors['password'] = ' '.join(e.messages)
         if not consent:
-            errors['consent'] = 'You must agree to the Privacy Policy and Terms'
+            errors['consent'] = 'You must agree to the privacy policy and terms of use'
         if not request.POST.get('age_confirm'):
             errors['age_confirm'] = 'You must be 18 or older to use this service.'
 
