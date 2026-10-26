@@ -13,9 +13,10 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 | Namecheap | Owns the blackcatalystnetwork.ca domain and its DNS (website, email and `careers.` records) | namecheap.com → Domain List → Advanced DNS | Live |
 | WordPress + Elementor Pro (Verita theme) | Current public website | blackcatalystnetwork.ca | Switching (to the new site; keep until it's been live a couple of weeks) |
 | WooCommerce | WordPress store for the old paid programs | WordPress admin | Old once the new site is live |
-| New website (Astro) | Employer-first public site, built with Claude Code | repo `AdebankeF/BCN-website` | Live on Netlify's address; domain switch pending |
-| Netlify (free plan) | Hosts and builds the new website; weekly Monday rebuild for YouTube videos | app.netlify.com, project teal-frangipane-c37332 | Live. 300 credits a month, 15 per deploy |
-| Decap CMS | Blog editor for the new site | blackcatalystnetwork.ca/admin | Live once GitHub sign-in is set up in Netlify |
+| New website (Astro) | Employer-first public site, built with Claude Code | repo `AdebankeF/BCN-website` | Moving to Cloudflare Pages; domain switch pending |
+| Cloudflare Pages (free) | Hosts and builds the new website; editor sign-in; Monday rebuild via GitHub Actions | dash.cloudflare.com → Workers & Pages | Being set up (Banks, 2026-10-26) |
+| Netlify (free plan) | Hosted the new website until its deploy credits ran out | app.netlify.com, project teal-frangipane-c37332 | Old (replaced by Cloudflare Pages, 2026-10-26); close the project once Cloudflare is live |
+| Decap CMS | Blog editor for the new site | blackcatalystnetwork.ca/admin | Live once GitHub sign-in is set up in Cloudflare Pages |
 | Cloudflare Web Analytics (free) | Private visit counts for the new website, no cookies; only Banks sees them | dash.cloudflare.com → Web Analytics | Live since 2026-10-26 (counts start once the domain switches) |
 | Envato | Where the WordPress designer's theme came from | envato.com | Old |
 
