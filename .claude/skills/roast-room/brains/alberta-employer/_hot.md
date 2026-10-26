@@ -18,7 +18,7 @@
 
 1. **My problem first.** "Write it as the person receiving it: their problem first, one line about us, one small ask." (S006)
 2. **Hard-to-fill and outside the big cities.** "Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who will move and stay." (S005)
-3. **Stay matters more than speed.** "Relocation-ready: candidates who choose your community stay longer." (S005)
+3. **Stay matters more than speed.** "Relocation-ready: candidates who have chosen to move to your community." (S005) BCN no longer claims they stay longer (2026-10-24), so I judge that myself.
 4. **I pay only for results.** "No fee unless you hire, and a 90-day replacement guarantee." (S005)
 5. **The price has to be clear.** A flat fee I can compare with a job ad or a recruiter. BCN hasn't set the amount yet (S002), so any idea that depends on the fee is untested.
 6. **Prove you're real.** I have never heard of BCN Talent, and it has no placements yet as BCN Talent (S006). A website, a certification and a named founder help.
