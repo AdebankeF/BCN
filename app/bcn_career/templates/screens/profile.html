@@ -19,21 +19,21 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">First name</label>
-            <input type="text" name="first_name" value="{{ user.first_name }}" class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="first_name" value="{{ user.first_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.first_name %}<p class="text-red-700 text-xs mt-1">{{ account_errors.first_name }}</p>{% endif %}
           </div>
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Last name</label>
-            <input type="text" name="last_name" value="{{ user.last_name }}" class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="last_name" value="{{ user.last_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
           </div>
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">City</label>
-            <input type="text" name="city" value="{{ profile.city }}" class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="city" value="{{ profile.city }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.city %}<p class="text-red-700 text-xs mt-1">{{ account_errors.city }}</p>{% endif %}
           </div>
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Country</label>
-            <input type="text" name="country" value="{{ profile.country }}" class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            <input type="text" name="country" value="{{ profile.country }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
             {% if account_errors.country %}<p class="text-red-700 text-xs mt-1">{{ account_errors.country }}</p>{% endif %}
           </div>
         </div>
@@ -83,19 +83,19 @@
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">Professional headline</label>
         <input type="text" name="professional_headline" value="{{ profile.professional_headline }}"
-          class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
       </div>
 
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">About you</label>
         <textarea name="bio" rows="3"
-          class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">{{ profile.bio }}</textarea>
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">{{ profile.bio }}</textarea>
       </div>
 
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1.5">LinkedIn profile URL</label>
         <input type="url" name="linkedin_url" value="{{ profile.linkedin_url }}" placeholder="https://linkedin.com/in/yourname"
-          class="w-full bg-white border border-bcn-line rounded-xl px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
         {% if link_error %}<p class="text-red-700 text-xs mt-1">{{ link_error }}</p>{% endif %}
       </div>
 
@@ -105,7 +105,7 @@
       </label>
 
       <div class="flex items-center gap-3 pt-2">
-        <a href="{% url 'network' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">← View directory</a>
+        <a href="{% url 'network' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">View directory</a>
         <button type="submit" class="ml-auto group inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">
           Save profile
         </button>
@@ -180,7 +180,7 @@
         </label>
         <div class="flex flex-wrap items-center gap-3">
           <input type="password" name="password" required placeholder="Your password" autocomplete="current-password"
-            class="bg-white border border-bcn-line rounded-xl px-4 py-2.5 text-bcn-navy placeholder-slate-400 text-sm">
+            class="bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-400 text-sm">
           <button type="submit" class="bg-red-700 hover:bg-red-800 border border-red-700 text-white text-sm font-medium px-5 py-2.5 rounded-xl">Delete my account</button>
         </div>
       </form>

@@ -85,3 +85,20 @@ class LaunchToolsTests(TestCase):
         self.assertEqual(self.client.get('/profile/resume/').status_code, 404)
         self.client.logout()
         self.assertEqual(self.client.get('/profile/resume/').status_code, 302)
+
+
+class SiteCssCheckTests(TestCase):
+    def check(self):
+        return {name: (ok, ev) for ok, name, ev in run_checks()}['Site CSS is built and collected (deploy/build_css.sh)']
+
+    def test_fails_without_built_css_then_passes(self):
+        root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, root)
+        with override_settings(STATIC_ROOT=root):
+            ok, evidence = self.check()
+            self.assertFalse(ok)
+            self.assertIn('missing', evidence)
+            os.makedirs(os.path.join(root, 'css'))
+            with open(os.path.join(root, 'css', 'app.css'), 'w') as f:
+                f.write('.bg-bcn-green{background-color:#1f7b44}')
+            self.assertTrue(self.check()[0])
