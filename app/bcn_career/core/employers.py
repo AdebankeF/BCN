@@ -198,7 +198,7 @@ EMPLOYERS = [
      "Global property firm hiring in Canada, including facilities roles in Calgary and Balzac, building operators and an entry-friendly mailroom clerk role in Ontario."),
     ('Kiewit', 'canada', False,
      ['Operations', 'Engineering', 'HR', 'Entry level'],
-     'https://careers.kiewit.com',
+     'https://www.kiewit.com/careers/',
      "US construction firm whose Canadian energy arm is headquartered in Calgary, hiring craft and field staff in Edmonton and Fort Saskatchewan. Craft roles need journeyperson tickets, and the culture is relocation and rotation."),
     ('SLB', 'canada', False,
      ['Operations', 'Engineering', 'Tech', 'Entry level'],
