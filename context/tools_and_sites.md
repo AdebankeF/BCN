@@ -1,6 +1,6 @@
 # BCN tools and sites
 
-Every app, service and site Black Catalyst Network uses, in one place. Updated 2026-10-25.
+Every app, service and site Black Catalyst Network uses, in one place. Updated 2026-10-27.
 A copy for Banks lives in Drive: **BCN Apps and all → Apps** (sheet "Apps and sites"). Change both together.
 **Keep it current:** when BCN adds, drops or switches a tool, change this file in the same PR.
 No passwords, API keys or private links here (build hooks, tokens); those live in each service or the server's `.env`.
@@ -44,7 +44,8 @@ Status: **Live** = in use · **Switching** = being replaced · **Parked** = kept
 |---|---|---|---|
 | WhatsApp | Sector community groups (internal; say "sector community groups" in public) | — | Live |
 | X Spaces | Where BCN began (Nigerian Canadian Life, May 2022); partner channel | https://x.com/blackcatalystIn | Live |
-| Zoom (free) | Live webinars on career, corporate and sector topics | zoom.us | Live |
+| Google Meet | Live webinars on career, corporate and sector topics | meet.google.com | Live (Banks, 2026-10-27) |
+| Zoom (free) | Where the webinars ran until 2026 | zoom.us | Old (webinars moved to Google Meet) |
 | LinkedIn | Company page | https://www.linkedin.com/company/black-catalyst-network/ | Live |
 | Facebook | Page | https://www.facebook.com/Blackcatalystnetwork | Live |
 | Instagram | Profile | https://www.instagram.com/blackcatalystnetwork | Live |
