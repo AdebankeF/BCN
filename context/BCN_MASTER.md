@@ -59,7 +59,7 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 ## 7. Website & stack
 - WordPress + Elementor Pro, Verita theme, Namecheap. WordPress fully replaces the old "Strapi paste pack" (Banks, 2026-10-07); ignore Strapi material. Built by Banks (not Joseph/Next.js). Designer friend via Envato.
 - Booking (decided 2026-10-07): Google Calendar Appointment Schedules, not Calendly.
-- Kit (free plan, one automation), Stripe, Zoho email, Zoom free, Canva, PIL/Python, Gemini (paid), WooCommerce (KEEP), Google Business Profile (verified, Canada, ~88%, ~540-char description), Brevo (Apr 2026). NOT Zapier.
+- Kit (free plan, one automation), Stripe, Zoho email, Google Meet for webinars (Zoom free before; Banks, 2026-10-27), Canva, PIL/Python, Gemini (paid), WooCommerce (KEEP), Google Business Profile (verified, Canada, ~88%, ~540-char description), Brevo (Apr 2026). NOT Zapier.
 - Admin phone +1 403 889-4257 — keep OFF website.
 - Fixes: "Programs & Services" → "Programs & Pricing"; "Blog" → "Resources"; delete "Apple headphone" demo; turn off "Store coming soon"; services Virtual.
 - 25-page content doc / 7 pages; gov page cites BEBC B8001.
