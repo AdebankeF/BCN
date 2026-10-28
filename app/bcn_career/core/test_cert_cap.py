@@ -75,4 +75,16 @@ class CertCapTests(TestCase):
         r = {'job_title': 'Compliance Officer', 'sector': 'finance', 'band': 'close', 'score': 70, 'cert_capped': True, 'cert_cap': 70,
              'missing_certifications': ['CAMS', 'CRCM'], 'core_matched': [], 'total_core': 4}
         html = render_to_string('components/match_card.html', {'r': r})
-        self.assertIn('until you hold CAMS or CRCM', html)
+        self.assertIn('Employers ask for CAMS or CRCM. Without it, your score can', html)
+
+
+class PreferredCertWordingTests(TestCase):
+    """A preferred certificate isn't described as required (first-user QA, 2026-10-28)."""
+    def test_preferred_cap_says_prefer(self):
+        from django.template.loader import render_to_string
+        r = {'job_title': 'Bookkeeper', 'sector': 'finance', 'band': 'close', 'score': 85, 'cert_capped': True,
+             'cert_cap': 85, 'missing_certifications': ['Certified Professional Bookkeeper, CPB (preferred)'],
+             'core_matched': [], 'total_core': 5}
+        html = render_to_string('components/match_card.html', {'r': r})
+        self.assertIn('Employers prefer Certified Professional Bookkeeper, CPB.', html)
+        self.assertNotIn('(preferred)', html)

@@ -1,17 +1,18 @@
 from django.test import TestCase
 
-from .views import LEGAL_UPDATED
+from .views import LEGAL_UPDATED, PRIVACY_UPDATED
 
 
 class LegalPagesTests(TestCase):
     """Privacy policy and Terms of use: public, linked from sign-up and the footer."""
 
     def test_pages_open_without_login(self):
-        for url, heading in (('/privacy/', 'Privacy policy'), ('/terms/', 'Terms of use')):
+        for url, heading, updated in (('/privacy/', 'Privacy policy', PRIVACY_UPDATED),
+                                      ('/terms/', 'Terms of use', LEGAL_UPDATED)):
             r = self.client.get(url)
             self.assertEqual(r.status_code, 200, url)
             self.assertContains(r, f'<h1>{heading}</h1>', html=False)
-            self.assertContains(r, f'Last updated: {LEGAL_UPDATED}')
+            self.assertContains(r, f'Last updated: {updated}')
 
     def test_signup_checkbox_links_open_in_new_tab(self):
         r = self.client.get('/signup/')

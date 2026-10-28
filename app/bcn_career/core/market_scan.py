@@ -510,5 +510,8 @@ def apply_scan(job):
         job['supporting_skills'] = list(scan['supporting'])
     if scan.get('note'):
         gap = job.get('terminology_gap', '')
+        # The base text may lack a closing full stop; add one so the two sentences don't run together
+        if gap and not gap.rstrip().endswith(('.', '!', '?')):
+            gap = gap.rstrip() + '.'
         job['terminology_gap'] = (gap + ' ' + scan['note']).strip()
     return job
