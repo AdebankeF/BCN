@@ -144,7 +144,7 @@ class SharedFooterTests(TestCase):
     """The app footer matches the main website's (Banks, 2026-10-24)."""
     def test_footer_has_emblem_and_scam_warning(self):
         html = self.client.get(reverse('landing')).content.decode()
-        self.assertIn('images/bebc-emblem.png', html)
+        self.assertIn('images/bebc-emblem.webp', html)
         self.assertIn('#B8001', html)
         self.assertIn('BCN will never charge you for a job', html)
         self.assertIn('Siksika, Piikani and Kainai First Nations', html)  # City of Calgary land acknowledgement (Banks, 2026-10-26)

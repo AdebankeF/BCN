@@ -41,7 +41,7 @@ class SharePageTests(TestCase):
     def test_public_page_hides_gaps_certs_and_title_notes(self):
         html = self.client.get('/results/abc123/').content.decode()
         for private in ['FINTRAC knowledge', 'Report writing', 'CAMS', 'Capped',
-                        'Relationship Officer', 'Missing core skills']:
+                        'Relationship Officer', 'Core skills not found']:
             self.assertNotIn(private, html)
 
     def test_no_first_name_never_shows_email(self):

@@ -53,8 +53,8 @@ class AddSkillsFromResultsTests(TestCase):
 
     def test_results_card_offers_the_tick_boxes(self, _jb):
         html = self.client.get('/results/').content.decode()
-        self.assertIn('I have these: update my score', html)
-        self.assertIn('Missing core skills', html)
+        self.assertIn('Update my score with the skills I ticked', html)
+        self.assertIn('Core skills not found in your resume', html)
 
     def test_needs_login_and_post(self, _jb):
         self.assertEqual(self.client.get('/results/add-skills/').status_code, 405)

@@ -27,6 +27,15 @@ def website_links():
     return [(base + path, label) for path, label in WEBSITE_PAGES]
 
 
+def member_ready(request):
+    """Member-only links show once the email is confirmed; before that they would only bounce back."""
+    from .email_confirm import is_confirmed
+    user = getattr(request, 'user', None)
+    if not (user and user.is_authenticated):
+        return False
+    return is_confirmed(user) or not settings.EMAIL_CONFIRMATION_REQUIRED
+
+
 def site_meta(request):
     """Canonical and Open Graph URLs come from SITE_URL, never the request's Host header."""
     return {
@@ -38,4 +47,5 @@ def site_meta(request):
         'organization_schema': organization_schema(settings.SITE_URL),
         'story_form_url': settings.STORY_FORM_URL,
         'google_review_url': settings.GOOGLE_REVIEW_URL,
+        'member_ready': member_ready(request),
     }

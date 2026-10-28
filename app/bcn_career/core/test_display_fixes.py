@@ -30,7 +30,7 @@ class TypoSweepTests(SimpleTestCase):
 
     def test_skill_counts_pluralize(self):
         skills = open('templates/screens/skills.html').read()
-        self.assertIn("Tap any skill that doesn't fit", skills)
+        self.assertIn("Untick any skill you don't have", skills)
         self.assertNotIn('Untap', skills)
         self.assertIn('year{{ summary.years|pluralize }}', open('talent/templates/talent/opt_in.html').read())
 

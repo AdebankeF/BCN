@@ -24,7 +24,7 @@ class TalentOptInForm(forms.ModelForm):
             'available_from': forms.DateInput(attrs={'type': 'date'}),
         }
         labels = {
-            'province': 'Province you live in',
+            'province': 'Province you live in (or plan to move to)',
             'job_type': 'Open to',
             'work_setup': 'Work setup',
             'relocation': 'Willing to relocate?',
@@ -37,7 +37,7 @@ class TalentOptInForm(forms.ModelForm):
         if data.get('join'):
             for f in REQUIRED_TO_JOIN:
                 if not data.get(f):
-                    self.add_error(f, 'Required to join the Talent Pool.')
+                    self.add_error(f, 'Answer this to join the Talent Pool.')
             if data.get('work_authorized') is None:
                 self.add_error('work_authorized', 'Please answer yes or no.')
         return data
