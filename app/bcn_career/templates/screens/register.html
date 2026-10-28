@@ -45,7 +45,7 @@
         {% if errors.password %}<p class="text-red-700 text-xs mt-1">{{ errors.password }} Type your password again.</p>{% endif %}
       </div>
 
-      <label class="flex items-start gap-3 cursor-pointer">
+      <label class="flex items-start gap-3 py-2.5 cursor-pointer">
         <input type="checkbox" name="consent" value="1" required {% if form.consent %}checked{% endif %} class="mt-1 rounded border-slate-300 bg-white text-bcn-green focus:ring-bcn-green/25">
         <span class="text-sm text-slate-600 leading-relaxed">
           I agree to the <a href="{% url 'privacy' %}" target="_blank" rel="noopener" class="text-bcn-green hover:underline">privacy policy<span class="sr-only"> (opens in new tab)</span></a> and
@@ -54,14 +54,14 @@
       </label>
       {% if errors.consent %}<p class="text-red-700 text-xs">{{ errors.consent }}</p>{% endif %}
 
-      <label class="flex items-start gap-3 cursor-pointer">
+      <label class="flex items-start gap-3 py-2.5 cursor-pointer">
         <input type="checkbox" name="age_confirm" value="1" required {% if form.age_confirm %}checked{% endif %} class="mt-1 rounded border-slate-300 bg-white text-bcn-green focus:ring-bcn-green/25">
         <span class="text-sm text-slate-600 leading-relaxed">I confirm I am 18 or older.</span>
       </label>
       {% if errors.age_confirm %}<p class="text-red-700 text-xs">{{ errors.age_confirm }}</p>{% endif %}
 
       <div class="flex items-center justify-between pt-2">
-        <a href="{% url 'landing' %}" class="inline-flex items-center min-h-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
+        <a href="{% url 'landing' %}" class="inline-flex items-center min-h-11 min-w-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
         <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">
           Create account
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>

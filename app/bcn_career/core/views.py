@@ -46,7 +46,11 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
-LEGAL_UPDATED = 'October 22, 2026'
+LEGAL_UPDATED = 'October 22, 2026'  # terms of use
+PRIVACY_UPDATED = 'October 28, 2026'  # share-link expiry, self-hosted fonts, payment wording
+# The journey screen's own wording, so the profile shows the answer as the member saw it
+JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
+                  'been_here': 'In Canada 6 months or more'}
 
 
 # One "Explore careers" link in the header opens these pages, which share tabs (Banks, 2026-10-23)
@@ -140,7 +144,7 @@ def favicon(request):
 
 def privacy_view(request):
     """Privacy policy. Public: people read it before they sign up."""
-    return render(request, 'screens/privacy.html', {'updated': LEGAL_UPDATED})
+    return render(request, 'screens/privacy.html', {'updated': PRIVACY_UPDATED})
 
 
 def terms_view(request):
@@ -561,8 +565,22 @@ MAX_SKILLS_ADDED_AT_ONCE = 10
 LOW_READ_SKILLS = 6  # a readable resume usually gives 10 or more
 
 
+def post_or_redirect(to):
+    """A form-only page opened by address (e.g. after signing in from ?next=) goes to `to`, not a blank 405."""
+    def decorator(view):
+        from functools import wraps
+
+        @wraps(view)
+        def wrapped(request, *args, **kwargs):
+            if request.method != 'POST':
+                return redirect(to)
+            return view(request, *args, **kwargs)
+        return wrapped
+    return decorator
+
+
 @login_required
-@require_POST
+@post_or_redirect('results')
 def add_skills_view(request):
     """'I have these' on a match card (Banks, 2026-10-23): a skill missing from the resume isn't a skill the
     member lacks, since people tailor resumes to each role. Adds the ticked skills and re-runs the match.
@@ -690,7 +708,7 @@ EMAIL_REPORT_LIMIT = 5  # report emails per member per hour
 
 
 @login_required
-@require_POST
+@post_or_redirect('results')
 def email_report_view(request):
     """Email the member a copy of their results. The newsletter box is separate and
     optional: the report sends whether or not it is ticked (CASL)."""
@@ -728,7 +746,7 @@ def _profile_context(user, **extra):
         'profile': profile,
         'latest_skills': SkillProfile.objects.filter(user=user).order_by('-created_at').first(),
         'has_results': GapReport.objects.filter(user=user).exists(),
-        'journey_label': profile.get_journey_stage_display() if profile.journey_stage else '',
+        'journey_label': JOURNEY_LABELS.get(profile.journey_stage, ''),
         'sector_labels': [SECTOR_MAP.get(s, s) for s in profile.target_sectors],
         'newsletter_subscribed': newsletter.is_subscribed(user),
         'newsletter_text': NEWSLETTER_CONSENT_TEXT,
@@ -747,16 +765,20 @@ def profile_view(request):
         city = request.POST.get('city', '').strip()
         country = request.POST.get('country', '').strip()
         errors = {}
+        last = request.POST.get('last_name', '').strip()
         if not first:
-            errors['first_name'] = 'First name is required'
+            errors['first_name'] = 'Type your first name.'
         if not city:
-            errors['city'] = 'City is required'
+            errors['city'] = 'Type your city.'
         if not country:
-            errors['country'] = 'Country is required'
+            errors['country'] = 'Type your country.'
+        for field, value in (('first_name', first), ('last_name', last), ('city', city), ('country', country)):
+            if len(value) > MAX_NAME_LENGTH:
+                errors[field] = f'Use {MAX_NAME_LENGTH} characters or fewer.'
         if errors:
             return render(request, 'screens/profile.html', _profile_context(user, account_errors=errors))
         user.first_name = first
-        user.last_name = request.POST.get('last_name', '').strip()
+        user.last_name = last
         user.save(update_fields=['first_name', 'last_name'])
         profile.city = city
         profile.country = country
@@ -784,7 +806,7 @@ def profile_view(request):
 
 
 @login_required
-@require_POST
+@post_or_redirect('profile')
 def delete_account_view(request):
     """Delete the member's account and data, after they tick the confirmation and enter their password."""
     if request.POST.get('confirm_delete') != '1':

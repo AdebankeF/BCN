@@ -112,7 +112,7 @@
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.core_missing %}
           {% if public %}<span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
-          {% else %}<label class="text-xs bg-red-50 border border-red-200 text-red-700 px-2.5 py-2 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
+          {% else %}<label class="text-xs bg-red-50 border border-red-200 text-red-700 px-2.5 py-2 min-h-11 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
@@ -124,14 +124,14 @@
         <div class="flex flex-wrap gap-1.5">
           {% for s in r.supporting_missing %}
           {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
-          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-2 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
+          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-2 min-h-11 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
       {% endif %}
       {% if not public %}
         <div>
-          <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-4 py-3 rounded-lg">Update my score with the skills I ticked</button>
+          <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-4 py-3 min-h-11 rounded-lg">Update my score with the skills I ticked</button>
         </div>
       </form>{% endif %}
       {% endif %}

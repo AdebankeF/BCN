@@ -841,6 +841,7 @@ SKILL_EQUIVALENTS = {
     'accounts payable': ['Accounts payable and receivable'],
     'accounts receivable': ['Accounts payable and receivable'],
     'payables and receivables': ['Accounts payable and receivable'],
+    'invoicing': ['Customer invoicing'],
     'madcap': ['MadCap Flare'],
     'trados': ['Translation software (Trados or memoQ)'],
     'memoq': ['Translation software (Trados or memoQ)'],
