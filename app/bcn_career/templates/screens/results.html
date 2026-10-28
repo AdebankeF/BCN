@@ -56,7 +56,8 @@
 
     {% if not strong and not close and not first_jobs %}
     <div class="bg-white border border-bcn-line rounded-xl p-8 text-center mb-8">
-      <p class="text-slate-600">No matches above 50%. Add more skills or pick other sectors.</p>
+      <p class="text-slate-600">No matches above 50%.
+        {% if not user.profile.target_sectors %}<a href="{% url 'sector' %}" class="text-bcn-green font-semibold hover:underline">Choose the sectors you want</a>, then check your skills again.{% else %}Add more skills, or <a href="{% url 'sector' %}" class="text-bcn-green font-semibold hover:underline">pick other sectors</a>.{% endif %}</p>
     </div>
     {% endif %}
 

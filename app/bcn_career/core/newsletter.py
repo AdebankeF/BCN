@@ -89,7 +89,7 @@ def report_body(user, report):
     if strong:
         parts += ["", "STRONG MATCHES"] + _match_lines(strong)
     if close:
-        parts += ["", "CLOSE, WITH GAPS"] + _match_lines(close)
+        parts += ["", "GOOD MATCHES, A FEW SKILLS MISSING"] + _match_lines(close)
     if not strong and not close:
         parts += ["", "No matches came out above 50% this time. Adding more skills or "
                       "other sectors can change that."]

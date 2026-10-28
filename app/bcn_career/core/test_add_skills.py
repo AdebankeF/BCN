@@ -57,7 +57,7 @@ class AddSkillsFromResultsTests(TestCase):
         self.assertIn('Core skills not found in your resume', html)
 
     def test_needs_login_and_post(self, _jb):
-        self.assertEqual(self.client.get('/results/add-skills/').status_code, 405)
+        self.assertEqual(self.client.get('/results/add-skills/').status_code, 302)  # back to results, not a blank page
         self.client.logout()
         r = self.client.post('/results/add-skills/', {'job_id': 'issues_management_advisor'})
         self.assertEqual(r.status_code, 302)

@@ -23,9 +23,9 @@
 
     <form method="post">
       {% csrf_token %}
-      <div class="flex flex-wrap gap-2 mb-8">
+      <div class="flex flex-wrap gap-2 mb-8" id="skill-chips">
         {% for skill in skills %}
-        <label class="inline-flex items-center gap-1.5 max-w-full break-words px-3.5 py-2 rounded-full text-sm font-medium border border-slate-200 bg-slate-100 text-slate-600 line-through cursor-pointer transition-colors has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green has-[:checked]:no-underline">
+        <label class="inline-flex items-center gap-1.5 max-w-full min-h-11 break-words px-3.5 py-2 rounded-full text-sm font-medium border border-slate-200 bg-slate-100 text-slate-600 line-through cursor-pointer transition-colors has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green has-[:checked]:no-underline">
           <input type="checkbox" name="skills" value="{{ skill }}" checked class="sr-only">
           <svg class="w-3.5 h-3.5 check-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           <span class="min-w-0 break-words">{{ skill }}</span>
@@ -40,7 +40,7 @@
       </div>
 
       <div class="flex items-center justify-between">
-        <a href="{% url 'resume' %}" class="inline-flex items-center min-h-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
+        <a href="{% url 'resume' %}" class="inline-flex items-center min-h-11 min-w-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
         <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">
           See my matches
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>
@@ -49,4 +49,28 @@
     </form>
   </div>
 </div>
+<script>
+// Enter in "Add a skill" adds it as a chip and stays on the page; only "See my matches" moves on
+document.getElementById('add-skills').addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  var box = e.target, chips = document.getElementById('skill-chips');
+  box.value.split(',').map(function (s) { return s.trim().slice(0, 100); }).filter(Boolean).forEach(function (skill) {
+    var label = document.createElement('label');
+    label.className = chips.querySelector('label') ? chips.querySelector('label').className
+      : 'inline-flex items-center gap-1.5 max-w-full break-words px-3.5 py-2 rounded-full text-sm font-medium border cursor-pointer has-[:checked]:bg-bcn-leaf/15 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green';
+    var input = document.createElement('input');
+    input.type = 'checkbox'; input.name = 'added_chip'; input.value = skill; input.checked = true; input.className = 'sr-only';
+    var text = document.createElement('span'); text.className = 'min-w-0 break-words'; text.textContent = skill;
+    label.append(input, text); chips.append(label);
+  });
+  box.value = ''; box.required = false;
+});
+// Chips added this way go in with the typed box
+document.querySelector('form').addEventListener('submit', function () {
+  var box = document.getElementById('add-skills');
+  var added = Array.from(document.querySelectorAll('input[name=added_chip]:checked')).map(function (i) { return i.value; });
+  if (added.length) box.value = added.concat(box.value ? [box.value] : []).join(', ');
+});
+</script>
 {% endblock %}

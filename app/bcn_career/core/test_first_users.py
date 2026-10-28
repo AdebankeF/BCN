@@ -166,3 +166,36 @@ class ResumeAndSkillsTests(TestCase):
         found = skills_from_text('Managed accounts payable and accounts receivable. Used QuickBooks and Sage.')
         self.assertIn('Accounts payable and receivable', found)
         self.assertIn('Sage 50', found)
+
+
+class RoundTwoTests(TestCase):
+    """What the second run of the five users found (2026-10-28)."""
+
+    def setUp(self):
+        self.u = member(journey_stage='been_here', target_sectors=['finance'])
+        self.client.force_login(self.u)
+
+    def test_form_only_pages_redirect_when_opened_by_address(self):
+        for url, to in (('/results/email/', '/results/'), ('/results/add-skills/', '/results/'),
+                        ('/profile/delete/', '/profile/')):
+            self.assertRedirects(self.client.get(url), to, fetch_redirect_response=False)
+
+    def test_profile_caps_name_length(self):
+        r = self.client.post('/profile/', {'section': 'account', 'first_name': 'x' * 101, 'city': 'Calgary',
+                                           'country': 'Canada'})
+        self.assertContains(r, 'Use 100 characters or fewer.')
+        self.assertEqual(User.objects.get(pk=self.u.pk).first_name, 'Ada')
+
+    def test_no_matches_without_sectors_links_to_sectors(self):
+        Profile.objects.filter(user=self.u).update(target_sectors=[])
+        gap_report(self.u)
+        self.assertContains(self.client.get('/results/'), 'Choose the sectors you want')
+
+    def test_profile_shows_journey_in_the_screens_words(self):
+        self.assertContains(self.client.get('/profile/'), 'In Canada 6 months or more')
+
+    def test_talent_update_keeps_saved_work_answer(self):
+        from talent.forms import TalentOptInForm
+        from talent.models import TalentProfile
+        html = str(TalentOptInForm(instance=TalentProfile(work_authorized=True))['work_authorized'])
+        self.assertIn('<option value="true" selected>', html)
