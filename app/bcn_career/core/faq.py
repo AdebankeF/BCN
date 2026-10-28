@@ -20,7 +20,7 @@ LANDING_FAQ = [
      'No. The app is built for people whose experience was gained outside Canada. It translates what you have '
      'done into Canadian job titles and the skills those roles ask for, so you can see where you already fit.'),
     ('What does "Canadian experience required" actually mean?',
-     'Often it is shorthand for local norms, not a separate skill: different resume formats, interview '
+     'Often it means knowing how things are done here, not a separate skill: different resume formats, interview '
      'expectations, and different names for the same work. The app helps with that translation, showing you '
      'the Canadian title for your experience and what to add next.'),
     ('Does it cost anything?',
@@ -28,7 +28,8 @@ LANDING_FAQ = [
     ('Which employers hire people based in Canada?',
      'Our international employers page lists companies headquartered outside Canada that hire people based in '
      'Canada: remotely from Canada, in their Canadian offices, or by sponsoring a move abroad. Each listing '
-     'carries the catch for that employer, and the page shows when it was last checked.'),
+     'says what to check before you apply, such as which countries it hires from, and the page shows when it was last '
+     'checked.'),
     ('What are emerging careers?',
      'Newer and fast-growing careers in Canada, the US and worldwide, drawn from sources including LinkedIn, '
      'the World Economic Forum and the US Bureau of Labor Statistics, with the skills that transfer into them. '
@@ -41,7 +42,7 @@ LANDING_FAQ = [
      'are deleted after six months without any activity on your account, and deleting your account removes '
      'your member data.'),
     ('Does BCN guarantee me a job or a referral?',
-     'No. BCN is honest by design and never promises an outcome. Talent Pool introductions only happen for a '
+     'No. BCN never promises a job or an outcome. Talent Pool introductions only happen for a '
      'specific role and only with your specific yes for that role.'),
 ]
 

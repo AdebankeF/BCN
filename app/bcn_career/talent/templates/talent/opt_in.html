@@ -23,7 +23,7 @@
       <p><span class="text-slate-600">Profession:</span> <span class="text-bcn-navy">{{ summary.profession }}</span></p>
       <p><span class="text-slate-600">Top skills:</span> <span class="text-bcn-navy">{{ summary.skills|join:", " }}</span></p>
       {% if summary.years is not None %}<p><span class="text-slate-600">Experience:</span> <span class="text-bcn-navy">{{ summary.years }} year{{ summary.years|pluralize }}</span></p>{% endif %}
-      <a href="{% url 'resume' %}" class="inline-block text-xs text-bcn-green hover:text-bcn-green-dark pt-1">Edit</a>
+      <a href="{% url 'resume' %}" class="inline-flex items-center min-h-11 min-w-11 text-sm text-bcn-green hover:text-bcn-green-dark">Edit</a>
     </div>
     {% endif %}
 
@@ -33,6 +33,7 @@
         {{ form.join }}
         <span class="text-bcn-navy font-medium text-sm">{{ form.join.label }}</span>
       </label>
+      {{ form.join.errors }}
 
       <div id="pool-questions" class="space-y-4" hidden>
         {% for field in form %}{% if field.name != 'join' %}
@@ -45,7 +46,7 @@
       </div>
 
       <div class="flex items-center gap-4 pt-2">
-        <button type="submit" name="skip" value="1" formnovalidate class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">Skip for now</button>
+        <button type="submit" name="skip" value="1" formnovalidate class="min-h-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Skip for now</button>
         <button type="submit" class="ml-auto bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Continue</button>
       </div>
     </form>

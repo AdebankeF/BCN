@@ -22,10 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Black Catalyst Network logo">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {# Free stand-ins for the brand fonts (Grift headings, Aktiv Grotesk Extended body) until BCN has a web licence. To switch, change this link and fontFamily in tailwind.config.js. #}
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+  {# Brand fonts are self-hosted in static/fonts (same files as the website) and declared in static/css/input.css; no preload, it slowed first paint on slow phones #}
   {# Built from static/css/input.css and tailwind.config.js by deploy/build_css.sh (deploys run it; run it locally after cloning) #}
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script type="application/ld+json">{{ organization_schema }}</script>
@@ -37,15 +34,17 @@
   {% with here=request.resolver_match.url_name %}
   <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-bcn-line">
     <div class="max-w-[1120px] mx-auto px-4 sm:px-5 h-[72px] flex items-center justify-between gap-3">
-      <a href="{% if user.is_authenticated %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="shrink-0" aria-label="BCN careers home">
+      <a href="{% if member_ready %}{% url 'results' %}{% else %}{% url 'landing' %}{% endif %}" class="shrink-0" aria-label="BCN careers home">
         <img src="{% static 'images/bcn-logo-full.png' %}" alt="Black Catalyst Network" class="h-10 sm:h-11 w-auto">
       </a>
       {% if user.is_authenticated %}
       <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium" aria-label="Main">
+{% if member_ready %}
         <a href="{% url 'results' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'results' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'results' %} aria-current="page"{% endif %}>My results</a>
         <a href="{% url 'emerging' %}" class="text-bcn-navy hover:text-bcn-green {% if here in explore_pages %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
         <a href="{% url 'network' %}" class="text-bcn-navy hover:text-bcn-green {% if here == 'network' %}text-bcn-green shadow-[inset_0_-2px_0_#1f7b44]{% endif %}"{% if here == 'network' %} aria-current="page"{% endif %}>Community</a>
-        <details class="relative">
+        {% endif %}
+        <details class="relative" data-menu>
           <summary class="list-none cursor-pointer flex items-center gap-2 text-bcn-navy hover:text-bcn-green [&::-webkit-details-marker]:hidden">
             <span class="w-8 h-8 rounded-full bg-bcn-leaf text-white font-bold text-sm flex items-center justify-center" aria-hidden="true">{{ user.first_name|default:"M"|first|upper }}</span>
             <span class="max-w-[8rem] truncate">{{ user.first_name|default:"My profile" }}</span><span aria-hidden="true">▾</span>
@@ -56,22 +55,25 @@
           </div>
         </details>
       </nav>
-      <details class="md:hidden">
-        <summary class="list-none cursor-pointer p-2.5 grid gap-[5px] [&::-webkit-details-marker]:hidden" aria-label="Menu">
-          <span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span>
+      <details class="md:hidden group" data-menu>
+        <summary class="list-none cursor-pointer p-2.5 min-h-11 min-w-11 flex items-center justify-center [&::-webkit-details-marker]:hidden" aria-label="Menu">
+          <span class="grid gap-[5px] group-open:hidden"><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span><span class="block w-6 h-0.5 bg-bcn-navy"></span></span>
+          <svg class="hidden group-open:block w-6 h-6 text-bcn-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
         </summary>
         <nav class="absolute left-0 right-0 top-[72px] bg-white border-b border-bcn-line px-5 pt-2 pb-5 flex flex-col text-[16px] font-medium" aria-label="Mobile">
+          {% if member_ready %}
           <a href="{% url 'results' %}" class="py-2.5 {% if here == 'results' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My results</a>
           <a href="{% url 'emerging' %}" class="py-2.5 {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Explore careers</a>
           <a href="{% url 'network' %}" class="py-2.5 {% if here == 'network' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Community</a>
+          {% endif %}
           <a href="{% url 'profile' %}" class="py-2.5 {% if here == 'profile' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My profile</a>
           <a href="{% url 'logout' %}" class="py-2.5 text-bcn-navy">Sign out</a>
         </nav>
       </details>
       {% else %}
       <nav class="flex items-center gap-4 sm:gap-6 text-[15px] font-medium" aria-label="Main">
-        <a href="{% url 'emerging' %}" class="whitespace-nowrap hover:text-bcn-green {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
-        <a href="{% url 'login' %}" class="whitespace-nowrap bg-bcn-green hover:bg-bcn-navy text-white font-semibold rounded-full px-4 sm:px-5 py-2 transition-colors">Sign in</a>
+        <a href="{% url 'emerging' %}" class="inline-flex items-center min-h-11 whitespace-nowrap hover:text-bcn-green {% if here in explore_pages %}text-bcn-green{% else %}text-bcn-navy{% endif %}"{% if here in explore_pages %} aria-current="page"{% endif %}>Explore careers</a>
+        <a href="{% url 'login' %}" class="inline-flex items-center min-h-11 whitespace-nowrap bg-bcn-green hover:bg-bcn-navy text-white font-semibold rounded-full px-4 sm:px-5 py-2 transition-colors">Sign in</a>
       </nav>
       {% endif %}
     </div>
@@ -96,28 +98,28 @@
         <div class="flex flex-col gap-4">
           <img src="{% static 'images/bcn-logo-white.png' %}" alt="Black Catalyst Network" class="h-12 w-auto self-start">
           <div class="flex items-center gap-3 text-[13px] leading-snug">
-            <img src="{% static 'images/bebc-emblem.png' %}" alt="BEBC certified Black-owned business emblem" class="w-[76px] h-[76px] rounded-full bg-white p-[3px]">
+            <img src="{% static 'images/bebc-emblem.webp' %}" alt="BEBC certified Black-owned business emblem" width="76" height="76" class="w-[76px] h-[76px] rounded-full bg-white p-[3px]">
             <span>Certified Black Business<br><b class="text-bcn-gold">#B8001</b></span>
           </div>
         </div>
-        <nav class="flex flex-col gap-2" aria-label="BCN">
+        <nav class="flex flex-col" aria-label="BCN">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">BCN</span>
-          {% for href, label in website_links %}<a href="{{ href }}" class="text-white hover:underline">{{ label }}</a>{% endfor %}
+          {% for href, label in website_links %}<a href="{{ href }}" class="py-2.5 text-white hover:underline">{{ label }}</a>{% endfor %}
         </nav>
-        <nav class="flex flex-col gap-2" aria-label="Career app">
+        <nav class="flex flex-col" aria-label="Career app">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Career app</span>
-          <a href="{% url 'emerging' %}" class="text-white hover:underline">Explore careers</a>
-          <a href="{% url 'resume_template' %}" class="text-white hover:underline">Free resume template</a>
-          <a href="{% url 'landing' %}#faq" class="text-white hover:underline">FAQ</a>
-          <a href="{% url 'privacy' %}" class="text-white hover:underline">Privacy policy</a>
-          <a href="{% url 'terms' %}" class="text-white hover:underline">Terms of use</a>
+          <a href="{% url 'emerging' %}" class="py-2.5 text-white hover:underline">Explore careers</a>
+          <a href="{% url 'resume_template' %}" class="py-2.5 text-white hover:underline">Free resume template</a>
+          <a href="{% url 'landing' %}#faq" class="py-2.5 text-white hover:underline">FAQ</a>
+          <a href="{% url 'privacy' %}" class="py-2.5 text-white hover:underline">Privacy policy</a>
+          <a href="{% url 'terms' %}" class="py-2.5 text-white hover:underline">Terms of use</a>
         </nav>
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-col">
           <span class="text-xs font-semibold uppercase tracking-wider text-[#8fb0c4]">Contact</span>
-          <a href="mailto:info@blackcatalystnetwork.ca" class="text-white hover:underline">info@blackcatalystnetwork.ca</a>
+          <a href="mailto:info@blackcatalystnetwork.ca" class="py-2.5 text-white hover:underline">info@blackcatalystnetwork.ca</a>
           <span>Calgary, Alberta</span>
-          {% if story_form_url %}<a href="{{ story_form_url }}" class="text-white hover:underline">Share your story</a>{% endif %}
-          {% if google_review_url %}<a href="{{ google_review_url }}" class="text-white hover:underline">Review us on Google</a>{% endif %}
+          {% if story_form_url %}<a href="{{ story_form_url }}" class="py-2.5 text-white hover:underline">Share your story</a>{% endif %}
+          {% if google_review_url %}<a href="{{ google_review_url }}" class="py-2.5 text-white hover:underline">Review us on Google</a>{% endif %}
         </div>
       </div>
       {# Land acknowledgement: the City of Calgary's current wording, short version (Banks, 2026-10-26); same text as landAcknowledgement in the website's src/site.config.ts #}
@@ -133,6 +135,15 @@
     </div>
   </footer>
 
+  <script>
+  // Header menus close on a tap outside them or on Escape
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details[data-menu][open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.querySelectorAll('details[data-menu][open]').forEach(function (d) { d.open = false; });
+  });
+  </script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

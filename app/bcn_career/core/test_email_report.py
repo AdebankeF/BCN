@@ -86,7 +86,7 @@ class EmailReportTests(TestCase):
         self.assertNotIn('name="newsletter"', html)
 
     def test_get_does_not_send(self):
-        self.assertEqual(self.client.get('/results/email/').status_code, 405)
+        self.assertEqual(self.client.get('/results/email/').status_code, 302)  # back to results, not a blank page
         self.assertEqual(len(mail.outbox), 0)
 
     def test_signed_out_cannot_send(self):
