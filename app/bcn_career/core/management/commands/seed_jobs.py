@@ -32,7 +32,7 @@ class Command(BaseCommand):
              'supporting_skills': ['Excel', 'Report writing', 'Stakeholder communication'],
              'missing_certifications': ['CAMS'],
              'terminology_gap': '"Compliance Officer" or "MLRO" abroad = entry-level "AML Analyst" in Canada',
-             'recommended_actions': ['CAMS certification', 'Free FINTRAC online course', 'Interview prep'],
+             'recommended_actions': ['Free FINTRAC online course', 'Interview prep', 'CAMS certification (helps, not required at analyst level)'],
              'max_score_without_cert': 70},
             {'id': 'financial_analyst', 'sector': 'finance', 'title': 'Financial / Accounting Analyst', 'tier': 2,
              'core_skills': ['Financial reporting', 'IFRS standards', 'Excel (advanced)', 'Variance analysis', 'CPA enrollment'],

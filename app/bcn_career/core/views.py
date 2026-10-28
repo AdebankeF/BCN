@@ -12,6 +12,7 @@ from django.contrib.auth.password_validation import validate_password
 from django.core import signing
 from django.core.paginator import Paginator
 from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.http import FileResponse, Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
 from django.templatetags.static import static
 from django.urls import reverse
@@ -162,7 +163,8 @@ def landing(request):
                                                     'faq': LANDING_FAQ, 'faq_schema': faq_schema()})
 
 
-SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
+SIGNUPS_PER_IP_PER_HOUR = 20
+MAX_NAME_LENGTH = 100  # names, cities, countries and typed skills  # room for a sign-up session at a community event
 
 
 def register_view(request):
@@ -177,22 +179,32 @@ def register_view(request):
 
         errors = {}
         if not name:
-            errors['name'] = 'Name is required'
-        if not email or '@' not in email:
-            errors['email'] = 'Valid email is required'
+            errors['name'] = 'Type your name.'
+        elif len(name) > MAX_NAME_LENGTH:
+            errors['name'] = f'Use {MAX_NAME_LENGTH} characters or fewer.'
+        try:
+            validate_email(email)
+            if len(email) > 254:
+                raise ValidationError('too long')
+        except ValidationError:
+            errors['email'] = 'Type a full email address, like name@example.com.'
         if not city:
-            errors['city'] = 'City is required'
+            errors['city'] = 'Type your city.'
+        elif len(city) > MAX_NAME_LENGTH:
+            errors['city'] = f'Use {MAX_NAME_LENGTH} characters or fewer.'
         if not country:
-            errors['country'] = 'Country is required'
+            errors['country'] = 'Type your country.'
+        elif len(country) > MAX_NAME_LENGTH:
+            errors['country'] = f'Use {MAX_NAME_LENGTH} characters or fewer.'
         try:
             validate_password(password, user=User(username=email, email=email,
                                                   first_name=name.split()[0] if name else ''))
         except ValidationError as e:
             errors['password'] = ' '.join(e.messages)
         if not consent:
-            errors['consent'] = 'You must agree to the privacy policy and terms of use'
+            errors['consent'] = 'Tick this box to agree to the privacy policy and terms of use.'
         if not request.POST.get('age_confirm'):
-            errors['age_confirm'] = 'You must be 18 or older to use this service.'
+            errors['age_confirm'] = 'Tick this box to confirm you are 18 or older.'
 
         if not errors and User.objects.filter(username__iexact=email).exists():
             errors['email'] = 'An account with this email already exists. Please sign in.'
@@ -202,7 +214,10 @@ def register_view(request):
             errors['email'] = 'Too many new accounts from this network. Please try again in an hour.'
 
         if errors:
-            return render(request, 'screens/register.html', {'errors': errors, 'form': request.POST})
+            # A password that passed is kept, so a missing city doesn't mean typing it again
+            return render(request, 'screens/register.html', {
+                'errors': errors, 'form': request.POST,
+                'password': '' if 'password' in errors else password})
 
         user = User.objects.create_user(
             username=email,
@@ -218,6 +233,27 @@ def register_view(request):
         return redirect('email_confirm_pending')
 
     return render(request, 'screens/register.html')
+
+
+def next_step(user):
+    """Where a signed-in member picks up: their results once they have some, else the first step they haven't answered."""
+    if GapReport.objects.filter(user=user).exists():
+        return 'results'
+    profile = getattr(user, 'profile', None)
+    if profile and not profile.journey_stage:
+        return 'journey'
+    if profile and not profile.target_sectors:
+        return 'sector'
+    return 'resume'
+
+
+def safe_next(request):
+    """The ?next= page a member was sent to sign in from, if it's on this site."""
+    url = request.POST.get('next') or request.GET.get('next') or ''
+    if url and url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()},
+                                                require_https=request.is_secure()):
+        return url
+    return ''
 
 
 LOGIN_MAX_FAILURES = 5          # per email, and per IP address (x4)
@@ -241,13 +277,14 @@ def login_view(request):
                 # Members who joined before confirmation existed get their link now
                 email_confirm.send_confirmation(user)
                 return redirect('email_confirm_pending')
-            return redirect('resume')
+            return redirect(safe_next(request) or next_step(user))
         email_count = throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
         ip_count = throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
         if email_count == LOGIN_MAX_FAILURES or ip_count == LOGIN_MAX_FAILURES * 4:
             security_log.warning('Member login locked: email=%r ip=%s', email, ip)
-        return render(request, 'screens/login.html', {'error': 'Invalid email or password'})
-    return render(request, 'screens/login.html')
+        return render(request, 'screens/login.html', {'error': 'Invalid email or password', 'email': email,
+                                                      'next': safe_next(request)})
+    return render(request, 'screens/login.html', {'next': safe_next(request)})
 
 
 def directory_profiles():
@@ -263,14 +300,15 @@ def email_confirm_pending_view(request):
     if not request.user.is_authenticated:
         return redirect('login')
     if email_confirm.is_confirmed(request.user):
-        return redirect('resume')
+        return redirect(next_step(request.user))
     return render(request, 'screens/email_confirm_pending.html', {'email': request.user.email})
 
 
-@require_POST
 def email_confirm_resend_view(request):
     if not request.user.is_authenticated:
         return redirect('login')
+    if request.method != 'POST':  # a bookmarked or typed address
+        return redirect('email_confirm_pending')
     result = email_confirm.send_confirmation(request.user)
     if result == 'sent':
         messages.success(request, f"We've sent a new link to {request.user.email}.")
@@ -288,7 +326,9 @@ def email_confirm_view(request, token):
         return render(request, 'screens/email_confirmed.html', {'ok': False}, status=400)
     email_confirm.confirm(user)
     signed_in = request.user.is_authenticated and request.user.pk == user.pk
-    return render(request, 'screens/email_confirmed.html', {'ok': True, 'signed_in': signed_in})
+    return render(request, 'screens/email_confirmed.html', {
+        'ok': True, 'signed_in': signed_in, 'other_member': request.user.is_authenticated and not signed_in,
+        'next_step': next_step(user) if signed_in else ''})
 
 
 def logout_view(request):
@@ -306,7 +346,8 @@ def journey_view(request):
             profile.journey_stage = stage
             profile.save()
             return redirect('profile' if request.GET.get('from') == 'profile' else 'sector')
-    return render(request, 'screens/journey.html')
+        return render(request, 'screens/journey.html', {'error': 'Choose one to continue.'})
+    return render(request, 'screens/journey.html', {'stage': getattr(getattr(request.user, 'profile', None), 'journey_stage', '')})
 
 
 @login_required
@@ -332,12 +373,34 @@ def sector_view(request):
             return redirect('profile' if request.GET.get('from') == 'profile' else 'resume')
         return render(request, 'screens/sector.html', {
             'sectors': sectors, 'has_coming_soon': has_coming_soon,
-            'error': 'Select at least one available sector'})
+            'error': 'Choose at least one sector to continue.'})
 
-    return render(request, 'screens/sector.html', {'sectors': sectors, 'has_coming_soon': has_coming_soon})
+    return render(request, 'screens/sector.html', {'sectors': sectors, 'has_coming_soon': has_coming_soon,
+                                                   'chosen': getattr(getattr(request.user, 'profile', None), 'target_sectors', None) or []})
 
 
 UPLOADS_PER_HOUR = 10
+
+
+def _resume_error(request, error, status=200, **extra):
+    """Re-show the resume screen with what the member typed, so an error never wipes their answers."""
+    context = {'error': error, 'values': request.POST, 'uploads_left': resume_uploads_left(request.user)}
+    context.update(extra)
+    return render(request, 'screens/resume.html', context, status=status)
+
+
+def clean_skill_list(raw):
+    """Comma-separated skills, trimmed, capped in length and number, duplicates dropped."""
+    skills, seen = [], set()
+    for s in raw.split(','):
+        s = ' '.join(s.split())[:MAX_NAME_LENGTH]
+        if s and s.lower() not in seen:
+            seen.add(s.lower())
+            skills.append(s)
+    return skills[:MAX_TYPED_SKILLS]
+
+
+MAX_TYPED_SKILLS = 40
 
 
 @login_required
@@ -349,38 +412,50 @@ def resume_view(request):
         if mode == 'upload':
             file = request.FILES.get('resume')
             if not file:
-                return render(request, 'screens/resume.html', {'error': 'Please select a file'})
+                return _resume_error(request, 'Choose a file to upload.')
             if file.size > 5 * 1024 * 1024:
-                return render(request, 'screens/resume.html', {'error': 'File must be under 5MB'})
+                return _resume_error(request, 'This file is bigger than 5 MB. Upload a smaller PDF or .docx.')
             if resume_uploads_left(request.user) <= 0:
-                return render(request, 'screens/resume.html', {'uploads_left': 0, 'error': (
-                    "You've used both of your resume uploads. Answer 5 quick questions instead, or email "
-                    "info@blackcatalystnetwork.ca if you need to upload a new resume.")}, status=403)
+                return _resume_error(request, (
+                    "You've used both of your resume uploads. Answer a few questions instead, or email "
+                    "info@blackcatalystnetwork.ca if you need to upload a new resume."), status=403)
             if throttle.hit('upload', request.user.pk, 60 * 60) > UPLOADS_PER_HOUR:
-                return render(request, 'screens/resume.html', {
-                    'error': 'You have uploaded a lot of files this hour. Please try again later.'}, status=429)
+                return _resume_error(request, 'You have uploaded a lot of files this hour. Please try again later.',
+                                     status=429)
             # Check the file's real type from its contents; the browser's label can't be trusted
             kind = sniff_type(file)
             if kind == 'doc':
-                return render(request, 'screens/resume.html', {'error': (
+                return _resume_error(request, (
                     "This is an older Word file (.doc), which we can't read. In Word or Google Docs, "
                     "choose Save As or Download and pick .docx or PDF, then upload that. "
-                    "Or answer 5 quick questions instead.")})
+                    "Or answer a few questions instead."))
             if kind not in ('pdf', 'docx'):
-                return render(request, 'screens/resume.html', {'error': (
+                return _resume_error(request, (
                     "This file isn't a PDF or Word (.docx) document, so we can't read it. "
-                    "Please upload a PDF or .docx, or answer 5 quick questions instead.")})
+                    "Please upload a PDF or .docx, or answer a few questions instead."))
 
             skills, parsed_ok, warning = extract_skills(file, kind)
+            if not skills:
+                # Nothing read: keep no file and don't use up an upload; the member types their skills instead
+                sp = SkillProfile.objects.create(
+                    user=request.user, source='manual_entry', extracted_skills=[],
+                    highest_credential=request.POST.get('highest_credential', '').strip()[:MAX_NAME_LENGTH],
+                    current_title=request.POST.get('current_title', '').strip()[:MAX_NAME_LENGTH],
+                    target_title=request.POST.get('target_title', '').strip()[:MAX_NAME_LENGTH],
+                )
+                request.session['skill_profile_id'] = str(sp.id)
+                return render(request, 'screens/skills.html', {
+                    'skills': [], 'resume_warning': warning + " This didn't use up one of your uploads.",
+                })
             sp = SkillProfile.objects.create(
                 user=request.user,
                 source='resume_upload',
                 resume_file=file,
                 extracted_skills=skills,
                 # Asked on the upload path too, so uploaders get title translation and cert checks
-                highest_credential=request.POST.get('highest_credential', '').strip(),
-                current_title=request.POST.get('current_title', '').strip(),
-                target_title=request.POST.get('target_title', '').strip(),
+                highest_credential=request.POST.get('highest_credential', '').strip()[:MAX_NAME_LENGTH],
+                current_title=request.POST.get('current_title', '').strip()[:MAX_NAME_LENGTH],
+                target_title=request.POST.get('target_title', '').strip()[:MAX_NAME_LENGTH],
             )
             request.session['skill_profile_id'] = str(sp.id)
             if warning:
@@ -393,8 +468,7 @@ def resume_view(request):
             return redirect('skills')
 
         elif mode == 'manual':
-            skills_raw = request.POST.get('top_skills', '')
-            skills = [s.strip() for s in skills_raw.split(',') if s.strip()]
+            skills = clean_skill_list(request.POST.get('top_skills', ''))
             years = request.POST.get('years_experience', '').strip()
             if request.POST.get('no_experience') == 'on':
                 years = '0'
@@ -416,15 +490,15 @@ def resume_view(request):
                 source='manual_entry',
                 extracted_skills=skills,
                 years_experience=int(years) if years else None,
-                highest_credential=request.POST.get('highest_credential', ''),
-                current_title=request.POST.get('current_title', ''),
-                target_title=request.POST.get('target_title', ''),
+                highest_credential=request.POST.get('highest_credential', '').strip()[:MAX_NAME_LENGTH],
+                current_title=request.POST.get('current_title', '').strip()[:MAX_NAME_LENGTH],
+                target_title=request.POST.get('target_title', '').strip()[:MAX_NAME_LENGTH],
             )
             if not skills:
                 request.session['skill_profile_id'] = str(sp.id)
                 return render(request, 'screens/skills.html', {
                     'skills': sp.extracted_skills,
-                    'resume_warning': 'Please add at least one skill so we can run a match.',
+                    'resume_warning': 'Add at least one skill so we can run a match.',
                 })
             request.session['skill_profile_id'] = str(sp.id)
             return redirect('skills')
@@ -448,12 +522,18 @@ def skills_view(request):
     sp = get_object_or_404(SkillProfile, id=sp_id, user=request.user)
 
     if request.method == 'POST':
-        # Get skills the user kept (unchecked ones are removed)
-        kept = request.POST.getlist('skills')
+        # Skills the member kept (unticked ones are removed), plus any they typed in
+        allowed = set(sp.extracted_skills)
+        kept = [s for s in request.POST.getlist('skills') if s in allowed]
+        seen = {s.lower() for s in kept}
+        for s in clean_skill_list(request.POST.get('add_skills', '')):
+            if s.lower() not in seen:
+                seen.add(s.lower())
+                kept.append(s)
         if not kept:
             return render(request, 'screens/skills.html', {
                 'skills': sp.extracted_skills,
-                'resume_warning': 'Select at least one skill so we can run a match.',
+                'resume_warning': 'Keep or add at least one skill so we can run a match.',
             })
         sp.extracted_skills = kept
         sp.save()
@@ -503,7 +583,8 @@ def add_skills_view(request):
     sp = gr.skill_profile
     new = [s for s in added if s not in sp.extracted_skills]
     if not new:
-        return redirect(reverse('results') + f'#job-{job.id}')
+        # Shown inside the card, where the member is looking
+        return redirect(reverse('results') + f'?card={job.id}&note=none#job-{job.id}')
     sp.extracted_skills = list(sp.extracted_skills) + new
     sp.save()
     old = {r['job_id']: r['score'] for r in gr.results}
@@ -517,7 +598,7 @@ def add_skills_view(request):
     request.session['gap_report_id'] = str(new_gr.id)
     messages.success(request, f'Added {len(new)} skill{"s" if len(new) != 1 else ""}: {", ".join(new)}. '
                               'Your scores are updated. Add them to your resume too, so employers see them.')
-    return redirect(reverse('results') + f'#job-{job.id}')
+    return redirect(reverse('results') + f'?card={job.id}&note=added#job-{job.id}')
 
 
 @login_required
@@ -933,7 +1014,7 @@ def seed_knowledge_base():
          'supporting_skills': ['Excel', 'Report writing', 'Stakeholder communication'],
          'missing_certifications': ['CAMS'],
          'terminology_gap': '"Compliance Officer" or "MLRO" abroad = entry-level "AML Analyst" in Canada',
-         'recommended_actions': ['CAMS certification', 'Free FINTRAC online course', 'Interview prep'],
+         'recommended_actions': ['Free FINTRAC online course', 'Interview prep', 'CAMS certification (helps, not required at analyst level)'],
          'max_score_without_cert': 70,
          'newcomer_typically_has': ['Transaction monitoring', 'KYC', 'Risk assessment'],
          'newcomer_typically_missing': ['FINTRAC knowledge', 'CAMS certification', 'Canadian AML legislation', 'Verafin software']},

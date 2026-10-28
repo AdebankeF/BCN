@@ -29,12 +29,20 @@
   </div>
 
   {% if not public %}
+  {% if request.GET.card == r.job_id|stringformat:"s" %}
+  <p class="text-xs mb-3 {% if request.GET.note == 'added' %}text-bcn-green{% else %}text-red-700{% endif %}" role="status">
+    {% if request.GET.note == 'added' %}Score updated with the skills you ticked.{% else %}Tick at least one skill below, then update your score.{% endif %}</p>
+  {% endif %}
   <p class="text-xs text-slate-600 mb-3">
     <span class="text-bcn-navy font-medium">{{ r.core_matched|length }} of {{ r.total_core|default:"?" }}</span> core skills
   </p>
 
   {% if r.cert_capped %}
-  <p class="text-xs text-bcn-navy mb-3">Score stops at {{ r.cert_cap|default:70 }}% until you hold {{ r.missing_certifications|join:" or " }}.</p>
+  {% if r.cert_cap == 85 %}
+  <p class="text-xs text-bcn-navy mb-3">Employers prefer {{ r.missing_certifications|join:" or "|cut:" (preferred)" }}. Without it, your score can't go above 85%.</p>
+  {% else %}
+  <p class="text-xs text-bcn-navy mb-3">Employers ask for {{ r.missing_certifications|join:" or " }}. Without it, your score can't go above {{ r.cert_cap|default:70 }}%.</p>
+  {% endif %}
   {% endif %}
 
   {% if r.terminology_note %}
@@ -56,8 +64,8 @@
   </div>
   {% endif %}{% endwith %}
 
-  <details class="group">
-    <summary class="flex items-center gap-1 text-xs text-slate-600 hover:text-bcn-navy transition-colors cursor-pointer">
+  <details class="group"{% if request.GET.card == r.job_id|stringformat:"s" and request.GET.note == 'none' %} open{% endif %}>
+    <summary class="flex items-center gap-1 min-h-11 text-xs text-slate-600 hover:text-bcn-navy transition-colors cursor-pointer">
       <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
       Details
     </summary>
@@ -75,48 +83,55 @@
       </div>
       {% endif %}{% endwith %}
       {% if r.matched_from %}
+      {# Core and other matches apart, so "3 of 5 core skills" can be checked against the list #}
       <div>
-        <p class="text-xs font-medium text-bcn-green mb-1.5">What matched</p>
+        <p class="text-xs font-medium text-bcn-green mb-1.5">Core skills you have ({{ r.core_matched|length }} of {{ r.total_core|default:"?" }})</p>
         <ul class="space-y-1">
-          {% for pair in r.matched_from %}
+          {% for pair in r.matched_from %}{% if pair.0 in r.core_matched %}
           <li class="text-xs text-slate-600">{{ pair.0 }} <span class="text-slate-600">(from your skill “{{ pair.1 }}”)</span></li>
-          {% endfor %}
+          {% endif %}{% endfor %}
         </ul>
       </div>
+      {% if r.matched_from|length > r.core_matched|length %}
+      <div>
+        <p class="text-xs font-medium text-bcn-green mb-1.5">Other skills you have</p>
+        <ul class="space-y-1">
+          {% for pair in r.matched_from %}{% if pair.0 not in r.core_matched %}
+          <li class="text-xs text-slate-600">{{ pair.0 }} <span class="text-slate-600">(from your skill “{{ pair.1 }}”)</span></li>
+          {% endif %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
       {% endif %}
       {% if r.core_missing or r.supporting_missing %}
       {% if not public %}<form method="post" action="{% url 'add_skills' %}" class="space-y-3">{% csrf_token %}
         <input type="hidden" name="job_id" value="{{ r.job_id }}">{% endif %}
       {% if r.core_missing %}
       <div>
-        <p class="text-xs font-medium text-red-700 mb-1.5">Missing core skills</p>
+        <p class="text-xs font-medium text-red-700 mb-1.5">Core skills not found in your resume</p>
         <div class="flex flex-wrap gap-1.5">
-          {% for s in r.core_missing|slice:":3" %}
+          {% for s in r.core_missing %}
           {% if public %}<span class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md">{{ s }}</span>
-          {% else %}<label class="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
+          {% else %}<label class="text-xs bg-red-50 border border-red-200 text-red-700 px-2.5 py-2 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
       {% endif %}
 
-      {% if r.core_missing|length > 3 or r.supporting_missing %}
+      {% if r.supporting_missing %}
       <div>
-        <p class="text-xs font-medium text-amber-800 mb-1.5">Nice to have</p>
+        <p class="text-xs font-medium text-amber-800 mb-1.5">Other skills not found</p>
         <div class="flex flex-wrap gap-1.5">
-          {% for s in r.core_missing|slice:"3:" %}
-          {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
-          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
-          {% endfor %}
           {% for s in r.supporting_missing %}
           {% if public %}<span class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md">{{ s }}</span>
-          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2 py-1 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
+          {% else %}<label class="text-xs bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-2 rounded-md cursor-pointer inline-flex items-center gap-1.5 has-[:checked]:bg-bcn-green/10 has-[:checked]:border-bcn-green/40 has-[:checked]:text-bcn-green"><input type="checkbox" name="skills" value="{{ s }}" class="rounded border-slate-300 text-bcn-green focus:ring-bcn-green/25">{{ s }}</label>{% endif %}
           {% endfor %}
         </div>
       </div>
       {% endif %}
       {% if not public %}
         <div>
-          <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-3 py-1.5 rounded-lg">I have these: update my score</button>
+          <button type="submit" class="text-xs font-semibold bg-bcn-green hover:bg-bcn-green-dark text-white px-4 py-3 rounded-lg">Update my score with the skills I ticked</button>
         </div>
       </form>{% endif %}
       {% endif %}
