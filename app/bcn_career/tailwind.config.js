@@ -2,7 +2,12 @@
 // static/css/app.css (not in git), scanning the files below for class names.
 // Brand guide: green-led on white. Navy text, dark green primary, light green secondary,
 // gold only for small accents, blue and brown sparingly.
+// Score bars: w-p0 ... w-p100 set a bar's width without an inline style attribute, which the
+// Content-Security-Policy blocks (core/middleware.py). Safelisted because the number is filled in by Django.
+const percentWidths = Object.fromEntries(Array.from({length: 101}, (_, i) => [`p${i}`, `${i}%`]));
+
 module.exports = {
+  safelist: [{pattern: /^w-p\d+$/}],
   content: [
     './templates/**/*.html',
     './*/templates/**/*.html',
@@ -26,7 +31,8 @@ module.exports = {
           muted: '#4a5d6c',
         },
       },
-      // Free stand-ins for the brand fonts (Grift, Aktiv Grotesk Extended); the font link is in templates/base.html
+      width: percentWidths,
+      // Free stand-ins for the brand fonts (Grift, Aktiv Grotesk Extended); the font files are in static/fonts
       fontFamily: {
         sans: ['Archivo', 'system-ui', 'sans-serif'],
         heading: ['Outfit', 'Archivo', 'sans-serif'],

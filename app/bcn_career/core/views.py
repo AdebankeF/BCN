@@ -12,7 +12,6 @@ from django.contrib.auth.password_validation import validate_password
 from django.core import signing
 from django.core.paginator import Paginator
 from django.core.exceptions import ValidationError
-from django.core.validators import validate_email
 from django.http import FileResponse, Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
 from django.templatetags.static import static
 from django.urls import reverse
@@ -34,6 +33,7 @@ from . import throttle
 from .accounts import delete_member
 from . import newsletter
 from . import email_confirm
+from .signup_guard import MAX_NAME_LENGTH, email_problem, name_problem  # names, cities, countries and typed skills
 from .first_jobs import first_job_cards, is_new_to_work
 
 security_log = logging.getLogger('bcn.security')
@@ -167,8 +167,8 @@ def landing(request):
                                                     'faq': LANDING_FAQ, 'faq_schema': faq_schema()})
 
 
-SIGNUPS_PER_IP_PER_HOUR = 20
-MAX_NAME_LENGTH = 100  # names, cities, countries and typed skills  # room for a sign-up session at a community event
+SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
+SIGNUP_EXISTS_CHECKS_PER_HOUR = 10
 
 
 def register_view(request):
@@ -184,14 +184,10 @@ def register_view(request):
         errors = {}
         if not name:
             errors['name'] = 'Type your name.'
-        elif len(name) > MAX_NAME_LENGTH:
-            errors['name'] = f'Use {MAX_NAME_LENGTH} characters or fewer.'
-        try:
-            validate_email(email)
-            if len(email) > 254:
-                raise ValidationError('too long')
-        except ValidationError:
-            errors['email'] = 'Type a full email address, like name@example.com.'
+        elif name_problem(name):
+            errors['name'] = name_problem(name)
+        if email_problem(email):
+            errors['email'] = email_problem(email)
         if not city:
             errors['city'] = 'Type your city.'
         elif len(city) > MAX_NAME_LENGTH:
@@ -210,10 +206,14 @@ def register_view(request):
         if not request.POST.get('age_confirm'):
             errors['age_confirm'] = 'Tick this box to confirm you are 18 or older.'
 
-        if not errors and User.objects.filter(username__iexact=email).exists():
-            errors['email'] = 'An account with this email already exists. Please sign in.'
-
         ip = throttle.client_ip(request)
+        if not errors and User.objects.filter(username__iexact=email).exists():
+            # Counted, so nobody can test thousands of addresses to see who is a member
+            if throttle.hit('signup-exists-ip', ip, 60 * 60) > SIGNUP_EXISTS_CHECKS_PER_HOUR:
+                errors['email'] = 'Too many tries from this network. Please try again in an hour.'
+            else:
+                errors['email'] = 'An account with this email already exists. Please sign in.'
+
         if not errors and throttle.is_limited('signup-ip', ip, SIGNUPS_PER_IP_PER_HOUR):
             errors['email'] = 'Too many new accounts from this network. Please try again in an hour.'
 
@@ -260,7 +260,11 @@ def safe_next(request):
     return ''
 
 
-LOGIN_MAX_FAILURES = 5          # per email, and per IP address (x4)
+# Wrong passwords: 5 for one email from one network, 50 for one email from anywhere, 20 from one
+# network. Someone who knows a member's email can't lock them out everywhere from one place.
+LOGIN_MAX_FAILURES = 5
+LOGIN_MAX_EMAIL_FAILURES = 50
+LOGIN_MAX_IP_FAILURES = 20
 LOGIN_LOCKOUT_SECONDS = 15 * 60
 
 
@@ -269,22 +273,27 @@ def login_view(request):
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
         ip = throttle.client_ip(request)
-        if (throttle.is_limited('login-email', email, LOGIN_MAX_FAILURES)
-                or throttle.is_limited('login-ip', ip, LOGIN_MAX_FAILURES * 4)):
+        pair = f'{email}|{ip}'
+        if (throttle.is_limited('login-pair', pair, LOGIN_MAX_FAILURES)
+                or throttle.is_limited('login-email', email, LOGIN_MAX_EMAIL_FAILURES)
+                or throttle.is_limited('login-ip', ip, LOGIN_MAX_IP_FAILURES)):
             return render(request, 'screens/login.html', {
                 'error': 'Too many attempts. Please wait 15 minutes and try again.'}, status=429)
         user = authenticate(request, username=email, password=password)
         if user:
-            throttle.reset('login-email', email)
+            # An admin signed in here can use the app, but /admin/ still asks for their 6-digit code
+            throttle.reset('login-pair', pair)
             login(request, user)
             if not email_confirm.is_confirmed(user):
                 # Members who joined before confirmation existed get their link now
                 email_confirm.send_confirmation(user)
                 return redirect('email_confirm_pending')
             return redirect(safe_next(request) or next_step(user))
-        email_count = throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS)
-        ip_count = throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS)
-        if email_count == LOGIN_MAX_FAILURES or ip_count == LOGIN_MAX_FAILURES * 4:
+        counts = (throttle.hit('login-pair', pair, LOGIN_LOCKOUT_SECONDS),
+                  throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS),
+                  throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS))
+        if (counts[0] == LOGIN_MAX_FAILURES or counts[1] == LOGIN_MAX_EMAIL_FAILURES
+                or counts[2] == LOGIN_MAX_IP_FAILURES):
             security_log.warning('Member login locked: email=%r ip=%s', email, ip)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password', 'email': email,
                                                       'next': safe_next(request)})
@@ -768,6 +777,10 @@ def profile_view(request):
         last = request.POST.get('last_name', '').strip()
         if not first:
             errors['first_name'] = 'Type your first name.'
+        elif name_problem(first):
+            errors['first_name'] = name_problem(first)
+        if name_problem(last):
+            errors['last_name'] = name_problem(last)
         if not city:
             errors['city'] = 'Type your city.'
         if not country:
@@ -863,11 +876,24 @@ def my_resume_view(request):
 
 
 DIRECTORY_PAGE_SIZE = 24
+# Directory pages and member profiles one member can open in an hour. Plenty for browsing; it stops
+# a free account paging through every profile (/network/1/, /network/2/...) to copy the directory.
+DIRECTORY_VIEWS_PER_HOUR = 150
+
+
+def _directory_limited(request):
+    return throttle.hit('directory', request.user.pk, 60 * 60) > DIRECTORY_VIEWS_PER_HOUR
+
+
+def _directory_429(request):
+    return render(request, 'screens/directory_limited.html', status=429)
 
 
 @login_required
 def network_view(request):
     """Community directory — opt-in members, filterable by sector."""
+    if _directory_limited(request):
+        return _directory_429(request)
     selected_sector = request.GET.get('sector', '')
     qs = directory_profiles().exclude(user=request.user).select_related('user')
     sector_ok = selected_sector in dict(SECTOR_CHOICES)
@@ -913,6 +939,8 @@ def network_view(request):
 @login_required
 def member_view(request, user_id):
     """Individual member profile."""
+    if _directory_limited(request):
+        return _directory_429(request)
     user = get_object_or_404(User, id=user_id)
     profile = get_object_or_404(directory_profiles(), user=user)
 
@@ -1019,8 +1047,9 @@ def api_search_jobs(request):
 
     try:
         jobs = jb_search(keyword, location=location, max_results=max_results)
-    except Exception as e:
-        return JsonResponse({'error': str(e)}, status=502)
+    except Exception:
+        logging.getLogger(__name__).exception('Job Bank search failed')
+        return JsonResponse({'error': 'Job Bank is not answering right now. Please try again later.'}, status=502)
 
     jobs = verified_only(jobs)
     return JsonResponse({'jobs': jobs, 'count': len(jobs)})

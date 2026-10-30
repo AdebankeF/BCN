@@ -25,6 +25,7 @@
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">Last name</label>
             <input type="text" name="last_name" maxlength="100" value="{{ user.last_name }}" class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+            {% if account_errors.last_name %}<p class="text-red-700 text-xs mt-1">{{ account_errors.last_name }}</p>{% endif %}
           </div>
           <div>
             <label class="block text-sm font-medium text-slate-700 mb-1.5">City</label>

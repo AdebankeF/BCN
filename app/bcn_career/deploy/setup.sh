@@ -37,14 +37,15 @@ sudo -u bcn /srv/bcn/venv/bin/pip install -q -r "$APP/requirements.txt"
 if [ ! -f "$APP/.env" ]; then
   KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(50))")
   sed -e "s|BCN_DOMAIN|$DOMAIN|g" -e "s|BCN_SECRET_KEY|$KEY|" "$APP/deploy/env.production.example" > "$APP/.env"
-  chown bcn:bcn "$APP/.env"
-  chmod 600 "$APP/.env"
 fi
 
+# The code becomes root's and read-only to the app; .env becomes readable, not writable, by it
+bash "$APP/deploy/lock_code.sh" "$APP"
 cd "$APP"
 sudo -u bcn /srv/bcn/venv/bin/python manage.py migrate --noinput
 sudo -u bcn /srv/bcn/venv/bin/python manage.py seed_jobs
-sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind bash deploy/build_css.sh
+sudo -u bcn TAILWIND_CACHE=/srv/bcn/cache/tailwind CSS_OUT=/srv/bcn/cache/app.css bash deploy/build_css.sh
+install -o root -g bcn -m 640 /srv/bcn/cache/app.css static/css/app.css
 sudo -u bcn /srv/bcn/venv/bin/python manage.py collectstatic --noinput
 
 cp deploy/bcn-career.service /etc/systemd/system/bcn-career.service

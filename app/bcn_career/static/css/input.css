@@ -1,4 +1,5 @@
-/* Brand fonts, self-hosted (same files as the website's public/fonts): no third-party request before first paint */
+/* Fonts are self-hosted (same files as the website's public/fonts), so visitors' addresses never go to
+   Google and the Content-Security-Policy can stay 'self' only. Licence: static/fonts/OFL-*.txt */
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-stretch: 100% 125%; font-display: swap; src: url('../fonts/archivo-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400 700; font-stretch: 100% 125%; font-display: swap; src: url('../fonts/archivo-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500 700; font-display: swap; src: url('../fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -16,3 +17,22 @@
 body { background: #f5f7f6; color: #032742; font-family: 'Archivo', system-ui, sans-serif; font-stretch: 105%; }
 h1, h2, h3 { font-family: 'Outfit', 'Archivo', sans-serif; letter-spacing: -0.01em; }
 ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #c5d1cb; border-radius: 3px; }
+
+/* Privacy policy and terms (templates/screens/privacy.html, terms.html) */
+.legal h1 { font-size: 1.75rem; font-weight: 700; color: #032742; margin-bottom: .25rem; }
+.legal h2 { font-size: 1.125rem; font-weight: 600; color: #1f7b44; margin: 2rem 0 .5rem; }
+.legal p, .legal li { font-size: .9rem; line-height: 1.65; color: #334155; }
+.legal p { margin-bottom: .75rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; margin-bottom: .75rem; }
+.legal li { margin-bottom: .35rem; }
+.legal a { color: #1f7b44; text-decoration: underline; }
+.legal strong { color: #032742; font-weight: 600; }
+.legal .updated { font-size: .8rem; color: #475569; margin-bottom: 1.5rem; }
+
+/* Talent Pool opt-in form (talent/templates/talent/opt_in.html) */
+.talent-form select, .talent-form input[type=text], .talent-form input[type=date] {
+width: 100%; background: #fff; border: 1px solid #d9e2dd; border-radius: 0.75rem;
+padding: 0.65rem 1rem; color: #032742; font-size: 0.875rem;
+}
+.talent-form .errorlist { color: #b91c1c; font-size: 0.75rem; margin-top: 0.25rem; }
+.talent-form select:focus, .talent-form input:focus { outline: none; border-color: rgba(31,123,68,0.6); box-shadow: 0 0 0 2px rgba(31,123,68,0.25); }

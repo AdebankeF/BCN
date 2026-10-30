@@ -1,0 +1,24 @@
+# Checks the career app's pinned libraries against known security holes (security review, 2026-10-26).
+# Runs every Monday and whenever requirements.txt changes. A red run means: upgrade that library.
+name: Career app library check
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  push:
+    branches: [main]
+    paths: ['app/bcn_career/requirements.txt']
+  pull_request:
+    paths: ['app/bcn_career/requirements.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pip-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # the Droplet's Ubuntu 24.04 Python
+      - run: pip install pip-audit
+      - run: pip-audit -r app/bcn_career/requirements.txt
