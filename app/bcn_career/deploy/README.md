@@ -68,8 +68,16 @@ That builds the site's CSS (`deploy/build_css.sh`, which stops the update if it 
 **First update after the 2026-10-26 security review:** the admin page starts asking for a 6-digit code as soon as the update finishes, so run step 5 (`setup_admin_2fa`) straight after `update.sh`. Until then the admin page can't be opened; the app itself keeps working.
 
 ## Backups off the server
-The nightly backups sit on the same Droplet as the data, so someone who got onto the server could delete both. To keep a copy elsewhere:
-1. Make a storage bucket outside DigitalOcean (for example Backblaze B2, free up to 10 GB, region Canada if offered) with a **lifecycle rule that deletes files after 14 days**, so deleted resumes don't outlive the 14-day promise.
-2. Make an application key that can **write but not delete** files in that bucket only.
-3. On the server: `apt-get install -y rclone`, then `sudo -u bcn rclone config` to add the bucket as a remote, encrypted with an rclone "crypt" remote on top (so the provider never sees resumes).
-4. Add `BACKUP_REMOTE=<crypt remote name>:` to `/srv/bcn/app/.env`. The next nightly backup copies there and notes it in `restore-tests.log`.
+The nightly backups sit on the same Droplet as the data, so someone who got onto the server could delete both. To keep a copy elsewhere (Backblaze B2, free up to 10 GB):
+1. **Bucket.** In Backblaze: Buckets → Create a Bucket, name `bcn-backups-<something random>`, Files **Private**, encryption on. Then Lifecycle Settings → custom rule: file name prefix empty, hide after **14** days, delete **1** day after hiding. That keeps the 14-day promise for deleted resumes.
+2. **Key.** Application Keys → Add a New Application Key: name `bcn-server`, access to that bucket only, type **Write Only**. Copy the keyID and applicationKey once (Backblaze won't show the key again). A key that can't delete means someone who breaks into the server still can't wipe these copies.
+3. **On the server** (as root):
+   ```
+   apt-get install -y rclone
+   install -d -o bcn -g bcn -m 700 /srv/bcn/rclone
+   sudo -u bcn RCLONE_CONFIG=/srv/bcn/rclone/rclone.conf rclone config
+   ```
+   In `rclone config` make two remotes: `b2bcn` (type b2, paste the keyID and key, everything else default), then `bcnsafe` (type crypt, remote `b2bcn:<bucket name>`, encrypt file names standard, let rclone generate both passwords). **Save the two crypt passwords in your password manager**: without them the copies can't be opened.
+4. Add `BACKUP_REMOTE=bcnsafe:` to `/srv/bcn/app/.env`. Check it straight away with
+   `sudo -u bcn /srv/bcn/app/deploy/run_job.sh backup /srv/bcn/app/deploy/backup.sh && tail -n 2 /srv/bcn/backups/restore-tests.log`:
+   the last line should say "copied to bcnsafe:". After that the nightly backup does it on its own.
