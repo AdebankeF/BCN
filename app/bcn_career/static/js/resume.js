@@ -21,6 +21,15 @@ if (dropZone) {
 }
 
 function showFile(file) {
+  // Say so before a big file uploads, not after
+  const err = document.getElementById('file-error');
+  if (file.size > 5 * 1024 * 1024) {
+    err.textContent = 'This file is bigger than 5 MB. Choose a smaller PDF or .docx.';
+    err.classList.remove('hidden');
+    fileInput.value = '';
+    return;
+  }
+  err.classList.add('hidden');
   fileName.textContent = file.name;
   fileSize.textContent = Math.round(file.size / 1024) + ' KB';
   fileInfo.classList.remove('hidden');
@@ -42,6 +51,7 @@ function toggleNoExperience() {
   document.getElementById('years-field').classList.toggle('hidden', none);
 }
 
+document.getElementById('choose-again')?.addEventListener('click', () => fileInput.click());
 document.getElementById('show-manual')?.addEventListener('click', showManual);
 document.getElementById('show-upload')?.addEventListener('click', showUpload);
 document.getElementById('no-experience').addEventListener('change', toggleNoExperience);

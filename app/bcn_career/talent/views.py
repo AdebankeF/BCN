@@ -61,6 +61,11 @@ def talent_opt_in(request):
                 profile.opt_out()
                 profile.save()
                 messages.info(request, "You've left the Talent Pool.")
+            elif not profile or not profile.opted_in:
+                # Continue without the tick would look like joining; say so instead of leaving quietly
+                form.add_error('join', 'Tick this box to join, or choose Skip for now.')
+                return render(request, 'talent/opt_in.html', {
+                    'form': form, 'summary': _extracted_summary(request.user)})
             # Not joining: nothing is saved without consent.
             return redirect(NEXT_STEP_URL)
     else:

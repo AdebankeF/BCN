@@ -19,7 +19,7 @@
         <label class="relative flex items-center gap-2.5 p-3.5 rounded-xl border text-left transition-colors cursor-pointer
           {% if sector.status == 'coming_soon' %}bg-white border-bcn-line opacity-50 cursor-not-allowed{% else %}bg-white border-bcn-line hover:border-slate-400{% endif %}">
           <input type="checkbox" name="sectors" value="{{ sector.id }}"
-            {% if sector.status == 'coming_soon' %}disabled{% endif %}
+            {% if sector.status == 'coming_soon' %}disabled{% elif sector.id in chosen %}checked{% endif %}
             class="sr-only peer">
           <div class="w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center flex-shrink-0 transition-colors
             peer-checked:border-bcn-green peer-checked:bg-bcn-green">
@@ -36,7 +36,7 @@
       </div>
 
       <div class="flex items-center justify-between mt-8">
-        <a href="{% url 'journey' %}" class="text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
+        <a href="{% url 'journey' %}" class="inline-flex items-center min-h-11 min-w-11 text-slate-600 hover:text-bcn-navy text-sm transition-colors">Back</a>
         <button type="submit" class="group flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">
           Continue
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7 7 7-7 7"/></svg>

@@ -44,7 +44,7 @@ class SignupEmailTests(TestCase):
         self.assertEqual(mail.outbox, [])
 
     def test_names_cannot_carry_web_addresses(self):
-        for name in ['Win cash at prize.com', 'www.example Ada', 'https://x.ca', 'Ada ' + 'x' * 60]:
+        for name in ['Win cash at prize.com', 'www.example Ada', 'https://x.ca', 'Ada ' + 'x' * 100]:
             r = self.client.post('/signup/', dict(SIGNUP, name=name))
             self.assertEqual(r.status_code, 200, name)
         self.assertFalse(User.objects.exists())

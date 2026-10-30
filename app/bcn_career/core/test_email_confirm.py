@@ -63,7 +63,7 @@ class EmailConfirmationTests(TestCase):
     def test_confirmed_member_signs_in_normally(self):
         self.member(confirmed=True)
         r = self.client.post('/login/', {'email': 'a@x.ca', 'password': PASSWORD})
-        self.assertRedirects(r, '/resume/', fetch_redirect_response=False)
+        self.assertRedirects(r, '/journey/', fetch_redirect_response=False)
         self.assertEqual(len(mail.outbox), 0)
 
     def test_unconfirmed_member_can_still_sign_out_read_policies_and_delete(self):

@@ -21,7 +21,7 @@ from . import throttle
 log = logging.getLogger('bcn.security')
 
 MAX_EMAIL_LENGTH = 150     # the username column holds the email
-MAX_NAME_LENGTH = 60
+MAX_NAME_LENGTH = 100
 SIGNUP_EMAILS_PER_HOUR = 200  # a community event with hundreds signing up at once is still fine
 
 # "www.", "http://", or something ending in a common web ending ("win.com", "bit.ly")
@@ -32,23 +32,23 @@ _LINK_IN_NAME = re.compile(
 
 def email_problem(email):
     """What's wrong with a typed email address, or '' if it is one real-looking address."""
-    if not email:
-        return 'Valid email is required'
-    if len(email) > MAX_EMAIL_LENGTH or re.search(r'[\s,;<>"]', email):
-        return 'Enter one email address'
+    if re.search(r'[\s,;<>"]', email):
+        return 'Type one email address.'
     try:
         validate_email(email)
+        if len(email) > MAX_EMAIL_LENGTH:
+            raise ValidationError('too long')
     except ValidationError:
-        return 'Valid email is required'
+        return 'Type a full email address, like name@example.com.'
     return ''
 
 
-def name_problem(name, label='Name'):
+def name_problem(name):
     """What's wrong with a typed name, or '' if it is fine. Names appear in emails."""
     if len(name) > MAX_NAME_LENGTH:
-        return f'{label} must be {MAX_NAME_LENGTH} characters or fewer'
+        return f'Use {MAX_NAME_LENGTH} characters or fewer.'
     if _LINK_IN_NAME.search(name):
-        return f"{label} can't include a web or email address"
+        return "Names can't include a web or email address."
     return ''
 
 

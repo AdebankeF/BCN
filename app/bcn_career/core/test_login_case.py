@@ -31,7 +31,7 @@ class PasswordRuleTests(TestCase):
         r = self.client.post(reverse('register'), {
             'name': 'Ada Obi', 'email': 'ada@example.com', 'city': 'Calgary', 'country': 'Canada',
             'password': 'longenoughpassword', 'consent': 'on', 'age_confirm': '1'})
-        self.assertContains(r, 'one number and one special character')
+        self.assertContains(r, 'Add a number and a symbol (like ! @ # $) to your password.')
         self.assertFalse(User.objects.filter(username='ada@example.com').exists())
 
     def test_symbol_without_number_is_rejected(self):
@@ -47,7 +47,7 @@ class AgeConfirmTests(TestCase):
         r = self.client.post(reverse('register'), {
             'name': 'Ada Obi', 'email': 'ada@example.com', 'city': 'Calgary', 'country': 'Canada',
             'password': 'S3cure-pass-123', 'consent': 'on'})
-        self.assertContains(r, 'You must be 18 or older')
+        self.assertContains(r, 'confirm you are 18 or older')
         self.assertFalse(User.objects.filter(username='ada@example.com').exists())
 
     def test_signup_page_shows_age_box_and_legal_pages_say_18(self):

@@ -30,7 +30,7 @@ class MyProfileTests(TestCase):
 
     def test_account_requires_first_name(self):
         r = self.client.post('/profile/', {'section': 'account', 'first_name': '', 'city': 'X', 'country': 'Y'})
-        self.assertContains(r, 'First name is required')
+        self.assertContains(r, 'Type your first name.')
         self.u.refresh_from_db()
         self.assertEqual(self.u.first_name, 'Ada')
 
