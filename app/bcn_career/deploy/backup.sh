@@ -23,10 +23,13 @@ RESUMES=$(tar -tzf "$MEDIA" | grep -c '^media/resumes/.' || true)
 echo "$(date -u +%FT%TZ) restore test passed: $DB opens, integrity ok, $MEMBERS accounts; $MEDIA lists $RESUMES resume files" \
   | tee -a "$DEST/restore-tests.log"
 
-# Off the server: an rclone remote such as "b2bcn:bcn-backups" (set up once; see deploy/README.md)
+# Off the server: an encrypted rclone remote such as "bcnsafe:" (set up once; see deploy/README.md).
+# The bucket key can upload but not list or delete, so rclone must not look at what's already there.
 REMOTE=$(grep -E '^BACKUP_REMOTE=' "$APP/.env" 2>/dev/null | cut -d= -f2- || true)
+export RCLONE_CONFIG=${RCLONE_CONFIG:-/srv/bcn/rclone/rclone.conf}
 if [ -n "$REMOTE" ]; then
-  rclone copy "$DB" "$REMOTE/$STAMP/" && rclone copy "$MEDIA" "$REMOTE/$STAMP/"
+  rclone copy --no-check-dest "$DB" "$REMOTE/$STAMP/"
+  rclone copy --no-check-dest "$MEDIA" "$REMOTE/$STAMP/"
   echo "$(date -u +%FT%TZ) copied to $REMOTE/$STAMP/" | tee -a "$DEST/restore-tests.log"
 fi
 
