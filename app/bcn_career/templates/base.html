@@ -135,15 +135,7 @@
     </div>
   </footer>
 
-  <script>
-  // Header menus close on a tap outside them or on Escape
-  document.addEventListener('click', function (e) {
-    document.querySelectorAll('details[data-menu][open]').forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('details[data-menu][open]').forEach(function (d) { d.open = false; });
-  });
-  </script>
+  <script src="{% static 'js/menus.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

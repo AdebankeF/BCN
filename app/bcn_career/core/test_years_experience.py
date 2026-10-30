@@ -39,7 +39,7 @@ class YearsOfExperienceTests(TestCase):
 
     def test_error_keeps_manual_form_open_with_answers(self):
         r = self.post('-3')
-        self.assertContains(r, 'showManual();')
+        self.assertContains(r, 'data-start-open')  # static/js/resume.js opens the form
         self.assertContains(r, 'value="Excel, SQL"')
         self.assertContains(r, 'value="Analyst"')
 

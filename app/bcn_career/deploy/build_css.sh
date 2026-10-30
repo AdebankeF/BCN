@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds static/css/app.css from static/css/input.css with Tailwind's standalone CLI (no Node needed).
 # Run from anywhere: bash deploy/build_css.sh          (add --watch while editing templates)
+# CSS_OUT sets where the CSS goes (update.sh builds into the cache, then copies it in as root).
 # The CLI is downloaded once into .tailwind/ (or $TAILWIND_CACHE) and checked against Tailwind's published checksum.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,4 +22,4 @@ if [ ! -x "$CLI" ]; then
   [ "$GOT" = "$SUM" ] || { rm -f "$CLI.part"; echo "Tailwind CLI checksum mismatch"; exit 1; }
   chmod +x "$CLI.part" && mv "$CLI.part" "$CLI"
 fi
-"$CLI" -c tailwind.config.js -i static/css/input.css -o static/css/app.css --minify "$@"
+"$CLI" -c tailwind.config.js -i static/css/input.css -o "${CSS_OUT:-static/css/app.css}" --minify "$@"

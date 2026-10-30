@@ -1,0 +1,9 @@
+# Opens a pull request when a career app library has a new version (security review, 2026-10-26).
+# Merge only after the tests pass; deploys never pick up a version nobody reviewed.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /app/bcn_career
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
