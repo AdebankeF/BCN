@@ -52,7 +52,7 @@ class BetaGateJourneyTest(TestCase):
             results = c.get('/results/')
         html = results.content.decode()
         self.assertIn('AML Analyst', html)
-        self.assertIn('What matched', html)
+        self.assertIn('Core skills you have', html)
         self.assertFalse(ShareToken.objects.exists())  # no public link until asked
 
         # 4. Share: the public page shows titles and scores only
@@ -61,7 +61,7 @@ class BetaGateJourneyTest(TestCase):
         anon = self.client_class()
         public = anon.get(path)
         self.assertContains(public, "Chiamaka's career matches")
-        for private in ['Missing core skills', 'I have these', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
+        for private in ['Core skills not found', 'Update my score', 'chi@x.ca', 'Compliance Officer', 'Transaction monitoring']:
             self.assertNotContains(public, private)
 
         # 5. Turn the link off

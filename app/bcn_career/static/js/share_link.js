@@ -12,20 +12,29 @@ function postShare(action) {
     headers: {'X-CSRFToken': csrfToken()},
   }).then(r => r.json());
 }
-function say(text, after) {
-  document.getElementById('share-text').textContent = text;
-  setTimeout(() => { document.getElementById('share-text').textContent = after; }, 2000);
-}
 
 if (shareBtn) {
+  const box = document.getElementById('share-url');
+  const status = document.getElementById('share-status');
+  box.addEventListener('focus', () => box.select());
   shareBtn.addEventListener('click', () => postShare('on').then(data => {
     if (!data.url) return;
-    navigator.clipboard.writeText(data.url);
+    box.value = data.url;
+    box.classList.remove('hidden');
     document.getElementById('share-off').classList.remove('hidden');
-    say('Link copied!', 'Copy your share link');
+    document.getElementById('share-text').textContent = 'Copy your share link';
+    const copied = () => { status.textContent = 'Link copied. Paste it in a message or email.'; };
+    const manual = () => { box.focus(); status.textContent = 'Copy the link above, then paste it in a message or email.'; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(data.url).then(copied, manual);
+    } else {
+      manual();
+    }
   }));
   document.getElementById('share-off').addEventListener('click', () => postShare('off').then(() => {
     document.getElementById('share-off').classList.add('hidden');
-    say('Link turned off', 'Share your results');
+    box.classList.add('hidden');
+    document.getElementById('share-text').textContent = 'Create a link to share your results';
+    status.textContent = 'Link turned off. Anyone who opens it now sees "not found".';
   }));
 }

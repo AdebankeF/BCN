@@ -58,7 +58,8 @@ class OptInFlowTests(TestCase):
     def test_submit_without_join_saves_nothing(self):
         data = dict(JOIN); data.pop('join')
         r = self.client.post(self.url, data)
-        self.assertRedirects(r, reverse('results'), fetch_redirect_response=False)
+        # Says so rather than returning quietly, which looked like joining (first-user QA, 2026-10-28)
+        self.assertContains(r, 'Tick this box to join, or choose Skip for now.')
         self.assertFalse(TalentProfile.objects.filter(user=self.user).exists())
 
     def test_skip_redirects_and_creates_no_consent(self):
