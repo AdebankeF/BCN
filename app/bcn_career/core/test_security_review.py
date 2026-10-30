@@ -322,3 +322,31 @@ class BackupRestoreTestTests(TestCase):
         self.assertIn('1 resume files', result.stdout)
         (tmp / 'app' / 'db.sqlite3').write_bytes(b'not a database')
         self.assertNotEqual(self.run_backup(tmp / 'app', tmp / 'backups').returncode, 0)
+
+    def test_off_server_copy_never_lists_the_bucket_and_a_failed_upload_fails_the_job(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        (tmp / 'app' / 'media').mkdir(parents=True)
+        sqlite3.connect(tmp / 'app' / 'db.sqlite3').execute('CREATE TABLE auth_user (id INTEGER)').connection.close()
+        (tmp / 'app' / '.env').write_text('BACKUP_REMOTE=bcnsafe:\n')
+        bin_dir = tmp / 'bin'
+        bin_dir.mkdir()
+        fake = bin_dir / 'rclone'
+        fake.write_text(f'#!/bin/sh\necho "$RCLONE_CONFIG $*" >> {tmp}/calls\nexit ${{FAKE_RCLONE_EXIT:-0}}\n')
+        fake.chmod(0o755)
+        os.environ['PATH'] = f'{bin_dir}:{os.environ["PATH"]}'
+        self.addCleanup(os.environ.__setitem__, 'PATH', os.environ['PATH'].split(':', 1)[1])
+        result = self.run_backup(tmp / 'app', tmp / 'backups')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        calls = (tmp / 'calls').read_text().splitlines()
+        self.assertEqual(len(calls), 2)
+        for call in calls:
+            self.assertTrue(call.startswith('/srv/bcn/rclone/rclone.conf copy --no-check-dest '), call)
+            self.assertIn(' bcnsafe:/', call)
+        self.assertIn('copied to bcnsafe:', (tmp / 'backups' / 'restore-tests.log').read_text())
+
+        os.environ['FAKE_RCLONE_EXIT'] = '1'
+        self.addCleanup(os.environ.pop, 'FAKE_RCLONE_EXIT', None)
+        (tmp / 'backups' / 'restore-tests.log').unlink()
+        self.assertNotEqual(self.run_backup(tmp / 'app', tmp / 'backups').returncode, 0)
+        self.assertNotIn('copied to', (tmp / 'backups' / 'restore-tests.log').read_text())
