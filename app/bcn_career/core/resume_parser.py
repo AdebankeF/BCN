@@ -7,6 +7,7 @@ a profile.
 """
 
 import re
+from collections import namedtuple
 
 from .normalize import skills_in_text
 
@@ -100,24 +101,59 @@ def extract_text_from_docx(file_obj):
 # A picture smaller than this (in points, 72 to an inch) is an icon or a bullet, not a photo
 MIN_PICTURE_SIDE = 40
 
+ResumeRead = namedtuple('ResumeRead', 'text pages has_picture layout')
+UNREAD = ResumeRead('', None, False, {})
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+
+
+def _docx_layout(z):
+    """Where a Word resume keeps its text: header/footer text, and whether any text sits in a table,
+    a text box or a multi-column layout. Hiring software often misreads all four."""
+    from xml.etree import ElementTree
+
+    def xml(name):
+        info = z.getinfo(name)
+        return ElementTree.fromstring(z.read(info)) if info.file_size <= MAX_DOCX_XML_BYTES else None
+
+    def has_text(node):
+        return any((t.text or '').strip() for t in node.iter(f'{W}t'))
+
+    header_text = []
+    for name in z.namelist():
+        if re.fullmatch(r'word/(header|footer)\d*\.xml', name):
+            root = xml(name)
+            if root is not None:
+                header_text.append(' '.join(t.text or '' for t in root.iter(f'{W}t')))
+    body = xml('word/document.xml')
+    if body is None:
+        return {'header_text': '\n'.join(header_text)}
+    return {
+        'header_text': '\n'.join(header_text),
+        'tables': any(has_text(tbl) for tbl in body.iter(f'{W}tbl')),
+        'text_boxes': any(has_text(box) for box in body.iter(f'{W}txbxContent')),
+        'columns': any(int(cols.get(f'{W}num', '1') or 1) > 1 for cols in body.iter(f'{W}cols')),
+    }
+
 
 def read_resume(file_obj, kind='pdf'):
-    """(text, pages, has_picture) for the resume check. pages is None for Word files, which have no
-    page count until Word lays them out. Never raises: an unreadable file gives ('', None, False)."""
+    """ResumeRead(text, pages, has_picture, layout) for the resume check. pages is None for Word
+    files, which have no page count until Word lays them out; layout is filled for Word files only.
+    Never raises: an unreadable file gives UNREAD."""
+    import zipfile
     pos = file_obj.tell() if hasattr(file_obj, 'tell') else 0
     try:
         if kind == 'docx':
-            import zipfile
             text = extract_text_from_docx(file_obj)
             file_obj.seek(pos)
             try:
                 with zipfile.ZipFile(file_obj) as z:
                     has_picture = any(n.startswith('word/media/') for n in z.namelist())
-            except zipfile.BadZipFile:
-                has_picture = False
-            return text, None, has_picture
+                    layout = _docx_layout(z)
+            except Exception:
+                has_picture, layout = False, {}
+            return ResumeRead(text, None, has_picture, layout)
         if not PDF_READY:
-            return '', None, False
+            return UNREAD
         try:
             with pdfplumber.open(file_obj) as pdf:
                 pages = pdf.pages[:MAX_PDF_PAGES]
@@ -125,9 +161,9 @@ def read_resume(file_obj, kind='pdf'):
                 has_picture = any(
                     (img.get('width') or 0) >= MIN_PICTURE_SIDE and (img.get('height') or 0) >= MIN_PICTURE_SIDE
                     for page in pages for img in page.images)
-                return text, len(pdf.pages), has_picture
+                return ResumeRead(text, len(pdf.pages), has_picture, {})
         except Exception:
-            return '', None, False
+            return UNREAD
     finally:
         if hasattr(file_obj, 'seek'):
             file_obj.seek(pos)

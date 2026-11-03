@@ -449,10 +449,11 @@ def resume_view(request):
                     "This file isn't a PDF or Word (.docx) document, so we can't read it. "
                     "Please upload a PDF or .docx, or answer a few questions instead."))
 
-            text, pages, has_picture = read_resume(file, kind)
-            skills, parsed_ok, warning = extract_skills(file, kind, text=text)
+            read = read_resume(file, kind)
+            skills, parsed_ok, warning = extract_skills(file, kind, text=read.text)
             # The skills step already warns about a resume it can barely read, so that check is left out here
-            findings = check_resume(text, pages, has_picture, check_readability=False) if text.strip() else []
+            findings = (check_resume(read.text, read.pages, read.has_picture, check_readability=False,
+                                     layout=read.layout) if read.text.strip() else [])
             if findings:
                 request.session['resume_check'] = findings
             if not skills:
@@ -556,8 +557,8 @@ def resume_check_view(request):
             elif kind not in ('pdf', 'docx'):
                 context['error'] = "This file isn't a PDF or Word (.docx) document, so we can't read it."
             else:
-                text, pages, has_picture = read_resume(file, kind)
-                context['findings'] = check_resume(text, pages, has_picture)
+                read = read_resume(file, kind)
+                context['findings'] = check_resume(read.text, read.pages, read.has_picture, layout=read.layout)
                 context['checked'] = True
     return render(request, 'screens/resume_check.html', context, status=status)
 
