@@ -97,9 +97,46 @@ def extract_text_from_docx(file_obj):
     return '\n'.join(paragraphs)
 
 
-def extract_skills(file_obj, kind='pdf'):
-    """Return (skills, source_flag, warning_or_None)."""
-    text = extract_text_from_docx(file_obj) if kind == 'docx' else extract_text_from_pdf(file_obj)
+# A picture smaller than this (in points, 72 to an inch) is an icon or a bullet, not a photo
+MIN_PICTURE_SIDE = 40
+
+
+def read_resume(file_obj, kind='pdf'):
+    """(text, pages, has_picture) for the resume check. pages is None for Word files, which have no
+    page count until Word lays them out. Never raises: an unreadable file gives ('', None, False)."""
+    pos = file_obj.tell() if hasattr(file_obj, 'tell') else 0
+    try:
+        if kind == 'docx':
+            import zipfile
+            text = extract_text_from_docx(file_obj)
+            file_obj.seek(pos)
+            try:
+                with zipfile.ZipFile(file_obj) as z:
+                    has_picture = any(n.startswith('word/media/') for n in z.namelist())
+            except zipfile.BadZipFile:
+                has_picture = False
+            return text, None, has_picture
+        if not PDF_READY:
+            return '', None, False
+        try:
+            with pdfplumber.open(file_obj) as pdf:
+                pages = pdf.pages[:MAX_PDF_PAGES]
+                text = '\n'.join(page.extract_text() or '' for page in pages)
+                has_picture = any(
+                    (img.get('width') or 0) >= MIN_PICTURE_SIDE and (img.get('height') or 0) >= MIN_PICTURE_SIDE
+                    for page in pages for img in page.images)
+                return text, len(pdf.pages), has_picture
+        except Exception:
+            return '', None, False
+    finally:
+        if hasattr(file_obj, 'seek'):
+            file_obj.seek(pos)
+
+
+def extract_skills(file_obj, kind='pdf', text=None):
+    """Return (skills, source_flag, warning_or_None). Pass text when the file was already read."""
+    if text is None:
+        text = extract_text_from_docx(file_obj) if kind == 'docx' else extract_text_from_pdf(file_obj)
     if hasattr(file_obj, 'seek'):
         file_obj.seek(0)
     if not text.strip():
