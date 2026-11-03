@@ -94,6 +94,15 @@ class CheckRulesTests(SimpleTestCase):
         self.assertEqual(keys('Ada Okafor KYC'), ['few_words'])
         self.assertEqual(keys('', check_readability=False), [])
 
+    def test_taste_checks_are_advice_not_rules(self):
+        # Requirements differ by manager (Banks, 2026-11-03), so these say what many employers prefer
+        text = ('Curriculum Vitae\nObjective\n' + '\n'.join(['I did my job and I liked my team and my manager'] * 8)
+                + '\nHardworking\nReferences on request\n' + GOOD)
+        found = {f['key']: f['text'] for f in check_resume(text, pages=3)}
+        for key in ('too_long', 'cv_title', 'objective', 'empty_words', 'first_person', 'references'):
+            self.assertRegex(found[key], r'\b(Many|usually)\b', key)
+            self.assertFalse(found[key].startswith(('Take out', 'Cut', 'Swap', 'Leave out', 'Put')), key)
+
     def test_messages_are_plain_and_never_promise_results(self):
         everything = ('Curriculum Vitae\nObjective\nPassport number: A1\nDate of birth: 1990\n'
                       + '\n'.join(['I did my job and I liked my team and my manager'] * 8)
