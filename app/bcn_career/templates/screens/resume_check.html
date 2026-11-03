@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Check your resume | BCN Career Assessment{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 animate-fade-in">
+  <div class="w-full max-w-lg">
+    <h1 class="text-2xl font-bold text-bcn-navy mb-8 text-center">Check your resume</h1>
+
+    {% if error %}
+    <div class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
+      <p class="text-red-700 text-sm" role="alert">{{ error }}</p>
+    </div>
+    {% endif %}
+
+    {% if checked %}
+    <section class="mb-8" aria-labelledby="check-heading">
+      {% if findings %}
+      <h2 id="check-heading" class="text-lg font-bold text-bcn-navy mb-4">What to fix</h2>
+      {% include "components/resume_check_list.html" %}
+      {% else %}
+      <h2 id="check-heading" class="text-lg font-bold text-bcn-navy">No common problems found</h2>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="space-y-4">
+      {% csrf_token %}
+      <label for="check-file" class="block text-sm font-medium text-slate-700">Your resume (PDF or .docx, up to 5 MB)</label>
+      <input type="file" name="resume" id="check-file" accept=".pdf,.docx" required
+        class="block w-full min-h-11 text-sm text-slate-700 file:mr-4 file:min-h-11 file:px-4 file:rounded-lg file:border-0 file:bg-slate-100 file:text-bcn-navy file:font-medium hover:file:bg-slate-200">
+      <button type="submit" class="w-full bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold py-3 rounded-xl transition-colors">
+        {% if checked %}Check it again{% else %}Check my resume{% endif %}
+      </button>
+    </form>
+
+    <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6 text-sm">
+      <a href="{% url 'resume_template' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Resume template</a>
+      <a href="{% url 'profile' %}" class="inline-flex items-center min-h-11 text-slate-600 hover:text-bcn-navy">My profile</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<ul class="space-y-3">
+  {% for item in findings %}
+  <li class="flex items-start gap-3 bg-white border border-bcn-line rounded-xl p-4 text-sm text-bcn-navy">
+    <svg class="w-5 h-5 text-bcn-gold flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
+    <span>{{ item.text }}</span>
+  </li>
+  {% endfor %}
+</ul>

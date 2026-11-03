@@ -1,0 +1,196 @@
+"""Resume check (Banks, 2026-11-03): plain-language feedback, and checking never uses up an upload."""
+import io
+
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase
+
+from . import throttle
+from .models import Profile, SkillProfile
+from .resume_check import check_resume
+from .resume_parser import read_resume
+from .test_phase2_data import MediaTestCase, docx_bytes
+
+DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+
+# A resume written the Canadian way: none of the checks should fire on it
+GOOD = """Ada Okafor
+Calgary, AB | ada.okafor@example.com
+Summary
+Compliance analyst with 6 years in transaction monitoring and KYC at a commercial bank.
+Skills
+Transaction monitoring, KYC, AML investigations, Excel, SQL
+Work experience
+Compliance Analyst, Commercial Bank, 2019 to 2025
+Reviewed 40 alerts a day and closed 95% within the service target set by the team
+Cut the onboarding backlog from 300 files to 50 in three months with a new checklist
+Trained 12 new analysts on suspicious transaction reporting and case notes for audits
+Led the quarterly review of 2,000 high-risk accounts with the second line of defence team
+Wrote case summaries for regulators and answered follow-up questions within two weeks
+Worked with the fraud team on shared alerts and agreed on who owns each case type
+Education
+Bachelor of Science, Economics, University of Lagos, 2016
+""" + ' '.join(['Analyst'] * 40)
+
+
+def keys(text, **kw):
+    return [f['key'] for f in check_resume(text, **kw)]
+
+
+class CheckRulesTests(SimpleTestCase):
+    def test_a_canadian_style_resume_passes(self):
+        self.assertEqual(keys(GOOD, pages=2), [])
+
+    def test_personal_details_are_named_in_one_plain_sentence(self):
+        text = GOOD + '\nDate of birth: 12/04/1990\nMarital status: Married\nReligion: Christian\nState of origin: Ogun\n'
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['personal_details'])
+        self.assertEqual(found[0]['text'], 'Take out your date of birth, marital status, religion and state of '
+                                           'origin. Resumes in Canada leave out personal details like these.')
+
+    def test_id_numbers_come_first(self):
+        text = 'Passport No: A01234567\nNIN: 12345678901\n' + GOOD + '\nGender: Female\n'
+        found = keys(text, pages=2)
+        self.assertEqual(found[:2], ['id_numbers', 'personal_details'])
+        self.assertIn('passport number and NIN or BVN', check_resume(text, pages=2)[0]['text'])
+
+    def test_words_in_a_sentence_are_not_flagged(self):
+        # Only labelled details count: these sentences mention the words without listing anything personal
+        text = GOOD + ('\nSupported customers of every age and religion with respect and care at the branch\n'
+                       'Single point of contact for passport office liaison since 2020 on staff travel\n')
+        self.assertEqual(keys(text, pages=2), [])
+
+    def test_photo_length_and_curriculum_vitae(self):
+        text = 'Curriculum Vitae\n' + GOOD
+        self.assertEqual(keys(text, pages=4, has_picture=True), ['picture', 'too_long', 'cv_title'])
+        self.assertIn('4 pages long', check_resume(text, pages=4)[0]['text'])
+
+    def test_word_files_are_judged_by_word_count(self):
+        self.assertIn('too_long', keys(GOOD + ' word' * 1100))
+        self.assertNotIn('too_long', keys(GOOD))
+
+    def test_missing_email_and_headings(self):
+        text = '\n'.join(line for line in GOOD.splitlines()
+                         if '@' not in line and line not in ('Skills', 'Work experience'))
+        self.assertEqual(keys(text, pages=2), ['no_email', 'no_experience_heading', 'no_skills_heading'])
+
+    def test_duties_without_results(self):
+        duties = '\n'.join(['Responsible for handling customer accounts and daily reports for the branch'] * 8)
+        self.assertEqual(keys(duties, check_readability=False), ['few_results'])
+
+    def test_dates_and_phone_numbers_are_not_results(self):
+        lines = '\n'.join([f'Worked at the main branch office from 2015 to 2019, phone +234 803 123 {4567 + i}'
+                           for i in range(8)])
+        self.assertIn('few_results', keys(lines))
+
+    def test_objective_first_person_and_references(self):
+        text = ('Objective\nI want a role where I can use my skills and I can grow my career with me in it\n'
+                + GOOD + '\nReferences available upon request\n')
+        self.assertEqual(keys(text, pages=2), ['objective', 'first_person', 'references'])
+
+    def test_unreadable_and_thin_files(self):
+        self.assertEqual(keys(''), ['unreadable'])
+        self.assertEqual(keys('Ada Okafor KYC'), ['few_words'])
+        self.assertEqual(keys('', check_readability=False), [])
+
+    def test_messages_are_plain_and_never_promise_results(self):
+        everything = ('Curriculum Vitae\nObjective\nPassport number: A1\nDate of birth: 1990\n'
+                      + '\n'.join(['I did my job and I liked my team and my manager'] * 8)
+                      + '\nReferences on request\n' + ' filler' * 1200)
+        findings = check_resume(everything, has_picture=True)
+        self.assertGreater(len(findings), 8)
+        for f in findings:
+            text = f['text'].lower()
+            for banned in ('interview guaranteed', 'callback', 'land the job', 'get hired', 'ats-optimized'):
+                self.assertNotIn(banned, text)
+            self.assertLess(len(f['text']), 260, f['key'])
+
+
+class ReadResumeTests(SimpleTestCase):
+    def test_docx_pictures_are_noticed(self):
+        plain = io.BytesIO(docx_bytes(['Ada Okafor']))
+        self.assertEqual(read_resume(plain, 'docx'), ('Ada Okafor', None, False))
+        self.assertEqual(plain.tell(), 0)
+
+        import zipfile
+        buf = io.BytesIO(docx_bytes(['Ada Okafor']))
+        with zipfile.ZipFile(buf, 'a') as z:
+            z.writestr('word/media/image1.jpeg', b'\xff\xd8')
+        self.assertTrue(read_resume(buf, 'docx')[2])
+
+    def test_broken_pdf_reads_as_nothing(self):
+        self.assertEqual(read_resume(io.BytesIO(b'%PDF-1.4 broken'), 'pdf'), ('', None, False))
+
+
+class CheckPageTests(MediaTestCase):
+    def setUp(self):
+        super().setUp()
+        self.u = User.objects.create_user('c@x.ca', 'c@x.ca', 'longpass123', first_name='Chi')
+        Profile.objects.create(user=self.u)
+        self.client.force_login(self.u)
+        throttle.reset('resume-check', self.u.pk)
+        self.addCleanup(throttle.reset, 'resume-check', self.u.pk)
+
+    def check(self, paragraphs, name='cv.docx'):
+        return self.client.post('/resume/check/', {'resume': SimpleUploadedFile(name, docx_bytes(paragraphs), DOCX)})
+
+    def test_needs_sign_in(self):
+        self.client.logout()
+        self.assertEqual(self.client.get('/resume/check/').status_code, 302)
+
+    def test_feedback_shown_and_nothing_kept_or_used_up(self):
+        from .views import resume_uploads_left
+        before = resume_uploads_left(self.u)
+        for _ in range(3):  # re-checks never count (Banks, 2026-11-03)
+            r = self.check(GOOD.splitlines() + ['Date of birth: 1990', 'Marital status: Single'])
+            self.assertContains(r, 'What to fix')
+            self.assertContains(r, 'Take out your date of birth and marital status.')
+            self.assertContains(r, 'Check it again')
+        self.assertFalse(SkillProfile.objects.exists())
+        self.assertEqual(resume_uploads_left(self.u), before)
+
+    def test_clean_resume(self):
+        self.assertContains(self.check(GOOD.splitlines()), 'No common problems found')
+
+    def test_wrong_files_refused(self):
+        r = self.client.post('/resume/check/', {'resume': SimpleUploadedFile('cv.pdf', b'<html>', 'application/pdf')})
+        self.assertContains(r, 'a PDF or Word (.docx) document, so we can')
+        r = self.client.post('/resume/check/', {})
+        self.assertContains(r, 'Choose a file to check.')
+
+    def test_rate_limited(self):
+        from .views import RESUME_CHECKS_PER_HOUR
+        for _ in range(RESUME_CHECKS_PER_HOUR):
+            self.check(['Ada'])
+        self.assertEqual(self.check(['Ada']).status_code, 429)
+
+    def test_linked_from_profile(self):
+        self.assertContains(self.client.get('/profile/'), 'href="/resume/check/"')
+
+
+class UploadShowsCheckTests(MediaTestCase):
+    def setUp(self):
+        super().setUp()
+        from django.core.management import call_command
+        call_command('seed_jobs', verbosity=0)
+        self.u = User.objects.create_user('d@x.ca', 'd@x.ca', 'longpass123', first_name='Dayo')
+        Profile.objects.create(user=self.u)
+        self.client.force_login(self.u)
+
+    def upload(self, paragraphs):
+        return self.client.post('/resume/', {'mode': 'upload', 'resume': SimpleUploadedFile(
+            'cv.docx', docx_bytes(paragraphs), DOCX)}, follow=True)
+
+    def test_skills_step_shows_findings(self):
+        r = self.upload(GOOD.splitlines() + ['Date of birth: 1990', 'References available on request'])
+        self.assertContains(r, 'Resume check')
+        self.assertContains(r, 'Take out your date of birth.')
+        self.assertContains(r, 'href="/resume/check/"')
+
+    def test_clean_upload_shows_no_check_section(self):
+        self.assertNotContains(self.upload(GOOD.splitlines()), 'Resume check')
+
+    def test_answering_questions_clears_old_findings(self):
+        self.upload(GOOD.splitlines() + ['Date of birth: 1990'])
+        self.client.post('/resume/', {'mode': 'manual', 'top_skills': 'Excel, KYC'})
+        self.assertNotContains(self.client.get('/skills/'), 'Resume check')

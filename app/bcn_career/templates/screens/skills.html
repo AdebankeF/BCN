@@ -47,6 +47,14 @@
         </button>
       </div>
     </form>
+
+    {% if resume_check %}
+    <section class="mt-10 pt-8 border-t border-bcn-line" aria-labelledby="resume-check-heading">
+      <h2 id="resume-check-heading" class="text-lg font-bold text-bcn-navy mb-4">Resume check</h2>
+      {% with findings=resume_check %}{% include "components/resume_check_list.html" %}{% endwith %}
+      <a href="{% url 'resume_check' %}" class="inline-flex items-center min-h-11 mt-2 text-sm text-bcn-green hover:text-bcn-green-dark">Check your resume again</a>
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}
