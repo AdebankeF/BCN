@@ -4,6 +4,9 @@ Rule-based, no AI: the resume text never leaves BCN's server. Each check looks f
 Canadian recruiter or hiring software trips over, most often in CVs written for Nigeria and
 elsewhere. Messages are plain sentences that say what we found and what to do. They never promise
 interviews, and never suggest inventing anything (Banks, 2026-11-03: checks in plain language).
+Checks that come down to a manager's taste (length, "Objective", "Curriculum Vitae", empty words, "I/my",
+"References available on request") are worded as common advice ("Many Canadian employers prefer…"),
+not rules, because requirements differ by manager (Banks, 2026-11-03).
 
 Word files also tell us where text sits (page header, tables, text boxes, columns), which hiring
 software often misreads; PDFs don't, so those checks are Word-only.
@@ -221,11 +224,12 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True, la
                        'one column.')
 
     if pages and pages > MAX_PAGES:
-        add('too_long', f'Your resume is {pages} pages long. Cut it to {MAX_PAGES} pages. Keep the jobs '
-                        f'and details that fit the job you want.')
+        add('too_long', f'Your resume is {pages} pages long. Many Canadian employers prefer {MAX_PAGES} pages '
+                        f'or fewer. If you shorten it, keep the jobs and details that fit the job you want.')
     elif pages is None and words > WORDS_PER_PAGE * MAX_PAGES:
-        add('too_long', f'Your resume looks longer than {MAX_PAGES} pages. Cut it to {MAX_PAGES} pages. '
-                        f'Keep the jobs and details that fit the job you want.')
+        add('too_long', f'Your resume looks longer than {MAX_PAGES} pages. Many Canadian employers prefer '
+                        f'{MAX_PAGES} pages or fewer. If you shorten it, keep the jobs and details that fit the '
+                        f'job you want.')
 
     if words >= FEW_WORDS and not EMAIL.search(text + '\n' + header_text):
         add('no_email', 'Add your email address at the top, under your name.')
@@ -249,12 +253,12 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True, la
                         'June 2024".')
 
     if CV_TITLE.search(text):
-        add('cv_title', 'Put your name at the top instead of "Curriculum Vitae". In Canada it\'s '
-                        'called a resume, and it starts with your name.')
+        add('cv_title', 'In Canada it\'s usually called a resume, and many employers expect it to start '
+                        'with your name rather than "Curriculum Vitae".')
 
     if OBJECTIVE.search(text):
-        add('objective', 'Swap your "Objective" for a short summary: 2 or 3 lines on the work you do '
-                         'and what you\'re good at.')
+        add('objective', 'Many Canadian employers prefer a short summary to an "Objective": 2 or 3 lines '
+                         'on the work you do and what you\'re good at.')
 
     for note in _title_notes(experience):
         add('canadian_title', f'{note} If one of those fits your work, add it in brackets after your '
@@ -282,15 +286,15 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True, la
         if word not in empty:
             empty.append(word)
     if empty:
-        add('empty_words', f'Words like {_quoted(empty[:3])} don\'t tell an employer much. Show it with '
-                           f'something you did instead.')
+        add('empty_words', f'Many hiring managers skim past words like {_quoted(empty[:3])}. Showing it '
+                           f'with something you did usually says more.')
 
     if len(FIRST_PERSON.findall(text)) >= FIRST_PERSON_LIMIT:
-        add('first_person', 'Leave out "I" and "my". Start each line with what you did, like '
-                            '"Led", "Built" or "Trained".')
+        add('first_person', 'Many Canadian resumes leave out "I" and "my" and start each line with what '
+                            'you did, like "Led", "Built" or "Trained".')
 
     if REFERENCES.search(text):
-        add('references', 'Take out "References available on request". Employers ask for '
-                          'references when they need them.')
+        add('references', 'Many employers skip "References available on request", because they ask for '
+                          'references when they need them. You could use the space for something else.')
 
     return findings
