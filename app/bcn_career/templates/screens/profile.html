@@ -57,6 +57,7 @@
       </div>
       <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4 text-sm">
         <a href="{% url 'resume' %}" class="text-bcn-green hover:text-bcn-green-dark">Upload a new resume or update skills</a>
+        <a href="{% url 'resume_check' %}" class="text-bcn-green hover:text-bcn-green-dark">Check my resume</a>
         <a href="{% url 'sector' %}?from=profile" class="text-bcn-green hover:text-bcn-green-dark">Change sectors</a>
         <a href="{% url 'journey' %}?from=profile" class="text-bcn-green hover:text-bcn-green-dark">Change journey stage</a>
         {% if has_results %}<a href="{% url 'results' %}" class="text-bcn-green hover:text-bcn-green-dark">See my latest results</a>{% endif %}
