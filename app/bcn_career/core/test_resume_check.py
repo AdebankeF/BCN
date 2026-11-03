@@ -15,18 +15,18 @@ DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
 # A resume written the Canadian way: none of the checks should fire on it
 GOOD = """Ada Okafor
-Calgary, AB | ada.okafor@example.com
+Calgary, AB | 403-555-0100 | ada.okafor@example.com
 Summary
 Compliance analyst with 6 years in transaction monitoring and KYC at a commercial bank.
 Skills
 Transaction monitoring, KYC, AML investigations, Excel, SQL
 Work experience
-Compliance Analyst, Commercial Bank, 2019 to 2025
+AML Analyst, Commercial Bank, 2019 to 2025
 Reviewed 40 alerts a day and closed 95% within the service target set by the team
 Cut the onboarding backlog from 300 files to 50 in three months with a new checklist
-Trained 12 new analysts on suspicious transaction reporting and case notes for audits
+Trained 12 new analysts on AML investigations and case notes for audits
 Led the quarterly review of 2,000 high-risk accounts with the second line of defence team
-Wrote case summaries for regulators and answered follow-up questions within two weeks
+Built 3 Excel and SQL reports for regulators and answered follow-up questions within two weeks
 Worked with the fraud team on shared alerts and agreed on who owns each case type
 Education
 Bachelor of Science, Economics, University of Lagos, 2016
@@ -71,8 +71,9 @@ class CheckRulesTests(SimpleTestCase):
 
     def test_missing_email_and_headings(self):
         text = '\n'.join(line for line in GOOD.splitlines()
-                         if '@' not in line and line not in ('Skills', 'Work experience'))
-        self.assertEqual(keys(text, pages=2), ['no_email', 'no_experience_heading', 'no_skills_heading'])
+                         if '@' not in line and line not in ('Skills', 'Work experience', 'Education'))
+        self.assertEqual(keys(text, pages=2), ['no_email', 'no_phone', 'no_experience_heading',
+                                               'no_skills_heading', 'no_education_heading'])
 
     def test_duties_without_results(self):
         duties = '\n'.join(['Responsible for handling customer accounts and daily reports for the branch'] * 8)
@@ -106,20 +107,88 @@ class CheckRulesTests(SimpleTestCase):
             self.assertLess(len(f['text']), 260, f['key'])
 
 
+class NewerChecksTests(SimpleTestCase):
+    """Second batch (Banks, 2026-11-03): layout, dates, phone, education, empty words, skills, titles."""
+
+    def test_layout_problems_in_word_files(self):
+        found = keys(GOOD, pages=2, layout={'header_text': '', 'tables': True, 'text_boxes': True, 'columns': True})
+        self.assertEqual(found, ['tables', 'text_boxes', 'columns'])
+
+    def test_contact_details_only_in_the_header(self):
+        body = '\n'.join(line for line in GOOD.splitlines() if '@' not in line)
+        found = keys(body, pages=2, layout={'header_text': 'Ada Okafor | 403-555-0100 | ada@example.com'})
+        self.assertEqual(found, ['header_contact'])  # and not "add your email" as well
+        self.assertEqual(keys(GOOD, pages=2, layout={'header_text': 'ada@example.com'}), [])
+
+    def test_year_ranges_are_not_phone_numbers(self):
+        text = GOOD.replace('403-555-0100 | ', '').replace('2019 to 2025', '2019 - 2025')
+        self.assertEqual(keys(text, pages=2), ['no_phone'])
+        self.assertEqual(keys(GOOD.replace('403-555-0100', '+234 803 123 4567'), pages=2), [])
+
+    def test_jobs_without_dates(self):
+        text = GOOD.replace(', 2019 to 2025', '')
+        self.assertEqual(keys(text, pages=2), ['no_dates'])
+
+    def test_empty_words_are_quoted(self):
+        text = GOOD.replace('Summary\n', 'Summary\nHardworking team player and a self-starter who is passionate\n')
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['empty_words'])
+        self.assertIn('"hardworking", "team player" and "self-starter"', found[0]['text'])
+        self.assertNotIn('dynamics', keys(GOOD + '\nMicrosoft Dynamics 365', pages=2))
+
+    def test_skills_never_shown_in_jobs(self):
+        text = GOOD.replace('Transaction monitoring, KYC, AML investigations, Excel, SQL',
+                            'Transaction monitoring, KYC, Power BI, Python, Tableau, Salesforce')
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['skills_not_shown'])
+        self.assertIn('"Power BI", "Python" and "Tableau"', found[0]['text'])
+
+    def test_one_unshown_skill_is_fine(self):
+        self.assertEqual(keys(GOOD.replace('Excel, SQL', 'Excel, SQL, Power BI'), pages=2), [])
+
+    def test_skills_on_the_heading_line(self):
+        text = GOOD.replace('Skills\nTransaction', 'Skills: Transaction')
+        self.assertEqual(keys(text, pages=2), [])
+
+    def test_canadian_title_from_the_app_title_table(self):
+        text = GOOD.replace('AML Analyst, Commercial Bank', 'Relationship Officer, First Bank')
+        found = check_resume(text, pages=2)
+        self.assertEqual([f['key'] for f in found], ['canadian_title'])
+        self.assertTrue(found[0]['text'].startswith('"Relationship Officer" is usually called Account Manager'))
+        self.assertIn('add it in brackets after your title', found[0]['text'])
+
+
 class ReadResumeTests(SimpleTestCase):
     def test_docx_pictures_are_noticed(self):
         plain = io.BytesIO(docx_bytes(['Ada Okafor']))
-        self.assertEqual(read_resume(plain, 'docx'), ('Ada Okafor', None, False))
+        read = read_resume(plain, 'docx')
+        self.assertEqual((read.text, read.pages, read.has_picture), ('Ada Okafor', None, False))
+        self.assertEqual(read.layout, {'header_text': '', 'tables': False, 'text_boxes': False, 'columns': False})
         self.assertEqual(plain.tell(), 0)
 
         import zipfile
         buf = io.BytesIO(docx_bytes(['Ada Okafor']))
         with zipfile.ZipFile(buf, 'a') as z:
             z.writestr('word/media/image1.jpeg', b'\xff\xd8')
-        self.assertTrue(read_resume(buf, 'docx')[2])
+        self.assertTrue(read_resume(buf, 'docx').has_picture)
+
+    def test_docx_layout_is_read(self):
+        import zipfile
+        w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+        body = (f'<w:document xmlns:w="{w}"><w:body>'
+                '<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Skills</w:t></w:r></w:p></w:tc></w:tr></w:tbl>'
+                '<w:p><w:r><w:txbxContent><w:p><w:r><w:t>Boxed</w:t></w:r></w:p></w:txbxContent></w:r></w:p>'
+                '<w:sectPr><w:cols w:num="2"/></w:sectPr></w:body></w:document>')
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('word/document.xml', body)
+            z.writestr('word/header1.xml', f'<w:hdr xmlns:w="{w}"><w:p><w:r><w:t>ada@example.com</w:t></w:r></w:p></w:hdr>')
+        layout = read_resume(buf, 'docx').layout
+        self.assertEqual(layout, {'header_text': 'ada@example.com', 'tables': True, 'text_boxes': True,
+                                  'columns': True})
 
     def test_broken_pdf_reads_as_nothing(self):
-        self.assertEqual(read_resume(io.BytesIO(b'%PDF-1.4 broken'), 'pdf'), ('', None, False))
+        self.assertEqual(read_resume(io.BytesIO(b'%PDF-1.4 broken'), 'pdf'), ('', None, False, {}))
 
 
 class CheckPageTests(MediaTestCase):

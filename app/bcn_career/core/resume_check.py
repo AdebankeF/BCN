@@ -5,10 +5,15 @@ Canadian recruiter or hiring software trips over, most often in CVs written for 
 elsewhere. Messages are plain sentences that say what we found and what to do. They never promise
 interviews, and never suggest inventing anything (Banks, 2026-11-03: checks in plain language).
 
+Word files also tell us where text sits (page header, tables, text boxes, columns), which hiring
+software often misreads; PDFs don't, so those checks are Word-only.
+
 `check_resume` returns a list of {'key', 'text'} in order of importance. An empty list means none of
 the problems below were found, not that the resume is perfect.
 """
 import re
+
+from .normalize import normalize_title
 
 MAX_PAGES = 2
 # Word files have no page count until Word lays them out; about 500 words fill a resume page
@@ -52,6 +57,33 @@ SKILLS_HEADING = re.compile(
     r'^\s*(key\s+|core\s+|technical\s+|professional\s+)?(skills|competencies|areas\s+of\s+expertise|expertise)\b',
     re.I | re.M)
 FIRST_PERSON = re.compile(r'\b(I|my|me|My)\b')
+PHONE_NUMBER = re.compile(r'\+?\(?\d[\d\s().-]{8,}\d')
+
+# A line that is only a section heading ("Skills", "WORK EXPERIENCE:"), or a heading followed by a
+# colon and the section's first items ("Skills: Excel, SQL")
+SECTION_NAMES = {
+    'experience': r'(professional |work |relevant |employment |career |volunteer |industry )?'
+                  r'(experience|employment( history)?|work history|career history)',
+    'skills': r'(key |core |technical |professional |relevant )?(skills( and tools)?|competencies|'
+              r'areas of expertise|expertise)',
+    'education': r'(education|educational background|academic background|academic qualifications|'
+                 r'education and (training|certifications))',
+    'other': r'(professional |career )?(summary|profile|objectives?)|certifications?|'
+             r'licen[cs]es( and certifications)?|projects|achievements|awards|languages|interests|hobbies|'
+             r'references|volunteering|training|courses|publications|personal (details|information)|contact',
+}
+SECTION_LINE = [(name, re.compile(rf'^\s*({pattern})\s*(:\s*(?P<rest>.*))?$', re.I))
+                for name, pattern in SECTION_NAMES.items()]
+
+# Words that claim a quality without showing it (hiring managers skip them)
+EMPTY_WORDS = [
+    'hardworking', 'hard-working', 'hard working', 'result-oriented', 'results-oriented', 'result oriented',
+    'results oriented', 'results-driven', 'result-driven', 'goal-oriented', 'goal oriented',
+    'excellent communicator', 'excellent communication skills', 'passionate', 'dynamic', 'team player',
+    'go-getter', 'self-motivated', 'highly motivated', 'self-starter', 'self starter',
+    'proven track record', 'think outside the box',
+]
+EMPTY_WORDS_RE = re.compile(r'\b(' + '|'.join(re.escape(w) for w in EMPTY_WORDS) + r')\b', re.I)
 
 YEAR = re.compile(r'\b(19|20)\d{2}\b')
 DATE_NUMBERS = re.compile(r'\b\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?\b')
@@ -79,10 +111,73 @@ def _has_result(line):
     return RESULT.search(line) is not None
 
 
-def check_resume(text, pages=None, has_picture=False, check_readability=True):
-    """Plain-language findings for a resume's text, most important first."""
+def _sections(text):
+    """{'experience': [lines], 'skills': [...], 'education': [...], 'other': [...], 'top': [...]}.
+    Lines before the first heading go under 'top'; a section that appears twice is joined."""
+    sections = {'top': []}
+    current = 'top'
+    for line in text.splitlines():
+        for name, pattern in SECTION_LINE:
+            m = pattern.match(line) if len(line.split()) <= 8 else None
+            if m:
+                current = name
+                sections.setdefault(name, [])
+                if m.group('rest'):
+                    sections[name].append(m.group('rest'))
+                break
+        else:
+            sections[current].append(line)
+    return sections
+
+
+def _skill_items(lines):
+    """Skills listed in a Skills section, split on commas, bullets and pipes."""
+    items = []
+    for line in lines:
+        for part in re.split(r'[,;|•·▪●◦\u2022\uf0b7]|\s-\s', line):
+            part = part.strip(' .-*\t')
+            if part and len(part) <= 40 and len(part.split()) <= 4:
+                items.append(part)
+    return items
+
+
+def _not_shown(skills, rest):
+    rest = ' '.join(rest.lower().split())
+    return [s for s in skills if not re.search(r'(?<![a-z0-9])' + re.escape(s.lower()) + r'(?![a-z0-9])', rest)]
+
+
+def _title_notes(experience_lines):
+    """Canadian names for job titles in the experience section, from the app's title table."""
+    notes = []
+    for line in experience_lines:
+        if not line.strip() or len(line.split()) > 10:
+            continue
+        title = re.split(r',|\||–|—|\s-\s|\bat\b|\(|\d', line, maxsplit=1)[0].strip()
+        found = normalize_title(title) if title else None
+        # Only titles Canada usually names differently; "same title" and "used in Canada too" add nothing here
+        if (found and 'same title in Canada' not in found['note'] and 'used in Canada too' not in found['note']
+                and found['note'] not in notes):
+            notes.append(found['note'])
+    return notes[:2]
+
+
+def _has_phone(text):
+    """A phone number has 10 or more digits; year ranges like "2019 - 2025" have 8."""
+    return any(len(re.sub(r'\D', '', m.group())) >= 10 for m in PHONE_NUMBER.finditer(text))
+
+
+def _quoted(items):
+    return _join([f'"{i}"' for i in items])
+
+
+def check_resume(text, pages=None, has_picture=False, check_readability=True, layout=None):
+    """Plain-language findings for a resume's text, most important first.
+    layout comes from read_resume for Word files: header/footer text, tables, text boxes, columns."""
+    layout = layout or {}
+    header_text = layout.get('header_text', '')
     words = len(text.split())
     findings = []
+    sections = _sections(text)
 
     def add(key, message):
         findings.append({'key': key, 'text': message})
@@ -111,6 +206,20 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True):
         add('few_words', 'We could only read a little of your resume. Hiring software may have the '
                          'same problem. Rebuild it in the resume template and check it again.')
 
+    if EMAIL.search(header_text) or _has_phone(header_text):
+        if not EMAIL.search(text) and not _has_phone(text):
+            add('header_contact', 'Your contact details are in the page header. Some hiring software skips '
+                                  'headers, so move them onto the page, under your name.')
+    if layout.get('tables'):
+        add('tables', 'Part of your resume is in a table. Hiring software can read tables in the wrong '
+                      'order, so use plain lines and headings instead.')
+    if layout.get('text_boxes'):
+        add('text_boxes', 'Part of your resume is in a text box. Hiring software often skips text boxes, '
+                          'so put that text on the page instead.')
+    if layout.get('columns'):
+        add('columns', 'Your resume is in two columns. Hiring software can mix up the two sides, so use '
+                       'one column.')
+
     if pages and pages > MAX_PAGES:
         add('too_long', f'Your resume is {pages} pages long. Cut it to {MAX_PAGES} pages. Keep the jobs '
                         f'and details that fit the job you want.')
@@ -118,8 +227,11 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True):
         add('too_long', f'Your resume looks longer than {MAX_PAGES} pages. Cut it to {MAX_PAGES} pages. '
                         f'Keep the jobs and details that fit the job you want.')
 
-    if words >= FEW_WORDS and not EMAIL.search(text):
+    if words >= FEW_WORDS and not EMAIL.search(text + '\n' + header_text):
         add('no_email', 'Add your email address at the top, under your name.')
+
+    if words >= FEW_WORDS and not _has_phone(text + '\n' + header_text):
+        add('no_phone', 'Add your phone number at the top, next to your email.')
 
     if words >= FEW_WORDS and not EXPERIENCE_HEADING.search(text):
         add('no_experience_heading', 'Add a heading called "Work experience" above your jobs, so '
@@ -127,6 +239,14 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True):
 
     if words >= FEW_WORDS and not SKILLS_HEADING.search(text):
         add('no_skills_heading', 'Add a "Skills" section that lists your skills and the tools you use.')
+
+    if words >= FEW_WORDS and 'education' not in sections:
+        add('no_education_heading', 'Add a heading called "Education" above your degrees and certificates.')
+
+    experience = [line for line in sections.get('experience', []) if line.strip()]
+    if len(experience) >= 2 and not YEAR.search('\n'.join(experience)):
+        add('no_dates', 'Add the month and year you started and left each job, like "March 2021 to '
+                        'June 2024".')
 
     if CV_TITLE.search(text):
         add('cv_title', 'Put your name at the top instead of "Curriculum Vitae". In Canada it\'s '
@@ -136,6 +256,10 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True):
         add('objective', 'Swap your "Objective" for a short summary: 2 or 3 lines on the work you do '
                          'and what you\'re good at.')
 
+    for note in _title_notes(experience):
+        add('canadian_title', f'{note} If one of those fits your work, add it in brackets after your '
+                              f'title, so hiring software finds you.')
+
     lines = _statement_lines(text)
     if len(lines) >= MIN_LINES_FOR_RESULTS:
         with_results = sum(1 for line in lines if _has_result(line))
@@ -143,6 +267,23 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True):
             add('few_results', 'Most of your lines list duties. Where you can, add a result: how '
                                'many, how much, how fast, or what changed. Only use numbers you can '
                                'explain in an interview.')
+
+    skills = _skill_items(sections.get('skills', []))
+    if skills:
+        rest = '\n'.join(line for name, lines_ in sections.items() if name != 'skills' for line in lines_)
+        missing = _not_shown(skills, rest)
+        if len(missing) >= 3 and len(missing) * 2 >= len(skills):
+            add('skills_not_shown', f'Skills like {_quoted(missing[:3])} are in your Skills section but '
+                                    f'never come up in your jobs. Where you used them, say so in your jobs.')
+
+    empty = []
+    for m in EMPTY_WORDS_RE.finditer(text):
+        word = m.group(1).lower()
+        if word not in empty:
+            empty.append(word)
+    if empty:
+        add('empty_words', f'Words like {_quoted(empty[:3])} don\'t tell an employer much. Show it with '
+                           f'something you did instead.')
 
     if len(FIRST_PERSON.findall(text)) >= FIRST_PERSON_LIMIT:
         add('first_person', 'Leave out "I" and "my". Start each line with what you did, like '
