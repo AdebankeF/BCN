@@ -25,6 +25,7 @@ urlpatterns = [
     path('journey/', views.journey_view, name='journey'),
     path('sector/', views.sector_view, name='sector'),
     path('resume/', views.resume_view, name='resume'),
+    path('resume/check/', views.resume_check_view, name='resume_check'),
     path('skills/', views.skills_view, name='skills'),
     path('results/', views.results_view, name='results'),
     path('cta/', views.cta_view, name='cta'),

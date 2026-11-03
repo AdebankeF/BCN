@@ -28,7 +28,8 @@ from .models import (
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
-from .resume_parser import extract_skills, skills_from_text, sniff_type
+from .resume_check import check_resume
+from .resume_parser import extract_skills, read_resume, skills_from_text, sniff_type
 from . import throttle
 from .accounts import delete_member
 from . import newsletter
@@ -47,7 +48,7 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
 LEGAL_UPDATED = 'October 22, 2026'  # terms of use
-PRIVACY_UPDATED = 'October 28, 2026'  # share-link expiry, self-hosted fonts, payment wording
+PRIVACY_UPDATED = 'November 3, 2026'  # resume check (files checked there aren't kept)
 # The journey screen's own wording, so the profile shows the answer as the member saw it
 JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
                   'been_here': 'In Canada 6 months or more'}
@@ -421,6 +422,7 @@ def resume_view(request):
     """Screen 4: Resume Upload or Manual Entry."""
     if request.method == 'POST':
         mode = request.POST.get('mode')
+        request.session.pop('resume_check', None)  # findings belong to the resume they came from
 
         if mode == 'upload':
             file = request.FILES.get('resume')
@@ -447,7 +449,12 @@ def resume_view(request):
                     "This file isn't a PDF or Word (.docx) document, so we can't read it. "
                     "Please upload a PDF or .docx, or answer a few questions instead."))
 
-            skills, parsed_ok, warning = extract_skills(file, kind)
+            text, pages, has_picture = read_resume(file, kind)
+            skills, parsed_ok, warning = extract_skills(file, kind, text=text)
+            # The skills step already warns about a resume it can barely read, so that check is left out here
+            findings = check_resume(text, pages, has_picture, check_readability=False) if text.strip() else []
+            if findings:
+                request.session['resume_check'] = findings
             if not skills:
                 # Nothing read: keep no file and don't use up an upload; the member types their skills instead
                 sp = SkillProfile.objects.create(
@@ -459,6 +466,7 @@ def resume_view(request):
                 request.session['skill_profile_id'] = str(sp.id)
                 return render(request, 'screens/skills.html', {
                     'skills': [], 'resume_warning': warning + " This didn't use up one of your uploads.",
+                    'resume_check': findings,
                 })
             sp = SkillProfile.objects.create(
                 user=request.user,
@@ -477,6 +485,7 @@ def resume_view(request):
                     'skills': sp.extracted_skills,
                     'resume_warning': warning,
                     'source_label': 'Resume upload (beta)',
+                    'resume_check': findings,
                 })
             return redirect('skills')
 
@@ -519,6 +528,40 @@ def resume_view(request):
     return render(request, 'screens/resume.html', {'uploads_left': resume_uploads_left(request.user)})
 
 
+RESUME_CHECKS_PER_HOUR = 20
+MAX_RESUME_BYTES = 5 * 1024 * 1024
+
+
+@login_required
+def resume_check_view(request):
+    """Check my resume: plain-language feedback on common problems (Banks, 2026-11-03).
+    The file is read once and thrown away. It's never saved and never uses up a resume upload,
+    so members can fix their resume and check it again as often as they like."""
+    context = {}
+    status = 200
+    if request.method == 'POST':
+        file = request.FILES.get('resume')
+        if not file:
+            context['error'] = 'Choose a file to check.'
+        elif file.size > MAX_RESUME_BYTES:
+            context['error'] = 'This file is bigger than 5 MB. Check a smaller PDF or .docx.'
+        elif throttle.hit('resume-check', request.user.pk, 60 * 60) > RESUME_CHECKS_PER_HOUR:
+            context['error'] = "You've checked a lot of files this hour. Please try again later."
+            status = 429
+        else:
+            kind = sniff_type(file)
+            if kind == 'doc':
+                context['error'] = ("This is an older Word file (.doc), which we can't read. In Word or Google "
+                                    "Docs, choose Save As or Download and pick .docx or PDF, then check that.")
+            elif kind not in ('pdf', 'docx'):
+                context['error'] = "This file isn't a PDF or Word (.docx) document, so we can't read it."
+            else:
+                text, pages, has_picture = read_resume(file, kind)
+                context['findings'] = check_resume(text, pages, has_picture)
+                context['checked'] = True
+    return render(request, 'screens/resume_check.html', context, status=status)
+
+
 def resume_uploads_left(user):
     """Uploads this member has left. Every upload counts, even if its file was later purged."""
     used = SkillProfile.objects.filter(user=user, source='resume_upload').count()
@@ -547,6 +590,7 @@ def skills_view(request):
             return render(request, 'screens/skills.html', {
                 'skills': sp.extracted_skills,
                 'resume_warning': 'Keep or add at least one skill so we can run a match.',
+                'resume_check': request.session.get('resume_check'),
             })
         sp.extracted_skills = kept
         sp.save()
@@ -567,6 +611,7 @@ def skills_view(request):
         'resume_warning': request.session.pop('resume_warning', None),
         # Few skills read from an uploaded resume usually means its layout blocked the reader
         'low_read': sp.source == 'resume_upload' and len(sp.extracted_skills) < LOW_READ_SKILLS,
+        'resume_check': request.session.get('resume_check'),
     })
 
 
