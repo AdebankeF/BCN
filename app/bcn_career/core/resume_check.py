@@ -19,6 +19,11 @@ import re
 from .normalize import normalize_title
 
 MAX_PAGES = 2
+# The check reads this much at most: a 10-page resume is about 30,000 characters. Long, odd text
+# (a run of spaces, one huge word) can make the patterns below crawl, so the text is also tidied first.
+MAX_CHECK_CHARS = 40_000
+MAX_HEADER_CHARS = 2_000
+MAX_SKILL_ITEMS = 80
 # Word files have no page count until Word lays them out; about 500 words fill a resume page
 WORDS_PER_PAGE = 500
 FEW_WORDS = 120
@@ -49,7 +54,8 @@ ID_NUMBERS = [
     ('NIN or BVN', r'\b(nin|bvn)\s*(no\b\.?|number|#)?\s*[:#]?\s*\d{6,}'),
 ]
 
-EMAIL = re.compile(r'[\w.+-]+@[\w-]+(\.[\w-]+)+')
+# Bounded repeats: an unbounded pattern takes minutes on one long run of letters (a slow-request attack)
+EMAIL = re.compile(r'[\w.+-]{1,64}@[\w-]{1,63}(\.[\w-]{1,63}){1,8}')
 REFERENCES = re.compile(r'references?\s+(are\s+|will\s+be\s+)?(available|provided|furnished)?\s*(up)?on\s+request', re.I)
 CV_TITLE = re.compile(r'^\s*curriculum\s+vitae\s*$', re.I | re.M)
 OBJECTIVE = re.compile(r'^\s*(career\s+|professional\s+|job\s+)?objectives?\s*:?\s*$', re.I | re.M)
@@ -173,11 +179,20 @@ def _quoted(items):
     return _join([f'"{i}"' for i in items])
 
 
+def _tidy(text, limit):
+    """Text with every run of spaces made one space and every run of blank lines one line break,
+    cut to limit characters. Keeps each check quick whatever the file holds."""
+    text = re.sub(r'[^\S\n]+', ' ', text[:limit * 4])
+    text = re.sub(r' ?\n[\s]*', '\n', text)
+    return text[:limit]
+
+
 def check_resume(text, pages=None, has_picture=False, check_readability=True, layout=None):
     """Plain-language findings for a resume's text, most important first.
     layout comes from read_resume for Word files: header/footer text, tables, text boxes, columns."""
     layout = layout or {}
-    header_text = layout.get('header_text', '')
+    text = _tidy(text, MAX_CHECK_CHARS)
+    header_text = _tidy(layout.get('header_text', ''), MAX_HEADER_CHARS)
     words = len(text.split())
     findings = []
     sections = _sections(text)
@@ -272,7 +287,7 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True, la
                                'many, how much, how fast, or what changed. Only use numbers you can '
                                'explain in an interview.')
 
-    skills = _skill_items(sections.get('skills', []))
+    skills = _skill_items(sections.get('skills', []))[:MAX_SKILL_ITEMS]
     if skills:
         rest = '\n'.join(line for name, lines_ in sections.items() if name != 'skills' for line in lines_)
         missing = _not_shown(skills, rest)
