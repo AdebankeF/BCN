@@ -98,6 +98,10 @@ def extract_text_from_docx(file_obj):
     return '\n'.join(paragraphs)
 
 
+# Word makes at most 3 headers and 3 footers per section; a header is a few KB
+MAX_HEADER_PARTS = 12
+MAX_HEADER_XML_BYTES = 512 * 1024
+
 # A picture smaller than this (in points, 72 to an inch) is an icon or a bullet, not a photo
 MIN_PICTURE_SIDE = 40
 
@@ -119,8 +123,10 @@ def _docx_layout(z):
         return any((t.text or '').strip() for t in node.iter(f'{W}t'))
 
     header_text = []
-    for name in z.namelist():
-        if re.fullmatch(r'word/(header|footer)\d*\.xml', name):
+    # A real resume has a few headers and footers; a crafted file can hold hundreds, each up to the size cap
+    parts = [n for n in z.namelist() if re.fullmatch(r'word/(header|footer)\d*\.xml', n)]
+    for name in parts[:MAX_HEADER_PARTS]:
+        if z.getinfo(name).file_size <= MAX_HEADER_XML_BYTES:
             root = xml(name)
             if root is not None:
                 header_text.append(' '.join(t.text or '' for t in root.iter(f'{W}t')))
