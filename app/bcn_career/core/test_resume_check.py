@@ -200,6 +200,40 @@ class ReadResumeTests(SimpleTestCase):
         self.assertEqual(read_resume(io.BytesIO(b'%PDF-1.4 broken'), 'pdf'), ('', None, False, {}))
 
 
+class SlowFileTests(SimpleTestCase):
+    """Security audit (2026-11-07): a tiny crafted file used to tie up the server for over a minute,
+    because some patterns slow down badly on long runs of letters or spaces. Each check must stay quick."""
+
+    def assertQuick(self, text, **kw):
+        import time
+        start = time.monotonic()
+        check_resume(text, **kw)
+        self.assertLess(time.monotonic() - start, 2)
+
+    def test_long_runs_stay_quick(self):
+        filler = ' '.join(['word'] * 130) + '\n'
+        for run in ('A' * 200_000, 'a@' + 'b' * 100_000, 'references' + ' ' * 100_000,
+                    'sin' + ' ' * 100_000, 'nin' + '\n' * 100_000, 'Skills\n' + 'x, ' * 30_000):
+            with self.subTest(run=run[:12]):
+                self.assertQuick(filler + run)
+                self.assertQuick('Ada', layout={'header_text': run})
+
+    def test_tidying_keeps_the_findings(self):
+        spaced = GOOD.replace(' ', '   ').replace('\n', '\n\n  \n')
+        self.assertEqual(keys(spaced), keys(GOOD))
+        self.assertIn('id_numbers', keys('SIN   :   123  456  789\n' + GOOD))
+
+    def test_many_headers_are_not_all_read(self):
+        import zipfile
+        w = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+            z.writestr('word/document.xml', f'<w:document xmlns:w="{w}"><w:body/></w:document>')
+            for i in range(1, 51):
+                z.writestr(f'word/header{i}.xml', f'<w:hdr xmlns:w="{w}"><w:p><w:r><w:t>h{i}</w:t></w:r></w:p></w:hdr>')
+        self.assertEqual(read_resume(buf, 'docx').layout['header_text'].count('h'), 12)
+
+
 class CheckPageTests(MediaTestCase):
     def setUp(self):
         super().setUp()
