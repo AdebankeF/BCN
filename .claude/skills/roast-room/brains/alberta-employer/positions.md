@@ -5,7 +5,7 @@
 - **Fee amount:** no recorded position; the fee isn't set (S002).
 - **Percentage fees:** BCN chose a flat fee instead (S002).
 - **Guarantees:** 90-day replacement guarantee (S005).
-- **Cold email:** acceptable if short and relevant; Tuesday sends, 20 to 30 a day (S002, S006).
+- **Cold email:** acceptable if short and relevant; weekday sends, at most 10 a day, and a "no" is never emailed again (S002, S006).
 - **Job boards:** BCN finds leads on the AAA careers board, Chamber directories, and verified Job Bank postings (S002).
 - **Relocation:** values candidates who choose the town (S005).
 - **Diversity hiring:** no recorded position from employers.
