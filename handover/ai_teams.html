@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BCN AI teams handover</title>
+<style>
+@font-face{font-family:Outfit;src:url(../app/bcn_career/static/fonts/outfit-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Archivo;src:url(../app/bcn_career/static/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900}
+@page{size:Letter;margin:16mm 16mm 18mm}
+:root{--navy:#032742;--blue:#0579ac;--green:#1f7b44;--lg:#65bc46;--gold:#f2af32;--ink:#1d2733;--mute:#5b6773;--line:#dde3e8}
+body{font-family:Archivo,sans-serif;color:var(--ink);font-size:10.2pt;line-height:1.45;margin:0}
+h1,h2,h3{font-family:Outfit,sans-serif;color:var(--navy);line-height:1.2}
+h1{font-size:24pt;margin:0 0 4px}h2{font-size:15pt;margin:22px 0 8px;padding-top:10px;border-top:2px solid var(--navy)}
+h3{font-size:11.5pt;margin:14px 0 4px;color:var(--green)}
+.cover{display:flex;align-items:center;gap:16px;margin-bottom:10px}.cover img{height:46px}
+.sub{color:var(--mute);margin:0 0 12px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:8.6pt}
+code{background:#eef2f5;padding:1px 4px;border-radius:3px}
+pre{background:#f4f6f8;border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap;margin:6px 0}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9pt}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}th{background:#eef4f8;color:var(--navy);font-family:Outfit,sans-serif}
+.box{border-left:4px solid var(--gold);background:#fff8e8;padding:8px 12px;margin:10px 0;border-radius:0 6px 6px 0}
+.ok{border-left-color:var(--lg);background:#f1f9ee}
+ul{margin:4px 0 8px 18px;padding:0}li{margin:2px 0}
+.page{page-break-before:always}
+.foot{color:var(--mute);font-size:8.5pt;margin-top:18px}
+</style></head><body>
+
+<div class="cover"><img src="../brand/BCN_logo_wide.png" alt="BCN"></div>
+<h1>BCN AI teams: handover</h1>
+<p class="sub">Built 2026-11-08 for Banks (Adebanke Falade), founder of Black Catalyst Network, in repo <code>AdebankeF/BCN</code>, merged to <code>main</code>. Written for another Claude Code agent picking this up. Banks makes the final call on every decision.</p>
+
+<div class="box ok"><b>In one paragraph.</b> BCN now runs two small AI teams. The <b>outreach agent</b> (<code>/bcn-outreach</code>) sends BCN Talent's Template D founder letter from info@ through Zoho Mail, at most <b>10 emails a weekday</b>, and logs every send and every "no" in one shared log on <code>main</code>, so no company is emailed twice and nobody who opted out is ever emailed again. The <b>content team</b> (<code>/bcn-content</code>) drafts <b>6 social posts a week</b> from one approved source. A writer agent drafts, and a checker agent plus a rule script check every post. Banks approves and posts herself. Nothing publishes itself.</div>
+
+<h2>1. Why it was built this way</h2>
+<ul>
+<li><b>Roast Room, 2026-11-08 (quick council: Gary V, Martell, Employer, Member, Guardrails).</b> Question: what should BCN's first AI team be, with Banks reviewing about an hour a week? The council backed outreach first with a small content team alongside, conditions attached. Afterwards it turned out outreach was already running, so the live choice was a small content team (scored 6.4/10) against none (3.6). The session lives in <code>roast_room/sessions/2026-11-08-first-ai-team-content/</code> (outside git).</li>
+<li><b>The bug this fixes.</b> 30 Template D emails went out from Zoho on Nov 2, 3 and 4 (10 a day), but <code>outreach/alberta_leads.csv</code> still showed nobody contacted. The next run would have emailed them again, and there was no record of who said no.</li>
+<li><b>Banks's decisions, 2026-11-08:</b> the agent <i>sends</i> (no longer drafts only); at most 10 a day; everyone who says no or unsubscribes is never targeted again; build the content team.</li>
+</ul>
+
+<h2>2. Outreach agent</h2>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>The run (step by step)</td><td><code>.claude/skills/bcn-outreach/SKILL.md</code> (<code>/bcn-outreach</code>)</td></tr>
+<tr><td>Who was emailed and when</td><td><code>outreach/alberta_leads.csv</code> (columns: company, town, role_posted, template, posted, public_email, email_source, source_link, status, date_contacted, follow_up_1, follow_up_2, reply, unsubscribed, notes)</td></tr>
+<tr><td>Never email again</td><td><code>outreach/do_not_contact.csv</code> (email, domain, company, reason, date, evidence)</td></tr>
+<tr><td>The only way to read or write both</td><td><code>outreach/tools/ledger.py</code>, tests in <code>outreach/tools/test_ledger.py</code></td></tr>
+<tr><td>Email wording, signature, style</td><td><code>outreach/email_templates.md</code> (Template D only; A, B and C are retired)</td></tr>
+<tr><td>Schedule</td><td>Scheduled task "BCN daily outreach" (<code>trig_01Tn3oPF7B8epkAAV8AVZNj3</code>), weekdays 10:41 Alberta time, Zoho Mail connector attached</td></tr></table>
+
+<h3>Ledger commands</h3>
+<pre>python3 outreach/tools/ledger.py next        # today's list, at most 10 minus what's already sent today
+python3 outreach/tools/ledger.py check EMAIL # prints OK, or BLOCKED: reason (exit 1)
+python3 outreach/tools/ledger.py sent EMAIL  # log a send right after Zoho confirms it (refuses if blocked or over the cap)
+python3 outreach/tools/ledger.py dnc EMAIL --reason "not interested" --whole-domain --evidence "reply, 2026-11-09"
+python3 outreach/tools/ledger.py stats       # leads 2740 · emailed 30 · do-not-contact 3 · ready now 2456</pre>
+<p>Reasons: <code>unsubscribed</code>, <code>not interested</code>, <code>bounced</code>, <code>asked not to contact</code>, <code>rule</code>. Use <code>--whole-domain</code> for any "no" or unsubscribe (blocks the whole company); leave it off for a bounce.</p>
+
+<h3>What the ledger blocks</h3>
+<ul><li>Any company already emailed (same address, or same business domain; free-mail addresses count per person).</li>
+<li>Anything on the do-not-contact list, and the rest of that company.</li>
+<li>Western Financial Group (westernfg.ca, westernfinancialgroup.ca): Banks works there. Never contact.</li>
+<li>Leads marked SUSPECT, PARTLY VERIFIED, unsubscribed, or already replied.</li>
+<li>More than 10 sends on one day (Alberta time). <code>next</code> also skips free-mail addresses and picks one address per company, live postings first.</li></ul>
+
+<h3>Each run</h3>
+<ol style="margin-left:18px;padding:0">
+<li>Start from the latest <code>origin/main</code> (attach the repo with <code>add_repo</code> if it's missing). <b>Safety net:</b> compare Zoho Sent for the last 7 days with the log and record any missing sends. If more than 10 are missing, send nothing and tell Banks something else may be sending.</li>
+<li>Read Zoho inbox replies from emailed leads. Unsubscribe or "no": <code>dnc --whole-domain</code>. Bounce: <code>dnc --reason bounced</code>. Out-of-office: ignore. Anything else (interested, a question, "what's the fee?") goes in the <code>reply</code> column for Banks. <b>Never answer it and never quote a fee.</b></li>
+<li><code>ledger.py next</code>, then for each lead: <code>check</code>, fill in Template D, send with <code>ZohoMail_send_mail</code> (from info@blackcatalystnetwork.ca, html), then <code>sent</code>.</li>
+<li>Commit both CSVs, open a pull request into <code>main</code> and merge it the same run. If merging isn't possible, push and flag "LOG NOT ON MAIN" to Banks.</li>
+<li>Short report: replies needing Banks first, who was emailed, new do-not-contact entries, stats.</li></ol>
+<p>Zoho: account info@blackcatalystnetwork.ca, accountId <code>508667000000002002</code>, Inbox <code>508667000000002008</code>, Sent <code>508667000000002012</code>.</p>
+
+<h3>Status on 2026-11-08</h3>
+<ul><li>30 sent Nov 2–4, now logged. About 2,456 verified leads are ready (from the 2026-10-07 Chamber harvest, website-checked).</li>
+<li>Do-not-contact: GH&amp;A (gh-a.com) unsubscribed 2026-11-03, plus the two Western Financial Group domains. No other replies, apart from one out-of-office (Ascend).</li>
+<li>First scheduled run: Monday 2026-11-09, 10:41.</li></ul>
+
+<div class="page"></div>
+<h2>3. Content team</h2>
+<table><tr><th>What</th><th>Where</th></tr>
+<tr><td>The run</td><td><code>.claude/skills/bcn-content/SKILL.md</code> (<code>/bcn-content</code>); overview in <code>marketing/content/README.md</code></td></tr>
+<tr><td>Writer agent</td><td><code>.claude/agents/content-writer.md</code></td></tr>
+<tr><td>Checker agent</td><td><code>.claude/agents/content-checker.md</code></td></tr>
+<tr><td>Rule script + tests</td><td><code>marketing/content/tools/check_post.py</code>, <code>tools/test_check_post.py</code></td></tr>
+<tr><td>Only usable facts, wording, links</td><td><code>marketing/content/cleared_facts.md</code> (the script reads its figure list)</td></tr>
+<tr><td>Only readable files</td><td><code>marketing/content/allowlist.md</code></td></tr>
+<tr><td>Weekly source queue</td><td><code>marketing/content/sources.md</code> (a <code>NEXT:</code> line jumps the queue)</td></tr>
+<tr><td>Consented member stories</td><td><code>marketing/content/stories_consented.md</code> (empty so far)</td></tr>
+<tr><td>Batches, log, planted test</td><td><code>batches/&lt;date&gt;.md</code>, <code>review_log.csv</code>, <code>tests/planted_batch.md</code>, <code>tests/clean_batch.md</code></td></tr>
+<tr><td>Schedule</td><td>Scheduled task "BCN weekly content batch" (<code>trig_01CcUGSr5zaMo7HMqNh8TEdg</code>), Thursdays 13:23 Alberta time, so the batch is ready for Banks on Friday</td></tr></table>
+
+<h3>The weekly batch (cap: 6 pieces)</h3>
+<ol style="margin-left:18px;padding:0">
+<li>LinkedIn, members: one useful idea from the source, ending with one free step.</li>
+<li>LinkedIn, employers: the same source turned toward hiring (BCN Talent wording), ending with the booking link.</li>
+<li>LinkedIn, settled professionals: refer, mentor or share an opening. Referrals are one route among several.</li>
+<li>Instagram/Facebook caption, 5. X post, 6. LinkedIn short: <b>cuts</b> of 1–3 that add no new figures, stories or promises.</li></ol>
+<p>Each piece has a <code>## n · platform · base|cut · audience</code> heading, a <code>Source:</code> line, and exactly one link from the free-steps list.</p>
+
+<h3>Guardrails the Roast Room asked for</h3>
+<ul><li><b>Nothing publishes itself.</b> No agent posts, schedules, replies to comments or sends DMs.</li>
+<li><b>Cap 6.</b> Only Banks raises it to 12, after the checker catches 10/10 planted breaches in two weekly runs in a row <i>and</i> her review stays under 60 minutes both weeks.</li>
+<li><b>Kill rule:</b> if Banks's review (content plus outreach) runs over 60 minutes two weeks in a row, the weekly run stops and tells her.</li>
+<li>Agents read only the allowlist. No survey rows, group insights, leads, the master file or Roast Room sessions.</li>
+<li>Member stories only from the consented file, shown by role only, at most one a week.</li></ul>
+
+<h3>What <code>check_post.py</code> catches</h3>
+<p>Parked offers (Accelerator, Pre-Arrival, Mentor Conversations) · uncleared percentages or counts (anything other than "3,000+") · placement claims · referral-only framing · any guarantee wording except the locked BCN Talent sentence, or that sentence mixed with referrals · "pre-screened" outside BCN Talent · immigration or sponsorship help · Buy Social or licence claims · dollar amounts · phone numbers, email addresses, the street address · WhatsApp, "Olamide", "co-founder", Western Financial · a missing link, a link not on the free-steps list, or a missing Source line. The checker agent reads for what a script can't see: employer names from the groups, consent, cuts adding new claims, anything that reads like immigration advice.</p>
+
+<h3>First run (2026-11-08, source 1: "Who joins BCN")</h3>
+<ul><li><code>marketing/content/batches/2026-11-08.md</code>: 6 pieces, script 6/6, checker planted test <b>10/10</b> (script 10/10 too).</li>
+<li>Two pieces on HOLD for Banks: piece 3 ("20 minutes of honest advice" / "looking for mentors" reads close to the parked Mentor Conversations) and piece 4 (the cut adds "We'll help find yours", which isn't in its base piece).</li>
+<li>Writer's questions: a better place than the newsletter for settled professionals to raise their hand, and whether to add the "Who joins BCN" YouTube link to <code>cleared_facts.md</code>.</li></ul>
+
+<h2>4. Checks before any change</h2>
+<pre>python3 -m unittest outreach/tools/test_ledger.py                 # 9 tests
+python3 -m unittest marketing/content/tools/test_check_post.py    # 5 tests (includes the 10 planted breaches)
+python3 marketing/content/tools/check_post.py marketing/content/batches/&lt;date&gt;.md</pre>
+<p>Merge your own pull requests into <code>main</code> straight away (CLAUDE.md). Never deploy anything to the live server. When CLAUDE.md rules change, update the Roast Room brains (<code>.claude/skills/roast-room/brains/bcn-guardrails</code>, <code>alberta-employer</code>, <code>bcn-member</code>). The outreach rules there were updated in this build.</p>
+
+<h2>5. Open questions for Banks</h2>
+<ul><li><b>The BCN Talent flat fee has no number yet.</b> The Roast Room asked for one before replies start asking "how much?". Agents never invent one.</li>
+<li><b>Who sent the Nov 2–4 batch?</b> If another routine (for example in her BCN App project) sends employer email, it must be turned off. It doesn't use the log.</li>
+<li><b>Follow-up emails</b> are off until Banks asks. They would count toward the 10 a day.</li>
+<li>The two held content pieces and the writer's two questions above.</li>
+<li>Logging her review minutes each week in <code>marketing/content/review_log.csv</code>. The cap and kill rules depend on it. Review the numbers on <b>2026-12-08</b> (replies, calls booked, review minutes, clicks to the career app).</li></ul>
+
+<p class="foot">Black Catalyst Network · BEBC certified Black-owned business #B8001 · info@blackcatalystnetwork.ca · blackcatalystnetwork.ca. Internal handover; includes no member data.</p>
+</body></html>

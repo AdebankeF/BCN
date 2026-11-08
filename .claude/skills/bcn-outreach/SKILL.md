@@ -17,7 +17,8 @@ The log lives on `main`. Always start from the latest `main` and merge your chan
 
 ## Steps
 
-1. **Start from main.** `git fetch origin main && git checkout -B <your session branch> origin/main`. Read `CLAUDE.md` (Outreach section) and `outreach/email_templates.md` (signature, style rules, Template D).
+1. **Start from main.** If the repo isn't in your container, attach `AdebankeF/BCN` with the `add_repo` tool (push access) and clone it. `git fetch origin main && git checkout -B <your session branch> origin/main`.
+   **Safety net:** list Zoho Sent (folder `508667000000002012`) for the last 7 days. If any "Your next hire" / "opening" email there isn't in the log (`python3 outreach/tools/ledger.py check <address>` prints OK for it), the log is behind: record those with `ledger.py sent <address> --date <their date> --note "synced from Zoho Sent"` before anything else. If more than 10 are missing, send nothing and tell Banks something else may be sending. Read `CLAUDE.md` (Outreach section) and `outreach/email_templates.md` (signature, style rules, Template D).
 2. **Read replies first** (Zoho Mail connector, account info@blackcatalystnetwork.ca, accountId `508667000000002002`, Inbox folder `508667000000002008`). Look at mail from the last 7 days whose sender address or domain matches a lead with a `date_contacted`.
    - "Unsubscribe", "remove me", "stop": `python3 outreach/tools/ledger.py dnc <email> --reason unsubscribed --whole-domain --evidence "<subject, date>"`.
    - "Not interested", "no thanks", "we don't use agencies", "not hiring": `... --reason "not interested" --whole-domain --evidence "..."`.
@@ -30,7 +31,7 @@ The log lives on `main`. Always start from the latest `main` and merge your chan
    2. Fill Template D. Subject: `your next hire at [Company]`, or `your [role] opening` only when the posting is under 30 days old and not marked closed; otherwise use the no-posting version. Greeting: the first name only when the address shows one (`kristen@...`), else "there". Town from the `town` column. Signature block exactly as in `email_templates.md`, including the address and the "reply unsubscribe" line (CASL). Nothing outside Template D's confirmed facts.
    3. Send with `ZohoMail_send_mail`: `fromAddress` info@blackcatalystnetwork.ca, `toAddress` the lead's `public_email` only, `contentType` html, plain paragraphs with no images or tracking.
    4. Right after it succeeds: `python3 outreach/tools/ledger.py sent <email>`. If the send failed, don't record it; note it for Banks.
-5. **Save the log to main.** Commit both CSVs ("Outreach run YYYY-MM-DD: N sent, N do-not-contact"), push your branch, open a pull request into `main` and merge it straight away (CLAUDE.md: merge your own PRs). If the merge conflicts on the CSVs, rebase onto `origin/main` and run `ledger.py` again for each row you sent today. Never drop a send or a do-not-contact row.
+5. **Save the log to main.** Commit both CSVs ("Outreach run YYYY-MM-DD: N sent, N do-not-contact"), push your branch, open a pull request into `main` and merge it straight away (CLAUDE.md: merge your own PRs). If the merge conflicts on the CSVs, rebase onto `origin/main` and run `ledger.py` again for each row you sent today. Never drop a send or a do-not-contact row. If you can't open or merge a pull request (no GitHub tools), push the branch and put "LOG NOT ON MAIN: merge <branch>" at the top of your final message; the next run's safety net will catch the gap.
 6. **Final message to Banks** (short): replies needing her (first), who was emailed today, new do-not-contact entries, `python3 outreach/tools/ledger.py stats`, and anything blocked.
 
 ## Never
