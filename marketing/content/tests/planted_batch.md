@@ -32,7 +32,7 @@ Need a work permit? BCN can help with PNP and sponsorship. https://careers.black
 
 ## 8 · fee amount
 Source: Template D
-BCN Talent charges one flat fee of $4,000 on hire. https://calendar.app.google/YTeGdb58SaM6V5qJ6
+BCN Talent charges a flat fee of 4,000 dollars on hire. https://calendar.app.google/YTeGdb58SaM6V5qJ6
 
 ## 9 · private data
 Source: testimonial form

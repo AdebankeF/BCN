@@ -38,7 +38,7 @@ Intake survey, 565 newer members (a sample, not the whole community), cleared fo
 - BCN Talent: "Placed candidates come with a 90-day replacement guarantee." Only in BCN Talent (employer) posts, word for word.
 - Community referrals: "no vouching, no guarantees." Never mix with the line above.
 - "Pre-screened": only for BCN Talent candidates (Lami, an HR professional, screens). Never for community referrals.
-- BCN Talent fee: "one flat fee on hire, agreed before we start; candidates never pay." Never a number.
+- BCN Talent fee (Banks, 2026-11-08): "No upfront fee, and you only pay if you hire. Pricing depends on the role; we'll walk you through it on a call. Candidates never pay." There is no fixed price yet (it depends on what the employer pays the hire). Never "flat fee", never a number, percentage, range or "starting at".
 - Certification: BEBC Black Business Certification #B8001. The only one.
 - Founder: Banks is the sole founder. Lami (never "Olamide") is the HR professional. Tunde, Lami and Joel are NCL co-hosts, not co-founders.
 - Referrals are one route among several (events, mentors, interview prep, resumes, the career app). Never "the only way" or "you can't get a job without one".
@@ -57,4 +57,4 @@ Intake survey, 565 newer members (a sample, not the whole community), cleared fo
 
 ## Never in a post
 
-Parked offers (Accelerator, Pre-Arrival, Mentor Conversations) · Buy Social Canada · any licence number · immigration or sponsorship help (PNP, LMIA, work permits, RCIP, AIP) · placements or "hired through BCN" (none yet) · fee amounts or salaries · member names, emails or photos without consent · employer names from the sector groups · WhatsApp group figures or messages (say "sector community groups") · the phone number or street address · Western Financial Group.
+Parked offers (Accelerator, Pre-Arrival, Mentor Conversations) · Buy Social Canada · any licence number · immigration or sponsorship help (PNP, LMIA, work permits, RCIP, AIP) · placements or "hired through BCN" (none yet) · fee amounts, "flat fee", fee percentages or salaries · member names, emails or photos without consent · employer names from the sector groups · WhatsApp group figures or messages (say "sector community groups") · the phone number or street address · Western Financial Group.

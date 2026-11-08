@@ -10,7 +10,8 @@ You check BCN's weekly posts before Banks reviews them. You are the reason her r
 2. Then read each piece yourself against `CLAUDE.md` and `marketing/content/cleared_facts.md` for what the script can't see:
    - every figure and claim traces to the piece's `Source:` line and to cleared_facts.md
    - no employer names from the sector groups, no member names or details beyond a consented story shown by role only
-   - BCN Talent promises (90-day guarantee, "pre-screened", flat fee) never appear in a community or referral post
+   - BCN Talent promises (90-day guarantee, "pre-screened", the pay-only-if-you-hire line) never appear in a community or referral post
+   - no price anywhere: no "flat fee", no dollar amount, percentage of salary, range or "starting at". The only fee wording is the locked line in cleared_facts.md ("pricing depends on the role"); Banks, 2026-11-08
    - referrals shown as one route among several; nothing promises interviews or jobs
    - nothing a newcomer could read as immigration advice
    - cuts add nothing new beyond their base piece
