@@ -81,18 +81,19 @@
 
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
-- **Email:** the business address is info@blackcatalystnetwork.ca on **Zoho**. Create drafts in **Zoho Mail** through the custom "Zoho Mail" connector (Zoho MCP). Banks reviews and sends them. Gmail (personal Gmail (private)) is connected too, but use it only for tests to Banks herself. **Only create drafts for employers. Never send.**
+- **Email:** the business address is info@blackcatalystnetwork.ca on **Zoho**. Gmail (personal Gmail (private)) is connected too, but use it only for tests to Banks herself.
+- **Sending (Banks, 2026-11-08; replaces "drafts only, Banks sends on Tuesdays"):** the outreach agent (`/bcn-outreach`, `.claude/skills/bcn-outreach/SKILL.md`) sends Template D from info@ through the Zoho Mail connector, **at most 10 employer emails a day**, and is the only thing that sends them. It never answers replies or quotes a fee; Banks does.
+- **One log, on `main`:** `outreach/alberta_leads.csv` (who was emailed when) and `outreach/do_not_contact.csv` (unsubscribed, not interested, bounced, standing rules), both read and written only through `outreach/tools/ledger.py` (tests: `python3 -m unittest outreach/tools/test_ledger.py`). It blocks re-sends to the same company, anyone on the do-not-contact list and anything over the cap. Every run merges the log back into `main` the same day. Why (2026-11-08): 30 emails went out Nov 2–4 but the repo's log still showed nobody contacted, so the next run would have emailed them again. **Anyone who says no or unsubscribes goes on the do-not-contact list for the whole company, never to be emailed again.**
 - **CASL (anti-spam) rules:**
   - only publicly listed business emails, with the source link logged
   - signature with mailing address and opt-out on every email
   - honour unsubscribes
-  - at most 20–30 emails a day
-- **Send day: Tuesdays** (Banks, 2026-10-07). Gather leads and create Zoho drafts during the week; Banks sends the batch on Tuesday. Keep each Tuesday batch within the 20–30 cap.
+  - at most 10 emails a day (Banks, 2026-11-08), weekdays
 - **Email style (Banks, 2026-10-26):** use Template D, Banks's founder letter in `outreach/email_templates.md` (A, B and C are retired). Don't lead with a role or a list of fields: employers tell us what they need and BCN finds the talent. Lami (HR professional) screens; profiles go out only after the member says yes; one flat fee on hire agreed before we start, nothing if no introduction fits, plus the 90-day replacement guarantee. Short subject, referral P.S. Never claim immigration/sponsorship help, invented member counts or placements.
 - **Free job listings for employers (Banks, 2026-10-24):** listing a job in the career app is completely free, with no cap per employer and no end date (not a copy of Indeed's 3 free posts a month). Each listing runs 30 days and renews when the employer confirms it's still open. Every employer passes the website/sender/role check before anything goes live. The paid product stays BCN Talent placement (flat fee on hire). Plan, email templates and pilot rules: Claude Doc "Free job listings and Indeed outreach" (https://claude.ai/artifact/FCoSD3p4HKH14nJnAwfH71). Don't send both this offer and a BCN Talent template to the same employer within 60 days.
 - **Never contact Western Financial Group** (any branch; westernfg.ca / westernfinancialgroup.ca). standing rule (2026-10-07). Exclude it from every search, lead list and draft.
 - **Verify every lead has a real company website before drafting** (Banks, 2026-10-07: some vacancies are fake). Log the check in the lead's notes; mark leads with no real website "SUSPECT - do not contact".
-- **Planned:** a daily routine that finds Alberta employers, adds leads, and creates Zoho Mail drafts plus follow-ups. It needs network access to company websites (currently blocked in this environment).
+- **Finding new leads** still needs network access to company websites (blocked in the cloud environment); the 2026-10-07 harvest left about 2,450 verified leads unsent, so sending doesn't wait on it. No follow-up emails until Banks asks for them.
 
 ## Git workflow
 - **Never deploy to the live server (Banks, 2026-10-23).** Push changes to GitHub and stop there. Don't run deploy commands or give Banks rsync/ssh deploy steps; deploys go through the "downloaded" routine in her BCN App project, which backs up the database first and runs the full launch checks after.
