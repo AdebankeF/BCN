@@ -100,7 +100,7 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 YouTube + Resources page; CIPO trademark; Kit welcome Day 0/3/7 + Stripe/intake→Kit; CASL SMS list; cover-letter module (unconfirmed); year-end community report.
 
 ## 14. Fellowships (Banks personal)
-ERA, MATS, BASE, Amii. Claude = brainstorming/research ONLY; no essay drafting.
+Amii only (Banks, 2026-11-08: ERA, MATS and BASE removed; she did not apply to them). Claude = brainstorming/research ONLY for the Amii essays; no essay drafting.
 
 ## 15. Working principles
 - Execute first, explain after; short, plain text. Voice-to-text — read for intent.

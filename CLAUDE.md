@@ -18,7 +18,7 @@
   - **Olamide goes by "Lami"** in anything public (videos, posts, site). Keep "later joined by Joel" in the timeline; his date goes in the sentence only (Banks, 2026-10-22).
   - Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails.
   - Keep the admin phone off the website. Email signatures are fine.
-  - Fellowship essays (ERA, MATS, BASE, Amii): brainstorming and research only, no essay drafting.
+  - Amii application essays: brainstorming and research only, no essay drafting. (Banks, 2026-11-08: Amii is the only fellowship she applied to; ERA, MATS and BASE removed.)
   - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
 - **Open conflicts between the master and this file (Banks to confirm):**
   - **Guarantee (LOCKED by Banks, 2026-10-07):** BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees." Never mix the two.
