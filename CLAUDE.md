@@ -79,6 +79,12 @@
 - Finished approved videos (both cuts) are saved in `videos/` (README there). Save every new approved video there too, because session files are temporary.
 - Saved prompts for the approved videos (style, 3 features, Our story, BCN Tee lookbook), reusable prompts (infographic explainer, chart animation, whiteboard, a cartoon ad series with recurring characters), upgrade techniques and reference toolkits (incl. video-short for talking-head shorts, BCN style in `marketing/video-short-style.json`): `marketing/video_prompts.md`.
 
+## Content team (Banks, 2026-11-08)
+- The small content team the Roast Room approved (option B): `/bcn-content` (`.claude/skills/bcn-content/SKILL.md`) runs weekly on Thursdays. The `content-writer` agent drafts **6 pieces from one source** (3 LinkedIn base posts for members, employers and settled professionals, plus 3 cuts), and the `content-checker` agent plus `marketing/content/tools/check_post.py` check them. Banks approves and posts herself. **Nothing publishes itself**, and no agent replies to comments or sends DMs.
+- Everything lives in `marketing/content/` (README there): `cleared_facts.md` (the only figures, wording and links posts may use), `allowlist.md` (the only files the agents may read), `sources.md` (the weekly queue; a `NEXT:` line jumps it), `stories_consented.md` (consented stories, by role only, at most one a week), `batches/`, `review_log.csv`.
+- **Cap: 6 pieces a week.** Only Banks raises it to 12, and only after the checker catches 10/10 planted breaches (`tests/planted_batch.md`) in two weekly runs in a row with her review under 60 minutes both weeks. Kill rule: review (content plus outreach) over 60 minutes two weeks in a row stops the weekly run. Every post links one free step; one post a week asks settled professionals to refer, mentor or share an opening.
+- When a figure or wording is cleared or changes, update `cleared_facts.md` (the script reads its figure list) and run `python3 -m unittest marketing/content/tools/test_check_post.py`.
+
 ## Outreach
 - Files: `outreach/capability_statement.md`, `outreach/email_templates.md`, `outreach/alberta_leads.csv`.
 - **Email:** the business address is info@blackcatalystnetwork.ca on **Zoho**. Gmail (adebankefalade@gmail.com) is connected too, but use it only for tests to Banks herself.
