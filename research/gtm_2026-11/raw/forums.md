@@ -9,7 +9,7 @@ Raw go-to-market research for BCN Talent. Every quote below is copied word for w
 - Several threads are from the US or other provinces. They're kept because the pain is the same one Alberta employers have (applicant floods, Indeed costs, recruiter fees). Each one is labelled.
 - Read these as signals, not data. They come from people who chose to post, and some of the posters are angry.
 
-**Total: 64 threads with verified text** (36 from employers, recruiters or HR, and 28 from job seekers or newcomers), plus 4 Nairaland threads I could not read.
+**Total: 65 threads with verified text** (37 from employers, recruiters or HR, including the LMIA threads, and 28 from job seekers or newcomers), plus 4 Nairaland threads I could not read.
 
 ---
 
@@ -223,7 +223,7 @@ Seekers expose employers who post a job at the LMIA wage while planning to hire 
     - "I used a placement agency and they gave me a 3 month contract with a company, and they hired me after that was done at a higher wage."
     - *Wants:* real jobs only. This is the same check BCN already runs ("Verified by BCN").
 
-**A total: 38 threads** (#25 and #32 are cross-references, not counted).
+**A total: 37 threads** (#25 and #32 are cross-references, not counted).
 
 ---
 
@@ -396,7 +396,7 @@ Seekers expose employers who post a job at the LMIA wage while planning to hire 
 - "Is Canada Really Worth It? Someone Please Educate Me": https://www.nairaland.com/5102966/canada-really-worth-it-someone
 - Search summaries suggest these discuss survival jobs in the first months, menial work counted as "Canadian experience" and bridging programs. Not verified, so don't quote them.
 
-**B total: 26 threads with verified text** (#53 is a cross-reference). Including the 4 Nairaland threads, 30 found.
+**B total: 28 threads with verified text** (#53 is a cross-reference). Including the 4 Nairaland threads, 32 found.
 
 ---
 
@@ -408,15 +408,15 @@ Seekers expose employers who post a job at the LMIA wage while planning to hire 
 | A2 Indeed costs and quality | 4 |
 | A3 Recruiter fees and the trust gap | 6 |
 | A4 No-shows, ghosting, bad hires | 4 |
-| A5 Newcomers, foreign experience, "fit" (employer view) | 3 (+1 cross-reference) |
+| A5 Newcomers, foreign experience, "fit" (employer view) | 4 (+1 cross-reference) |
 | A6 Alberta small-business staffing, small towns | 3 |
 | A7 LMIA/TFW fake postings | 7 |
 | B1 Canadian experience and credentials | 8 |
-| B2 Volume, ghosting, black hole | 6 (+1 cross-reference) |
+| B2 Volume, ghosting, black hole | 7 (+1 cross-reference) |
 | B3 Recruiters and agencies (seeker view) | 6 |
 | B4 Survival jobs and status pressure | 3 |
 | B5 Nigerian-specific and job scams | 4 (+4 Nairaland unread) |
-| **Total with verified text** | **64** (36 employer-side incl. LMIA, 28 seeker-side) |
+| **Total with verified text** | **65** (37 employer-side incl. LMIA, 28 seeker-side) |
 
 ---
 
