@@ -43,6 +43,12 @@ BANNED = [  # (pattern, why)
     (r"\bPMB 92768\b", "no street address in posts"),
     (r"\bwestern financial\b", "never mention Western Financial Group"),
     (r"\$\s?\d", "no fee amounts or salaries"),
+    (r"\bflat[\s-]+(?:placement\s+|hiring\s+|one-?time\s+)?fee", "no 'flat fee': pricing depends on the role (Banks, 2026-11-08)"),
+    (r"\b\d[\d,.]*\s?(?:k\b|dollars?\b|bucks\b|CAD\b|USD\b)|\b(?:CAD|USD|C\$)\s?\d", "no fee amounts or salaries"),
+    (r"\b(?:percent(?:age)?|%)\s+of\s+(?:the\s+)?(?:first[- ]year\s+|annual\s+|base\s+)?(?:salary|pay|wages?|compensation)\b|\bcontingency fee\b",
+     "no fee percentages: pricing depends on the role"),
+    (r"\b(?:fees?|pricing|prices?|costs?|rates?)\s+(?:start(?:s|ing)?|from|as low as)\b|\bstarting at\b",
+     "no price hints: say 'pricing depends on the role'"),
     (r"\b\d{3}[-.\s)]\s?\d{3}[-.\s]\d{4}\b", "no phone numbers in posts"),
 ]
 
