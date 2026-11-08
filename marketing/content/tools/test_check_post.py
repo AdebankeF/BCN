@@ -36,6 +36,16 @@ class CheckPostTest(unittest.TestCase):
         bad = "Source: x\nPre-screened community referrals. https://blackcatalystnetwork.ca"
         self.assertTrue(check_post.check_piece(bad))
 
+    def test_no_price_or_flat_fee(self):  # Banks, 2026-11-08: no fixed price yet
+        link = " https://calendar.app.google/YTeGdb58SaM6V5qJ6"
+        for bad in ["One flat fee on hire.", "A flat-fee placement.", "We charge 15% of first-year salary.",
+                    "Fees start at 4k.", "Only 3,500 dollars per hire.", "CAD 2000 on hire.",
+                    "Pricing starting at a low rate.", "One flat placement fee, agreed upfront."]:
+            self.assertTrue(check_post.check_piece("Source: Template D\n" + bad + link), bad)
+        ok = ("Source: Template D\nNothing upfront, and you only pay if you hire; "
+              "pricing depends on the role." + link)
+        self.assertEqual(check_post.check_piece(ok), [])
+
 
 if __name__ == "__main__":
     unittest.main()

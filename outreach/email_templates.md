@@ -26,8 +26,8 @@ Replace everything in [brackets].
 Write it as the person receiving it: their problem first, one line about us, one small ask.
 - Subject: 7 words or fewer, sentence case or lowercase. Never "partnership", "solution", "quick question", "touching base".
 - Don't lead with a role or a list of fields (Banks, 2026-10-26): ask what they need. Keep the referral ask in the P.S.
-- Use only confirmed facts: "3,000+" community, 2–3 anonymized profiles, no upfront search fee, one flat fee on hire agreed before we start, nothing to pay if no introduction fits, "Placed candidates come with a 90-day replacement guarantee.", screening by Lami (HR professional), profiles shared only after the member says yes.
-- **Never claim:** supplier-diversity, equity, DEI or 50–30 benefits, retention ("stay longer"), a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
+- Use only confirmed facts: "3,000+" community, 2–3 anonymized profiles, no upfront search fee, you pay only if you hire and pricing depends on the role, nothing to pay if no introduction fits, "Placed candidates come with a 90-day replacement guarantee.", screening by Lami (HR professional), profiles shared only after the member says yes.
+- **Never claim:** supplier-diversity, equity, DEI or 50–30 benefits, retention ("stay longer"), a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, a price, fee amount, percentage or range, or "flat fee" (no fixed price yet: it depends on what the employer pays the hire; Banks, 2026-11-08), immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
 - Fields we can name: bookkeeping and accounting, office administration and operations, banking and finance, project management, IT support, HR, supply chain and logistics; for architecture firms, designers, technologists and project managers (and "internationally trained architects" where Banks has approved it).
 
 ---
@@ -47,7 +47,7 @@ I built BCN because I kept meeting talented newcomers in Canada who were not get
 BCN Talent is the employer side of that same work. If you are struggling to fill a role in [Town], tell me what it is and I will check who in our community actually matches it.
 [Live posting: If you are still looking for [a/an role] in [Town], or struggling to fill another role, tell me what it is and I will check who in our community actually matches it.]
 
-For a specific role, Lami, an HR professional, screens candidates for skills and readiness, and we only share a profile after that member says yes to being put forward for that role. I will send 2–3 anonymized profiles for you to review. There is no upfront search fee. If you hire, you pay one flat fee, agreed before we start. If none of the introductions fit, you pay nothing. Placed candidates come with a 90-day replacement guarantee.
+For a specific role, Lami, an HR professional, screens candidates for skills and readiness, and we only share a profile after that member says yes to being put forward for that role. I will send 2–3 anonymized profiles for you to review. There is no upfront search fee, and you only pay if you hire. Pricing depends on the role, and I am happy to walk you through it on a call. If none of the introductions fit, you pay nothing. Placed candidates come with a 90-day replacement guarantee.
 
 What is the hardest role on your list right now?
 
@@ -144,6 +144,14 @@ I'll stop here. If hiring picks up, my offer stands: name one hard-to-fill role,
 All the best with [Company].
 
 [Signature]
+
+---
+
+## If an employer asks about price (Banks, 2026-11-08)
+
+There is no fixed price yet; the fee depends on what the employer pays the hire. Never give a number, a percentage, a range or "flat fee". Banks answers replies herself; the wording to use is:
+
+> Pricing depends on the role. There's nothing upfront, and you only pay if you hire. I'd be glad to walk you through it on a quick call.
 
 ---
 

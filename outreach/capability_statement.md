@@ -32,7 +32,7 @@ Small and mid-sized employers, especially outside Calgary and Edmonton, struggle
 ## Why BCN Talent
 - **Pre-screened**: Every candidate is screened by our in-house HR specialist before you see them. We check experience, references and interest in relocating before you see a profile.
 - **Relocation-ready**: candidates who have chosen to move to your community.
-- **One flat fee, paid only when you hire.** Candidates never pay. Placed candidates come with a 90-day replacement guarantee.
+- **Nothing upfront, and you only pay when you hire.** Pricing depends on the role; we go through it on a call. Candidates never pay. Placed candidates come with a 90-day replacement guarantee.
 - **Certified Black business**: BEBC #B8001.
 
 ## Areas served

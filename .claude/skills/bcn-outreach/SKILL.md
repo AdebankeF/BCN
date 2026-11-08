@@ -24,7 +24,7 @@ The log lives on `main`. Always start from the latest `main` and merge your chan
    - "Not interested", "no thanks", "we don't use agencies", "not hiring": `... --reason "not interested" --whole-domain --evidence "..."`.
    - A bounce (mailer-daemon, "address not found") for a lead: `... --reason bounced --evidence "..."` (no `--whole-domain`).
    - Auto-replies and out-of-office: ignore.
-   - Anything else (interested, a question, asking the fee): write the date and a one-line summary in that lead's `reply` column. **Never answer it and never quote a fee.** Banks replies herself. List it at the top of your final message.
+   - Anything else (interested, a question, asking the fee): write the date and a one-line summary in that lead's `reply` column. **Never answer it and never quote a fee.** Banks replies herself. List it at the top of your final message. For a price question, remind Banks of the approved line in `email_templates.md` ("If an employer asks about price"): pricing depends on the role, nothing upfront, pay only if you hire, details on a call.
 3. **Pick today's list:** `python3 outreach/tools/ledger.py next`. It already applies the cap, so it returns at most 10 minus what was sent today. If it returns nothing, skip to step 5.
 4. **Send, one at a time.** For each row:
    1. `python3 outreach/tools/ledger.py check <email>` must print `OK`. If not, skip it.
@@ -38,6 +38,6 @@ The log lives on `main`. Always start from the latest `main` and merge your chan
 
 - Email anyone the log blocks, or more than 10 in a day (follow-ups would count toward the 10; there are none until Banks asks for them).
 - Contact Western Financial Group, SUSPECT leads, candidates, or members.
-- Answer replies, quote a fee, claim a licence number, placements, immigration help, or anything Template D doesn't say.
+- Answer replies, quote a fee, say "flat fee", give any price, percentage or range (there is no fixed price yet; it depends on what the employer pays the hire, Banks 2026-11-08), claim a licence number, placements, immigration help, or anything Template D doesn't say.
 - Use Gmail for employer email.
 - Guess or build an email address. Only the `public_email` from the lead's own site.
