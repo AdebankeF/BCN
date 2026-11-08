@@ -45,6 +45,24 @@ Internal. Built from `raw/competitors.md` (37 alternatives), `raw/incumbents.md`
 
 Both pains are the same gap from two sides, and BCN is the rare player standing in it with relationships on both.
 
+## Obsidi, the main competitor (Banks, 2026-11-08: members, employers, sponsors and brand)
+
+From `raw/obsidi.md` (Obsidi's own figures are self-reported):
+- **Business model:** members get everything free; money comes from large employers and sponsors.
+  - Obsidi Recruit is an annual subscription: Starter $8,000/yr (3 seats), Professional $14,000/yr (10 seats), Enterprise custom.
+  - BFUTR sponsorships run from $14.75k to $425k.
+  - The core partners are TD, BMO and RBC.
+- **Who it serves:** tech and tech-enabled roles, skewing senior. Its Java bootcamp needs a tech degree or 1–3 years in tech and "does not provide sponsorship for Canadian Work Permits".
+- **Gaps:** no newcomer track, no Alberta presence (an Edmonton Meetup was deleted), and no guarantee on Recruit.
+- **Size:** claims run from 80,000+ to 120,000+ members on its own live pages.
+- **Reputation:** no independent reviews exist anywhere checked.
+
+**What it means:**
+- **Members.** BCN can't win on size or events (BFUTR). It wins on the member Obsidi turns away: the skilled newcomer in a non-tech role who is underemployed in Alberta. The career app, the sector groups and "we tell you the outcome" serve someone Obsidi doesn't build for.
+- **Employers.** Obsidi sells seats to banks and the Big Four. BCN sells one screened hire to a 20-person Alberta firm that would never pay $8,000 a year. Different buyers. Don't chase enterprise "diversity pipeline" deals.
+- **Sponsors and funders.** The banks already fund Obsidi nationally. BCN's case to funders is regional and newcomer-specific: Alberta workforce and settlement money (Alberta Workforce Partnerships, Immigrant Mentorship Innovation and the other grants in the master), BEBC #B8001, and placement outcomes once they exist. Not "another national Black network".
+- **Brand.** "The biggest" belongs to Obsidi. BCN's position is "the one that gets newcomers hired in Alberta". It must be proven with Google reviews and the first placements, and never stated by naming or knocking Obsidi in public.
+
 ---
 
 ## The thesis to test
