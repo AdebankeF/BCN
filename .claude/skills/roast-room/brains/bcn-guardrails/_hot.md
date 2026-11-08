@@ -10,7 +10,7 @@
 
 1. **Never invent a figure.** "No stat goes public until Banks confirms it, and never invent figures." (S002)
 2. **Protect the community's privacy.** "Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails." (S002)
-3. **CASL on every email.** "only publicly listed business emails, with the source link logged" (S002), a signature with mailing address and opt-out, honour unsubscribes, 20 to 30 a day. "CASL: group membership ≠ SMS consent." (S001)
+3. **CASL on every email.** "only publicly listed business emails, with the source link logged" (S002), a signature with mailing address and opt-out, honour unsubscribes and log them on the do-not-contact list, at most 10 a day (Banks, 2026-11-08). BCN Talent pricing is never written as a number, range, percentage or "flat fee" (S002, 2026-11-08). "CASL: group membership ≠ SMS consent." (S001)
 4. **Keep the two promises apart.** "Placed candidates come with a 90-day replacement guarantee." for BCN Talent; "Community referrals, no vouching, no guarantees." for referrals (S002). Never mix them.
 5. **No immigration advice.** "only licensed consultants or lawyers can give paid immigration advice" (S006)
 6. **No licence claims, no licensed roles.** Banks will get the Alberta employment agency licence once the first client signs; until then, never claim a licence number (S002). Don't pitch engineers, architects or healthcare as BCN Talent roles (S002, S006).

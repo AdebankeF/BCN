@@ -3,7 +3,7 @@
 Confidence: high = 3+ sources, medium = 2, low = 1.
 
 1. **Pay on hire only.** "No fee unless you hire, and a 90-day replacement guarantee." (S005) Sources: S001, S002, S005, S006. Confidence: high.
-2. **Flat fee, never a percentage, and candidates never pay.** "a flat fee paid by the employer on hire, not a percentage of salary. Candidates never pay." (S002) Sources: S001, S002. Confidence: medium.
+2. **Pay only on hire, pricing depends on the role, and candidates never pay.** "the employer pays only on hire; candidates never pay. There is no fixed price yet: it depends on what the employer pays the hire." (S002, Banks 2026-11-08; replaces the flat fee) Sources: S001, S002. Confidence: medium.
 3. **Smaller towns are the market.** "Small and mid-sized employers, especially outside Calgary and Edmonton, struggle to find qualified people who will move and stay." (S005) Sources: S002, S005. Confidence: medium.
 4. **A shortlist, not a flood.** "We give you a short list of vetted candidates who want to work in your community." (S005) Sources: S005, S006. Confidence: medium.
 5. **Pre-screened means a real person checked them.** "Every candidate is screened by our in-house HR specialist before you see them." (S005) Sources: S001, S002, S005. Confidence: high.
