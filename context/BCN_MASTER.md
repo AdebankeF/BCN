@@ -28,7 +28,7 @@ Updated 2026-10-07. Aggregates all BCN memory + the 2026-07-27 PDF master. Use f
 - Pre-Arrival: separate track, WooCommerce virtual products (names/prices TBD — ask Banks).
 - Funnel: no $50 product. Free webinars → Kit warm leads → paid Accelerator. Other tiers not specified — don't invent.
 - Referrals: member finds posting, asks in-group; Banks amplifies to announcement channel. No vouching, no guarantees, no conditions.
-- BCN Talent fee (2026-10-07): flat fee paid by the employer on hire, not 15–20% contingency. Candidates never pay. Amount TBD — ask Banks.
+- BCN Talent fee (2026-11-08, replaces the 2026-10-07 "flat fee"): employer pays on hire; no fixed price yet, it depends on what the employer pays the hire. Candidates never pay. Public wording: "pricing depends on the role". Never quote a number or say "flat fee".
 - Guarantee wording (LOCKED 2026-10-07): BCN Talent: "Placed candidates come with a 90-day replacement guarantee." BCN referrals: "Community referrals, no vouching, no guarantees."
 - BCN Talent candidates may be called "pre-screened" (decided 2026-10-07): an in-house HR person screens them. Not for community referrals.
 - Employer framing: community peer review = middle ground between "no vetting" and "formally pre-screened".
