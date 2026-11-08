@@ -2,7 +2,7 @@
 
 - **Publishing stats:** only Banks-confirmed (S002).
 - **Using WhatsApp content:** internal aggregates only; no messages, names, employer names, salaries (S001, S002, S007).
-- **Email outreach:** drafts in Zoho only, Banks sends, CASL rules, Tuesdays, 20 to 30 a day (S002).
+- **Email outreach:** the /bcn-outreach agent sends from Zoho, at most 10 a day on weekdays, every send logged in `alberta_leads.csv`; anyone who unsubscribes or says no goes on `do_not_contact.csv` for the whole company; CASL rules; agents never answer replies or quote a fee (S002, Banks 2026-11-08).
 - **SMS:** group membership isn't consent (S001).
 - **Immigration help:** never, point to licensed consultants or lawyers (S006).
 - **Employment agency licence:** after first client signs; never claim one before (S002).
