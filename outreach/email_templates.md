@@ -4,7 +4,7 @@ Rules for every email:
 - Send only to **publicly listed business addresses** (company website or job posting). Keep the source link in `alberta_leads.csv`.
 - Keep the signature block below, which includes a mailing address and opt-out, exactly as it is. Canada's anti-spam law (CASL) requires it.
 - Honour every unsubscribe immediately and log it in the leads sheet.
-- Send at most 10 emails a day from Zoho (Banks, 2026-11-08), through `/bcn-outreach` so every send is logged.
+- Send at most 20 emails a day from Zoho (Banks, 2026-11-10; was 10), through `/bcn-outreach` so every send is logged.
 
 Replace everything in [brackets].
 

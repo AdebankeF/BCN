@@ -56,15 +56,15 @@ class LedgerTest(unittest.TestCase):
         self.assertTrue(led.why_blocked("s@s.ca"))
         self.assertEqual(led.next("2026-11-09"), [])
 
-    def test_daily_cap_of_ten(self):
-        rows = [lead(f"Co{i}", f"info@co{i}.ca") for i in range(15)]
+    def test_daily_cap_of_twenty(self):
+        rows = [lead(f"Co{i}", f"info@co{i}.ca") for i in range(25)]
         led = self.make(rows)
-        self.assertEqual(len(led.next("2026-11-09")), 10)
+        self.assertEqual(len(led.next("2026-11-09")), 20)
         for r in led.next("2026-11-09"):
             led.record_sent(r["public_email"], "2026-11-09")
         self.assertEqual(led.next("2026-11-09"), [])
         with self.assertRaises(SystemExit):
-            led.record_sent("info@co14.ca", "2026-11-09")
+            led.record_sent("info@co24.ca", "2026-11-09")
         self.assertEqual(len(led.next("2026-11-10")), 5)
 
     def test_record_refuses_blocked(self):
