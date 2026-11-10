@@ -108,6 +108,8 @@ RESUME_DOWNLOADS = [
      'file': 'downloads/BCN-Free-ATS-Resume-Guide.pdf'},
     {'name': 'Plain-text version', 'note': 'For job portals that ask for plain text', 'kind': 'TXT',
      'file': 'downloads/BCN-Free-ATS-Resume-Template-Plain-Text.txt'},
+    {'name': 'Job tracker', 'note': 'Track applications, follow-ups and interviews', 'kind': 'Excel',
+     'file': 'downloads/BCN-job-tracker-template.xlsx'},
 ]
 
 
