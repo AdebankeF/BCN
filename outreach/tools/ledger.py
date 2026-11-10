@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEADS = ROOT / "outreach" / "alberta_leads.csv"
 DNC = ROOT / "outreach" / "do_not_contact.csv"
 
-DAILY_CAP = 10  # Banks, 2026-11-08: at most 10 employer emails a day
+DAILY_CAP = 20  # Banks, 2026-11-10: at most 20 employer emails a day (was 10)
 TZ = ZoneInfo("America/Edmonton")
 DNC_FIELDS = ["email", "domain", "company", "reason", "date", "evidence"]
 DNC_REASONS = {"unsubscribed", "not interested", "bounced", "asked not to contact", "rule"}
