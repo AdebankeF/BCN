@@ -17,7 +17,7 @@
   - Tunde, Olamide and Joel are NCL co-hosts, **not** BCN co-founders. Banks is the sole founder.
   - **Olamide goes by "Lami"** in anything public (videos, posts, site). Keep "later joined by Joel" in the timeline; his date goes in the sentence only (Banks, 2026-10-22).
   - Never publish individual WhatsApp messages, employer names from the groups, salaries, or member emails.
-  - Keep the admin phone off the website. Email signatures are fine.
+  - The phone (403-889-4257) goes in every footer of the website and the career app as a tap-to-call link, and nowhere else on the web (Banks, 2026-11-11; replaces "keep the admin phone off the website"). Email signatures are fine.
   - Amii application essays: brainstorming and research only, no essay drafting. (Banks, 2026-11-08: Amii is the only fellowship she applied to; ERA, MATS and BASE removed.)
   - Make targeted edits, not rewrites. Flag conflicts and let Banks decide.
 - **Open conflicts between the master and this file (Banks to confirm):**
