@@ -9,7 +9,8 @@ twice, email someone who said no, or go over the daily cap.
 
     python3 outreach/tools/ledger.py next              # who to email today (up to the cap)
     python3 outreach/tools/ledger.py check EMAIL       # exit 1 if EMAIL must not be emailed
-    python3 outreach/tools/ledger.py sent EMAIL        # record a send (refuses if blocked or over cap)
+    python3 outreach/tools/ledger.py sent EMAIL --hook "FACT (URL)"   # record a send (refuses if blocked, over cap, or no company line)
+    python3 outreach/tools/ledger.py sent EMAIL --synced --date D      # record a send found in Zoho Sent but missing here
     python3 outreach/tools/ledger.py dnc EMAIL --reason "not interested" --evidence "reply 2026-11-09"
     python3 outreach/tools/ledger.py stats
 """
@@ -37,6 +38,7 @@ FREE_MAIL = {
 }
 # Never contact, any branch (Banks works there, 2026-10-07).
 NEVER_DOMAINS = {"westernfg.ca", "westernfinancialgroup.ca"}
+MIN_HOOK = 20  # Banks, 2026-11-13: every email names one real fact about that company
 BLOCKED_STATUS = ("SUSPECT", "PARTLY VERIFIED", "DO NOT CONTACT", "UNSUBSCRIBED", "NOT INTERESTED", "BOUNCED")
 
 
@@ -199,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
     n = sub.add_parser("next"); n.add_argument("--date", default=None); n.add_argument("--cap", type=int, default=DAILY_CAP)
     c = sub.add_parser("check"); c.add_argument("email")
     s = sub.add_parser("sent"); s.add_argument("email"); s.add_argument("--date", default=None); s.add_argument("--note", default="")
+    s.add_argument("--hook", default="", help="the company-specific line used in this email, with its source URL")
+    s.add_argument("--synced", action="store_true", help="recording a send already in Zoho Sent (no hook needed)")
     d = sub.add_parser("dnc"); d.add_argument("email"); d.add_argument("--reason", required=True)
     d.add_argument("--evidence", required=True); d.add_argument("--date", default=None); d.add_argument("--company", default="")
     d.add_argument("--whole-domain", action="store_true", help="block every address at this company")
@@ -219,7 +223,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BLOCKED: {reason}" if reason else "OK")
         return 1 if reason else 0
     elif a.cmd == "sent":
-        led.record_sent(a.email, day, note=a.note)
+        if a.synced:
+            note = "synced from Zoho Sent" + (f": {a.note}" if a.note else "")
+        else:
+            hook = " ".join(a.hook.split())
+            if len(hook) < MIN_HOOK:
+                raise SystemExit(f"BLOCKED {a.email}: give --hook with the company line you used and its source "
+                                 "(the real fact about this company, from its own website)")
+            note = f"hook: {hook}" + (f"; {a.note}" if a.note else "")
+        led.record_sent(a.email, day, note=note)
         print(f"recorded {a.email} on {day}")
     elif a.cmd == "dnc":
         led.add_dnc(a.email, a.reason, a.evidence, day, a.company, a.whole_domain)
