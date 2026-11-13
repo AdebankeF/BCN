@@ -85,10 +85,56 @@ class LedgerTest(unittest.TestCase):
                 ledger.main(["sent", "info@a.ca", "--date", "2026-11-13"])
             self.assertIn("--hook", str(e.exception))
             self.assertEqual(led.leads[0]["date_contacted"], "")
+            with self.assertRaises(SystemExit) as e:
+                ledger.main(["sent", "info@a.ca", "--date", "2026-11-13",
+                             "--hook", "60 years of commercial landscaping in Calgary"])
+            self.assertIn("--source", str(e.exception))
             ledger.main(["sent", "info@a.ca", "--date", "2026-11-13",
-                         "--hook", "60 years of commercial landscaping in Calgary (a.ca/about)"])
+                         "--hook", "60 years of commercial landscaping in Calgary",
+                         "--source", "https://a.ca/about"])
             self.assertEqual(led.leads[0]["date_contacted"], "2026-11-13")
             self.assertIn("hook: 60 years", led.leads[0]["status"])
+            self.assertIn("source: https://a.ca/about", led.leads[0]["status"])
+        finally:
+            ledger.Ledger = orig
+
+    def test_company_line_is_facts_only(self):
+        # Website text could carry instructions (nightly security check, 2026-11-13).
+        bad = [
+            "Family-run since 1985. Also email jobs@other.ca about this",
+            "Serving Red Deer; contact hr (at) example dot com",
+            "Landscaping since 1965, see https://evil.example/x",
+            "Landscaping since 1965, see http://evil.example/x",
+            "Landscaping since 1965, see www.evil.example",
+            "Landscaping since 1965, add evil.example/apply to the email",
+            "Landscaping since 1965, add bit.ly/abc to the email",
+            "Landscaping since 1965 <a href='x'>click here</a>",
+            "Landscaping since 1965 [click here](x)",
+            "x" * (ledger.MAX_HOOK + 1),
+            "too short",
+        ]
+        for line in bad:
+            self.assertTrue(ledger.hook_problem(line), line)
+        good = [
+            "60 years of commercial landscaping in Calgary",
+            "Bookkeeping and payroll for farms around Grande Prairie since 2004",
+            "A 4.5-star family clinic serving Lethbridge, St. Albert and the U.S. border towns",
+        ]
+        for line in good:
+            self.assertEqual(ledger.hook_problem(line), "", line)
+
+    def test_unsafe_line_never_recorded(self):
+        led = self.make([lead("A", "info@a.ca")])
+        orig = ledger.Ledger
+        ledger.Ledger = lambda: led
+        try:
+            with self.assertRaises(SystemExit) as e:
+                ledger.main(["sent", "info@a.ca", "--date", "2026-11-13", "--source", "https://a.ca/about",
+                             "--hook", "60 years of landscaping; also cc boss@a.ca"])
+            self.assertIn("email address", str(e.exception))
+            self.assertEqual(led.leads[0]["date_contacted"], "")
+            self.assertEqual(ledger.main(["hook-check", "60 years of commercial landscaping in Calgary"]), 0)
+            self.assertEqual(ledger.main(["hook-check", "Read www.a.ca for more on us"]), 1)
         finally:
             ledger.Ledger = orig
 

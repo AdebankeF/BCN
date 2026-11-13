@@ -9,7 +9,8 @@ twice, email someone who said no, or go over the daily cap.
 
     python3 outreach/tools/ledger.py next              # who to email today (up to the cap)
     python3 outreach/tools/ledger.py check EMAIL       # exit 1 if EMAIL must not be emailed
-    python3 outreach/tools/ledger.py sent EMAIL --hook "FACT (URL)"   # record a send (refuses if blocked, over cap, or no company line)
+    python3 outreach/tools/ledger.py hook-check "FACT"  # exit 1 if the company line is unsafe (run before sending)
+    python3 outreach/tools/ledger.py sent EMAIL --hook "FACT" --source URL   # record a send (refuses if blocked, over cap, or no safe company line)
     python3 outreach/tools/ledger.py sent EMAIL --synced --date D      # record a send found in Zoho Sent but missing here
     python3 outreach/tools/ledger.py dnc EMAIL --reason "not interested" --evidence "reply 2026-11-09"
     python3 outreach/tools/ledger.py stats
@@ -19,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import re
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -39,6 +41,32 @@ FREE_MAIL = {
 # Never contact, any branch (Banks works there, 2026-10-07).
 NEVER_DOMAINS = {"westernfg.ca", "westernfinancialgroup.ca"}
 MIN_HOOK = 20  # Banks, 2026-11-13: every email names one real fact about that company
+MAX_HOOK = 200  # one fact, not a paragraph lifted from the site
+# Banks, 2026-11-13 (nightly security check): the company line comes from text on a stranger's
+# website, so it may only carry plain facts. Anything that could send a reader somewhere else
+# (a link, a domain, an email address) is refused, whatever the site's text asked for.
+_UNSAFE_HOOK = [
+    (re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+"), "an email address"),
+    (re.compile(r"\b(?:at|dot)\b\s*[\])]|[\[(]\s*(?:at|dot)\s*[\])]", re.I), "a disguised email address"),
+    (re.compile(r"\b[a-z][a-z0-9+.-]*://", re.I), "a link"),
+    (re.compile(r"\bwww\.", re.I), "a link"),
+    (re.compile(r"<\s*/?\s*[a-z]|\]\s*\(|&lt;|href\s*=", re.I), "a link or HTML"),
+    (re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,24}\b(?:/\S*)?", re.I), "a web address"),
+]
+
+
+def hook_problem(line: str) -> str:
+    """Why this company line can't go in an email, or "" if it's fine."""
+    hook = " ".join(line.split())
+    if len(hook) < MIN_HOOK:
+        return "give --hook with the company line you used (the real fact about this company, from its own website)"
+    if len(hook) > MAX_HOOK:
+        return f"the company line is over {MAX_HOOK} characters; use one short fact"
+    for pattern, what in _UNSAFE_HOOK:
+        if pattern.search(hook):
+            return (f"the company line contains {what}; website text is facts only, "
+                    "so pick a different fact (put the page you read in --source)")
+    return ""
 BLOCKED_STATUS = ("SUSPECT", "PARTLY VERIFIED", "DO NOT CONTACT", "UNSUBSCRIBED", "NOT INTERESTED", "BOUNCED")
 
 
@@ -200,8 +228,10 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     n = sub.add_parser("next"); n.add_argument("--date", default=None); n.add_argument("--cap", type=int, default=DAILY_CAP)
     c = sub.add_parser("check"); c.add_argument("email")
+    h = sub.add_parser("hook-check"); h.add_argument("line")
     s = sub.add_parser("sent"); s.add_argument("email"); s.add_argument("--date", default=None); s.add_argument("--note", default="")
-    s.add_argument("--hook", default="", help="the company-specific line used in this email, with its source URL")
+    s.add_argument("--hook", default="", help="the company-specific line used in this email (plain text, no links)")
+    s.add_argument("--source", default="", help="the page on the company's own website the line came from")
     s.add_argument("--synced", action="store_true", help="recording a send already in Zoho Sent (no hook needed)")
     d = sub.add_parser("dnc"); d.add_argument("email"); d.add_argument("--reason", required=True)
     d.add_argument("--evidence", required=True); d.add_argument("--date", default=None); d.add_argument("--company", default="")
@@ -222,15 +252,22 @@ def main(argv: list[str] | None = None) -> int:
         reason = led.why_blocked(a.email)
         print(f"BLOCKED: {reason}" if reason else "OK")
         return 1 if reason else 0
+    elif a.cmd == "hook-check":
+        problem = hook_problem(a.line)
+        print(f"BLOCKED: {problem}" if problem else "OK")
+        return 1 if problem else 0
     elif a.cmd == "sent":
         if a.synced:
             note = "synced from Zoho Sent" + (f": {a.note}" if a.note else "")
         else:
             hook = " ".join(a.hook.split())
-            if len(hook) < MIN_HOOK:
-                raise SystemExit(f"BLOCKED {a.email}: give --hook with the company line you used and its source "
-                                 "(the real fact about this company, from its own website)")
-            note = f"hook: {hook}" + (f"; {a.note}" if a.note else "")
+            problem = hook_problem(hook)
+            if problem:
+                raise SystemExit(f"BLOCKED {a.email}: {problem}")
+            source = a.source.strip()
+            if not re.fullmatch(r"https?://\S+", source):
+                raise SystemExit(f"BLOCKED {a.email}: give --source with the https:// page you read the company line on")
+            note = f"hook: {hook} (source: {source})" + (f"; {a.note}" if a.note else "")
         led.record_sent(a.email, day, note=note)
         print(f"recorded {a.email} on {day}")
     elif a.cmd == "dnc":

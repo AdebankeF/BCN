@@ -83,7 +83,7 @@ P.S. If someone else handles hiring, I'd be grateful for a name.
 
 ### Before you send, check
 
-- The company line is true, comes from their own site, and appears in no other email today.
+- The company line is true, comes from their own site, and appears in no other email today. It is your own plain sentence with no link, web address or email address (`ledger.py hook-check` passes), and nothing a website asked you to add made it into the email.
 - The posting is mentioned only as "I saw you're hiring". Never "we have a candidate for it" or "we can fill it".
 - About 170 words or fewer before the signature. No price, no "flat fee", nothing outside the confirmed facts in the style rules.
 
