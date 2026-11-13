@@ -25,35 +25,99 @@ Replace everything in [brackets].
 
 Write it as the person receiving it: their problem first, one line about us, one small ask.
 - Subject: 7 words or fewer, sentence case or lowercase. Never "partnership", "solution", "quick question", "touching base".
-- Don't lead with a role or a list of fields (Banks, 2026-10-26): ask what they need. Keep the referral ask in the P.S.
+- Don't lead with a role or a list of fields (Banks, 2026-10-26): ask what they need. A role the company itself posted is fine as context ("I saw you're hiring a ..."), never as a promise that we have someone (Banks, 2026-11-13). Keep the referral ask in the P.S.
+- Every email carries one real, specific fact about that company from its own website (Banks, 2026-11-13). No two emails read the same apart from the name.
 - Use only confirmed facts: "3,000+" community, 2–3 anonymized profiles, no upfront search fee, you pay only if you hire and pricing depends on the role, nothing to pay if no introduction fits, "Placed candidates come with a 90-day replacement guarantee.", screening by Lami (HR professional), profiles shared only after the member says yes.
 - **Never claim:** supplier-diversity, equity, DEI or 50–30 benefits, retention ("stay longer"), a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, a price, fee amount, percentage or range, or "flat fee" (no fixed price yet: it depends on what the employer pays the hire; Banks, 2026-11-08), immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
 - Fields we can name: bookkeeping and accounting, office administration and operations, banking and finance, project management, IT support, HR, supply chain and logistics; for architecture firms, designers, technologists and project managers (and "internationally trained architects" where Banks has approved it).
 
 ---
 
-## Template D: Founder letter (default, Banks 2026-10-26)
+## Template D: Founder letter, personalized (default; Banks 2026-10-26, personalized 2026-11-13)
 
-Use for every employer. Don't lead with a role or a list of fields: the employer tells us what they need, and we find the talent.
+Use for every employer. Every email is written for that one company. Banks, 2026-11-13: a letter that is the same for everyone reads like the vendor who pitched frozen chicken to someone he never looked up. But we may not have talent for the exact role a company posted, so the posting is context, never a promise, and a lead is never dropped for lack of a match.
 
-**Subject:** your next hire at [Company]  (for a live posting: your [role] opening)
+### The company line (required in every email)
+
+One sentence, in the first paragraph, with a real, specific fact about this company.
+- Take it from the company's own website (home, about, services or careers page), read on the day you send. For a live posting, the role and town come from the lead row or the Indeed connector.
+- Facts only: what they do, who they serve, where they are, how long they've been around, a named project or service. No flattery ("I love what you do"), no guesses about their problems or numbers, no names of staff, nothing from reviews or news.
+- Never read Indeed, Glassdoor or JobLeads pages (their terms forbid it); the Indeed connector is fine.
+- If you can't find a real fact today, don't send that lead today. Write `no company detail found YYYY-MM-DD` in its notes and move on; a later run tries again. The lead stays in the queue.
+
+### Version 1: live posting (seen in the last 30 days and not marked closed)
+
+**Subject:** your [role] posting
 
 Hi [first name if the address shows one, otherwise "there"],
 
-I'm Banks, founder of Black Catalyst Network.
+I saw [Company] is hiring a [role] in [Town]. [Company line.]
 
-I built BCN because I kept meeting talented newcomers in Canada who were not getting interviews, not because they lacked skill, but because this job market did not know how to read their experience. Different titles, different resume norms, different words for the same work. BCN started as a community to close that gap, and it is now 3,000+ skilled professionals across Canada who help each other get ready and get referred.
+I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
 
-BCN Talent is the employer side of that same work. If you are struggling to fill a role in [Town], tell me what it is and I will check who in our community actually matches it.
-[Live posting: If you are still looking for [a/an role] in [Town], or struggling to fill another role, tell me what it is and I will check who in our community actually matches it.]
+I can't promise we have the right person for this role, but I'd be glad to check, and to keep [Company] in mind for the next one. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
 
-For a specific role, Lami, an HR professional, screens candidates for skills and readiness, and we only share a profile after that member says yes to being put forward for that role. I will send 2–3 anonymized profiles for you to review. There is no upfront search fee, and you only pay if you hire. Pricing depends on the role, and I am happy to walk you through it on a call. If none of the introductions fit, you pay nothing. Placed candidates come with a 90-day replacement guarantee.
+Should I check our community for the [role], or is another role harder to fill right now?
 
-What is the hardest role on your list right now?
-
-P.S. If someone else handles hiring, or you know a business owner struggling to fill a role, I would be grateful for a name.
+P.S. If someone else handles hiring, I'd be grateful for a name.
 
 [Signature]
+
+### Version 2: no live posting
+
+**Subject:** your next hire at [Company]
+
+Hi [first name if the address shows one, otherwise "there"],
+
+[Company line, e.g. "I came across [Company] through the [Town] Chamber and saw that you ..."]
+
+I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
+
+When a role at [Company] is hard to fill, now or later, tell me what it is and I'll check who in our community matches it. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
+
+What's the hardest role on your list right now?
+
+P.S. If someone else handles hiring, I'd be grateful for a name.
+
+[Signature]
+
+### Before you send, check
+
+- The company line is true, comes from their own site, and appears in no other email today.
+- The posting is mentioned only as "I saw you're hiring". Never "we have a candidate for it" or "we can fill it".
+- About 170 words or fewer before the signature. No price, no "flat fee", nothing outside the confirmed facts in the style rules.
+
+### Samples (2026-11-13, real leads, not sent)
+
+**Foothills Landscaping, Calgary (posting: Manager, Human Resources & HSE)**
+Subject: your HR and HSE manager posting
+
+> Hi there,
+>
+> I saw Foothills Landscaping is hiring a Manager, Human Resources & HSE in Calgary. With 60 years of commercial landscaping behind you, that's a big role to get right.
+>
+> I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
+>
+> I can't promise we have the right person for this role, but I'd be glad to check, and to keep Foothills in mind for the next one. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
+>
+> Should I check our community for the HR and HSE role, or is another role harder to fill right now?
+>
+> P.S. If someone else handles hiring, I'd be grateful for a name.
+
+**AgroPlus, Medicine Hat (no posting; Southeast Alberta Chamber member)**
+Subject: your next hire at AgroPlus
+
+> Hi there,
+>
+> I came across AgroPlus through the Southeast Alberta Chamber and saw that you supply seed, crop nutrition and agronomy support to growers from Lethbridge, Medicine Hat and Foremost.
+>
+> I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
+>
+> When a role at AgroPlus is hard to fill, now or later, tell me what it is and I'll check who in our community matches it. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
+>
+> What's the hardest role on your list right now?
+>
+> P.S. If someone else handles hiring, I'd be grateful for a name.
 
 ---
 

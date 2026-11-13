@@ -76,6 +76,32 @@ class LedgerTest(unittest.TestCase):
         led = self.make([lead("G", "g@g.ca"), lead("H", "h@h.ca", role="Bookkeeper")])
         self.assertEqual(led.next("2026-11-09")[0]["company"], "H")
 
+    def test_sent_needs_a_company_line(self):
+        led = self.make([lead("A", "info@a.ca")])
+        orig = ledger.Ledger
+        ledger.Ledger = lambda: led
+        try:
+            with self.assertRaises(SystemExit) as e:
+                ledger.main(["sent", "info@a.ca", "--date", "2026-11-13"])
+            self.assertIn("--hook", str(e.exception))
+            self.assertEqual(led.leads[0]["date_contacted"], "")
+            ledger.main(["sent", "info@a.ca", "--date", "2026-11-13",
+                         "--hook", "60 years of commercial landscaping in Calgary (a.ca/about)"])
+            self.assertEqual(led.leads[0]["date_contacted"], "2026-11-13")
+            self.assertIn("hook: 60 years", led.leads[0]["status"])
+        finally:
+            ledger.Ledger = orig
+
+    def test_synced_sends_need_no_hook(self):
+        led = self.make([lead("A", "info@a.ca")])
+        orig = ledger.Ledger
+        ledger.Ledger = lambda: led
+        try:
+            ledger.main(["sent", "info@a.ca", "--synced", "--date", "2026-11-12"])
+            self.assertIn("synced from Zoho Sent", led.leads[0]["status"])
+        finally:
+            ledger.Ledger = orig
+
     def test_real_files_parse(self):
         led = ledger.Ledger()
         self.assertTrue(led.why_blocked("anyone@westernfinancialgroup.ca"))
