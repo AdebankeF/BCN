@@ -24,6 +24,11 @@ Intake survey, 565 newer members (a sample, not the whole community), cleared fo
 - 47% : want a job board
 - 46% : want interview prep
 - 45% : want resume help
+- 18% : backgrounds before Canada, technology (cleared 2026-11-13)
+- 15% : backgrounds before Canada, banking, finance and accounting
+- 13% : backgrounds before Canada, project and operations management
+- 8% : backgrounds before Canada, marketing and sales
+- 7% : backgrounds before Canada, compliance, risk and legal
 - 69% to 81% : per field, share not yet working at their level ("7 to 8 in 10")
 - 90-day : BCN Talent replacement guarantee (locked wording below)
 - 2–3 : anonymized profiles per role
