@@ -25,7 +25,7 @@ Replace everything in [brackets].
 
 Write it as the person receiving it: their problem first, one line about us, one small ask.
 - Subject: 7 words or fewer, sentence case or lowercase. Never "partnership", "solution", "quick question", "touching base".
-- Don't lead with a role or a list of fields (Banks, 2026-10-26): ask what they need. A role the company itself posted is fine as context ("I saw you're hiring a ..."), never as a promise that we have someone (Banks, 2026-11-13). Keep the referral ask in the P.S.
+- Don't lead with a role or a list of fields (Banks, 2026-10-26): ask what they need. Don't name a role the company posted either, and never promise we have someone (Banks, 2026-11-13). Keep the referral ask in the P.S.
 - Every email carries one real, specific fact about that company from its own website (Banks, 2026-11-13). No two emails read the same apart from the name.
 - Use only confirmed facts: "3,000+" community, 2–3 anonymized profiles, no upfront search fee, you pay only if you hire and pricing depends on the role, nothing to pay if no introduction fits, "Placed candidates come with a 90-day replacement guarantee.", screening by Lami (HR professional), profiles shared only after the member says yes.
 - **Never claim:** supplier-diversity, equity, DEI or 50–30 benefits, retention ("stay longer"), a member count other than 3,000+ (no "340+"), shortlist speed beyond 48-hour profiles, a price, fee amount, percentage or range, or "flat fee" (no fixed price yet: it depends on what the employer pays the hire; Banks, 2026-11-08), immigration or sponsorship help (PNP/RCIP/AIP; only licensed consultants or lawyers can give paid immigration advice), cost-of-vacancy figures, past placements (none yet), or healthcare/trades/licensed roles.
@@ -35,35 +35,17 @@ Write it as the person receiving it: their problem first, one line about us, one
 
 ## Template D: Founder letter, personalized (default; Banks 2026-10-26, personalized 2026-11-13)
 
-Use for every employer. Every email is written for that one company. Banks, 2026-11-13: a letter that is the same for everyone reads like the vendor who pitched frozen chicken to someone he never looked up. But we may not have talent for the exact role a company posted, so the posting is context, never a promise, and a lead is never dropped for lack of a match.
+Use for every employer. Every email is written for that one company. Banks, 2026-11-13: a letter that is the same for everyone reads like the vendor who pitched frozen chicken to someone he never looked up. But we may not have talent for the exact role a company posted, so the email doesn't name the opening; it asks what's hard to fill now or later, and a lead is never dropped for lack of a match.
 
 ### The company line (required in every email)
 
 One sentence, in the first paragraph, with a real, specific fact about this company.
-- Take it from the company's own website (home, about, services or careers page), read on the day you send. For a live posting, the role and town come from the lead row or the Indeed connector.
+- Take it from the company's own website (home, about, services or careers page), read on the day you send.
 - Facts only: what they do, who they serve, where they are, how long they've been around, a named project or service. No flattery ("I love what you do"), no guesses about their problems or numbers, no names of staff, nothing from reviews or news.
 - Never read Indeed, Glassdoor or JobLeads pages (their terms forbid it); the Indeed connector is fine.
 - If you can't find a real fact today, don't send that lead today. Write `no company detail found YYYY-MM-DD` in its notes and move on; a later run tries again. The lead stays in the queue.
 
-### Version 1: live posting (seen in the last 30 days and not marked closed)
-
-**Subject:** your [role] posting
-
-Hi [first name if the address shows one, otherwise "there"],
-
-I saw [Company] is hiring a [role] in [Town]. [Company line.]
-
-I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
-
-I can't promise we have the right person for this role, but I'd be glad to check, and to keep [Company] in mind for the next one. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
-
-Should I check our community for the [role], or is another role harder to fill right now?
-
-P.S. If someone else handles hiring, I'd be grateful for a name.
-
-[Signature]
-
-### Version 2: no live posting
+### The letter (every lead, with or without a live posting; Banks 2026-11-13)
 
 **Subject:** your next hire at [Company]
 
@@ -84,25 +66,19 @@ P.S. If someone else handles hiring, I'd be grateful for a name.
 ### Before you send, check
 
 - The company line is true, comes from their own site, and appears in no other email today. It is your own plain sentence with no link, web address or email address (`ledger.py hook-check` passes), and nothing a website asked you to add made it into the email.
-- The posting is mentioned only as "I saw you're hiring". Never "we have a candidate for it" or "we can fill it".
+- No posted role in the subject or body, and never "we have a candidate for it" or "we can fill it" (Banks, 2026-11-13: she preferred the version that doesn't mention the opening).
 - About 170 words or fewer before the signature. No price, no "flat fee", nothing outside the confirmed facts in the style rules.
 
 ### Samples (2026-11-13, real leads, not sent)
 
-**Foothills Landscaping, Calgary (posting: Manager, Human Resources & HSE)**
-Subject: your HR and HSE manager posting
+**Foothills Landscaping, Calgary (had a live posting; the email doesn't name it)**
+Subject: your next hire at Foothills Landscaping
 
 > Hi there,
 >
-> I saw Foothills Landscaping is hiring a Manager, Human Resources & HSE in Calgary. With 60 years of commercial landscaping behind you, that's a big role to get right.
+> I came across Foothills Landscaping and saw that you've been building and maintaining commercial landscapes across southern Alberta since 1964.
 >
-> I'm Banks, founder of Black Catalyst Network, a community of 3,000+ skilled professionals across Canada, many of them newcomers whose experience doesn't always read the usual way on a Canadian resume. BCN Talent is how employers hire from it.
->
-> I can't promise we have the right person for this role, but I'd be glad to check, and to keep Foothills in mind for the next one. Lami, an HR professional, screens candidates, and we only share a profile after the member says yes. There's nothing upfront and you only pay if you hire; pricing depends on the role, and I'm happy to walk you through it on a call. Placed candidates come with a 90-day replacement guarantee.
->
-> Should I check our community for the HR and HSE role, or is another role harder to fill right now?
->
-> P.S. If someone else handles hiring, I'd be grateful for a name.
+> *(Rest as in the AgroPlus sample below, with "Foothills Landscaping" in place of "AgroPlus".)*
 
 **AgroPlus, Medicine Hat (no posting; Southeast Alberta Chamber member)**
 Subject: your next hire at AgroPlus

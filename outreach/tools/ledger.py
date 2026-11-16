@@ -38,8 +38,8 @@ SEND_FIELDS = ["date", "email", "company", "town", "province", "industry", "lett
 REPLY_FIELDS = ["reply_date", "email", "company", "sent_date", "outcome", "summary", "zoho_message_id"]
 # What the email said, so the report can compare letters (Banks, 2026-11-14).
 LETTERS = {
-    "posting": "Template D version 1: names a role they posted",
-    "next-hire": "Template D version 2: 'your next hire at ...'",
+    "next-hire": "Template D, the one letter: 'your next hire at ...' (no posted role named)",
+    "posting": "retired 2026-11-16: named a role they posted (kept for older sends only)",
 }
 HOOK_TYPES = {
     "services": "what they do (a service or product line)",
@@ -366,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--hook", default="", help="the company-specific line used in this email (plain text, no links)")
     s.add_argument("--source", default="", help="the page on the company's own website the line came from")
     s.add_argument("--synced", action="store_true", help="recording a send already in Zoho Sent (no hook needed)")
-    s.add_argument("--letter", choices=list(LETTERS), help="which Template D version was sent")
+    s.add_argument("--letter", choices=["next-hire"], help="the Template D letter sent (only next-hire; Banks 2026-11-13)")
     s.add_argument("--hook-type", choices=list(HOOK_TYPES), help="what kind of fact the company line is")
     s.add_argument("--industry", choices=INDUSTRIES, help="the company's industry")
     s.add_argument("--province", choices=PROVINCES, help="the company's province (default: the lead's, else AB)")
