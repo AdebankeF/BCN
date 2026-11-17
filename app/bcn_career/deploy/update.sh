@@ -16,6 +16,9 @@ sudo -u bcn /srv/bcn/venv/bin/python manage.py migrate --noinput
 # then re-score saved reports so members see roles added since their last run.
 sudo -u bcn /srv/bcn/venv/bin/python manage.py seed_jobs
 sudo -u bcn /srv/bcn/venv/bin/python manage.py rescore_reports
+# Hiring across Canada: load BCN's employer list (directory/data/employers.json.gz). Safe to re-run;
+# never touches suggested companies, and a failure never blocks the deploy.
+sudo -u bcn /srv/bcn/venv/bin/python manage.py import_directory || true
 # Feed the employer "to check" queue from the outreach leads, when the leads
 # file was copied up with the code. The import is safe to re-run (idempotent),
 # and a missing file or a failed import never blocks the deploy.
