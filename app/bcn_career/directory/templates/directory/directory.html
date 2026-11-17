@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Hiring Across Canada: Employer Directory | BCN{% endblock %}
+{% block og_title %}Hiring across Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}Employers in every province and territory, sorted by the work you do and where you live, with the ones hiring now marked.{% endblock %}
+{% block og_description %}Employers in every province and territory, with the ones hiring now marked.{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-4xl mx-auto">
+    {% include "components/explore_tabs.html" %}
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+      <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy">Hiring across Canada</h1>
+      <a href="{% url 'directory_suggest' %}" class="inline-flex items-center justify-center min-h-11 border border-bcn-line bg-white text-bcn-navy text-sm font-semibold px-4 py-2 rounded-lg hover:border-bcn-green transition-colors">Suggest a company</a>
+    </div>
+
+    <form method="get" action="{% url 'employer_directory' %}" class="bg-white border border-bcn-line rounded-xl p-4 mb-6" data-directory-filters>
+      <input type="hidden" name="view" value="{{ f.view }}">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+          <label for="dir-q" class="sr-only">Search employers</label>
+          <input type="search" name="q" id="dir-q" value="{{ f.q }}" maxlength="80" placeholder="Search employer, industry or city"
+            class="w-full bg-white border border-bcn-line rounded-lg px-4 py-2.5 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+        </div>
+        <div>
+          <label for="dir-province" class="sr-only">Province or territory</label>
+          <select name="province" id="dir-province" class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+            <option value="">All of Canada</option>
+            <option value="REM"{% if f.province == 'REM' %} selected{% endif %}>Remote</option>
+            {% for code, name in provinces %}<option value="{{ code }}"{% if f.province == code %} selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="dir-area" class="sr-only">Kind of work</label>
+          <select name="area" id="dir-area" class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+            <option value="">All kinds of work</option>
+            {% for code, name in areas %}<option value="{{ code }}"{% if f.area == code %} selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+      <details class="mt-3"{% if f.sector or f.kind or f.sort != 'rec' %} open{% endif %}>
+        <summary class="inline-flex items-center min-h-11 cursor-pointer text-sm font-medium text-bcn-navy hover:text-bcn-green">More filters</summary>
+        <div class="grid gap-3 sm:grid-cols-3 mt-2">
+        <div>
+          <label for="dir-sector" class="sr-only">Industry</label>
+          <select name="sector" id="dir-sector" class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+            <option value="">All industries</option>
+            <option value="CPG"{% if f.sector == 'CPG' %} selected{% endif %}>Consumer packaged goods (CPG)</option>
+            {% for s in sectors %}<option value="{{ s }}"{% if f.sector == s %} selected{% endif %}>{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="dir-kind" class="sr-only">Employer type</label>
+          <select name="kind" id="dir-kind" class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+            <option value="">All employer types</option>
+            <option value="P"{% if f.kind == 'P' %} selected{% endif %}>Private companies</option>
+            <option value="A"{% if f.kind == 'A' %} selected{% endif %}>Crown corporations and non-profits</option>
+            <option value="G"{% if f.kind == 'G' %} selected{% endif %}>Government</option>
+          </select>
+        </div>
+        <div>
+          <label for="dir-sort" class="sr-only">Sort</label>
+          <select name="sort" id="dir-sort" class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-sm text-bcn-navy">
+            {% for key, label in sorts %}<option value="{{ key }}"{% if f.sort == key %} selected{% endif %}>Sort: {{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        </div>
+      </details>
+      <div class="flex gap-2 mt-3">
+          <button type="submit" class="w-full sm:w-auto min-h-11 bg-bcn-green hover:bg-bcn-green-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">Show employers</button>
+          {% if filtered %}<a href="{% url 'employer_directory' %}" class="inline-flex items-center justify-center min-h-11 px-3 text-sm text-slate-600 hover:text-bcn-navy">Clear</a>{% endif %}
+      </div>
+    </form>
+
+    <nav aria-label="Employer lists" class="flex gap-1 overflow-x-auto border-b border-bcn-line mb-4 text-sm">
+      {% for v in views %}
+      <a href="?{{ v.query }}" class="whitespace-nowrap min-h-11 inline-flex items-center px-3 border-b-2 font-medium transition-colors {% if v.key == f.view %}border-bcn-green text-bcn-navy{% else %}border-transparent text-slate-600 hover:text-bcn-navy{% endif %}"{% if v.key == f.view %} aria-current="page"{% endif %}>{{ v.label }}<span class="ml-1.5 text-xs text-slate-500">{{ v.count|floatformat:"0g" }}</span></a>
+      {% endfor %}
+    </nav>
+
+    <p class="text-sm text-slate-600 mb-4">Showing {{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count|floatformat:"0g" }} employers</p>
+
+    {% if page.object_list %}
+    <div class="grid gap-3 sm:grid-cols-2">
+      {% for e in page.object_list %}
+      <article class="bg-white border border-bcn-line rounded-xl p-4 flex flex-col gap-2 min-w-0">
+        <div>
+          <h2 class="text-bcn-navy font-semibold leading-snug break-words">{{ e.name }}</h2>
+          <p class="text-xs text-slate-500">{{ e.place }}</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          {% if e.openings %}<span class="rounded px-2 py-0.5 bg-bcn-green/10 text-bcn-green-dark font-semibold">Hiring now · {{ e.openings }} opening{{ e.openings|pluralize }}{% if e.remote_openings %} ({{ e.remote_openings }} remote){% endif %}</span>{% endif %}
+          {% if e.size %}<span class="rounded px-2 py-0.5 bg-amber-50 text-bcn-navy">{{ e.get_size_display }}</span>{% endif %}
+          {% if e.kind == 'A' %}<span class="rounded px-2 py-0.5 bg-bcn-blue/10 text-bcn-navy">Crown / non-profit</span>{% elif e.kind == 'G' %}<span class="rounded px-2 py-0.5 bg-bcn-blue/10 text-bcn-navy">Government</span>{% endif %}
+          {% if e.remote and not e.remote_openings %}<span class="rounded px-2 py-0.5 border border-bcn-line text-slate-600">Remote-friendly</span>{% endif %}
+        </div>
+        {% if e.industry %}<p class="text-sm text-slate-700">{{ e.industry }}</p>{% endif %}
+        {% if e.description %}<p class="text-sm text-slate-600">{{ e.description }}</p>{% endif %}
+        {% if e.work_sites %}<p class="text-sm text-bcn-navy border-l-2 border-bcn-gold pl-2">Work sites: {{ e.work_sites }}</p>{% endif %}
+        {% if e.area_labels %}<p class="text-xs text-slate-500">Fits: {{ e.area_labels|join:" · " }}</p>{% endif %}
+        <div class="mt-auto pt-1">
+          {% if e.careers_url %}
+          <a href="{{ e.careers_url }}" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Careers page<span class="sr-only"> (opens in new tab)</span></a>
+          {% else %}
+          <a href="https://www.google.com/search?q={{ e.name|urlencode }}%20careers%20Canada" target="_blank" rel="noopener nofollow" class="inline-flex items-center min-h-11 text-sm font-semibold text-bcn-green hover:underline">Find their careers page<span class="sr-only"> (opens in new tab)</span></a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-center text-slate-600 py-10">No employers match these filters. Try another province, or clear the kind of work.</p>
+    {% endif %}
+
+    {% if page.has_other_pages %}
+    <nav aria-label="Pages" class="flex items-center justify-center gap-4 mt-8 text-sm">
+      {% if page.has_previous %}<a href="?{{ page_query }}{% if page_query %}&amp;{% endif %}page={{ page.previous_page_number }}" class="inline-flex items-center min-h-11 px-3 text-bcn-navy hover:text-bcn-green">Previous</a>{% endif %}
+      <span class="text-slate-600">Page {{ page.number }} of {{ page.paginator.num_pages|floatformat:"0g" }}</span>
+      {% if page.has_next %}<a href="?{{ page_query }}{% if page_query %}&amp;{% endif %}page={{ page.next_page_number }}" class="inline-flex items-center min-h-11 px-3 text-bcn-navy hover:text-bcn-green">Next</a>{% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="mt-10 space-y-2 text-xs text-slate-500">
+      <p>Hiring now means BCN saw openings from this employer in job alerts from {{ hiring_seen }}. Always check the employer's own careers page and apply there. BCN is not connected to these employers.</p>
+      <p>Contains information licensed under the Open Government Licence – Canada.</p>
+    </div>
+    <div class="mt-6 flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/share.js' %}" defer></script>
+<script src="{% static 'js/directory_filter.js' %}" defer></script>
+{% endblock %}

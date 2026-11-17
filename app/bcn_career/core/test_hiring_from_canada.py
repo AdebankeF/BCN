@@ -44,10 +44,11 @@ class HiringFromCanadaTests(TestCase):
     def test_one_explore_link_in_header_and_tabs_on_each_page(self):
         home = self.client.get('/').content.decode()
         header = home[home.index('<header'):home.index('</header>')]
-        self.assertIn('href="/careers/emerging/"', header)
+        # Banks, 2026-11-17: Hiring across Canada replaced Emerging as the first tab
+        self.assertIn('href="/careers/hiring-across-canada/"', header)
         self.assertNotIn('/careers/resume-template/', header)
         self.assertNotIn('/careers/hiring-from-canada/', header)
-        for url in ['/careers/emerging/', '/careers/hiring-from-canada/', '/careers/resume-template/']:
+        for url in ['/careers/hiring-across-canada/', '/careers/hiring-from-canada/', '/careers/resume-template/']:
             html = self.client.get(url).content.decode()
             self.assertIn('aria-label="Explore careers"', html, url)
             self.assertIn('aria-current="page"', html, url)

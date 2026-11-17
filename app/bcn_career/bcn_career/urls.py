@@ -10,6 +10,7 @@ admin.site.login = throttled(admin.site.login)
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('talent/', include('talent.urls')),
+    path('careers/hiring-across-canada/', include('directory.urls')),
     path('', include('core.urls')),
 ]
 

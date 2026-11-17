@@ -48,14 +48,16 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
 LEGAL_UPDATED = 'October 22, 2026'  # terms of use
-PRIVACY_UPDATED = 'November 3, 2026'  # resume check (files checked there aren't kept)
+PRIVACY_UPDATED = 'November 17, 2026'  # company suggestions for Hiring across Canada
 # The journey screen's own wording, so the profile shows the answer as the member saw it
 JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
                   'been_here': 'In Canada 6 months or more'}
 
 
 # One "Explore careers" link in the header opens these pages, which share tabs (Banks, 2026-10-23)
-EXPLORE_TABS = [('emerging', 'Emerging careers', 'Emerging'),
+# Banks, 2026-11-17: Hiring across Canada (the employer directory, directory app) replaced the Emerging tab;
+# /careers/emerging/ still works for links already shared.
+EXPLORE_TABS = [('employer_directory', 'Hiring across Canada', 'Across Canada'),
                 ('hiring_from_canada', 'International employers', 'International'),
                 ('resume_template', 'Free resume template', 'Resume template')]
 
@@ -124,9 +126,10 @@ def resume_template_view(request):
 
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
-SITEMAP_PAGES = ['landing', 'emerging', 'hiring_from_canada', 'resume_template', 'privacy', 'terms']
+SITEMAP_PAGES = ['landing', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
-                   '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/']
+                   '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/',
+                   '/careers/hiring-across-canada/suggest/']
 
 
 def robots_txt(request):
