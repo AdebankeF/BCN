@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Suggest a Company | Hiring Across Canada | BCN{% endblock %}
+{% block meta_description %}Suggest a company for BCN's list of employers hiring across Canada.{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-xl mx-auto">
+    {% include "components/explore_tabs.html" %}
+    <h1 class="text-3xl font-bold text-bcn-navy mb-6">Suggest a company</h1>
+
+    {% if sent %}
+    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-5 mb-6">
+      {% if sent == 'listed' %}
+      <p class="text-bcn-navy">That company is already on the list.</p>
+      {% else %}
+      <p class="text-bcn-navy">Thank you. BCN checks every company before it goes on the list.</p>
+      {% endif %}
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="{% url 'employer_directory' %}" class="inline-flex items-center min-h-11 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-5 py-2 rounded-xl transition-colors">Back to the list</a>
+      <a href="{% url 'directory_suggest' %}" class="inline-flex items-center min-h-11 px-3 text-sm text-slate-600 hover:text-bcn-navy">Suggest another</a>
+    </div>
+    {% elif limited %}
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <p class="text-amber-900">Thanks for all your suggestions. Please come back tomorrow to add more.</p>
+    </div>
+    {% else %}
+    <form method="post" novalidate class="space-y-5">
+      {% csrf_token %}
+      {% for field in form %}{% if field.name != 'fax' and field.name != 'areas' %}
+      <div>
+        <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1.5">{{ field.label }}</label>
+        {% if field.name == 'province' %}
+        <select name="province" id="{{ field.id_for_label }}" required class="w-full min-h-11 bg-white border border-bcn-line rounded-lg px-3 py-2 text-bcn-navy">
+          {% for value, label in field.field.choices %}<option value="{{ value }}"{% if field.value == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        {% elif field.name == 'note' %}
+        <textarea name="note" id="{{ field.id_for_label }}" rows="3" maxlength="300"
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">{{ field.value|default:'' }}</textarea>
+        {% else %}
+        <input type="{% if field.name == 'website' %}url{% else %}text{% endif %}" name="{{ field.name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" required maxlength="{{ field.field.max_length }}"{% if field.name == 'website' %} placeholder="https://" inputmode="url"{% endif %}
+          class="w-full bg-white border border-bcn-line rounded-lg px-4 py-3 text-bcn-navy placeholder-slate-400 focus:outline-none focus:border-bcn-green/60 focus:ring-1 focus:ring-bcn-green/25 transition-colors">
+        {% endif %}
+        {% for error in field.errors %}<p class="text-red-700 text-xs mt-1">{{ error }}</p>{% endfor %}
+      </div>
+      {% if field.name == 'province' %}
+      <fieldset>
+        <legend class="block text-sm font-medium text-slate-700 mb-2">{{ form.areas.label }}</legend>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          {% for value, label in form.areas.field.choices %}
+          <label class="flex items-center gap-2.5 min-h-11 cursor-pointer text-sm text-bcn-navy">
+            <input type="checkbox" name="areas" value="{{ value }}"{% if value in form.areas.value %} checked{% endif %} class="rounded border-slate-300 bg-white text-bcn-green focus:ring-bcn-green/25">{{ label }}
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endif %}
+      {% endif %}{% endfor %}
+      <div class="hidden" aria-hidden="true">
+        <label for="id_fax">Fax</label>
+        <input type="text" name="fax" id="id_fax" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="min-h-11 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Send suggestion</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

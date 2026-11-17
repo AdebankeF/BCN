@@ -29,7 +29,7 @@ SENDS_PER_HOUR = 3
 # public pages, deleting their account, and links from emails that must always work
 OPEN_URL_NAMES = {
     'email_confirm_pending', 'email_confirm', 'email_confirm_resend', 'logout',
-    'landing', 'emerging', 'resume_template', 'hiring_from_canada',
+    'landing', 'emerging', 'resume_template', 'hiring_from_canada', 'employer_directory', 'directory_suggest',
     'robots', 'sitemap', 'favicon', 'privacy', 'terms', 'share',
     'password_reset', 'password_reset_sent', 'password_reset_confirm', 'password_reset_complete',
     'delete_account', 'newsletter_unsubscribe', 'feedback_emails_off', 'talent_intro_respond', 'talent_reconfirm',

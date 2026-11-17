@@ -67,5 +67,7 @@ class EmergingCareersTests(TestCase):
             text = ' '.join([name, what, suits, note])
             self.assertIsNone(re.search(r'\d+ ?%|\$|#\d', text), name)
 
-    def test_header_links_to_page(self):
-        self.assertContains(self.client.get('/'), 'href="/careers/emerging/"')
+    def test_page_still_works_after_leaving_the_tabs(self):
+        # Banks, 2026-11-17: Hiring across Canada took the Emerging tab; shared links to this page keep working
+        self.assertContains(self.client.get('/'), 'href="/careers/hiring-across-canada/"')
+        self.assertEqual(self.client.get('/careers/emerging/').status_code, 200)
