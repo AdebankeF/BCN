@@ -20,8 +20,8 @@ idna==3.20
 pdfminer.six==20260107
 pillow==13.0.0
 pycparser==3.12
-pypdfium2==5.14.0
+pypdfium2==5.15.2
 soupsieve==4.1
-sqlparse==0.6.0
+sqlparse==0.6.1
 typing_extensions==4.16.0
 urllib3==2.8.0
