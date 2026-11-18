@@ -7,3 +7,4 @@ reply_date,email,company,sent_date,outcome,summary,zoho_message_id
 2026-11-16,info@fusesmartelectric.ca,FuseSmart Electric,2026-11-16,bounce,550 recipient address rejected: access denied,1794847520777002500
 2026-11-16,contact@altaml.com,AltaML,2026-11-16,bounce,550 address does not exist,1794847493625002700
 2026-11-16,support@sirkit.ca,Sirkit Ltd.,2026-11-16,auto-reply,Automatic support ticket #1372374,1794847517850002700
+2026-11-17,any@albertalandlord.org,Alberta Residential Landlord Association (ARLA),2026-11-17,bounce,550 recipient address rejected: access denied,1794934001952002700
