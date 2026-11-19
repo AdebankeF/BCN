@@ -8,3 +8,5 @@ reply_date,email,company,sent_date,outcome,summary,zoho_message_id
 2026-11-16,contact@altaml.com,AltaML,2026-11-16,bounce,550 address does not exist,1794847493625002700
 2026-11-16,support@sirkit.ca,Sirkit Ltd.,2026-11-16,auto-reply,Automatic support ticket #1372374,1794847517850002700
 2026-11-17,any@albertalandlord.org,Alberta Residential Landlord Association (ARLA),2026-11-17,bounce,550 recipient address rejected: access denied,1794934001952002700
+2026-11-18,bookings@discoverbezanson.ca,Bezanson Agricultural Society,2026-11-18,bounce,550 recipient address rejected: access denied,1795020234593002700
+2026-11-18,info@bausmanproduction.com,Bausman Productions,2026-11-18,bounce,550 domain not found (site is bausmanproduction.ca),1795020207622002500
