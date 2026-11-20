@@ -10,3 +10,4 @@ reply_date,email,company,sent_date,outcome,summary,zoho_message_id
 2026-11-17,any@albertalandlord.org,Alberta Residential Landlord Association (ARLA),2026-11-17,bounce,550 recipient address rejected: access denied,1794934001952002700
 2026-11-18,bookings@discoverbezanson.ca,Bezanson Agricultural Society,2026-11-18,bounce,550 recipient address rejected: access denied,1795020234593002700
 2026-11-18,info@bausmanproduction.com,Bausman Productions,2026-11-18,bounce,550 domain not found (site is bausmanproduction.ca),1795020207622002500
+2026-11-19,robert@cerberusbusinesssystems.com,Cerberus Media Corp,2026-11-19,bounce,550 address does not exist,1795106617675002500
