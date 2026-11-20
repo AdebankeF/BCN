@@ -338,6 +338,47 @@ EMPLOYERS = [
      ['Admin', 'Operations'],
      'https://www.gwrr.com/careers/',
      "Short-line operator (US parent) administered from Montreal, with a lean Canadian team — management/coordination roles sit above a mostly operational workforce and the Montreal office bench is small; most live postings are conductor roles (secondary)."),
+    # --- Fast-growing AI companies (Banks, 2026-11-20, from a list of 20 shared on X). Each one's own job board
+    #     was checked on 2026-11-20 for roles located in Canada. Left out, no Canada roles: Cognition, Cursor,
+    #     Lovable, Replit, Abridge, Rogo, Hebbia, Thinking Machines Lab, Reflection AI, Together AI, and
+    #     ElevenLabs (one US-first remote role only). Cohere is Canadian and already in Hiring across Canada. ---
+    ('Harvey', 'canada', False,
+     ['AI', 'Tech', 'Operations', 'HR'],
+     'https://jobs.ashbyhq.com/harvey',
+     'Legal AI company with a Toronto office, hybrid. Roles in engineering, design, sales, customer success and '
+     'workplace; its Legal Engineer roles are for lawyers.'),
+    ('Mistral AI', 'canada', False,
+     ['AI', 'Tech'],
+     'https://jobs.ashbyhq.com/mistral.ai',
+     'French AI lab with roles in Montreal and Toronto: sales, AI deployment and engineering, plus AI research '
+     'internships for master\'s and PhD students.'),
+    ('Sierra', 'canada', False,
+     ['AI', 'Tech'],
+     'https://jobs.ashbyhq.com/sierra',
+     'AI customer-service agents. Toronto office for engineering and sales engineering; senior sales roles can be '
+     'remote anywhere in Canada.'),
+    ('Legora', 'canada', False,
+     ['AI', 'Tech', 'Operations'],
+     'https://jobs.ashbyhq.com/legora',
+     'Legal AI company with a Toronto office, on site. Most Toronto roles are for lawyers (Legal Engineer), plus '
+     'sales and client engagement.'),
+    ('Decagon', 'canada', False,
+     ['AI', 'Tech', 'Operations'],
+     'https://jobs.ashbyhq.com/decagon',
+     'AI customer-service agents. Toronto roles in customer implementation and agent strategy.'),
+    ('EliseAI', 'canada', False,
+     ['AI', 'Tech', 'Finance', 'Operations'],
+     'https://jobs.ashbyhq.com/eliseai',
+     'AI for property managers. Toronto office, on site: deployment, product operations, solutions engineering and '
+     'property accounting.'),
+    ('Perplexity', 'canada', False,
+     ['AI', 'Tech'],
+     'https://jobs.ashbyhq.com/perplexity',
+     'AI search. A few senior engineering roles list Toronto as a location; most roles are in the US or Europe.'),
+    ('Glean', 'remote', False,
+     ['AI', 'Tech'],
+     'https://job-boards.greenhouse.io/gleanwork',
+     'Workplace AI search. Few Canada roles: in November 2026 one sales engineering role was open remote in Canada.'),
 ]
 
 # Canadian employers from the same scan, not shown on the page (Banks, 2026-10-23)
