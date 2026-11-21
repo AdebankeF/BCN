@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}What's my job called in Canada? | BCN{% endblock %}
+{% block og_title %}What's my job called in Canada? | Black Catalyst Network{% endblock %}
+{% block meta_description %}Type the job title you had in Nigeria, the US or anywhere else and see what Canadian employers call the same job. Free, no account needed.{% endblock %}
+{% block og_description %}See what Canadian employers call the job you had before. Free, no account needed.{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-2xl mx-auto">
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-6">What's my job called in Canada?</h1>
+    {% include "components/title_search.html" %}
+
+    {% if not_found %}
+    <div class="bg-white border border-bcn-line rounded-xl p-5 mb-8">
+      <p class="text-bcn-navy font-semibold mb-1" role="status">We don't have "{{ q }}" yet</p>
+      <p class="text-sm text-slate-700">Try a shorter title, or pick from the list below.</p>
+    </div>
+    {% endif %}
+
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">All titles</h2>
+    <ul class="divide-y divide-bcn-line bg-white border border-bcn-line rounded-xl mb-8">
+      {% for e in entries %}
+      <li><a href="{% url 'job_title' e.slug %}" class="flex flex-wrap justify-between gap-x-4 gap-y-1 px-5 py-3 min-h-11 hover:bg-slate-50 transition-colors">
+        <span class="text-bcn-navy font-medium">{{ e.name }}</span>
+        <span class="text-sm text-slate-600">{{ e.canadian_title }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+
+    <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}

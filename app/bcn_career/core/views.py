@@ -29,6 +29,7 @@ from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
 from .resume_check import check_resume
+from .titles import title_urls
 from .resume_parser import extract_skills, read_resume, skills_from_text, sniff_type
 from . import throttle
 from .accounts import delete_member
@@ -48,7 +49,7 @@ SECTOR_MAP = dict(SECTOR_CHOICES)
 
 # Shown as "Last updated" on both legal pages. Change it whenever either page changes.
 LEGAL_UPDATED = 'October 22, 2026'  # terms of use
-PRIVACY_UPDATED = 'November 17, 2026'  # company suggestions for Hiring across Canada
+PRIVACY_UPDATED = 'November 21, 2026'  # resume check open to visitors without an account
 # The journey screen's own wording, so the profile shows the answer as the member saw it
 JOURNEY_LABELS = {'pre_arrival': 'Not in Canada yet', 'just_arrived': 'In Canada under 6 months',
                   'been_here': 'In Canada 6 months or more'}
@@ -126,7 +127,8 @@ def resume_template_view(request):
 
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
-SITEMAP_PAGES = ['landing', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'privacy', 'terms']
+SITEMAP_PAGES = ['landing', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
+                 'job_titles', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/',
                    '/careers/hiring-across-canada/suggest/']
@@ -140,7 +142,8 @@ def robots_txt(request):
 
 def sitemap_xml(request):
     return render(request, 'sitemap.xml', {
-        'urls': [settings.SITE_URL.rstrip('/') + reverse(name) for name in SITEMAP_PAGES],
+        'urls': [settings.SITE_URL.rstrip('/') + path
+                 for path in [reverse(name) for name in SITEMAP_PAGES] + title_urls()],
     }, content_type='application/xml; charset=utf-8')
 
 
@@ -535,15 +538,32 @@ def resume_view(request):
 
 
 RESUME_CHECKS_PER_HOUR = 20
+# Anyone can check a resume without an account (Banks, 2026-11-21: free tools plan), so visitors
+# without one get their own, lower limit per address.
+VISITOR_CHECKS_PER_HOUR = 10
+VISITOR_CHECKS_PER_DAY = 30
 MAX_RESUME_BYTES = 5 * 1024 * 1024
 
 
-@login_required
+def _resume_check_limited(request):
+    """Counts this check and says whether it goes over the limit."""
+    if request.user.is_authenticated:
+        return throttle.hit('resume-check', request.user.pk, 60 * 60) > RESUME_CHECKS_PER_HOUR
+    ip = throttle.client_ip(request)
+    over_hour = throttle.hit('resume-check-visitor-hour', ip, 60 * 60) > VISITOR_CHECKS_PER_HOUR
+    over_day = throttle.hit('resume-check-visitor-day', ip, 24 * 60 * 60) > VISITOR_CHECKS_PER_DAY
+    return over_hour or over_day
+
+
 def resume_check_view(request):
     """Check my resume: plain-language feedback on common problems (Banks, 2026-11-03).
+    Public since 2026-11-21, no account needed, so it can be found in search and shared.
     The file is read once and thrown away. It's never saved and never uses up a resume upload,
-    so members can fix their resume and check it again as often as they like."""
-    context = {}
+    so anyone can fix their resume and check it again as often as they like."""
+    context = {
+        'share_url': settings.SITE_URL.rstrip('/') + request.path,
+        'share_text': 'A free resume check for job seekers in Canada, from Black Catalyst Network:',
+    }
     status = 200
     if request.method == 'POST':
         file = request.FILES.get('resume')
@@ -551,8 +571,8 @@ def resume_check_view(request):
             context['error'] = 'Choose a file to check.'
         elif file.size > MAX_RESUME_BYTES:
             context['error'] = 'This file is bigger than 5 MB. Check a smaller PDF or .docx.'
-        elif throttle.hit('resume-check', request.user.pk, 60 * 60) > RESUME_CHECKS_PER_HOUR:
-            context['error'] = "You've checked a lot of files this hour. Please try again later."
+        elif _resume_check_limited(request):
+            context['error'] = "You've checked a lot of files. Please try again later."
             status = 429
         else:
             kind = sniff_type(file)

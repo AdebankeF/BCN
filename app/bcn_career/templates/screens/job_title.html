@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ entry.name }} in Canada | BCN{% endblock %}
+{% block og_title %}{{ entry.name }}: what it's called in Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}{{ info.note }} See the roles it matches and check your fit for free.{% endblock %}
+{% block og_description %}{{ info.note }}{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-2xl mx-auto">
+    <a href="{% url 'job_titles' %}" class="inline-flex items-center min-h-11 text-sm text-bcn-green hover:text-bcn-green-dark mb-4">All job titles</a>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-6">{{ entry.name }} in Canada</h1>
+
+    <div class="bg-white border border-bcn-line rounded-xl p-6 mb-8">
+      <h2 class="text-sm font-semibold text-slate-600 mb-1">Called in Canada</h2>
+      <p class="text-2xl font-bold text-bcn-navy mb-3">{{ info.canadian_title }}</p>
+      <p class="text-slate-700">{{ info.note }}</p>
+      {% if entry.aliases %}
+      <p class="text-sm text-slate-600 mt-3">Also covers: {{ entry.aliases|join:", " }}</p>
+      {% endif %}
+    </div>
+
+    {% if roles %}
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">Roles it matches</h2>
+    <ul class="space-y-3 mb-8">
+      {% for r in roles %}
+      <li class="bg-white border border-bcn-line rounded-xl px-5 py-4">
+        <p class="text-bcn-navy font-semibold">{{ r.title }}</p>
+        {% if r.summary %}<p class="text-sm text-slate-700 mt-1">{{ r.summary }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center mb-8">
+      <p class="text-bcn-navy font-semibold mb-4">Check how your skills match</p>
+      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Get my free report →</a>
+    </div>
+
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">Look up another title</h2>
+    {% include "components/title_search.html" %}
+
+    <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}
