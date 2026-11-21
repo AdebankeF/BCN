@@ -1,5 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Check your resume | BCN Career Assessment{% endblock %}
+{% load static %}
+{% block title %}Free Canadian resume check | BCN{% endblock %}
+{% block og_title %}Free Canadian resume check | Black Catalyst Network{% endblock %}
+{% block meta_description %}Check your resume for what Canadian employers leave out: date of birth, photo, ID numbers, state of origin, length and more. Free, no account, and your file is never kept.{% endblock %}
+{% block og_description %}Check your resume for what Canadian employers leave out. Free, no account, and your file is never kept.{% endblock %}
 
 {% block content %}
 <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 animate-fade-in">
@@ -21,6 +25,12 @@
       <h2 id="check-heading" class="text-lg font-bold text-bcn-navy">No common problems found</h2>
       {% endif %}
     </section>
+    {% if not user.is_authenticated %}
+    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center mb-8">
+      <p class="text-bcn-navy font-semibold mb-4">See which roles this resume fits</p>
+      <a href="{% url 'register' %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Get my free report →</a>
+    </div>
+    {% endif %}
     {% endif %}
 
     <form method="post" enctype="multipart/form-data" class="space-y-4">
@@ -35,8 +45,14 @@
 
     <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-6 text-sm">
       <a href="{% url 'resume_template' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Resume template</a>
+      <a href="{% url 'job_titles' %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark">Job titles in Canada</a>
+      {% if user.is_authenticated %}
       <a href="{% url 'profile' %}" class="inline-flex items-center min-h-11 text-slate-600 hover:text-bcn-navy">My profile</a>
+      {% endif %}
     </div>
+    <div class="mt-6 flex justify-center">{% include "components/share_page.html" %}</div>
   </div>
 </div>
 {% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}
