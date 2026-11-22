@@ -15,7 +15,7 @@ DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 
 # A resume written the Canadian way: none of the checks should fire on it
 GOOD = """Ada Okafor
-Calgary, AB | 403-555-0100 | ada.okafor@example.com
+Calgary, AB | 403-555-0100 | ada.okafor@example.com | linkedin.com/in/ada-okafor
 Summary
 Compliance analyst with 6 years in transaction monitoring and KYC at a commercial bank.
 Skills
@@ -72,7 +72,7 @@ class CheckRulesTests(SimpleTestCase):
     def test_missing_email_and_headings(self):
         text = '\n'.join(line for line in GOOD.splitlines()
                          if '@' not in line and line not in ('Skills', 'Work experience', 'Education'))
-        self.assertEqual(keys(text, pages=2), ['no_email', 'no_phone', 'no_experience_heading',
+        self.assertEqual(keys(text, pages=2), ['no_email', 'no_phone', 'no_work_link', 'no_experience_heading',
                                                'no_skills_heading', 'no_education_heading'])
 
     def test_duties_without_results(self):
@@ -89,6 +89,20 @@ class CheckRulesTests(SimpleTestCase):
                 + GOOD + '\nReferences available upon request\n')
         self.assertEqual(keys(text, pages=2), ['objective', 'first_person', 'references'])
 
+    def test_no_link_to_your_work(self):
+        # Banks, 2026-11-22: hiring managers want to see your work before an interview
+        bare = GOOD.replace(' | linkedin.com/in/ada-okafor', '')
+        self.assertEqual(keys(bare, pages=2), ['no_work_link'])
+        self.assertIn('LinkedIn', check_resume(bare, pages=2)[0]['text'])
+        # Any of these counts, including link words whose address was lost when the file was read
+        for link in ('LinkedIn', 'https://ada.dev', 'www.adaokafor.ca', 'github.com/ada', 'Portfolio',
+                     'behance.net/ada', 'ada.dev/work'):
+            self.assertEqual(keys(bare.replace('Calgary, AB', f'Calgary, AB | {link}'), pages=2), [], link)
+        # A link only in a Word file's page header still counts
+        self.assertEqual(keys(bare, pages=2, layout={'header_text': 'linkedin.com/in/ada'}), [])
+        # Thin files get the readability message, not this one
+        self.assertNotIn('no_work_link', keys('Ada Okafor KYC'))
+
     def test_unreadable_and_thin_files(self):
         self.assertEqual(keys(''), ['unreadable'])
         self.assertEqual(keys('Ada Okafor KYC'), ['few_words'])
@@ -98,8 +112,9 @@ class CheckRulesTests(SimpleTestCase):
         # Requirements differ by manager (Banks, 2026-11-03), so these say what many employers prefer
         text = ('Curriculum Vitae\nObjective\n' + '\n'.join(['I did my job and I liked my team and my manager'] * 8)
                 + '\nHardworking\nReferences on request\n' + GOOD)
+        text = text.replace('linkedin.com/in/ada-okafor', '')
         found = {f['key']: f['text'] for f in check_resume(text, pages=3)}
-        for key in ('too_long', 'cv_title', 'objective', 'empty_words', 'first_person', 'references'):
+        for key in ('too_long', 'no_work_link', 'cv_title', 'objective', 'empty_words', 'first_person', 'references'):
             self.assertRegex(found[key], r'\b(Many|usually)\b', key)
             self.assertFalse(found[key].startswith(('Take out', 'Cut', 'Swap', 'Leave out', 'Put')), key)
 
@@ -125,7 +140,7 @@ class NewerChecksTests(SimpleTestCase):
 
     def test_contact_details_only_in_the_header(self):
         body = '\n'.join(line for line in GOOD.splitlines() if '@' not in line)
-        found = keys(body, pages=2, layout={'header_text': 'Ada Okafor | 403-555-0100 | ada@example.com'})
+        found = keys(body, pages=2, layout={'header_text': 'Ada Okafor | 403-555-0100 | ada@example.com | LinkedIn'})
         self.assertEqual(found, ['header_contact'])  # and not "add your email" as well
         self.assertEqual(keys(GOOD, pages=2, layout={'header_text': 'ada@example.com'}), [])
 
