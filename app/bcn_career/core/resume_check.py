@@ -94,6 +94,12 @@ EMPTY_WORDS = [
 ]
 EMPTY_WORDS_RE = re.compile(r'\b(' + '|'.join(re.escape(w) for w in EMPTY_WORDS) + r')\b', re.I)
 
+# A link to the person's work (Banks, 2026-11-22): a web address, or the name of a profile site.
+# Names count on their own because a PDF or Word link often keeps only its words ("LinkedIn",
+# "Portfolio") when the text is read, so this stays lenient and never asks for a link that is there.
+WORK_LINK = re.compile(
+    r'linked\s?in|github|gitlab|behance|dribbble|portfolio|https?://|\bwww\.'
+    r'|\b[\w-]+\.(com|ca|io|dev|me|net|org|co|app|page|site)/\S', re.I)
 YEAR = re.compile(r'\b(19|20)\d{2}\b')
 DATE_NUMBERS = re.compile(r'\b\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?\b')
 PHONE = re.compile(r'\+?\d[\d\s().-]{7,}\d')
@@ -251,6 +257,10 @@ def check_resume(text, pages=None, has_picture=False, check_readability=True, la
 
     if words >= FEW_WORDS and not _has_phone(text + '\n' + header_text):
         add('no_phone', 'Add your phone number at the top, next to your email.')
+
+    if words >= FEW_WORDS and not WORK_LINK.search(text + '\n' + header_text):
+        add('no_work_link', 'Many hiring managers look at your work before an interview. Add a link to your '
+                            'LinkedIn profile at the top, and to a portfolio or GitHub if you have one.')
 
     if words >= FEW_WORDS and not EXPERIENCE_HEADING.search(text):
         add('no_experience_heading', 'Add a heading called "Work experience" above your jobs, so '
