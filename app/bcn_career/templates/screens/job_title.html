@@ -5,6 +5,8 @@
 {% block meta_description %}{{ info.note }} See the roles it matches and check your fit for free.{% endblock %}
 {% block og_description %}{{ info.note }}{% endblock %}
 
+{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script>{% endblock %}
+
 {% block content %}
 <div class="px-6 py-10 animate-fade-in">
   <div class="w-full max-w-2xl mx-auto">

@@ -81,6 +81,47 @@ def organization_schema(site_url):
     return safe_json(data)
 
 
+# The app's free public tools: name and one-line description. Used for their WebApplication schema and
+# llms.txt, so both say the same thing. Plain facts only: no figures, salaries or promised outcomes.
+FREE_TOOLS = {
+    'app': ('BCN career app',
+            'Upload your resume or list your skills to see the Canadian roles you fit, your skill gaps and next '
+            'steps. Free, for Black professionals and skilled newcomers in Canada.'),
+    'resume_check': ('Free Canadian resume check',
+                     'Plain-language feedback on what Canadian employers leave out of resumes: date of birth, '
+                     'photo, ID numbers, length and more. No account needed, and the file is never kept.'),
+    'job_titles': ("What's my job called in Canada?",
+                   'The names Canadian employers use for job titles from other countries, and the roles each '
+                   'one matches.'),
+    'resume_template': ('Free resume template',
+                        'Word resume templates that hiring software can read (general, entry level and senior), plus a how-to guide.'),
+}
+
+
+def job_title_faq(name, canadian_title, note):
+    """One question and answer for a job title page: the same words the page shows."""
+    return faq_schema([(f'What is {name} called in Canada?', f'{canadian_title}. {note}'.strip())])
+
+
+def free_tool_schema(site_url, path, name, description):
+    """WebApplication JSON-LD for a free tool page, so search engines and AI tools can see it costs nothing."""
+    base = site_url.rstrip('/') + '/'
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        'name': name,
+        'url': base + path.lstrip('/'),
+        'description': description,
+        'applicationCategory': 'BusinessApplication',
+        'operatingSystem': 'Any (web browser)',
+        'isAccessibleForFree': True,
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'},
+        'audience': {'@type': 'Audience', 'audienceType': 'Black professionals and skilled newcomers in Canada'},
+        'publisher': {'@id': base + '#organization'},
+    }
+    return safe_json(data)
+
+
 def safe_json(data):
     # Escape <, > and & so nothing in the text can close the <script> tag
     text = json.dumps(data, ensure_ascii=False)

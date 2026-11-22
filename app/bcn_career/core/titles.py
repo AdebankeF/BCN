@@ -14,6 +14,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from .models import JobTitle
+from .faq import job_title_faq
 from .normalize import TITLE_EQUIVALENTS, describe_title, find_title
 
 MAX_QUERY = 80
@@ -82,4 +83,5 @@ def job_title_view(request, slug):
         'entry': entry, 'info': info, 'roles': roles,
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': f"What {entry['name']} is called in Canada, from Black Catalyst Network:",
+        'faq_schema': job_title_faq(entry['name'], info['canadian_title'], info['note']),
     })

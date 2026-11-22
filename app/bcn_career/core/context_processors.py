@@ -41,7 +41,7 @@ def site_meta(request):
     return {
         'site_url': settings.SITE_URL.rstrip('/'),
         'default_description': DEFAULT_DESCRIPTION,
-        'default_og_title': 'BCN Career Assessment | Black Catalyst Network',
+        'default_og_title': 'BCN career app | Black Catalyst Network',
         'website_links': website_links(),
         'explore_pages': EXPLORE_PAGES,
         'organization_schema': organization_schema(settings.SITE_URL),
