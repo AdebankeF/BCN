@@ -1,3 +1,4 @@
+import datetime
 import json
 import logging
 import os
@@ -28,6 +29,7 @@ from .models import (
 from .matching import MATCHER_VERSION
 from .reports import match_skill_profile
 from .jobbank import search_jobs as jb_search, verified_only
+from .faq import FREE_TOOLS, free_tool_schema
 from .resume_check import check_resume
 from .titles import title_urls
 from .resume_parser import extract_skills, read_resume, skills_from_text, sniff_type
@@ -140,11 +142,46 @@ def robots_txt(request):
     return HttpResponse('\n'.join(lines), content_type='text/plain; charset=utf-8')
 
 
+# What each sitemap page is built from, for its lastmod date (the newest of these files)
+APP_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITEMAP_SOURCES = {
+    'landing': ['templates/screens/landing.html', 'core/faq.py', 'core/landing_samples.py'],
+    'employer_directory': ['templates/directory/directory.html', 'directory/data/employers.json.gz'],
+    'emerging': ['templates/screens/emerging.html', 'core/emerging.py'],
+    'hiring_from_canada': ['templates/screens/hiring_from_canada.html', 'core/employers.py'],
+    'resume_template': ['templates/screens/resume_template.html'],
+    'resume_check': ['templates/screens/resume_check.html', 'core/resume_check.py'],
+    'job_titles': ['templates/screens/job_titles.html', 'core/normalize.py'],
+    'privacy': ['templates/screens/privacy.html'],
+    'terms': ['templates/screens/terms.html'],
+}
+TITLE_PAGE_SOURCES = ['templates/screens/job_title.html', 'core/normalize.py']
+
+
+def last_changed(paths):
+    """The newest modified date of the files behind a page (YYYY-MM-DD), or None if none can be read."""
+    times = []
+    for path in paths:
+        try:
+            times.append(os.path.getmtime(os.path.join(APP_DIR, path)))
+        except OSError:
+            pass
+    return datetime.date.fromtimestamp(max(times)).isoformat() if times else None
+
+
 def sitemap_xml(request):
-    return render(request, 'sitemap.xml', {
-        'urls': [settings.SITE_URL.rstrip('/') + path
-                 for path in [reverse(name) for name in SITEMAP_PAGES] + title_urls()],
-    }, content_type='application/xml; charset=utf-8')
+    base = settings.SITE_URL.rstrip('/')
+    urls = [{'loc': base + reverse(name), 'lastmod': last_changed(SITEMAP_SOURCES.get(name, []))}
+            for name in SITEMAP_PAGES]
+    titles_changed = last_changed(TITLE_PAGE_SOURCES)
+    urls += [{'loc': base + path, 'lastmod': titles_changed} for path in title_urls()]
+    return render(request, 'sitemap.xml', {'urls': urls}, content_type='application/xml; charset=utf-8')
+
+
+def llms_txt(request):
+    """A plain summary of the app's free public pages for AI tools (same idea as the website's llms.txt)."""
+    return render(request, 'llms.txt', {'base': settings.SITE_URL.rstrip('/'), 'tools': FREE_TOOLS},
+                  content_type='text/plain; charset=utf-8')
 
 
 def favicon(request):
@@ -173,7 +210,8 @@ def landing(request):
     from .landing_samples import SAMPLES
     from .faq import LANDING_FAQ, faq_schema
     return render(request, 'screens/landing.html', {'sample': random.choice(SAMPLES), 'how_it_works': HOW_IT_WORKS,
-                                                    'faq': LANDING_FAQ, 'faq_schema': faq_schema()})
+                                                    'faq': LANDING_FAQ, 'faq_schema': faq_schema(),
+                                                    'app_schema': free_tool_schema(settings.SITE_URL, '/', *FREE_TOOLS['app'])})
 
 
 SIGNUPS_PER_IP_PER_HOUR = 20  # room for a sign-up session at a community event
@@ -563,6 +601,7 @@ def resume_check_view(request):
     context = {
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': 'A free resume check for job seekers in Canada, from Black Catalyst Network:',
+        'tool_schema': free_tool_schema(settings.SITE_URL, request.path, *FREE_TOOLS['resume_check']),
     }
     status = 200
     if request.method == 'POST':

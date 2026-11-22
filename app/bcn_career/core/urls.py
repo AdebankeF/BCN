@@ -13,6 +13,7 @@ urlpatterns = [
     path('healthz/', ops.healthz, name='healthz'),
     path('robots.txt', views.robots_txt, name='robots'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap'),
+    path('llms.txt', views.llms_txt, name='llms'),
     path('favicon.ico', views.favicon, name='favicon'),
     path('privacy/', views.privacy_view, name='privacy'),
     path('terms/', views.terms_view, name='terms'),
