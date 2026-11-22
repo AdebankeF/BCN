@@ -1,0 +1,20 @@
+{% autoescape off %}# BCN career app
+
+> The free career app from Black Catalyst Network (BCN), for Black professionals and skilled newcomers in Canada. Candidates never pay. Black Catalyst Network is a certified Black business (BEBC #B8001) serving members across Canada.
+
+## Free tools
+- [{{ tools.app.0 }}]({{ base }}/): {{ tools.app.1 }}
+- [{{ tools.resume_check.0 }}]({{ base }}/careers/resume-check/): {{ tools.resume_check.1 }}
+- [{{ tools.job_titles.0 }}]({{ base }}/careers/job-titles/): {{ tools.job_titles.1 }}
+- [{{ tools.resume_template.0 }}]({{ base }}/careers/resume-template/): {{ tools.resume_template.1 }}
+
+## Explore careers
+- [Hiring across Canada]({{ base }}/careers/hiring-across-canada/): employers hiring in Canada
+- [International employers hiring from Canada]({{ base }}/careers/hiring-from-canada/)
+- [Emerging careers]({{ base }}/careers/emerging/)
+
+## About
+- [Black Catalyst Network](https://blackcatalystnetwork.ca/): the main website, with guides for job seekers and BCN Talent for employers
+- [Privacy policy]({{ base }}/privacy/) and [terms of use]({{ base }}/terms/)
+- Contact: info@blackcatalystnetwork.ca
+{% endautoescape %}
