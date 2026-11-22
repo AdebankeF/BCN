@@ -1,9 +1,13 @@
 from django.urls import path
-from . import ops, password_reset, views
+from django.views.generic import RedirectView
+
+from . import ops, password_reset, titles, views
 
 urlpatterns = [
     path('', views.landing, name='landing'),
     path('careers/emerging/', views.emerging_view, name='emerging'),
+    path('careers/job-titles/', titles.job_titles_view, name='job_titles'),
+    path('careers/job-titles/<slug:slug>/', titles.job_title_view, name='job_title'),
     path('careers/resume-template/', views.resume_template_view, name='resume_template'),
     path('careers/hiring-from-canada/', views.hiring_from_canada_view, name='hiring_from_canada'),
     path('healthz/', ops.healthz, name='healthz'),
@@ -25,7 +29,9 @@ urlpatterns = [
     path('journey/', views.journey_view, name='journey'),
     path('sector/', views.sector_view, name='sector'),
     path('resume/', views.resume_view, name='resume'),
-    path('resume/check/', views.resume_check_view, name='resume_check'),
+    path('careers/resume-check/', views.resume_check_view, name='resume_check'),
+    # Old address, from before the check was public (2026-11-21); kept so saved links still work
+    path('resume/check/', RedirectView.as_view(pattern_name='resume_check', permanent=True)),
     path('skills/', views.skills_view, name='skills'),
     path('results/', views.results_view, name='results'),
     path('cta/', views.cta_view, name='cta'),

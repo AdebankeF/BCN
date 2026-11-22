@@ -244,11 +244,11 @@ class CheckPageTests(MediaTestCase):
         self.addCleanup(throttle.reset, 'resume-check', self.u.pk)
 
     def check(self, paragraphs, name='cv.docx'):
-        return self.client.post('/resume/check/', {'resume': SimpleUploadedFile(name, docx_bytes(paragraphs), DOCX)})
+        return self.client.post('/careers/resume-check/', {'resume': SimpleUploadedFile(name, docx_bytes(paragraphs), DOCX)})
 
-    def test_needs_sign_in(self):
-        self.client.logout()
-        self.assertEqual(self.client.get('/resume/check/').status_code, 302)
+    def test_old_address_redirects(self):
+        r = self.client.get('/resume/check/')
+        self.assertEqual((r.status_code, r['Location']), (301, '/careers/resume-check/'))
 
     def test_feedback_shown_and_nothing_kept_or_used_up(self):
         from .views import resume_uploads_left
@@ -265,9 +265,9 @@ class CheckPageTests(MediaTestCase):
         self.assertContains(self.check(GOOD.splitlines()), 'No common problems found')
 
     def test_wrong_files_refused(self):
-        r = self.client.post('/resume/check/', {'resume': SimpleUploadedFile('cv.pdf', b'<html>', 'application/pdf')})
+        r = self.client.post('/careers/resume-check/', {'resume': SimpleUploadedFile('cv.pdf', b'<html>', 'application/pdf')})
         self.assertContains(r, 'a PDF or Word (.docx) document, so we can')
-        r = self.client.post('/resume/check/', {})
+        r = self.client.post('/careers/resume-check/', {})
         self.assertContains(r, 'Choose a file to check.')
 
     def test_rate_limited(self):
@@ -277,7 +277,7 @@ class CheckPageTests(MediaTestCase):
         self.assertEqual(self.check(['Ada']).status_code, 429)
 
     def test_linked_from_profile(self):
-        self.assertContains(self.client.get('/profile/'), 'href="/resume/check/"')
+        self.assertContains(self.client.get('/profile/'), 'href="/careers/resume-check/"')
 
 
 class UploadShowsCheckTests(MediaTestCase):
@@ -297,7 +297,7 @@ class UploadShowsCheckTests(MediaTestCase):
         r = self.upload(GOOD.splitlines() + ['Date of birth: 1990', 'References available on request'])
         self.assertContains(r, 'Resume check')
         self.assertContains(r, 'Take out your date of birth.')
-        self.assertContains(r, 'href="/resume/check/"')
+        self.assertContains(r, 'href="/careers/resume-check/"')
 
     def test_clean_upload_shows_no_check_section(self):
         self.assertNotContains(self.upload(GOOD.splitlines()), 'Resume check')

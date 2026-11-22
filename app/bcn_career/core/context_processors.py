@@ -17,7 +17,7 @@ WEBSITE_PAGES = [
 
 
 # The header's "Explore careers" link stays highlighted on its tabs (core.views.EXPLORE_TABS).
-EXPLORE_PAGES = ['emerging', 'hiring_from_canada', 'resume_template']
+EXPLORE_PAGES = ['employer_directory', 'directory_suggest', 'emerging', 'hiring_from_canada', 'resume_template']
 
 
 def website_links():

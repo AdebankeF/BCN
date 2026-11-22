@@ -95,6 +95,12 @@ class LedgerTest(unittest.TestCase):
                              "--source", "https://a.ca/about"])
             self.assertIn("--letter", str(e.exception))
             self.assertEqual(led.leads[0]["date_contacted"], "")
+            with self.assertRaises(SystemExit):  # one letter only; naming a posted role is retired (Banks 2026-11-13)
+                ledger.main(["sent", "info@a.ca", "--date", "2026-11-13",
+                             "--hook", "60 years of commercial landscaping in Calgary",
+                             "--source", "https://a.ca/about", "--letter", "posting",
+                             "--hook-type", "history", "--industry", "construction-industrial"])
+            self.assertEqual(led.leads[0]["date_contacted"], "")
             ledger.main(["sent", "info@a.ca", "--date", "2026-11-13",
                          "--hook", "60 years of commercial landscaping in Calgary",
                          "--source", "https://a.ca/about", "--letter", "next-hire",

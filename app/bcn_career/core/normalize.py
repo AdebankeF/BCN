@@ -1330,40 +1330,51 @@ _PATTERNS = sorted(
 )
 
 
+def find_title(title):
+    """Index into TITLE_EQUIVALENTS of the entry a title matches, or None."""
+    cleaned = _expand_abbreviations(_clean(title))
+    if not cleaned:
+        return None
+    for pattern, i in _PATTERNS:
+        if _has_phrase(cleaned, pattern):
+            return i
+    return None
+
+
+def describe_title(i, title):
+    """{'original', 'canadian_title', 'job_ids', 'note'} for TITLE_EQUIVALENTS[i], as typed in `title`."""
+    entry = TITLE_EQUIVALENTS[i]
+    canadian, job_ids = entry[1], entry[2]
+    original = ' '.join((title or '').split())
+    if len(entry) > 3:
+        note = entry[3]
+    else:
+        # "Compliance Officer" -> "Compliance Officer or AML Analyst" would repeat itself:
+        # name only the other titles.
+        others = [t for t in re.split(r',\s*|\s+or\s+', canadian)
+                  if t.strip().lower() != original.lower()]
+        if len(others) < len(re.split(r',\s*|\s+or\s+', canadian)) and others:
+            note = '"{original}" is used in Canada too. Also search for ' + ' or '.join(others) + '.'
+        elif not others:
+            note = '"{original}" is the same title in Canada.'
+        else:
+            note = '"{original}" is usually called {canadian} in Canada.'
+    return {
+        'original': original,
+        'canadian_title': canadian,
+        'job_ids': list(job_ids),
+        'note': note.format(original=original, canadian=canadian),
+    }
+
+
 def normalize_title(title):
     """Map a title to its Canadian equivalent.
 
     Returns {'original', 'canadian_title', 'job_ids', 'note'}, or None when the
     title isn't in the table.
     """
-    cleaned = _expand_abbreviations(_clean(title))
-    if not cleaned:
-        return None
-    for pattern, i in _PATTERNS:
-        if _has_phrase(cleaned, pattern):
-            entry = TITLE_EQUIVALENTS[i]
-            canadian, job_ids = entry[1], entry[2]
-            original = ' '.join((title or '').split())
-            if len(entry) > 3:
-                note = entry[3]
-            else:
-                # "Compliance Officer" -> "Compliance Officer or AML Analyst" would repeat itself:
-                # name only the other titles.
-                others = [t for t in re.split(r',\s*|\s+or\s+', canadian)
-                          if t.strip().lower() != original.lower()]
-                if len(others) < len(re.split(r',\s*|\s+or\s+', canadian)) and others:
-                    note = '"{original}" is used in Canada too. Also search for ' + ' or '.join(others) + '.'
-                elif not others:
-                    note = '"{original}" is the same title in Canada.'
-                else:
-                    note = '"{original}" is usually called {canadian} in Canada.'
-            return {
-                'original': original,
-                'canadian_title': canadian,
-                'job_ids': list(job_ids),
-                'note': note.format(original=original, canadian=canadian),
-            }
-    return None
+    i = find_title(title)
+    return None if i is None else describe_title(i, title)
 
 
 # Cleaned once: the matcher calls normalize_skills about 20 times per role, and
