@@ -17,6 +17,13 @@ class ProfileAdmin(admin.ModelAdmin):
                     'email_confirmed_at', 'resume_upload_limit', 'created_at']
     list_filter = ['journey_stage', 'country', 'show_in_directory', 'open_to_referrals']
     search_fields = ['user__first_name', 'user__last_name', 'user__email', 'city', 'professional_headline']
+    actions = ['confirm_email']
+
+    @admin.action(description='Confirm email (member asked for help and owns the address)')
+    def confirm_email(self, request, queryset):
+        from django.utils import timezone
+        done = queryset.filter(email_confirmed_at__isnull=True).update(email_confirmed_at=timezone.now())
+        messages.success(request, f'Confirmed {done} member(s). They can sign in and use the app now.')
 
 
 @admin.register(JobTitle)
