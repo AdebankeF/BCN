@@ -5,6 +5,7 @@ import os
 import random
 import re
 import secrets
+from functools import wraps
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
@@ -309,14 +310,32 @@ def sign_in_and_continue(request, user):
 
 def next_step(user):
     """Where a signed-in member picks up: their results once they have some, else the first step they haven't answered."""
+    profile = getattr(user, 'profile', None)
+    if profile is None and user.is_staff:
+        # Staff accounts (the admin) have no member profile; they belong in the admin
+        return 'admin:index'
     if GapReport.objects.filter(user=user).exists():
         return 'results'
-    profile = getattr(user, 'profile', None)
     if profile and not profile.journey_stage:
         return 'journey'
     if profile and not profile.target_sectors:
         return 'sector'
     return 'resume'
+
+
+def member_required(view):
+    """login_required for member pages, which all read request.user.profile. A staff account with
+    no profile goes to the admin instead of crashing; a member whose profile row is missing gets a
+    blank one, as sign-up would have made."""
+    @wraps(view)
+    def wrapped(request, *args, **kwargs):
+        if request.user.is_authenticated and getattr(request.user, 'profile', None) is None:
+            if request.user.is_staff:
+                return redirect('admin:index')
+            Profile.objects.get_or_create(user=request.user)
+            request.user.refresh_from_db()
+        return view(request, *args, **kwargs)
+    return login_required(wrapped)
 
 
 def safe_next(request):
@@ -414,7 +433,7 @@ def logout_view(request):
     return redirect('landing')
 
 
-@login_required
+@member_required
 def journey_view(request):
     """Screen 2: Journey Stage."""
     if request.method == 'POST':
@@ -428,7 +447,7 @@ def journey_view(request):
     return render(request, 'screens/journey.html', {'stage': getattr(getattr(request.user, 'profile', None), 'journey_stage', '')})
 
 
-@login_required
+@member_required
 def sector_view(request):
     """Screen 3: Target Sector."""
     sectors = [
@@ -481,7 +500,7 @@ def clean_skill_list(raw):
 MAX_TYPED_SKILLS = 40
 
 
-@login_required
+@member_required
 def resume_view(request):
     """Screen 4: Resume Upload or Manual Entry."""
     if request.method == 'POST':
@@ -647,11 +666,14 @@ def resume_check_view(request):
 
 def resume_uploads_left(user):
     """Uploads this member has left. Every upload counts, even if its file was later purged."""
+    profile = getattr(user, 'profile', None)
+    if profile is None:
+        return 0
     used = SkillProfile.objects.filter(user=user, source='resume_upload').count()
-    return max(user.profile.resume_upload_limit - used, 0)
+    return max(profile.resume_upload_limit - used, 0)
 
 
-@login_required
+@member_required
 def skills_view(request):
     """Screen 5: Skills Profile — shows extracted skills for review."""
     sp_id = request.session.get('skill_profile_id')
@@ -716,7 +738,7 @@ def post_or_redirect(to):
     return decorator
 
 
-@login_required
+@member_required
 @post_or_redirect('results')
 def add_skills_view(request):
     """'I have these' on a match card (Banks, 2026-10-23): a skill missing from the resume isn't a skill the
@@ -756,7 +778,7 @@ def add_skills_view(request):
     return redirect(reverse('results') + f'?card={job.id}&note=added#job-{job.id}')
 
 
-@login_required
+@member_required
 def results_view(request):
     """Screen 6: Results with match scores and gaps."""
     gr_id = request.session.get('gap_report_id')
@@ -844,7 +866,7 @@ def results_view(request):
 EMAIL_REPORT_LIMIT = 5  # report emails per member per hour
 
 
-@login_required
+@member_required
 @post_or_redirect('results')
 def email_report_view(request):
     """Email the member a copy of their results. The newsletter box is separate and
@@ -870,7 +892,7 @@ def email_report_view(request):
     return redirect('results')
 
 
-@login_required
+@member_required
 def cta_view(request):
     """Old Employment Accelerator screen. The Accelerator is off the app (Banks, 2026-10-24),
     so old links and bookmarks land on results."""
@@ -892,7 +914,7 @@ def _profile_context(user, **extra):
     return ctx
 
 
-@login_required
+@member_required
 def profile_view(request):
     """My profile: account details, resume/skills, directory profile, Talent Pool."""
     profile = request.user.profile
@@ -946,7 +968,7 @@ def profile_view(request):
     return render(request, 'screens/profile.html', _profile_context(request.user))
 
 
-@login_required
+@member_required
 @post_or_redirect('profile')
 def delete_account_view(request):
     """Delete the member's account and data, after they tick the confirmation and enter their password."""
@@ -992,7 +1014,7 @@ def feedback_emails_off_view(request, token):
     return render(request, 'screens/feedback_emails_off.html')
 
 
-@login_required
+@member_required
 def my_resume_view(request):
     """A member downloads their own latest resume. No one else can: there is no public URL."""
     sp = (SkillProfile.objects.filter(user=request.user).exclude(resume_file='')
@@ -1017,7 +1039,7 @@ def _directory_429(request):
     return render(request, 'screens/directory_limited.html', status=429)
 
 
-@login_required
+@member_required
 def network_view(request):
     """Community directory — opt-in members, filterable by sector."""
     if _directory_limited(request):
@@ -1064,7 +1086,7 @@ def network_view(request):
     })
 
 
-@login_required
+@member_required
 def member_view(request, user_id):
     """Individual member profile."""
     if _directory_limited(request):
@@ -1089,7 +1111,7 @@ def member_view(request, user_id):
     })
 
 
-@login_required
+@member_required
 def connect_view(request, user_id):
     """Send a connection request to another member."""
     if request.method != 'POST':
@@ -1112,7 +1134,7 @@ def connect_view(request, user_id):
     return redirect(next_url)
 
 
-@login_required
+@member_required
 @require_POST
 def share_link_view(request):
     """Turn the public link for the member's current report on (returns its URL) or off."""
