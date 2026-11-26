@@ -62,7 +62,7 @@ class ZeptoMailBackend(BaseEmailBackend):
         # Accept the token as ZeptoMail's copy button gives it, prefix and all.
         token = settings.ZEPTOMAIL_TOKEN.strip().removeprefix('Zoho-enczapikey').strip()
         response = requests.post(
-            settings.ZEPTOMAIL_API_URL, json=payload, timeout=15,
+            settings.ZEPTOMAIL_API_URL, json=payload, timeout=(5, 10),  # connect, read: a slow email service can't hold a sign-up for long
             headers={'Authorization': f'Zoho-enczapikey {token}',
                      'Accept': 'application/json'})
         if response.status_code >= 300:

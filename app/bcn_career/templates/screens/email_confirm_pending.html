@@ -5,8 +5,13 @@
 <div class="min-h-screen flex flex-col items-center justify-center px-6 animate-fade-in">
   <div class="w-full max-w-md">
     <h2 class="text-2xl font-bold text-bcn-navy mb-4">Confirm your email</h2>
+    {% if send_failed %}
+    <p class="text-slate-700 mb-2">Your account is ready, but we couldn't send the link to <strong>{{ email }}</strong> just now.</p>
+    <p class="text-sm text-slate-600 mb-8">Try again in a few minutes. If it still doesn't come, email us and we'll confirm your account.</p>
+    {% else %}
     <p class="text-slate-700 mb-2">We sent a link to <strong>{{ email }}</strong>. Open it to start using BCN Careers.</p>
     <p class="text-sm text-slate-600 mb-8">It can take a few minutes. Check your spam or promotions folder too. The link works for 7 days.</p>
+    {% endif %}
 
     <form method="post" action="{% url 'email_confirm_resend' %}" class="mb-6">
       {% csrf_token %}

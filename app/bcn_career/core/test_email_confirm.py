@@ -167,3 +167,86 @@ class ResumeUploadLimitTests(TestCase):
         self.upload()
         Profile.objects.filter(user=self.u).update(resume_upload_limit=3)
         self.assertEqual(self.upload().status_code, 302)
+
+
+@override_settings(EMAIL_CONFIRMATION_REQUIRED=True, SITE_URL='https://careers.example',
+                   EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+class SignupDoubleTapAndMailFailureTests(TestCase):
+    """2026-11-26: a member tapped Create account, saw an error, yet the account existed,
+    and signing in looked broken too. A second tap (or a return visit) now signs the owner in,
+    and "Check your email" says so when the link couldn't be sent."""
+    def setUp(self):
+        cache.clear()
+
+    def signup(self, client=None, password=PASSWORD):
+        return (client or self.client).post('/signup/', {
+            'name': 'Ada Obi', 'email': 'new@x.ca', 'city': 'Calgary', 'country': 'Canada',
+            'password': password, 'consent': 'on', 'age_confirm': 'on'})
+
+    def test_second_tap_signs_the_owner_in_instead_of_an_error(self):
+        from django.test import Client
+        self.assertRedirects(self.signup(), '/confirm-email/')
+        r = self.signup(client=Client())  # the second tap carries no session from the first
+        self.assertRedirects(r, '/confirm-email/')
+        self.assertEqual(User.objects.filter(email='new@x.ca').count(), 1)
+
+    def test_signup_with_someone_elses_email_still_says_it_exists(self):
+        from django.test import Client
+        self.signup()
+        r = self.signup(client=Client(), password='Different-pass-9')
+        self.assertContains(r, 'already exists')
+        self.assertNotIn('_auth_user_id', r.client.session)
+
+    def test_confirmed_member_who_signs_up_again_goes_to_the_app(self):
+        self.signup()
+        Profile.objects.filter(user__email='new@x.ca').update(email_confirmed_at=timezone.now())
+        from django.test import Client
+        r = self.signup(client=Client())
+        self.assertRedirects(r, '/journey/', fetch_redirect_response=False)
+
+    def test_check_your_email_page_is_honest_when_the_email_fails(self):
+        with mock.patch('core.email_confirm.send_mail', side_effect=RuntimeError('ZeptoMail refused')):
+            r = self.signup()
+        self.assertRedirects(r, '/confirm-email/', fetch_redirect_response=False)
+        page = self.client.get('/confirm-email/')
+        self.assertContains(page, "couldn't send the link")
+        self.assertNotContains(page, 'We sent a link')
+        # The next try works and the page says so again
+        self.client.post('/confirm-email/resend/')
+        self.assertContains(self.client.get('/confirm-email/'), 'We sent a link')
+
+    def test_signup_and_login_forms_send_once(self):
+        for page in ('/signup/', '/login/'):
+            html = self.client.get(page).content.decode()
+            self.assertIn('data-submit-once', html, page)
+            self.assertIn('js/submit_once.js', html, page)
+
+    def test_admin_can_confirm_a_member_who_asks_for_help(self):
+        from django.contrib.admin.sites import site
+        from .admin import ProfileAdmin
+        self.signup()
+        admin = ProfileAdmin(Profile, site)
+        req = mock.MagicMock()
+        with mock.patch('core.admin.messages'):
+            admin.confirm_email(req, Profile.objects.all())
+        self.assertIsNotNone(Profile.objects.get(user__email='new@x.ca').email_confirmed_at)
+
+
+@override_settings(EMAIL_CONFIRMATION_REQUIRED=True, SITE_URL='https://careers.example',
+                   EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+class ResendFromAdminTests(TestCase):
+    """2026-11-26: ZeptoMail ran out of credits, so members who joined meanwhile never got a link."""
+    def setUp(self):
+        cache.clear()
+
+    def test_admin_resends_links_to_unconfirmed_members_only(self):
+        from django.contrib.admin.sites import site
+        from .admin import ProfileAdmin
+        for email, confirmed in [('a@x.ca', False), ('b@x.ca', False), ('c@x.ca', True)]:
+            u = User.objects.create_user(email, email, PASSWORD, first_name='Ada')
+            Profile.objects.create(user=u, city='Calgary', country='Canada',
+                                   email_confirmed_at=timezone.now() if confirmed else None)
+        with mock.patch('core.admin.messages') as msgs:
+            ProfileAdmin(Profile, site).resend_confirmation(mock.MagicMock(), Profile.objects.all())
+        self.assertEqual(sorted(m.to[0] for m in mail.outbox), ['a@x.ca', 'b@x.ca'])
+        self.assertIn('Sent 2', msgs.info.call_args[0][1])
