@@ -80,7 +80,8 @@ class SignupEmailTests(TestCase):
         self.assertEqual(len(alerts), 1)  # one alert, not one per sign-up
 
     def test_checking_which_emails_are_members_is_limited(self):
-        User.objects.create_user('taken@example.com', 'taken@example.com', PASSWORD)
+        # Someone else's account: the prober doesn't know its password (the owner's own second tap signs in)
+        User.objects.create_user('taken@example.com', 'taken@example.com', 'Owners-own-pass-7')
         for _ in range(10):
             self.assertContains(self.client.post('/signup/', dict(SIGNUP, email='taken@example.com')),
                                 'already exists')
