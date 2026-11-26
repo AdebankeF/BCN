@@ -54,3 +54,33 @@ class AgeConfirmTests(TestCase):
         self.assertContains(self.client.get(reverse('register')), 'I confirm I am 18 or older')
         self.assertContains(self.client.get(reverse('terms')), '18 or older')
         self.assertContains(self.client.get(reverse('privacy')), 'under 18')
+
+
+class ProfilelessAccountTests(TestCase):
+    """Staff accounts made with createsuperuser have no member profile (2026-11-26: the admin's
+    sign-in on /login/ crashed with "User has no profile")."""
+
+    def test_staff_without_profile_signing_in_lands_on_admin(self):
+        User.objects.create_superuser('admin', 'admin@example.com', 'S3cure-pass-123')
+        r = self.client.post(reverse('login'), {'email': 'admin@example.com', 'password': 'S3cure-pass-123'})
+        self.assertRedirects(r, reverse('admin:index'), fetch_redirect_response=False)
+
+    def test_staff_without_profile_on_member_pages_goes_to_admin(self):
+        staff = User.objects.create_superuser('admin', 'admin@example.com', 'S3cure-pass-123')
+        self.client.force_login(staff)
+        for name in ('journey', 'sector', 'resume', 'results', 'profile'):
+            r = self.client.get(reverse(name))
+            self.assertRedirects(r, reverse('admin:index'), fetch_redirect_response=False, msg_prefix=name)
+
+    def test_member_missing_profile_gets_a_blank_one(self):
+        from .models import Profile
+        user = User.objects.create_user('ada@example.com', 'ada@example.com', 'S3cure-pass-123')
+        self.client.force_login(user)
+        r = self.client.get(reverse('resume'))
+        self.assertNotEqual(r.status_code, 500)
+        self.assertTrue(Profile.objects.filter(user=user).exists())
+
+    def test_uploads_left_is_zero_without_profile(self):
+        from .views import resume_uploads_left
+        staff = User.objects.create_superuser('admin', 'admin@example.com', 'S3cure-pass-123')
+        self.assertEqual(resume_uploads_left(staff), 0)
