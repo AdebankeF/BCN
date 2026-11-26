@@ -259,6 +259,11 @@ def register_view(request):
             if throttle.hit('signup-exists-ip', ip, 60 * 60) > SIGNUP_EXISTS_CHECKS_PER_HOUR:
                 errors['email'] = 'Too many tries from this network. Please try again in an hour.'
             else:
+                # A second tap on Create account, or someone who forgot they joined: the account is
+                # theirs if the password matches, so sign them in instead of showing an error (2026-11-26)
+                user = authenticate(request, username=email, password=password)
+                if user:
+                    return sign_in_and_continue(request, user)
                 errors['email'] = 'An account with this email already exists. Please sign in.'
 
         if not errors and throttle.is_limited('signup-ip', ip, SIGNUPS_PER_IP_PER_HOUR):
@@ -280,10 +285,26 @@ def register_view(request):
         Profile.objects.create(user=user, city=city, country=country)
         throttle.hit('signup-ip', ip, 60 * 60)
         login(request, user)
-        email_confirm.send_confirmation(user)
+        send_link(request, user)
         return redirect('email_confirm_pending')
 
     return render(request, 'screens/register.html')
+
+
+def send_link(request, user):
+    """Email a confirmation link and remember for "Check your email" whether it went,
+    so that page never says "We sent a link" when the email service failed."""
+    request.session['confirm_link'] = email_confirm.send_confirmation(user)
+
+
+def sign_in_and_continue(request, user):
+    """Sign a member in and send them on: to "Check your email" until they confirm, else where they left off."""
+    login(request, user)
+    if not email_confirm.is_confirmed(user):
+        # Members who joined before confirmation existed, or whose first link went astray, get one now
+        send_link(request, user)
+        return redirect('email_confirm_pending')
+    return redirect(safe_next(request) or next_step(user))
 
 
 def next_step(user):
@@ -330,12 +351,7 @@ def login_view(request):
         if user:
             # An admin signed in here can use the app, but /admin/ still asks for their 6-digit code
             throttle.reset('login-pair', pair)
-            login(request, user)
-            if not email_confirm.is_confirmed(user):
-                # Members who joined before confirmation existed get their link now
-                email_confirm.send_confirmation(user)
-                return redirect('email_confirm_pending')
-            return redirect(safe_next(request) or next_step(user))
+            return sign_in_and_continue(request, user)
         counts = (throttle.hit('login-pair', pair, LOGIN_LOCKOUT_SECONDS),
                   throttle.hit('login-email', email, LOGIN_LOCKOUT_SECONDS),
                   throttle.hit('login-ip', ip, LOGIN_LOCKOUT_SECONDS))
@@ -361,7 +377,8 @@ def email_confirm_pending_view(request):
         return redirect('login')
     if email_confirm.is_confirmed(request.user):
         return redirect(next_step(request.user))
-    return render(request, 'screens/email_confirm_pending.html', {'email': request.user.email})
+    return render(request, 'screens/email_confirm_pending.html', {
+        'email': request.user.email, 'send_failed': request.session.get('confirm_link') == 'failed'})
 
 
 def email_confirm_resend_view(request):
@@ -369,7 +386,8 @@ def email_confirm_resend_view(request):
         return redirect('login')
     if request.method != 'POST':  # a bookmarked or typed address
         return redirect('email_confirm_pending')
-    result = email_confirm.send_confirmation(request.user)
+    send_link(request, request.user)
+    result = request.session['confirm_link']
     if result == 'sent':
         messages.success(request, f"We've sent a new link to {request.user.email}.")
     elif result == 'limited':
