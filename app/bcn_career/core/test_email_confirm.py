@@ -230,3 +230,23 @@ class SignupDoubleTapAndMailFailureTests(TestCase):
         with mock.patch('core.admin.messages'):
             admin.confirm_email(req, Profile.objects.all())
         self.assertIsNotNone(Profile.objects.get(user__email='new@x.ca').email_confirmed_at)
+
+
+@override_settings(EMAIL_CONFIRMATION_REQUIRED=True, SITE_URL='https://careers.example',
+                   EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
+class ResendFromAdminTests(TestCase):
+    """2026-11-26: ZeptoMail ran out of credits, so members who joined meanwhile never got a link."""
+    def setUp(self):
+        cache.clear()
+
+    def test_admin_resends_links_to_unconfirmed_members_only(self):
+        from django.contrib.admin.sites import site
+        from .admin import ProfileAdmin
+        for email, confirmed in [('a@x.ca', False), ('b@x.ca', False), ('c@x.ca', True)]:
+            u = User.objects.create_user(email, email, PASSWORD, first_name='Ada')
+            Profile.objects.create(user=u, city='Calgary', country='Canada',
+                                   email_confirmed_at=timezone.now() if confirmed else None)
+        with mock.patch('core.admin.messages') as msgs:
+            ProfileAdmin(Profile, site).resend_confirmation(mock.MagicMock(), Profile.objects.all())
+        self.assertEqual(sorted(m.to[0] for m in mail.outbox), ['a@x.ca', 'b@x.ca'])
+        self.assertIn('Sent 2', msgs.info.call_args[0][1])
