@@ -51,7 +51,7 @@
           </summary>
           <div class="absolute right-0 mt-3 w-44 bg-white border border-bcn-line rounded-xl shadow-lg py-2">
             <a href="{% url 'profile' %}" class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">My profile</a>
-            <a href="{% url 'logout' %}" class="block px-4 py-2 text-bcn-navy hover:bg-bcn-bg">Sign out</a>
+            <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="block w-full text-left px-4 py-2 text-bcn-navy hover:bg-bcn-bg">Sign out</button></form>
           </div>
         </details>
       </nav>
@@ -67,7 +67,7 @@
           <a href="{% url 'network' %}" class="py-2.5 {% if here == 'network' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">Community</a>
           {% endif %}
           <a href="{% url 'profile' %}" class="py-2.5 {% if here == 'profile' %}text-bcn-green{% else %}text-bcn-navy{% endif %}">My profile</a>
-          <a href="{% url 'logout' %}" class="py-2.5 text-bcn-navy">Sign out</a>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="py-2.5 text-left text-bcn-navy">Sign out</button></form>
         </nav>
       </details>
       {% else %}

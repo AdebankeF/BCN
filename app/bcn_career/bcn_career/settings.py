@@ -60,6 +60,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'core.middleware.PermissionsPolicyMiddleware',  # also sends the Content-Security-Policy
+    'core.middleware.NoStoreForMembersMiddleware',
     'core.email_confirm.EmailConfirmationMiddleware',
 ]
 
@@ -182,7 +183,7 @@ EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='BCN Talent <info@blackcatalystnetwork.ca>')
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='Black Catalyst Network <info@blackcatalystnetwork.ca>')
 # Who hears about admin login lockouts (core/admin_login.py)
 SECURITY_ALERT_EMAIL = config('SECURITY_ALERT_EMAIL', default='info@blackcatalystnetwork.ca')
 
@@ -199,7 +200,9 @@ LOGGING = {
     'disable_existing_loggers': False,
     'filters': {
         'require_debug_false': {'()': 'django.utils.log.RequireDebugFalse'},
-        'one_alert_per_gap': {'()': 'django.utils.log.CallbackFilter', 'callback': 'core.ops.one_alert_per_gap'},
+        # A filter class, not CallbackFilter: logging setup doesn't turn a dotted name into a function,
+        # and a plain string here broke every error alert and error page live (break test, 2026-11-28)
+        'one_alert_per_gap': {'()': 'core.ops.OneAlertPerGap'},
     },
     'handlers': {
         # Goes to the system journal on the live server: journalctl -u bcn-career
