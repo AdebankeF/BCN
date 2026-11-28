@@ -20,6 +20,8 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.conf import settings
+from django.db import IntegrityError, transaction
+from urllib.parse import urlencode
 from django.contrib import messages
 
 from .models import (
@@ -38,7 +40,7 @@ from . import throttle
 from .accounts import delete_member
 from . import newsletter
 from . import email_confirm
-from .signup_guard import MAX_NAME_LENGTH, email_problem, name_problem  # names, cities, countries and typed skills
+from .signup_guard import MAX_EMAIL_LENGTH, MAX_NAME_LENGTH, email_problem, name_problem  # names, cities, countries and typed skills
 from .first_jobs import first_job_cards, is_new_to_work
 
 security_log = logging.getLogger('bcn.security')
@@ -255,17 +257,16 @@ def register_view(request):
             errors['age_confirm'] = 'Tick this box to confirm you are 18 or older.'
 
         ip = throttle.client_ip(request)
+        email_exists = False
         if not errors and User.objects.filter(username__iexact=email).exists():
-            # Counted, so nobody can test thousands of addresses to see who is a member
+            # Counted, so nobody can test thousands of addresses to see who is a member.
+            # Sign-up never signs anyone in, even with the right password: passwords are only
+            # checked on the sign-in page, behind its wrong-guess limits (break test, 2026-11-28).
             if throttle.hit('signup-exists-ip', ip, 60 * 60) > SIGNUP_EXISTS_CHECKS_PER_HOUR:
                 errors['email'] = 'Too many tries from this network. Please try again in an hour.'
             else:
-                # A second tap on Create account, or someone who forgot they joined: the account is
-                # theirs if the password matches, so sign them in instead of showing an error (2026-11-26)
-                user = authenticate(request, username=email, password=password)
-                if user:
-                    return sign_in_and_continue(request, user)
                 errors['email'] = 'An account with this email already exists. Please sign in.'
+                email_exists = True
 
         if not errors and throttle.is_limited('signup-ip', ip, SIGNUPS_PER_IP_PER_HOUR):
             errors['email'] = 'Too many new accounts from this network. Please try again in an hour.'
@@ -273,17 +274,23 @@ def register_view(request):
         if errors:
             # A password that passed is kept, so a missing city doesn't mean typing it again
             return render(request, 'screens/register.html', {
-                'errors': errors, 'form': request.POST,
+                'errors': errors, 'form': request.POST, 'existing_email': email if email_exists else '',
                 'password': '' if 'password' in errors else password})
 
-        user = User.objects.create_user(
-            username=email,
-            email=email,
-            password=password,
-            first_name=name.split()[0] if name else '',
-            last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else '',
-        )
-        Profile.objects.create(user=user, city=city, country=country)
+        try:
+            with transaction.atomic():
+                user = User.objects.create_user(
+                    username=email,
+                    email=email,
+                    password=password,
+                    first_name=name.split()[0] if name else '',
+                    last_name=' '.join(name.split()[1:]) if len(name.split()) > 1 else '',
+                )
+                Profile.objects.create(user=user, city=city, country=country)
+        except IntegrityError:
+            # Two taps that reached the server together: the first made the account, so this
+            # one sends the person to sign in instead of an error page (break test, 2026-11-28)
+            return redirect(f"{reverse('login')}?{urlencode({'email': email})}")
         throttle.hit('signup-ip', ip, 60 * 60)
         login(request, user)
         send_link(request, user)
@@ -360,6 +367,10 @@ def login_view(request):
         email = request.POST.get('email', '').strip().lower()
         password = request.POST.get('password', '')
         ip = throttle.client_ip(request)
+        if len(email) > MAX_EMAIL_LENGTH:
+            # No real address is this long, and a very long one makes the database refuse the search
+            return render(request, 'screens/login.html', {'error': 'Invalid email or password',
+                                                          'next': safe_next(request)})
         pair = f'{email}|{ip}'
         if (throttle.is_limited('login-pair', pair, LOGIN_MAX_FAILURES)
                 or throttle.is_limited('login-email', email, LOGIN_MAX_EMAIL_FAILURES)
@@ -379,7 +390,10 @@ def login_view(request):
             security_log.warning('Member login locked: email=%r ip=%s', email, ip)
         return render(request, 'screens/login.html', {'error': 'Invalid email or password', 'email': email,
                                                       'next': safe_next(request)})
-    return render(request, 'screens/login.html', {'next': safe_next(request)})
+    # "Already exists, please sign in" on sign-up links here with the email filled in
+    email = request.GET.get('email', '').strip().lower()
+    return render(request, 'screens/login.html', {
+        'next': safe_next(request), 'email': '' if email_problem(email) else email})
 
 
 def directory_profiles():
@@ -429,8 +443,14 @@ def email_confirm_view(request, token):
 
 
 def logout_view(request):
-    logout(request)
-    return redirect('landing')
+    """Sign out is a button (POST), so another website can't sign a member out by loading
+    this address. A typed or bookmarked /logout/ shows the button instead (break test, 2026-11-28)."""
+    if request.method == 'POST':
+        logout(request)
+        return redirect('landing')
+    if not request.user.is_authenticated:
+        return redirect('landing')
+    return render(request, 'screens/logout.html')
 
 
 @member_required
