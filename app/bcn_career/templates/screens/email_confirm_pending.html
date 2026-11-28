@@ -9,7 +9,7 @@
     <p class="text-slate-700 mb-2">Your account is ready, but we couldn't send the link to <strong>{{ email }}</strong> just now.</p>
     <p class="text-sm text-slate-600 mb-8">Try again in a few minutes. If it still doesn't come, email us and we'll confirm your account.</p>
     {% else %}
-    <p class="text-slate-700 mb-2">We sent a link to <strong>{{ email }}</strong>. Open it to start using BCN Careers.</p>
+    <p class="text-slate-700 mb-2">We sent a link to <strong>{{ email }}</strong>. Open it to start using the BCN career app.</p>
     <p class="text-sm text-slate-600 mb-8">It can take a few minutes. Check your spam or promotions folder too. The link works for 7 days.</p>
     {% endif %}
 
@@ -20,10 +20,11 @@
       </button>
     </form>
 
-    <p class="text-sm text-slate-600">
-      Wrong email? <a href="{% url 'logout' %}" class="text-bcn-green hover:underline">Sign out</a> and create a new account, or email
+    <form method="post" action="{% url 'logout' %}" class="text-sm text-slate-600">
+      {% csrf_token %}
+      Wrong email? <button type="submit" class="text-bcn-green hover:underline">Sign out</button> and create a new account, or email
       <a href="mailto:info@blackcatalystnetwork.ca" class="text-bcn-green hover:underline">info@blackcatalystnetwork.ca</a>.
-    </p>
+    </form>
   </div>
 </div>
 {% endblock %}

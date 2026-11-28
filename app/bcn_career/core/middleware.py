@@ -1,3 +1,5 @@
+from django.utils.cache import patch_cache_control
+
 # The app never needs the camera, microphone, location, payments or USB,
 # so browsers are told to block them on every page.
 PERMISSIONS_POLICY = 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
@@ -28,4 +30,19 @@ class PermissionsPolicyMiddleware:
         response = self.get_response(request)
         response.setdefault('Permissions-Policy', PERMISSIONS_POLICY)
         response.setdefault('Content-Security-Policy', CONTENT_SECURITY_POLICY)
+        return response
+
+
+class NoStoreForMembersMiddleware:
+    """Pages shown to a signed-in member are never kept by the browser, so pressing Back after
+    signing out (on a shared or library computer) can't bring a member's page back (break test, 2026-11-28)."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        user = getattr(request, 'user', None)
+        if user is not None and user.is_authenticated and not response.has_header('Cache-Control'):
+            patch_cache_control(response, no_store=True, private=True)
         return response
