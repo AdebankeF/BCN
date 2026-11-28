@@ -8,6 +8,7 @@
 - Nightly jobs that fail email the same address (deploy/run_job.sh).
 """
 import hashlib
+import logging
 import re
 
 from django.core.cache import cache
@@ -80,6 +81,13 @@ def one_alert_per_gap(record):
         return throttle.hit('error-alerts', 'site', 60 * 60) <= ALERTS_PER_HOUR
     except Exception:
         return True
+
+
+class OneAlertPerGap(logging.Filter):
+    """one_alert_per_gap as a logging filter, so settings.LOGGING can name it by its dotted path."""
+
+    def filter(self, record):
+        return one_alert_per_gap(record)
 
 
 class TokenSafeAdminEmailHandler(AdminEmailHandler):

@@ -80,7 +80,7 @@ def send_confirmation(user):
     link = settings.SITE_URL + reverse('email_confirm', args=[make_token(user)])
     body = render_to_string('emails/confirm_email.txt', {'user': user, 'link': link})
     try:
-        send_mail('Confirm your email for BCN Careers', body, None, [user.email])
+        send_mail('Confirm your email for the BCN career app', body, None, [user.email])
     except Exception:
         log.exception('Confirmation email failed for user %s', user.pk)
         return 'failed'
