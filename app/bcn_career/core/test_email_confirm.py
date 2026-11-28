@@ -173,8 +173,9 @@ class ResumeUploadLimitTests(TestCase):
                    EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend')
 class SignupDoubleTapAndMailFailureTests(TestCase):
     """2026-11-26: a member tapped Create account, saw an error, yet the account existed,
-    and signing in looked broken too. A second tap (or a return visit) now signs the owner in,
-    and "Check your email" says so when the link couldn't be sent."""
+    and signing in looked broken too. "Check your email" now says so when the link couldn't be sent.
+    2026-11-28 (break test): sign-up no longer signs anyone in, because it let people guess passwords
+    around the sign-in limits. A second tap points to sign-in with the email filled in."""
     def setUp(self):
         cache.clear()
 
@@ -183,11 +184,13 @@ class SignupDoubleTapAndMailFailureTests(TestCase):
             'name': 'Ada Obi', 'email': 'new@x.ca', 'city': 'Calgary', 'country': 'Canada',
             'password': password, 'consent': 'on', 'age_confirm': 'on'})
 
-    def test_second_tap_signs_the_owner_in_instead_of_an_error(self):
+    def test_second_tap_points_to_sign_in_with_the_email_filled_in(self):
         from django.test import Client
         self.assertRedirects(self.signup(), '/confirm-email/')
         r = self.signup(client=Client())  # the second tap carries no session from the first
-        self.assertRedirects(r, '/confirm-email/')
+        self.assertContains(r, 'already exists')
+        self.assertContains(r, '/login/?email=new%40x.ca')
+        self.assertNotIn('_auth_user_id', r.client.session)
         self.assertEqual(User.objects.filter(email='new@x.ca').count(), 1)
 
     def test_signup_with_someone_elses_email_still_says_it_exists(self):
@@ -197,12 +200,13 @@ class SignupDoubleTapAndMailFailureTests(TestCase):
         self.assertContains(r, 'already exists')
         self.assertNotIn('_auth_user_id', r.client.session)
 
-    def test_confirmed_member_who_signs_up_again_goes_to_the_app(self):
+    def test_confirmed_member_who_signs_up_again_is_sent_to_sign_in(self):
         self.signup()
         Profile.objects.filter(user__email='new@x.ca').update(email_confirmed_at=timezone.now())
         from django.test import Client
         r = self.signup(client=Client())
-        self.assertRedirects(r, '/journey/', fetch_redirect_response=False)
+        self.assertContains(r, 'already exists')
+        self.assertNotIn('_auth_user_id', r.client.session)
 
     def test_check_your_email_page_is_honest_when_the_email_fails(self):
         with mock.patch('core.email_confirm.send_mail', side_effect=RuntimeError('ZeptoMail refused')):

@@ -8,6 +8,8 @@ import logging
 
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.forms import PasswordResetForm
+from django.core.mail import send_mail
+from django.template.loader import render_to_string
 from django.shortcuts import render
 from django.urls import reverse_lazy
 
@@ -54,6 +56,21 @@ class ResetSentView(auth_views.PasswordResetDoneView):
 class SetNewPasswordView(auth_views.PasswordResetConfirmView):
     template_name = 'screens/password_reset_confirm.html'
     success_url = reverse_lazy('password_reset_complete')
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        send_password_changed(form.user)
+        return response
+
+
+def send_password_changed(user):
+    """Tell the member their password changed, so a reset they didn't ask for doesn't go unnoticed
+    (break test, 2026-11-28). A failed send is logged; the new password still works."""
+    try:
+        send_mail('Your BCN career app password was changed',
+                  render_to_string('emails/password_changed.txt', {'user': user}), None, [user.email])
+    except Exception:
+        log.exception('Password changed email could not be sent')
 
 
 class ResetCompleteView(auth_views.PasswordResetCompleteView):
