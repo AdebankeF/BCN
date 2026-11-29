@@ -47,5 +47,6 @@ def site_meta(request):
         'organization_schema': organization_schema(settings.SITE_URL),
         'story_form_url': settings.STORY_FORM_URL,
         'google_review_url': settings.GOOGLE_REVIEW_URL,
+        'support_url': settings.SUPPORT_URL,
         'member_ready': member_ready(request),
     }
