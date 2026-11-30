@@ -168,6 +168,8 @@ NEW_WEBSITE_LIVE = config('NEW_WEBSITE_LIVE', default=False, cast=bool)
 # Google review link. Empty = the footer links and the follow-up email stay off.
 STORY_FORM_URL = config('STORY_FORM_URL', default='https://forms.gle/svaFpCjj4Ar6eRz27')  # Banks, 2026-10-25
 GOOGLE_REVIEW_URL = config('GOOGLE_REVIEW_URL', default='https://maps.app.goo.gl/wp2SWk2LcFS8ABYY7')  # Banks, 2026-10-25
+# Stripe pay-what-you-want link, footer only (Banks, 2026-11-29). Same as supportUrl on the website. Never "donate".
+SUPPORT_URL = config('SUPPORT_URL', default='https://buy.stripe.com/cNifZhaFIbgA6Oea7VfIs0d')
 
 # Absolute links in emails (Talent Pool introductions and check-ins)
 SITE_URL = config('SITE_URL', default='http://localhost:8000')
