@@ -3,6 +3,7 @@ from this list, so they always match word for word. No salaries, demand claims o
 community figure: the homepage carries none (Banks, 2026-10-22)."""
 import json
 
+from django.conf import settings
 from django.utils.safestring import mark_safe
 
 LANDING_FAQ = [
@@ -58,24 +59,34 @@ def faq_schema(faq=LANDING_FAQ):
     return safe_json(data)
 
 
+# The same Organization the website describes (AdebankeF/BCN-website: src/seo.ts), so search engines and AI tools
+# see one BCN everywhere (Banks, 2026-11-29). The app is BCN's WebSite here, published by that Organization.
+WEBSITE_ORG_DESCRIPTION = ('Black Catalyst Network connects employers with experienced Black professionals across Canada. '
+                           'BCN Talent recruits for hard-to-fill professional roles; candidates never pay.')
+
+
+def organization_id():
+    return settings.WEBSITE_URL.rstrip('/') + '/#organization'
+
+
 def organization_schema(site_url):
     """Site-wide Organization + WebSite JSON-LD."""
     base = site_url.rstrip('/') + '/'
+    website = settings.WEBSITE_URL.rstrip('/') + '/'
     data = {
         '@context': 'https://schema.org',
         '@graph': [
-            {'@type': 'Organization', '@id': base + '#organization', 'name': 'Black Catalyst Network',
-             'url': base, 'logo': base + 'static/images/og-image.png',
-             'description': 'Free career tool from Black Catalyst Network. Upload your resume or list your skills '
-                            'to see the Canadian roles you fit, your skill gaps and next steps. Built for Black '
-                            'professionals and skilled newcomers in Canada.',
+            {'@type': 'Organization', '@id': organization_id(), 'name': 'Black Catalyst Network',
+             'url': website, 'logo': website + 'images/logo.png',
+             'description': WEBSITE_ORG_DESCRIPTION,
              'email': 'info@blackcatalystnetwork.ca',
+             'areaServed': 'CA',
              # BCN's profiles as Banks confirms them; never guess (Banks, 2026-10-24)
-             'sameAs': ['https://blackcatalystnetwork.ca', 'https://www.linkedin.com/company/black-catalyst-network/', 'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
+             'sameAs': ['https://www.linkedin.com/company/black-catalyst-network/', 'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
                         'https://www.instagram.com/blackcatalystnetwork', 'https://www.youtube.com/@BlackCatalystNetwork',
                         'https://www.youtube.com/channel/UC8gldfwmjSV3zVTc_AdBaRA']},
-            {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'BCN Career App',
-             'publisher': {'@id': base + '#organization'}},
+            {'@type': 'WebSite', '@id': base + '#website', 'url': base, 'name': 'BCN career app',
+             'publisher': {'@id': organization_id()}},
         ],
     }
     return safe_json(data)
@@ -117,7 +128,7 @@ def free_tool_schema(site_url, path, name, description):
         'isAccessibleForFree': True,
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'},
         'audience': {'@type': 'Audience', 'audienceType': 'Black professionals and skilled newcomers in Canada'},
-        'publisher': {'@id': base + '#organization'},
+        'publisher': {'@id': organization_id()},
     }
     return safe_json(data)
 
