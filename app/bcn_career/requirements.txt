@@ -7,7 +7,7 @@ qrcode==8.2  # prints the admin code's QR in the terminal (setup_admin_2fa)
 python-decouple==3.8
 requests==2.34.2
 beautifulsoup4==4.15.0
-pdfplumber==0.11.10  # reads uploaded resumes, so keep it current
+pdfplumber==0.11.11  # reads uploaded resumes, so keep it current
 gunicorn==27.0.1
 
 # Pulled in by the ones above
