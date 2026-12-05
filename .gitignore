@@ -7,3 +7,16 @@ db.sqlite3
 *.sqlite3-journal
 media/
 resumes/
+
+# Private files live in the private repo BlackCatalystNetwork/BCN-private (Banks, 2026-12-05).
+# This repo is public: never commit them here.
+/outreach/
+/context/
+/data/
+/research/
+/handover/
+/.claude/skills/bcn-outreach/
+/analysis/output/members_classified.csv
+/analysis/output/north_candidates.csv
+/marketing/content/review_log.csv
+.env
