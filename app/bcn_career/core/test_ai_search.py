@@ -90,5 +90,5 @@ class OneBcnTests(TestCase):
 
     def test_sign_up_and_sign_in_are_noindex(self):
         for path in ('/signup/', '/login/'):
-            self.assertContains(self.client.get(path), '<meta name="robots" content="noindex">', msg_prefix=path)
+            self.assertContains(self.client.get(path), '<meta name="robots" content="noindex, nofollow">', msg_prefix=path)
         self.assertNotContains(self.client.get('/'), 'noindex')
