@@ -107,6 +107,28 @@ class DirectoryPageTests(TestCase):
         self.assertIn(LIST, sitemap)
         self.assertIn('Disallow: /careers/hiring-across-canada/suggest/', self.client.get('/robots.txt').content.decode())
 
+    def test_filtered_and_paginated_views_are_noindex_follow(self):
+        # Parameterised directory URLs (?view=, ?page=) must not be indexed;
+        # the clean base page stays indexable and is the canonical URL.
+        base = self.client.get(LIST)
+        self.assertNotContains(base, 'noindex')
+        self.assertRegex(base.content.decode(),
+                         r'<link rel="canonical" href="[^"]*/careers/hiring-across-canada/">')
+        for params in ({'view': 'hiring'}, {'page': '2'}, {'view': 'hiring', 'page': '9'}):
+            r = self.client.get(LIST, params)
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, '<meta name="robots" content="noindex, follow">')
+            self.assertRegex(r.content.decode(),
+                             r'<link rel="canonical" href="[^"]*/careers/hiring-across-canada/">')
+            self.assertNotIn('view=', self._canonical(r))
+            self.assertNotIn('page=', self._canonical(r))
+
+    @staticmethod
+    def _canonical(response):
+        html = response.content.decode()
+        start = html.find('<link rel="canonical"')
+        return html[start:html.find('>', start)] if start >= 0 else ''
+
 
 class SuggestTests(TestCase):
     def setUp(self):
