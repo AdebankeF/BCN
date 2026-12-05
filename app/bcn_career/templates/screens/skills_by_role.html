@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Skills employers ask for, by role | BCN{% endblock %}
+{% block og_title %}Skills Canadian employers ask for, by role | Black Catalyst Network{% endblock %}
+{% block meta_description %}The skills, tools and certificates Canadian employers ask for in finance, tech, health and more, role by role, with free ways to build them. No account needed.{% endblock %}
+{% block og_description %}The skills Canadian employers ask for, role by role. Free, no account needed.{% endblock %}
+
+{% block extra_head %}<script type="application/ld+json">{{ tool_schema }}</script>{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-2xl mx-auto">
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-6">Skills employers ask for, by role</h1>
+    {% include "components/skills_search.html" %}
+
+    {% if not_found %}
+    <div class="bg-white border border-bcn-line rounded-xl p-5 mb-8">
+      <p class="text-bcn-navy font-semibold mb-1" role="status">We don't have "{{ q }}" yet</p>
+      <p class="text-sm text-slate-700">Try a shorter title, or pick from the list below.</p>
+    </div>
+    {% elif q %}
+    <p class="text-slate-700 mb-6" role="status">Roles that match "{{ q }}". <a href="{% url 'skills_by_role' %}" class="text-bcn-green hover:text-bcn-green-dark underline">See all roles</a></p>
+    {% endif %}
+
+    {% for g in groups %}
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">{{ g.heading }}</h2>
+    <ul class="divide-y divide-bcn-line bg-white border border-bcn-line rounded-xl mb-8">
+      {% for r in g.roles %}
+      <li><a href="{% url 'role_skills' r.slug %}" class="flex items-center px-5 py-3 min-h-11 text-bcn-navy font-medium hover:bg-slate-50 transition-colors">{{ r.name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+
+    <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}
