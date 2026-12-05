@@ -76,11 +76,18 @@ def organization_schema(site_url):
     data = {
         '@context': 'https://schema.org',
         '@graph': [
+            # Legal name, founder, city and country (Banks, 2026-12-05), same as the website's src/seo.ts, so BCN
+            # isn't confused with unrelated similarly named groups. City only: never a street address.
             {'@type': 'Organization', '@id': organization_id(), 'name': 'Black Catalyst Network',
+             'legalName': 'Black Catalyst Network Inc.', 'alternateName': ['BCN', 'BCN Talent'],
              'url': website, 'logo': website + 'images/logo.png',
              'description': WEBSITE_ORG_DESCRIPTION,
              'email': 'info@blackcatalystnetwork.ca',
-             'areaServed': 'CA',
+             'telephone': '+1-403-889-4257',
+             'founder': {'@type': 'Person', 'name': 'Adebanke "Banks" Falade', 'url': website + 'our-story/'},
+             'address': {'@type': 'PostalAddress', 'addressLocality': 'Calgary', 'addressRegion': 'AB',
+                         'addressCountry': 'CA'},
+             'areaServed': {'@type': 'Country', 'name': 'Canada'},
              # BCN's profiles as Banks confirms them; never guess (Banks, 2026-10-24)
              'sameAs': ['https://www.linkedin.com/company/black-catalyst-network/', 'https://www.facebook.com/Blackcatalystnetwork', 'https://x.com/blackcatalystIn',
                         'https://www.instagram.com/blackcatalystnetwork', 'https://www.youtube.com/@BlackCatalystNetwork',

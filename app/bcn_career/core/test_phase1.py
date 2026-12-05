@@ -155,7 +155,8 @@ class SharedFooterTests(TestCase):
         from django.test import override_settings
         with override_settings(NEW_WEBSITE_LIVE=False):
             html = self.client.get(reverse('landing')).content.decode()
-        self.assertNotIn('/our-story/', html)
+        # Footer links only: the Organization schema names Banks's Our story page either way (2026-12-05)
+        self.assertNotIn('/our-story/', html[html.index('<footer'):])
         with override_settings(NEW_WEBSITE_LIVE=True, WEBSITE_URL='https://blackcatalystnetwork.ca'):
             html = self.client.get(reverse('landing')).content.decode()
         self.assertIn('https://blackcatalystnetwork.ca/our-story/', html)

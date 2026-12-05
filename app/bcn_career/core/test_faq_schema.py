@@ -50,6 +50,15 @@ class FaqAndSchemaTests(TestCase):
     def test_homepage_has_its_own_description(self):
         self.assertIn('<meta name="description" content="See where your skills stand in Canada.', self.page)
 
+    def test_organization_matches_the_website_and_has_no_street_address(self):
+        # Same Organization as the website's src/seo.ts (Banks, 2026-12-05): city, province and country only
+        org = ld_blocks(self.page)[0]['@graph'][0]
+        self.assertEqual(org['legalName'], 'Black Catalyst Network Inc.')
+        self.assertEqual(org['alternateName'], ['BCN', 'BCN Talent'])
+        self.assertEqual(org['founder']['@type'], 'Person')
+        self.assertEqual(org['areaServed'], {'@type': 'Country', 'name': 'Canada'})
+        self.assertEqual(sorted(org['address']), ['@type', 'addressCountry', 'addressLocality', 'addressRegion'])
+
     def test_organization_lists_confirmed_profiles_only(self):
         org = ld_blocks(self.page)[0]['@graph'][0]
         self.assertEqual(org['sameAs'], ['https://www.linkedin.com/company/black-catalyst-network/',
