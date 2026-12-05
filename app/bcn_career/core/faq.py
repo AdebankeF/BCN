@@ -111,6 +111,9 @@ FREE_TOOLS = {
     'job_titles': ("What's my job called in Canada?",
                    'The names Canadian employers use for job titles from other countries, and the roles each '
                    'one matches.'),
+    'skills_by_role': ('Skills employers ask for, by role',
+                       'The skills, tools and certificates Canadian employers ask for in each role, and free ways '
+                       'to build them.'),
     'resume_template': ('Free resume template',
                         'Word resume templates that hiring software can read (general, entry level and senior), plus a how-to guide.'),
 }
