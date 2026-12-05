@@ -40,7 +40,7 @@ BANNED = [  # (pattern, why)
     (r"\bwhats ?app\b", "say 'sector community groups'; no WhatsApp figures or messages"),
     (r"\bolamide\b", "she goes by Lami in public"),
     (r"\bco-?founders?\b", "Banks is the sole founder"),
-    (r"\bPMB 92768\b", "no street address in posts"),
+    (r"\bPMB\s*92768\b", "no mailing address in posts"),
     (r"\bwestern financial\b", "never mention Western Financial Group"),
     (r"\$\s?\d", "no fee amounts or salaries"),
     (r"\bflat[\s-]+(?:placement\s+|hiring\s+|one-?time\s+)?fee", "no 'flat fee': pricing depends on the role (Banks, 2026-11-08)"),
