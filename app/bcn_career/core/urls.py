@@ -1,7 +1,7 @@
 from django.urls import path
 from django.views.generic import RedirectView
 
-from . import ops, password_reset, skills_by_role, titles, views
+from . import ops, password_reset, skills_by_role, titles, views, work_while_you_qualify
 
 urlpatterns = [
     path('', views.landing, name='landing'),
@@ -10,6 +10,9 @@ urlpatterns = [
     path('careers/job-titles/<slug:slug>/', titles.job_title_view, name='job_title'),
     path('careers/skills/', skills_by_role.skills_index_view, name='skills_by_role'),
     path('careers/skills/<slug:slug>/', skills_by_role.role_skills_view, name='role_skills'),
+    path('careers/work-while-you-qualify/', work_while_you_qualify.index_view, name='work_while_you_qualify'),
+    path('careers/work-while-you-qualify/<slug:slug>/', work_while_you_qualify.role_view,
+         name='work_while_you_qualify_role'),
     path('careers/resume-template/', views.resume_template_view, name='resume_template'),
     path('careers/hiring-from-canada/', views.hiring_from_canada_view, name='hiring_from_canada'),
     path('healthz/', ops.healthz, name='healthz'),

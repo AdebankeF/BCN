@@ -114,6 +114,9 @@ FREE_TOOLS = {
     'skills_by_role': ('Skills employers ask for, by role',
                        'The skills, tools and certificates Canadian employers ask for in each role, and free ways '
                        'to build them.'),
+    'work_while_you_qualify': ('Work while you qualify',
+                              'For doctors, nurses, pharmacists, engineers, teachers and other licensed professionals: '
+                              'roles you can start in Canada without a licence while you work toward one.'),
     'resume_template': ('Free resume template',
                         'Word resume templates that hiring software can read (general, entry level and senior), plus a how-to guide.'),
 }
