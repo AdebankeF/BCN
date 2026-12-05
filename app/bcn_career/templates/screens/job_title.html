@@ -27,7 +27,7 @@
     <ul class="space-y-3 mb-8">
       {% for r in roles %}
       <li class="bg-white border border-bcn-line rounded-xl px-5 py-4">
-        <p class="text-bcn-navy font-semibold">{{ r.title }}</p>
+        {% if r.skills_slug %}<a href="{% url 'role_skills' r.skills_slug %}" class="text-bcn-navy font-semibold underline decoration-bcn-green/40 hover:text-bcn-green-dark">{{ r.title }}</a>{% else %}<p class="text-bcn-navy font-semibold">{{ r.title }}</p>{% endif %}
         {% if r.summary %}<p class="text-sm text-slate-700 mt-1">{{ r.summary }}</p>{% endif %}
       </li>
       {% endfor %}

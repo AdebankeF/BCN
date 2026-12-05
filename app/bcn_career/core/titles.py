@@ -16,6 +16,7 @@ from django.urls import reverse
 from .models import JobTitle
 from .faq import job_title_faq
 from .normalize import TITLE_EQUIVALENTS, describe_title, find_title
+from .skills_by_role import NOT_PUBLIC, role_slug
 
 MAX_QUERY = 80
 # Words that keep their capitals in a sentence-case title
@@ -79,6 +80,8 @@ def job_title_view(request, slug):
     info = describe_title(entry['index'], entry['name'])
     found = {j.id: j for j in JobTitle.objects.filter(id__in=info['job_ids'])}
     roles = [found[i] for i in info['job_ids'] if i in found]
+    for r in roles:  # each role links to its public skills page
+        r.skills_slug = '' if r.id in NOT_PUBLIC else role_slug(r.id)
     return render(request, 'screens/job_title.html', {
         'entry': entry, 'info': info, 'roles': roles,
         'share_url': settings.SITE_URL.rstrip('/') + request.path,

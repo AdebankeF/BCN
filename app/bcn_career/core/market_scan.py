@@ -508,7 +508,9 @@ def apply_scan(job):
         job['core_skills'] = list(scan['core'])
     if 'supporting' in scan:
         job['supporting_skills'] = list(scan['supporting'])
-    if scan.get('note'):
+    # Skip a note that is already there: the role dicts live in modules, so a second seed_jobs run in the
+    # same process (the test suite) would otherwise add it again
+    if scan.get('note') and scan['note'] not in job.get('terminology_gap', ''):
         gap = job.get('terminology_gap', '')
         # The base text may lack a closing full stop; add one so the two sentences don't run together
         if gap and not gap.rstrip().endswith(('.', '!', '?')):
