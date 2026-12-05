@@ -7,9 +7,10 @@ DEFAULT_DESCRIPTION = ('Free career tool from Black Catalyst Network. Upload you
                        'newcomers in Canada.')
 
 
-# Pages on the main website (AdebankeF/BCN-website: src/site.config.ts), shown in the app footer.
+# Pages on the main website (BlackCatalystNetwork/BCN-website: src/site.config.ts), shown in the app footer.
+# For employers is off the website until the business plan is final (Banks, 2026-12-05); put
+# ('/employers/', 'For employers') back first in this list when it returns.
 WEBSITE_PAGES = [
-    ('/employers/', 'For employers'),
     ('/resources/', 'For job seekers'),
     ('/our-story/', 'Our story'),
     ('/contact/', 'Contact'),
