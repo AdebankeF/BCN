@@ -55,7 +55,7 @@ class EmailReportTests(TestCase):
         for expected in ['Hi Ada', 'AML Analyst: 84%', 'Business Analyst: 63%',
                          'FINTRAC knowledge', 'Take the FINTRAC course',
                          'https://careers.example.ca/results/',
-                         '142-25 Belvedere Pk SE, Calgary, AB T2A 0M3',
+                         '600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246',
                          'info@blackcatalystnetwork.ca']:
             self.assertIn(expected, body)
         self.assertNotIn('Actuary', body)  # below 50%, not on the results as a match
@@ -155,7 +155,7 @@ class UnsubscribeTests(TestCase):
 
     def test_footer_has_address_and_contact(self):
         footer = newsletter.newsletter_footer(self.u)
-        self.assertIn('142-25 Belvedere Pk SE, Calgary, AB T2A 0M3', footer)
+        self.assertIn('600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246', footer)
         self.assertIn('info@blackcatalystnetwork.ca', footer)
 
     def test_account_deletion_removes_record(self):

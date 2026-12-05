@@ -20,7 +20,7 @@ SOURCE_PROFILE = 'career app – profile page'
 
 ADDRESS_FOOTER = (
     "\n\n— Black Catalyst Network\n"
-    "142-25 Belvedere Pk SE, Calgary, AB T2A 0M3 · info@blackcatalystnetwork.ca"
+    "600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246 · info@blackcatalystnetwork.ca"
 )
 
 

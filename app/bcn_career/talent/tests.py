@@ -194,7 +194,7 @@ class IntroductionTests(TestCase):
         body = mail.outbox[0].body
         self.assertIn('Office Manager in Airdrie', body)
         self.assertNotIn('SecretCo', body)
-        self.assertIn('Belvedere Pk SE', body)
+        self.assertIn('PMB 92768', body)
         self.assertIn('Leave the Talent Pool', body)
 
 

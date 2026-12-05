@@ -48,7 +48,7 @@ class LlmsTxtTests(TestCase):
 
     def test_follows_the_public_rules(self):
         body = self.client.get('/llms.txt').content.decode()
-        self.assertNotRegex(body, r'403-889|Belvedere|flat fee|Accelerator|\$\d')
+        self.assertNotRegex(body, r'403-889|PMB 92768|flat fee|Accelerator|\$\d')
 
     def test_every_link_in_it_works(self):
         body = self.client.get('/llms.txt').content.decode()

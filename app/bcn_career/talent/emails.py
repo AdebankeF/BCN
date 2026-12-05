@@ -7,7 +7,7 @@ RECONFIRM_SALT = 'talent-reconfirm'
 
 FOOTER = (
     "\n\n— BCN Talent · Black Catalyst Network\n"
-    "142-25 Belvedere Pk SE, Calgary, AB T2A 0M3 · info@blackcatalystnetwork.ca\n"
+    "600 1st Ave, Ste 330 PMB 92768, Seattle, WA 98104-2246 · info@blackcatalystnetwork.ca\n"
     "You're receiving this because you joined the BCN Talent Pool.\n"
     "Leave the Talent Pool: {leave_link}"
 )

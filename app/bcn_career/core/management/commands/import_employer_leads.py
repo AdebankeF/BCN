@@ -7,7 +7,7 @@ email. Nothing is ever imported as verified — Banks still confirms each one.
 
 Skipped, always:
 - leads marked SUSPECT (status or notes),
-- Western Financial Group in any form (Banks works there — never contact),
+- Western Financial Group in any form (standing rule — never contact),
 - leads whose website check did not pass (no real website was confirmed).
 
 Safe to run twice: employers are matched by normalized company name, existing
@@ -61,7 +61,7 @@ def lead_email_domain(public_email):
 
 
 def is_western_financial(company, row):
-    """Western Financial Group in any form (Banks works there — never contact)."""
+    """Western Financial Group in any form (standing rule — never contact)."""
     if 'western financial' in (company or '').lower():
         return True
     row_text = ' '.join(str(v or '') for v in row.values()).lower()

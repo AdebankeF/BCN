@@ -45,6 +45,6 @@ class LegalPagesTests(TestCase):
         for url in ('/privacy/', '/terms/'):
             body = self.client.get(url).content.decode().lower()
             # Banks, 2026-10-21: no home address on the legal pages
-            self.assertNotIn('belvedere', body, url)
+            self.assertNotIn('pmb 92768', body, url)
             for banned in ('replacement guarantee', '90-day replacement', 'licence number', 'license number', 'placement', 'placed'):
                 self.assertNotIn(banned, body, f'{banned!r} on {url}')

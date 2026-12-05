@@ -34,7 +34,7 @@ class ExperienceEmailTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         body = mail.outbox[0].body
         for expected in ['Hi Ada', FORM, REVIEW, 'Nothing is shared without your yes',
-                         '142-25 Belvedere Pk SE', 'info@blackcatalystnetwork.ca',
+                         'PMB 92768', 'info@blackcatalystnetwork.ca',
                          'https://careers.example.ca/feedback/stop/']:
             self.assertIn(expected, body)
         self.run_command()  # the daily run never repeats it
