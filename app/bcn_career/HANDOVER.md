@@ -1,3 +1,5 @@
+> **Archived (2026-12-05).** This is the August 2026 build handover, kept for history only. Much of it is out of date (the Employment Accelerator is parked, Kit is no longer used, the website and pricing have changed). Follow the repo's `CLAUDE.md` and `context/BCN_MASTER.md` instead.
+
 # BCN Career Skills Matching App — Handover Document
 ## Built: August 2026
 
