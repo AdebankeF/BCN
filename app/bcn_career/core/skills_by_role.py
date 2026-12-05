@@ -123,12 +123,16 @@ def role_skills_view(request, slug):
     notes = [n for n in (public_note(job.terminology_gap), public_note(job.special_warning)) if n]
     return render(request, 'screens/role_skills.html', {
         'job': job, 'name': name, 'notes': notes,
-        # Filled in once the Work while you qualify pages exist
-        'work_while_you_qualify_url': None,
+        'work_while_you_qualify_url': qualify_page_url(job.id),
         'share_url': settings.SITE_URL.rstrip('/') + request.path,
         'share_text': f'The skills Canadian employers ask for in {name} jobs, from Black Catalyst Network:',
         'faq_schema': role_skills_faq(name, job.core_skills),
     })
+
+
+def qualify_page_url(job_id):
+    from .work_while_you_qualify import has_page, page_url
+    return page_url(job_id) if has_page(job_id) else None
 
 
 def role_skills_faq(name, core_skills):
