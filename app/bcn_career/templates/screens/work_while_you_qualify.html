@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Work while you qualify | BCN{% endblock %}
+{% block og_title %}Work while you qualify for a licence in Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}Doctors, nurses, pharmacists, engineers, teachers and other licensed professionals: roles you can start in Canada without a licence while you work toward one. Free, no account needed.{% endblock %}
+{% block og_description %}Roles you can start in Canada while you work toward your licence. Free, no account needed.{% endblock %}
+
+{% block extra_head %}<script type="application/ld+json">{{ tool_schema }}</script>{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-2xl mx-auto">
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-8">Work while you qualify</h1>
+
+    {% for g in groups %}
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">{{ g.heading }}</h2>
+    <ul class="divide-y divide-bcn-line bg-white border border-bcn-line rounded-xl mb-8">
+      {% for r in g.roles %}
+      <li><a href="{% url 'work_while_you_qualify_role' r.slug %}" class="flex items-center px-5 py-3 min-h-11 text-bcn-navy font-medium hover:bg-slate-50 transition-colors">{{ r.name }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+
+    <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}

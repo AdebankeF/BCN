@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Work while you qualify as {{ a_name }} | BCN{% endblock %}
+{% block og_title %}Work while you qualify as {{ a_name }} in Canada | Black Catalyst Network{% endblock %}
+{% block meta_description %}Roles you can start in Canada without a licence while you work toward {{ name }} registration, and what to do while you wait. Free, no account needed.{% endblock %}
+{% block og_description %}Work you can start in Canada while you qualify as {{ a_name }}.{% endblock %}
+
+{% block extra_head %}<script type="application/ld+json">{{ faq_schema }}</script>{% endblock %}
+
+{% block content %}
+<div class="px-6 py-10 animate-fade-in">
+  <div class="w-full max-w-2xl mx-auto">
+    <a href="{% url 'work_while_you_qualify' %}" class="inline-flex items-center min-h-11 text-sm text-bcn-green hover:text-bcn-green-dark mb-4">All professions</a>
+    <h1 class="text-3xl sm:text-4xl font-bold text-bcn-navy mb-8">Work while you qualify as {{ a_name }}</h1>
+
+    <h2 class="text-bcn-navy font-bold text-xl mb-3">Work you can start now</h2>
+    <ul class="space-y-3 mb-8">
+      {% for o in options %}
+      <li class="bg-white border border-bcn-line rounded-xl px-5 py-4">
+        {% if o.slug %}<a href="{% url 'role_skills' o.slug %}" class="text-bcn-navy font-semibold underline decoration-bcn-green/40 hover:text-bcn-green-dark">{{ o.title }}</a>{% else %}<p class="text-bcn-navy font-semibold">{{ o.title }}</p>{% endif %}
+        {% if o.summary %}<p class="text-sm text-slate-700 mt-1">{{ o.summary }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+
+    <div class="bg-white border border-bcn-line rounded-xl p-6 mb-6">
+      <h2 class="text-bcn-navy font-bold text-xl mb-3">What the licence takes</h2>
+      {% if job.missing_certifications %}
+      <ul class="list-disc pl-5 space-y-1.5 text-slate-700{% if note %} mb-3{% endif %}">
+        {% for c in job.missing_certifications %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if note %}<p class="text-slate-700">{{ note }}</p>{% endif %}
+    </div>
+
+    {% if job.recommended_actions %}
+    <div class="bg-white border border-bcn-line rounded-xl p-6 mb-6">
+      <h2 class="text-bcn-navy font-bold text-xl mb-3">While you wait</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+        {% for a in job.recommended_actions %}<li>{{ a }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <p class="mb-6"><a href="{% url 'role_skills' skills_slug %}" class="inline-flex items-center min-h-11 text-bcn-green hover:text-bcn-green-dark underline">Skills employers ask for in {{ name }} jobs</a></p>
+
+    <div class="bg-bcn-green/10 border border-bcn-green/30 rounded-xl p-6 text-center mb-8">
+      <p class="text-bcn-navy font-semibold mb-4">See how close you are</p>
+      <a href="{% if user.is_authenticated %}{% url 'resume' %}{% else %}{% url 'register' %}{% endif %}" class="inline-flex items-center gap-2 bg-bcn-green hover:bg-bcn-green-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors">Check my match →</a>
+    </div>
+
+    <div class="flex justify-center">{% include "components/share_page.html" %}</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/share.js' %}" defer></script>{% endblock %}

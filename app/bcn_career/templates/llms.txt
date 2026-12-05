@@ -7,6 +7,7 @@
 - [{{ tools.resume_check.0 }}]({{ base }}/careers/resume-check/): {{ tools.resume_check.1 }}
 - [{{ tools.job_titles.0 }}]({{ base }}/careers/job-titles/): {{ tools.job_titles.1 }}
 - [{{ tools.skills_by_role.0 }}]({{ base }}/careers/skills/): {{ tools.skills_by_role.1 }}
+- [{{ tools.work_while_you_qualify.0 }}]({{ base }}/careers/work-while-you-qualify/): {{ tools.work_while_you_qualify.1 }}
 - [{{ tools.resume_template.0 }}]({{ base }}/careers/resume-template/): {{ tools.resume_template.1 }}
 
 ## Explore careers
