@@ -17,9 +17,9 @@ Run it with `python3 analysis/analyze_members.py` (needs `pandas` and `tabulate`
 
 > **Sample note:** these 565 responses come from the intake survey of **newer members**. The full BCN community is **3,000+ professionals**. Newer arrivals are more likely to be underemployed, so treat the employment-status figures as describing recent joiners, not the whole network. Field mix and province split are a useful but rough guide.
 
-**Where members are:** Ontario 53%, Alberta 28%, then BC, Manitoba and Saskatchewan. 22 members are not yet in Canada. Any search only needs to go deep on **Ontario (mainly the GTA) and Alberta (Calgary and Edmonton)**.
+**Where members are:** Ontario 52%, Alberta 26%, then BC, Manitoba and Saskatchewan. 20 members are not yet in Canada. Any search only needs to go deep on **Ontario (mainly the GTA) and Alberta (Calgary and Edmonton)**.
 
-**The core problem is underemployment, not a lack of skill.** 56% say they are underemployed and 22% are unemployed. Only 15% feel appropriately employed. Most members are mid-career (6–10 or 10+ years), and many work in security, warehouse, PSW or retail jobs while holding professional backgrounds.
+**The core problem is underemployment, not a lack of skill.** 61% say they are underemployed and 10% are unemployed. Only 14% feel appropriately employed. Most members are mid-career (6–10 or 10+ years), and many work in security, warehouse, PSW or retail jobs while holding professional backgrounds.
 
 **Barriers:** getting interviews (27%), lack of Canadian experience (21%) and getting offers (18%). The first two are both about getting a foot in the door.
 
