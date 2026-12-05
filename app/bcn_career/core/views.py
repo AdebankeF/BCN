@@ -36,6 +36,7 @@ from .faq import FREE_TOOLS, free_tool_schema
 from .resume_check import check_resume
 from .titles import title_urls
 from .skills_by_role import role_urls
+from .work_while_you_qualify import qualify_urls
 from .resume_parser import extract_skills, read_resume, skills_from_text, sniff_type
 from . import throttle
 from .accounts import delete_member
@@ -134,7 +135,7 @@ def resume_template_view(request):
 # Public pages search engines may list. Everything personal stays out of robots.txt's allow list.
 # Sign-up and sign-in pages stay out (AEO/SEO handover, 2026-10-24)
 SITEMAP_PAGES = ['landing', 'employer_directory', 'emerging', 'hiring_from_canada', 'resume_template', 'resume_check',
-                 'job_titles', 'skills_by_role', 'privacy', 'terms']
+                 'job_titles', 'skills_by_role', 'work_while_you_qualify', 'privacy', 'terms']
 ROBOTS_DISALLOW = ['/admin/', '/talent/', '/api/', '/profile/', '/results/', '/network/', '/resume/',
                    '/skills/', '/journey/', '/sector/', '/cta/', '/reset/', '/forgot-password/', '/newsletter/',
                    '/careers/hiring-across-canada/suggest/']
@@ -157,6 +158,8 @@ SITEMAP_SOURCES = {
     'resume_check': ['templates/screens/resume_check.html', 'core/resume_check.py'],
     'job_titles': ['templates/screens/job_titles.html', 'core/normalize.py'],
     'skills_by_role': ['templates/screens/skills_by_role.html', 'core/skills_by_role.py', 'core/jobs_lanes.py'],
+    'work_while_you_qualify': ['templates/screens/work_while_you_qualify.html', 'core/work_while_you_qualify.py',
+                               'core/bridges.py'],
     'privacy': ['templates/screens/privacy.html'],
     'terms': ['templates/screens/terms.html'],
 }
@@ -187,6 +190,9 @@ def sitemap_xml(request):
     urls += [{'loc': base + path, 'lastmod': titles_changed} for path in title_urls()]
     roles_changed = last_changed(ROLE_PAGE_SOURCES)
     urls += [{'loc': base + path, 'lastmod': roles_changed} for path in role_urls()]
+    qualify_changed = last_changed(ROLE_PAGE_SOURCES + ['templates/screens/work_while_you_qualify_role.html',
+                                                         'core/work_while_you_qualify.py', 'core/bridges.py'])
+    urls += [{'loc': base + path, 'lastmod': qualify_changed} for path in qualify_urls()]
     return render(request, 'sitemap.xml', {'urls': urls}, content_type='application/xml; charset=utf-8')
 
 
